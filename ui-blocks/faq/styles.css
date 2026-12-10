@@ -1,0 +1,558 @@
+
+/* Imported page variants */
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"]{min-width:0;font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif)}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"]{
+    --color-gray-3: #d7d8d9}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] p>a{
+    font-size: inherit;
+  }
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"]{
+    --color-white: #fff;
+    --color-black: #231F20;
+    --color-brown: #ab9371;
+    --color-gray-4: #F2F3F3;
+    --color-gray-5: #848381;
+    --global-gap: clamp(1rem, 0.8494rem + 0.6426vw, 1.5rem);
+
+    --header-height: 81px}
+@media (min-width: 768px){.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"]{
+    --header-height: 170px}
+}
+@media (min-width: 992px){.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"]{
+    --header-height: 176px}
+}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] a,.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] a::after{
+    transition: var(--transition-default);
+  }
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"]{
+            --company-color1: #413F57;
+            --link-color: #002A56}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"]{
+            font-size: 16px;
+            color: #1A202C;
+            font-family: FontRegular !important}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] h2{
+            font-size: 26px;
+            font-family: Font2Light !important; font-weight: 300 !important;            line-height: 1.25;
+            ;
+        }
+@media (min-width: 768px){.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] h2{
+                font-size: 28px;
+            }
+}
+@media (min-width: 1025px){.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] h2{
+                font-size: 32px;
+            }
+}
+@media (min-width: 1440px){.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] h2{
+                font-size: 36px;
+            }
+}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] a{
+            font-size: 16px;
+            color: #002A56;
+            font-family: FontRegular !important;            ;
+        }
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] a:hover{
+            color: #002A56;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"]{
+			--ny-paper: #f1f1f1;
+			--ny-white: #fff;
+			--ny-ink: #252321;
+			--ny-muted: #62605d;
+			--ny-red: #860808;
+			--ny-green: #1c3b2a;
+			--ny-gold: #ac9574;
+			--ny-serif: Font2Regular, Georgia, serif;
+			--ny-sans: FontRegular, Arial, sans-serif;
+			--ny-pad: clamp(16px, 1.25vw, 24px);
+			--ny-space: clamp(52px, 3.75vw, 72px);
+			--ny-gap: clamp(14px, 1.25vw, 24px);
+			color: var(--ny-ink, #252321);
+			font: 400 16px/1.55 var(--ny-sans, FontRegular, Arial, sans-serif)}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"]{
+			box-sizing: border-box;
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] :where(p, #ny-hero-title, h2, h3, figure, ul, ol){
+			margin: 0;
+			padding: 0;
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] h2{
+			font: 300 clamp(27px, 2vw, 40px) / 1.13 "TT Livret Display", Georgia, serif !important;
+			color: inherit;
+			letter-spacing: -0.018em;
+			text-wrap: balance;
+			margin: 0;
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] a{
+			color: inherit;
+			text-decoration: none;
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] a:focus-visible,.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] summary:focus-visible{
+			outline: 2px solid currentColor;
+			outline-offset: 4px;
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] summary:hover{
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"]{
+			width: min(940px, calc(100% - 2 * var(--ny-pad, clamp(16px, 1.25vw, 24px))));
+			margin-inline: auto;
+			padding-top: var(--ny-space, 52px);
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] h2{
+			margin-bottom: clamp(18px, 2vw, 30px);
+			text-align: center;
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] .ny-faq-list{
+			border-top: 1px solid #d6d2ce;
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] details{
+			border-bottom: 1px solid #d6d2ce;
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] summary{
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 24px;
+			align-items: center;
+			gap: 16px;
+			padding: 16px 4px;
+			color: var(--ny-ink, #252321);
+			font-size: clamp(16px, 1.3vw, 20px);
+			line-height: 1.35;
+			list-style: none;
+			cursor: pointer;
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] summary::-webkit-details-marker{
+			display: none;
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] summary:focus-visible{
+			outline-offset: -2px;
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] summary:hover{
+			color: var(--ny-red, #860808);
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] .ny-faq-arrow{
+			justify-self: center;
+			width: 10px;
+			height: 10px;
+			border-right: 1.5px solid currentColor;
+			border-bottom: 1.5px solid currentColor;
+			color: var(--ny-red, #860808);
+			transform: translateY(-2px) rotate(45deg);
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] .ny-faq-answer{
+			max-width: 73ch;
+			padding: 0 4px 20px;
+			color: var(--ny-muted, #62605d);
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] .ny-faq-answer p + p{
+			margin-top: 10px;
+		}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] .ny-faq-answer a{
+			color: var(--ny-red, #860808);
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+@media (max-width: 767px){.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"]{
+				font-size: 15px;
+				--ny-space: 52px}
+}
+.cb-ui-faq[data-cb-ui-variant="happy-new-year-14"] a:hover{
+    text-decoration: inherit;
+}
+
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{min-width:0;font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif)}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+    --color-gray-3: #d7d8d9}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+    --color-white: #fff;
+    --color-black: #231F20;
+    --color-brown: #ab9371;
+    --color-gray-4: #F2F3F3;
+    --color-gray-5: #848381;
+    --global-gap: clamp(1rem, 0.8494rem + 0.6426vw, 1.5rem);
+
+    --header-height: 81px}
+@media (min-width: 768px){.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+    --header-height: 170px}
+}
+@media (min-width: 992px){.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+    --header-height: 176px}
+}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+            --company-color1: #413F57;
+            --link-color: #002A56}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+            font-size: 16px;
+            color: #1A202C;
+            font-family: FontRegular !important}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] h2{
+            font-size: 26px;
+            font-family: Font2Light !important; font-weight: 300 !important;            line-height: 1.25;
+            ;
+        }
+@media (min-width: 768px){.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] h2{
+                font-size: 28px;
+            }
+}
+@media (min-width: 1025px){.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] h2{
+                font-size: 32px;
+            }
+}
+@media (min-width: 1440px){.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] h2{
+                font-size: 36px;
+            }
+}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+									--ink: #231f20;
+									--text: #4a4647;
+									--muted: #848381;
+									--red: #860808;
+									--red-2: #6e0606;
+									--green: #1c3b2a;
+									--bronze: var(--color-bronze, #ab9371);
+									--bronze-ink: var(--color-bronze-dark);
+									--gray: #f2f3f3;
+									--line: #eaeaea;
+									--line-2: #d7d9d9;
+									--white: #ffffff;
+									--f-display: "TT Livret Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+									--f-text: FontRegular, Arial, sans-serif;
+									--wrap: 1200px;
+									--gut: max(16px, env(safe-area-inset-left, 0px));
+									--gut-r: max(16px, env(safe-area-inset-right, 0px))}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .text-accent{
+									font-family: FontBold, Arial, sans-serif;
+									font-weight: normal;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+									box-sizing: border-box;
+								}
+@media (prefers-reduced-motion: reduce){.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+										transition: none !important;
+									}
+}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+									color: var(--ink, #231F20);
+									font-family: var(--f-text, FontRegular, Arial, sans-serif);
+									font-size: 16px;
+									line-height: 1.6}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .w{
+									max-width: var(--wrap, 1200px);
+									margin-inline: auto;
+									padding-left: var(--gut, max(16px,env(safe-area-inset-left,0px)));
+									padding-right: var(--gut-r, max(16px,env(safe-area-inset-right,0px)));
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+									padding-block: 56px;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] h2{
+									font-family: var(--f-display, "TT Livret Display","Cormorant Garamond",Georgia,"Times New Roman",serif);
+									font-weight: 300;
+									color: var(--ink, #231F20);
+									text-wrap: balance;
+									margin: 0;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] h2{
+									font-size: clamp(28px, 6.6vw, 40px);
+									line-height: 1.16;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] h2 em{
+									font-style: italic;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .over{
+									display: flex;
+									align-items: center;
+									gap: 14px;
+									margin: 0 0 24px;
+									font-size: 13px;
+									line-height: 20px;
+									letter-spacing: 0.18em;
+									text-transform: uppercase;
+									color: var(--color-bronze-dark);
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .over::after{
+									content: "";
+									width: 48px;
+									height: 1px;
+									background: currentColor;
+									opacity: 0.5;
+									flex: none;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .hint{
+									font-size: 12.5px;
+									line-height: 18px;
+									color: var(--muted, #848381);
+									margin: 0;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .acc{
+									border-top: 1px solid var(--line-2, #D7D9D9);
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .acc details{
+									border-bottom: 1px solid var(--line-2, #D7D9D9);
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .acc summary{
+									list-style: none;
+									cursor: pointer;
+									display: flex;
+									align-items: center;
+									justify-content: space-between;
+									gap: 16px;
+									padding: 18px 0;
+									font-size: 17px;
+									line-height: 24px;
+									
+									min-height: 60px;
+								font-family: FontMedium; }
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .acc summary::-webkit-details-marker{
+									display: none;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .acc summary::after{
+									content: "";
+									flex: none;
+									width: 14px;
+									height: 14px;
+									background:
+										linear-gradient(var(--red, #860808), var(--red, #860808)) center/14px 1.5px no-repeat,
+										linear-gradient(var(--red, #860808), var(--red, #860808)) center/1.5px 14px no-repeat;
+									transition: transform 0.2s;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .acc summary small{
+									display: block;
+									
+									font-size: 13.5px;
+									color: var(--muted, #848381);
+									margin-top: 2px;
+								font-family: FontRegular; }
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .two-col > div:first-child .acc summary > span:where(:not(.text-accent)),.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .two-col > div:last-child .acc summary,.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .two-col .plist li > span:where(:not(.text-accent)),.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .two-col .plist li > .text-accent{
+									font-family: FontMedium;
+									
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .two-col > div:first-child .acc summary small,.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .two-col .plist li small{
+									font-family: FontRegular;
+									
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .acc .body{
+									padding: 0 0 20px;
+									color: var(--text, #4A4647);
+									font-size: 15px;
+									line-height: 24px;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .acc .body p{
+									margin: 0 0 10px;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .plist{
+									list-style: none;
+									margin: 0;
+									padding: 0;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .plist li{
+									display: flex;
+									justify-content: space-between;
+									gap: 16px;
+									padding: 11px 0;
+									border-bottom: 1px dashed var(--line-2, #D7D9D9);
+									font-size: 15px;
+									line-height: 21px;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .plist li:last-child{
+									border-bottom: 0;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .plist li span:where(:not(.text-accent)){
+									min-width: 0;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .plist li span:where(:not(.text-accent)) small{
+									display: block;
+									color: var(--muted, #848381);
+									font-size: 13px;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .plist li .text-accent{
+									
+									white-space: nowrap;
+									font-variant-numeric: tabular-nums;
+								font-family: FontMedium; }
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .two-col{
+									display: grid;
+									gap: 40px;
+								}
+@media (min-width: 900px){.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .two-col{
+										grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+										gap: 56px;
+									}
+}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+									--red: var(--color-bronze-dark);
+									--red-2: var(--color-bronze-dark);
+									--hero-bg: #d7d9d9;
+									--section-heading-size: clamp(26px, 5.6vw, 36px);
+									--ok: #4c856b}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] h2{
+									font-size: var(--section-heading-size, clamp(26px, 5.6vw, 36px));
+									line-height: 1.22;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .acc summary::after{
+									background:
+										linear-gradient(var(--bronze, #ab9371), var(--bronze, #ab9371)) center/14px 1.5px no-repeat,
+										linear-gradient(var(--bronze, #ab9371), var(--bronze, #ab9371)) center/1.5px 14px no-repeat;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .plist li{
+									border-bottom-style: solid;
+									border-bottom-color: var(--line, #EAEAEA);
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .plist li:last-child{
+									border-bottom: 1px solid var(--line, #EAEAEA);
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+									font-family: var(--f-text, FontRegular, Arial, sans-serif);
+									color: var(--ink, #231F20);
+									line-height: 1.6}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] :is(h2, h3){
+									font-family: var(--f-display, "TT Livret Display","Cormorant Garamond",Georgia,"Times New Roman",serif) !important;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] :is(h2, h3) em{
+									font-family: var(--f-display, "TT Livret Display","Cormorant Garamond",Georgia,"Times New Roman",serif) !important;
+									font-style: italic;
+								}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] :is(p, figure, blockquote){
+									margin-inline: 0;
+								}
+@media (prefers-reduced-motion: reduce){.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+										scroll-behavior: auto !important;
+										animation: none !important;
+										transition: none !important;
+									}
+}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{ --wrap:1200px; --f-text:FontRegular,Arial,sans-serif; --section-space:112px}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{ padding-block:var(--section-space, 56px); }
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .two-col{ gap:80px; }
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .two-col>div>.over{ justify-content:center; text-align:center; }
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .two-col>div>.over::before{
+							content:"";
+							width:48px;
+							height:1px;
+							background:currentColor;
+							opacity:.5;
+							flex:none;
+						}
+@media(max-width:899.99px){.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .over{ font-size:12px; letter-spacing:.14em; gap:12px; }
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .over::before,.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .over::after{ width:32px; }
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{ --section-space:56px}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .two-col{ gap:64px; }
+}
+@media (max-width: 899.99px){.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .two-col>div>.over{ justify-content:center; text-align:center; }
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"] .two-col>div>.over::before{ content:""; width:32px; height:1px; background:currentColor; opacity:.5; flex:none; }
+}
+.cb-ui-faq[data-cb-ui-variant="fotokniga-za-vas-10"]{
+				--button-font-size:14px;
+				--button-line-height:22px;
+				--button-padding-block:16px;
+				--button-padding-inline:24px;
+				--button-min-height:56px}
+
+/* Shared UI-kit typography; layout remains specific to the pattern. */
+.cb-ui-faq.cb-ui-faq .cb-ui-faq__title{font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important;font-weight:300!important}
+.cb-ui-faq.cb-ui-faq .cb-ui-faq__title em{font-family:var(--cb-ui-font-accent,var(--font-unique,"TT Livret Display")),Georgia,serif!important;font-weight:300!important;font-style:italic!important}
+.cb-ui-faq.cb-ui-faq .cb-ui-faq__item-title{font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important;font-weight:300!important}
+.cb-ui-faq.cb-ui-faq .cb-ui-faq__description{font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif)}
+.cb-ui-faq.cb-ui-faq .cb-ui-faq__button{font-family:var(--cb-ui-font-medium,FontMedium,Inter,Arial,sans-serif)!important}
+.cb-ui-faq.cb-ui-faq,.cb-ui-faq.cb-ui-faq *{box-sizing:border-box}
+.cb-ui-faq.cb-ui-faq img{max-width:100%}
+.cb-ui-faq.cb-ui-faq [hidden]{display:none!important}
+.cb-ui-faq.cb-ui-faq :is(a,button,input,summary):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-faq.cb-ui-faq.cb-ui-faq :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-faq.cb-ui-faq.cb-ui-faq h1{line-height:1.2!important}
+.cb-ui-faq.cb-ui-faq.cb-ui-faq :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-faq.cb-ui-faq.cb-ui-faq [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-faq.cb-ui-faq.cb-ui-faq :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-faq.cb-ui-faq.cb-ui-faq :is(h1,h2){font-size:32px!important}.cb-ui-faq.cb-ui-faq.cb-ui-faq [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-faq.cb-ui-faq.cb-ui-faq :is(h1,h2){font-size:36px!important}}
+}
+/* cb-ui-appearance: element choices are independent of panel themes */
+.cb-ui-faq .cb-ui-faq__kicker--text-black{color:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-faq .cb-ui-faq__kicker--text-white{color:#fff!important}
+.cb-ui-faq .cb-ui-faq__kicker--text-bronze{color:var(--cb-ui-bronze-dark, #98825f)!important}
+.cb-ui-faq.cb-ui-faq__kicker--type-normal,.cb-ui-faq .cb-ui-faq__kicker--type-normal,.cb-ui-faq .cb-ui-faq__kicker--type-normal :where(em,i,span,strong){font-family:var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif)!important;font-style:normal!important}
+.cb-ui-faq.cb-ui-faq__kicker--type-italic,.cb-ui-faq .cb-ui-faq__kicker--type-italic,.cb-ui-faq .cb-ui-faq__kicker--type-italic :where(em,i,span,strong){font-family:var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif)!important;font-style:italic!important}
+.cb-ui-faq .cb-ui-faq__title--text-black{color:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-faq .cb-ui-faq__title--text-white{color:#fff!important}
+.cb-ui-faq .cb-ui-faq__title--text-bronze{color:var(--cb-ui-bronze-dark, #98825f)!important}
+.cb-ui-faq.cb-ui-faq__title--type-normal,.cb-ui-faq .cb-ui-faq__title--type-normal,.cb-ui-faq .cb-ui-faq__title--type-normal :where(em,i,span,strong){font-family:var(--cb-ui-font-display, Font2Light, "TT Livret Display", Georgia, serif)!important;font-style:normal!important}
+.cb-ui-faq.cb-ui-faq__title--type-italic,.cb-ui-faq .cb-ui-faq__title--type-italic,.cb-ui-faq .cb-ui-faq__title--type-italic :where(em,i,span,strong){font-family:var(--cb-ui-font-accent, var(--font-unique, "TT Livret Display")), Georgia, serif!important;font-style:italic!important}
+.cb-ui-faq .cb-ui-faq__description--text-black{color:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-faq .cb-ui-faq__description--text-white{color:#fff!important}
+.cb-ui-faq .cb-ui-faq__description--text-bronze{color:var(--cb-ui-bronze-dark, #98825f)!important}
+.cb-ui-faq.cb-ui-faq__description--type-normal,.cb-ui-faq .cb-ui-faq__description--type-normal,.cb-ui-faq .cb-ui-faq__description--type-normal :where(em,i,span,strong){font-family:var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif)!important;font-style:normal!important}
+.cb-ui-faq.cb-ui-faq__description--type-italic,.cb-ui-faq .cb-ui-faq__description--type-italic,.cb-ui-faq .cb-ui-faq__description--type-italic :where(em,i,span,strong){font-family:var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif)!important;font-style:italic!important}
+.cb-ui-faq .cb-ui-faq__item-title--text-black{color:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-faq .cb-ui-faq__item-title--text-white{color:#fff!important}
+.cb-ui-faq .cb-ui-faq__item-title--text-bronze{color:var(--cb-ui-bronze-dark, #98825f)!important}
+.cb-ui-faq.cb-ui-faq__item-title--type-normal,.cb-ui-faq .cb-ui-faq__item-title--type-normal,.cb-ui-faq .cb-ui-faq__item-title--type-normal :where(em,i,span,strong){font-family:var(--cb-ui-font-display, Font2Light, "TT Livret Display", Georgia, serif)!important;font-style:normal!important}
+.cb-ui-faq.cb-ui-faq__item-title--type-italic,.cb-ui-faq .cb-ui-faq__item-title--type-italic,.cb-ui-faq .cb-ui-faq__item-title--type-italic :where(em,i,span,strong){font-family:var(--cb-ui-font-accent, var(--font-unique, "TT Livret Display")), Georgia, serif!important;font-style:italic!important}
+.cb-ui-faq .cb-ui-faq__button--text-black{color:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-faq .cb-ui-faq__button--text-white{color:#fff!important}
+.cb-ui-faq .cb-ui-faq__button--text-bronze{color:var(--cb-ui-bronze-dark, #98825f)!important}
+.cb-ui-faq.cb-ui-faq__button--type-normal,.cb-ui-faq .cb-ui-faq__button--type-normal,.cb-ui-faq .cb-ui-faq__button--type-normal :where(em,i,span,strong){font-family:var(--cb-ui-font-medium, FontMedium, Inter, Arial, sans-serif)!important;font-style:normal!important}
+.cb-ui-faq.cb-ui-faq__button--type-italic,.cb-ui-faq .cb-ui-faq__button--type-italic,.cb-ui-faq .cb-ui-faq__button--type-italic :where(em,i,span,strong){font-family:var(--cb-ui-font-medium, FontMedium, Inter, Arial, sans-serif)!important;font-style:italic!important}
+.cb-ui-faq .cb-ui-faq__button--fill-black{background:var(--cb-ui-ink, var(--color-black, #231f20))!important;border-color:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-faq .cb-ui-faq__button--fill-white{background:#fff!important;border-color:#fff!important}
+.cb-ui-faq .cb-ui-faq__button--fill-bronze{background:var(--cb-ui-bronze, var(--color-brown, #ab9371))!important;border-color:var(--cb-ui-bronze, var(--color-brown, #ab9371))!important}
+.cb-ui-faq .cb-ui-faq__button--fill-transparent{background:transparent!important;border-color:currentColor!important}
+.cb-ui-faq .cb-ui-custom__heading--text-black{color:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-faq .cb-ui-custom__heading--text-white{color:#fff!important}
+.cb-ui-faq .cb-ui-custom__heading--text-bronze{color:var(--cb-ui-bronze-dark, #98825f)!important}
+.cb-ui-faq.cb-ui-custom__heading--type-normal,.cb-ui-faq .cb-ui-custom__heading--type-normal,.cb-ui-faq .cb-ui-custom__heading--type-normal :where(em,i,span,strong){font-family:var(--cb-ui-font-display, Font2Light, "TT Livret Display", Georgia, serif)!important;font-style:normal!important}
+.cb-ui-faq.cb-ui-custom__heading--type-italic,.cb-ui-faq .cb-ui-custom__heading--type-italic,.cb-ui-faq .cb-ui-custom__heading--type-italic :where(em,i,span,strong){font-family:var(--cb-ui-font-accent, var(--font-unique, "TT Livret Display")), Georgia, serif!important;font-style:italic!important}
+.cb-ui-faq .cb-ui-custom__element--text-black{color:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-faq .cb-ui-custom__element--text-white{color:#fff!important}
+.cb-ui-faq .cb-ui-custom__element--text-bronze{color:var(--cb-ui-bronze-dark, #98825f)!important}
+.cb-ui-faq.cb-ui-custom__element--type-normal,.cb-ui-faq .cb-ui-custom__element--type-normal,.cb-ui-faq .cb-ui-custom__element--type-normal :where(em,i,span,strong){font-family:var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif)!important;font-style:normal!important}
+.cb-ui-faq.cb-ui-custom__element--type-italic,.cb-ui-faq .cb-ui-custom__element--type-italic,.cb-ui-faq .cb-ui-custom__element--type-italic :where(em,i,span,strong){font-family:var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif)!important;font-style:italic!important}
+/* cb-ui-palette-v2 */
+.cb-ui-faq.cb-ui-text--black,.cb-ui-faq .cb-ui-text--black{color:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-faq.cb-ui-bg--black,.cb-ui-faq .cb-ui-bg--black{background:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-faq.cb-ui-text--white,.cb-ui-faq .cb-ui-text--white{color:#fff!important}
+.cb-ui-faq.cb-ui-bg--white,.cb-ui-faq .cb-ui-bg--white{background:#fff!important}
+.cb-ui-faq.cb-ui-text--bronze,.cb-ui-faq .cb-ui-text--bronze{color:var(--cb-ui-bronze-dark, #98825f)!important}
+.cb-ui-faq.cb-ui-bg--bronze,.cb-ui-faq .cb-ui-bg--bronze{background:var(--cb-ui-bronze-dark, #98825f)!important}
+.cb-ui-faq.cb-ui-text--bronze-fill,.cb-ui-faq .cb-ui-text--bronze-fill{color:var(--cb-ui-bronze, var(--color-brown, #ab9371))!important}
+.cb-ui-faq.cb-ui-bg--bronze-fill,.cb-ui-faq .cb-ui-bg--bronze-fill{background:var(--cb-ui-bronze, var(--color-brown, #ab9371))!important}
+.cb-ui-faq.cb-ui-text--gray,.cb-ui-faq .cb-ui-text--gray{color:var(--cb-ui-gray, #d7d9d9)!important}
+.cb-ui-faq.cb-ui-bg--gray,.cb-ui-faq .cb-ui-bg--gray{background:var(--cb-ui-gray, #d7d9d9)!important}
+.cb-ui-faq.cb-ui-text--light,.cb-ui-faq .cb-ui-text--light{color:var(--cb-ui-light, #f2f2f3)!important}
+.cb-ui-faq.cb-ui-bg--light,.cb-ui-faq .cb-ui-bg--light{background:var(--cb-ui-light, #f2f2f3)!important}
+.cb-ui-faq.cb-ui-text--red,.cb-ui-faq .cb-ui-text--red{color:var(--cb-ui-red, #860808)!important}
+.cb-ui-faq.cb-ui-bg--red,.cb-ui-faq .cb-ui-bg--red{background:var(--cb-ui-red, #860808)!important}
+.cb-ui-faq.cb-ui-text--green,.cb-ui-faq .cb-ui-text--green{color:var(--cb-ui-green, #1c3b2a)!important}
+.cb-ui-faq.cb-ui-bg--green,.cb-ui-faq .cb-ui-bg--green{background:var(--cb-ui-green, #1c3b2a)!important}
+.cb-ui-faq.cb-ui-bg--transparent,.cb-ui-faq .cb-ui-bg--transparent{background:transparent!important}
+.cb-ui-faq.cb-ui-bg--tartan,.cb-ui-faq .cb-ui-bg--tartan{background:#1c3b2a url("https://static0.wow2print.com/storage/1619/content/image/3888415056af6ea949b4942.49804096.jpg") repeat center/326px 326px!important}
+.cb-ui-faq .cb-ui-faq__button.cb-ui-bg--black{border-color:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-faq .cb-ui-faq__button.cb-ui-bg--white{border-color:#fff!important}
+.cb-ui-faq .cb-ui-faq__button.cb-ui-bg--bronze{border-color:var(--cb-ui-bronze-dark, #98825f)!important}
+.cb-ui-faq .cb-ui-faq__button.cb-ui-bg--bronze-fill{border-color:var(--cb-ui-bronze, var(--color-brown, #ab9371))!important}
+.cb-ui-faq .cb-ui-faq__button.cb-ui-bg--gray{border-color:var(--cb-ui-gray, #d7d9d9)!important}
+.cb-ui-faq .cb-ui-faq__button.cb-ui-bg--light{border-color:var(--cb-ui-light, #f2f2f3)!important}
+.cb-ui-faq .cb-ui-faq__button.cb-ui-bg--red{border-color:var(--cb-ui-red, #860808)!important}
+.cb-ui-faq .cb-ui-faq__button.cb-ui-bg--green{border-color:var(--cb-ui-green, #1c3b2a)!important}
+.cb-ui-faq .cb-ui-faq__button.cb-ui-bg--transparent{border-color:currentColor!important}
+
+
+/* cb-ui-standard-start */
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-faq.cb-ui-faq.cb-ui-faq :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-faq.cb-ui-faq.cb-ui-faq h1{line-height:1.2!important}
+.cb-ui-faq.cb-ui-faq.cb-ui-faq :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-faq.cb-ui-faq.cb-ui-faq [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-faq.cb-ui-faq.cb-ui-faq :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-faq.cb-ui-faq.cb-ui-faq :is(h1,h2){font-size:32px!important}.cb-ui-faq.cb-ui-faq.cb-ui-faq [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-faq.cb-ui-faq.cb-ui-faq :is(h1,h2){font-size:36px!important}}
+}
+
+/* cb-ui-standard-end */

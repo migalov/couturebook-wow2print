@@ -1,0 +1,18 @@
+{
+  "source": "https://couturebook.ru/status-collection",
+  "type": "category",
+  "importedAt": "2026-12-10T10:13:38.097Z",
+  "editableAreas": [
+    "top",
+    "bottom"
+  ],
+  "products": 13,
+  "widgetExamples": 4,
+  "mirroredAssets": 758,
+  "failures": [
+    {
+      "url": "https://couturebook.ru/fonts/site/TT-LIVRET-DISPLAY-MEDIUM_0_69f1fadde500c6.61045879.ttf",
+      "error": "HTTP 404"
+    }
+  ]
+}

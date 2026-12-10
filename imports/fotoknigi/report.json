@@ -1,0 +1,23 @@
+{
+  "id": "fotoknigi",
+  "url": "/fotoknigi",
+  "title": "Фотокниги",
+  "type": "category",
+  "slots": [
+    "top",
+    "bottom"
+  ],
+  "source": "https://couturebook.ru/fotoknigi",
+  "shell": "imports/fotoknigi/shell.html",
+  "remoteImages": true,
+  "importedAt": "2026-12-10T12:39:21.283Z",
+  "image": "https://static0.wow2print.com/storage/1619/content/image/18363556006b0002851ed302.91718824.jpg",
+  "cmsProducts": 61,
+  "images": "remote",
+  "failures": [
+    {
+      "url": "https://couturebook.ru/fonts/site/TT-LIVRET-DISPLAY-MEDIUM_0_69f1fadde500c6.61045879.ttf",
+      "error": "HTTP 404"
+    }
+  ]
+}

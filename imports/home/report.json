@@ -1,0 +1,22 @@
+{
+  "id": "home",
+  "url": "/",
+  "title": "Главная",
+  "type": "landing",
+  "slots": [
+    "content"
+  ],
+  "source": "https://couturebook.ru/",
+  "shell": "imports/home/shell.html",
+  "remoteImages": true,
+  "importedAt": "2026-12-10T12:39:20.976Z",
+  "image": "https://static0.wow2print.com/storage/1619/content/image/12777715086afdc22a6a8953.97399030.jpg",
+  "cmsProducts": 0,
+  "images": "remote",
+  "failures": [
+    {
+      "url": "https://couturebook.ru/fonts/site/TT-LIVRET-DISPLAY-MEDIUM_0_69f1fadde500c6.61045879.ttf",
+      "error": "HTTP 404"
+    }
+  ]
+}

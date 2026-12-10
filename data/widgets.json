@@ -1,0 +1,42 @@
+[
+  {
+    "id": "imported-497",
+    "cmsId": "497",
+    "hash": null,
+    "title": "Тестовая рекомендованная продукция-",
+    "type": "recommended",
+    "noDefaultStyle": false,
+    "source": "https://couturebook.ru/test-widget",
+    "usedOn": []
+  },
+  {
+    "id": "imported-435",
+    "cmsId": "435",
+    "hash": null,
+    "title": "Тестовая рекомендованная продукция-",
+    "type": "recommended",
+    "noDefaultStyle": true,
+    "source": "https://couturebook.ru/test-widget",
+    "usedOn": []
+  },
+  {
+    "id": "imported-3",
+    "cmsId": null,
+    "hash": null,
+    "title": "Тестовый каталог (со стандартными стилями и скриптами)",
+    "type": "catalog",
+    "noDefaultStyle": false,
+    "source": "https://couturebook.ru/test-widget",
+    "usedOn": []
+  },
+  {
+    "id": "imported-499",
+    "cmsId": "499",
+    "hash": null,
+    "title": "Тестовый каталог (сброс стилей и скриптов)",
+    "type": "catalog",
+    "noDefaultStyle": true,
+    "source": "https://couturebook.ru/test-widget",
+    "usedOn": []
+  }
+]

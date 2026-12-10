@@ -1,0 +1,743 @@
+
+
+ <!-- test -->
+<style>
+.phone-auth-column {
+   
+}
+
+.phone-auth-column :is(input, button), .phone-auth-input :is(span, input) {
+font-family: FontRegular!important;
+font-weight: 400!important;
+}
+h1.phone-auth-title {
+font-family: Font2Regular!important;
+font-weight: 400!important;
+}
+.phone-auth-panel .btn-full, .phone-auth-email-panel .btn-full {
+   display: inline-flex!important;
+    justify-content: center!important;
+    align-items: center!important;
+    padding: 0.5em 1.5em!important;
+    text-decoration: none;
+    font-size: clamp(0.813rem, 0.693rem + 0.509vw, 0.938rem)!important;
+    white-space: nowrap;
+    transition: var(--transition-default);
+    text-decoration: none;
+    border-radius: 0px!important;
+   font-weight: 400!important;
+}
+    .btn-default.phone-auth-email-link {
+        border: 2px solid var(--color-black)!important;
+        color: var(--color-black)!important;
+        background: #fff!important;
+    }
+@media (min-width: 768px) {
+    .phone-auth-panel .btn-full, .phone-auth-email-panel .btn-full {
+        width: 200px !important;
+    }
+}
+.user_notisset_account a {
+color: var(--color-mauve-wine)!important;
+}
+</style>
+
+<style>
+.cb-widget-content-more:empty, .cb-aside-filter:empty, .cb-catalog-content:empty {display:none}
+.cb-product-card__price-value:empty + .cb-product-card__price-currency {display:none}
+.cb-aside-filter:empty + .cb-catalog-content {grid-column: 1/-1}
+</style>
+<!-- Каталог продукции -->
+<template id="catalog-page">
+   <div class="cb-catalog-page">
+        <aside class="cb-aside-filter cb-scrollbar"></aside>
+        <main class="cb-catalog-content"></main>
+   </div>
+</template>
+
+<!-- Часть фильтра -->
+<template id="part-filter">
+    <div class="cb-part-filter">
+        <h3></h3>
+        <ul>
+        </ul>
+        <a href="#"></a>
+    </div>
+</template>
+
+<!-- Чекбокс фильтра -->
+<template id="filter-checkbox">
+    <li>
+    <label class="cb-filter-checkbox">
+        <input type="checkbox">
+        <span></span>
+    </label>
+</li>
+</template>
+
+<!-- Чекбокс виджета каталога -->
+<template id="widget-catalog-tab">
+    <label for="cat-1">
+      <input name="category" id="cat-1" type="radio">
+      <span>Light</span>
+    </label>
+  </template>
+
+
+  <template id="widget-catalog-tab-content">
+    <div class="cb-widget-content" data-id="">
+      <div class="cb-widget-content-wrap cb-scrollbar"></div>
+      <a class="cb-widget-content-more" href=""></a>
+    </div>
+  </template>
+
+<!-- Карточка продукта v1 -->
+  <template id="product-card">
+    <div class="cb-product-card">
+     <a href="#">
+        <img src="#">
+        <img data-src-hover="">
+        <div class="cb-product-card__info">
+            <div class="cb-product-card__price">
+                <span class="cb-product-card__price-value"></span>
+                <span class="cb-product-card__price-currency">₽</span>
+            </div>
+            <h3 class="cb-product-card__title"></h3>
+            <span class="cb-product-card__additional-description"></span>
+        </div>
+        <div class="cb-product-card__tag"></div>
+    </a>
+  </div></template>
+
+<!-- Карточка продукта v2 -->
+<template id="product-card-new">
+   <div class="cb-product-card">
+     <a href="#">
+        <img src="#">
+        <img data-src-hover="">
+        <div class="cb-product-card__info">
+            <div class="cb-product-card__price">
+                <span class="cb-product-card__price-value"></span>
+                <span class="cb-product-card__price-currency">₽</span>
+            </div>
+            <h3 class="cb-product-card__title"></h3>
+            <span class="cb-product-card__additional-description"></span>
+        </div>
+        <div class="cb-product-card__tag"></div>
+    </a>
+</div>
+</template>
+
+<style>
+.menu-container {display: none;}
+.tags-for-group__item span {
+color: #000!important;
+}
+@media (max-width: 767.99px){
+.tags-for-group {
+display: flex;
+flex-direction: column;
+row-gap: 0.4em;
+}}
+.b24-form-control-label {
+    font-family: var(--font-text);
+}
+.b24-form-btn {
+    font-family: var(--font-title);
+font-weight: 700;
+text-transform: uppercase;
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://couturebook.ru/#organization",
+      "name": "Couture Book",
+      "url": "https://couturebook.ru/",
+      "telephone": "+74952150418",
+      "email": "support@couturebook.ru",
+      "sameAs": [
+        "https://ru.pinterest.com/couturebookofficial/",
+        "https://max.ru/id00131",
+        "https://vk.com/couturebook",
+        "https://t.me/couturebooktg"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "telephone": "+74952150418",
+        "email": "support@couturebook.ru",
+        "description": "Пн–Пт: 10:00–19:00 (Мск)",
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Wednesday",
+            "https://schema.org/Thursday",
+            "https://schema.org/Friday"
+          ],
+          "opens": "10:00",
+          "closes": "19:00"
+        }
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://couturebook.ru/#website",
+      "name": "Couture Book",
+      "url": "https://couturebook.ru/",
+      "inLanguage": "ru",
+      "publisher": {
+        "@id": "https://couturebook.ru/#organization"
+      }
+    },
+    {
+      "@type": "WPHeader",
+      "cssSelector": "header.cbh",
+      "hasPart": {
+        "@type": "SiteNavigationElement",
+        "name": "Главная навигация",
+        "cssSelector": "#cbh-navigation",
+        "hasPart": [
+          {
+            "@type": "SiteNavigationElement",
+            "name": "Новый год",
+            "url": "https://couturebook.ru/happy-new-year"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "name": "Фотокниги",
+            "url": "https://couturebook.ru/fotoknigi"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "name": "Фотокарточки",
+            "url": "https://couturebook.ru/photocards"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "name": "Услуги",
+            "url": "https://couturebook.ru/lyubitelyam"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "name": "Сертификаты",
+            "url": "https://couturebook.ru/sertificat"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "name": "Фотографам",
+            "url": "https://couturebook.ru/profi-all"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "name": "Компаниям",
+            "url": "https://couturebook.ru/korporativnie-knigi"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "name": "Блог",
+            "url": "https://couturebook.ru/blog"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "name": "Помощь",
+            "url": "https://couturebook.ru/common-faq"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "name": "О бренде",
+            "url": "https://couturebook.ru/about_project"
+          },
+          {
+            "@type": "SiteNavigationElement",
+            "name": "Контакты",
+            "url": "https://couturebook.ru/contacts"
+          }
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script data-cbh-initial>document.documentElement.toggleAttribute('data-cbh-home', location.pathname === '/' || Boolean(document.getElementById('cb-hero-main')));</script>
+<link href="/css/cbh.min.css?v=10" rel="stylesheet" type="text/css" />
+<header class="cbh" data-cbh>
+	<div class="cbh-preheader">
+		<div class="cbh-preheader-left">
+			<details class="cbh-precontacts">
+				<summary aria-label="Телефон поддержки">
+					<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 3 3 5-3 2c1 3 3 5 6 6l2-3 5 3-1 4c-1 2-6 0-10-3S2 9 3 5l5-2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /></svg>
+				</summary>
+				<div class="cbh-preheader-popover">
+					<a href="tel:+74952150418">+7 (495) 215‑04‑18</a>
+				</div>
+			</details>
+			<details class="cbh-precontacts cbh-preemail">
+				<summary aria-label="Электронная почта">
+					<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1" stroke="currentColor" stroke-width="1.2" /><path d="m3 6 9 7 9-7" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /></svg>
+				</summary>
+				<div class="cbh-preheader-popover">
+					<a href="mailto:support@couturebook.ru">support@couturebook.ru</a>
+				</div>
+			</details>
+			<p class="cbh-hours">
+				<svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.2" /><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" /></svg>
+				<span>10:00⁠–⁠19:00 ПН⁠–⁠ПТ</span>
+			</p>
+		</div>
+		<p class="cbh-preheader-news"><a href="/newyeardeadline">Новогодние дедлайны</a></p>
+		<nav class="cbh-preheader-links" aria-label="Служебная навигация">
+			<details class="cbh-presection">
+				<summary><a href="/about_project">О бренде</a></summary>
+				<div class="cbh-preheader-popover">
+					<a href="/about_project/offer">Договор оферты</a>
+					<a href="/about_project/personal-data-consent">Согласие на обработку персональных данных</a>
+					<a href="/about_project/privacy-policy">Положение на обработку персональных данных</a>
+				</div>
+			</details>
+			<details class="cbh-preprivileges">
+				<summary>Привилегии</summary>
+				<div class="cbh-preheader-popover">
+					<a href="/connoisseurs">Привилегии для ценителей</a>
+					<a href="/about_project/pro-photographer">Привилегии для фотографов</a>
+				</div>
+			</details>
+			<a href="/blog">Блог</a>
+			<details class="cbh-presection">
+				<summary><a href="/common-faq">Помощь</a></summary>
+				<div class="cbh-preheader-popover">
+					<a href="/kak-zakazat-fotoknigu">Как заказать</a>
+					<a href="/pay-faq">Оплата и доставка</a>
+					<a href="/common-faq">FAQ</a>
+					<a href="/report-defect">Если вы столкнулись с браком</a>
+					<a href="/fotokniga-za-vas">Поможем собрать фотокнигу</a>
+					<a href="/prepletnie/cover_material">Материалы для обложек книг</a>
+                                         <a href="/how-to-store-photobooks">Как хранить фотокниги</a>
+					<a href="/book-construction">Как устроены книги</a>
+					<a href="/kak-zagruzit-foto-v-oblachnyy-servis-yandeks-disk">Как загрузить фото на Яндекс.Диск</a>
+				</div>
+			</details>
+			<a href="/contacts">Контакты</a>
+		</nav>
+	</div>
+	<div class="cbh-top">
+		<button class="cbh-burger" type="button" aria-label="Открыть меню" aria-controls="cbh-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+		<a class="cbh-logo" href="/" aria-label="Couture Book, главная">
+			<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="126" height="73" viewBox="0 0 126 73" fill="none">
+				<mask id="cbh-top-logo-a" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+					<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+				</mask>
+				<g mask="url(#cbh-top-logo-a)">
+					<path d="M33.889 50.894c-.255-1.164-.837-2.282-1.737-3.319a11.102 11.102 0 00-2.955-2.373c1.336-.882 2.264-2.291 2.746-4.192l.045-.182h-.473c.037-.1.064-.218.11-.363.063-.246.1-.519.1-.846 0-.837-.146-1.664-.437-2.455a7.107 7.107 0 00-1.264-2.146c-.545-.637-1.236-1.146-2.055-1.537-.81-.382-1.755-.573-2.81-.573H14.157v11.185h-.755v8.21h.71v7.502h12.693c1.146 0 2.155-.209 2.992-.609a6.317 6.317 0 002.119-1.627 7.109 7.109 0 001.263-2.301 8.183 8.183 0 00.419-2.619 4.13 4.13 0 00-.091-.873c-.055-.254-.1-.482-.146-.709h.573l-.045-.173zm-4.483-9.957a5.014 5.014 0 01-.546 1.237 3.723 3.723 0 01-.773.864c-.3.245-.682.445-1.127.6-.464.164-1.01.318-1.582.455h-9.912v-9.884h9.384c1 0 1.855.154 2.555.463.691.3 1.255.7 1.7 1.2a4.52 4.52 0 01.946 1.71 7.27 7.27 0 01.291 2.046c0 .491-.072.891-.209 1.21h-.69l-.037.1zM15.42 52.286h.79v-5.72h9.285a9.637 9.637 0 013.628 1.637c1.073.79 1.782 1.718 2.119 2.755l.027.1h.636c.155.627.228 1.155.228 1.582 0 .737-.11 1.473-.319 2.182-.2.682-.536 1.3-1.009 1.837-.445.528-1.037.955-1.746 1.273-.709.319-1.555.473-2.61.473H15.42v-6.12z" fill="#000"></path>
+				</g>
+				<mask id="cbh-top-logo-b" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+					<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+				</mask>
+				<g mask="url(#cbh-top-logo-b)">
+					<path d="M59.104 36.618a13.107 13.107 0 00-4.047-2.964 11.618 11.618 0 00-4.946-1.082h-.082v-.719h-.146c-1.873.028-3.637.428-5.246 1.183a13.424 13.424 0 00-4.247 3.11c-1.191 1.309-2.146 2.855-2.846 4.6-.691 1.746-1.046 3.638-1.046 5.629v.145h.828a14.06 14.06 0 00.355 3.065 13.78 13.78 0 001.009 2.855l.036.082h1.255l-.09-.21c-.41-.854-.747-1.8-1.001-2.8a12.368 12.368 0 01-.382-2.992h.827v-.145c0-1.6.282-3.137.837-4.547.555-1.409 1.31-2.664 2.264-3.728a10.816 10.816 0 013.337-2.518 9.767 9.767 0 014.092-.964h.136v-.864h.082c1.573 0 3.083.327 4.465.982a11.822 11.822 0 013.655 2.673c1.028 1.11 1.855 2.455 2.447 3.992.59 1.528.89 3.174.89 4.901 0 1.482-.218 2.901-.654 4.22a12.717 12.717 0 01-1.828 3.564h-.936l-.046.055a11.017 11.017 0 01-3.5 2.755 9.584 9.584 0 01-4.347 1.018h-.364v.9c-.373 0-.727-.027-1.055-.072-.4-.046-.79-.11-1.182-.182l-.163-.037v1.191l.118.019c.727.145 1.5.218 2.291.227v.718h.364c2.373 0 4.556-.582 6.492-1.727a13.786 13.786 0 004.738-4.647l.136-.218h-1.082a14.207 14.207 0 001.673-3.492c.428-1.337.646-2.782.646-4.292 0-1.882-.337-3.673-1.01-5.32a14.227 14.227 0 00-2.727-4.364z" fill="#000"></path>
+				</g>
+				<mask id="cbh-top-logo-c" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+					<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+				</mask>
+				<g mask="url(#cbh-top-logo-c)">
+					<path d="M88.301 36.61a13.002 13.002 0 00-4.055-2.965 11.589 11.589 0 00-4.947-1.082h-.082v-.719h-.145c-1.873.028-3.637.428-5.247 1.182a13.424 13.424 0 00-4.246 3.11c-1.2 1.319-2.155 2.865-2.846 4.601-.691 1.737-1.046 3.628-1.046 5.629v.145h.818c.01 1.037.137 2.064.364 3.065.237 1.01.573 1.973 1.01 2.864l.036.082h1.264l-.1-.21a16.09 16.09 0 01-1-2.8 12.475 12.475 0 01-.382-2.992h.827v-.145c0-1.6.282-3.128.837-4.547.554-1.418 1.318-2.673 2.264-3.728a10.678 10.678 0 013.337-2.518 9.768 9.768 0 014.092-.964h.136v-.864h.073c1.573 0 3.082.327 4.465.982a11.823 11.823 0 013.655 2.673c1.037 1.119 1.855 2.455 2.446 3.983.591 1.528.891 3.173.891 4.901 0 1.491-.218 2.91-.655 4.22a12.37 12.37 0 01-1.827 3.564H87.3l-.045.054a11.308 11.308 0 01-3.501 2.765 9.583 9.583 0 01-4.347 1.018h-.363v.9a9.93 9.93 0 01-1.064-.072c-.41-.055-.8-.119-1.173-.182l-.173-.037v1.191l.118.019c.737.145 1.5.218 2.292.227v.718h.363c2.365 0 4.547-.582 6.493-1.727a13.813 13.813 0 004.746-4.647l.137-.218h-1.082a14.165 14.165 0 001.664-3.492c.427-1.327.645-2.773.645-4.292 0-1.882-.336-3.673-1-5.328a13.85 13.85 0 00-2.71-4.365z" fill="#000"></path>
+				</g>
+				<mask id="cbh-top-logo-d" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+					<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+				</mask>
+				<g mask="url(#cbh-top-logo-d)">
+					<path d="M25.632 26.107c-.109.19-.3.373-.555.563a3.345 3.345 0 01-.363.228v-.582l-.4.182c-.846.382-1.564.645-2.146.782-.728.163-1.073.2-1.237.2h-.109a5.135 5.135 0 01-2.291-.519 6.342 6.342 0 01-1.91-1.418 6.848 6.848 0 01-1.328-2.082 6.807 6.807 0 01-.518-2.51v-.3l-.41.027c.028-.864.201-1.71.52-2.491a7.148 7.148 0 011.4-2.255 6.713 6.713 0 012.073-1.519 5.8 5.8 0 012.518-.564c.973 0 1.828.164 2.547.482.7.318 1.364.837 1.946 1.546l.081.1 1.373.036-.327-.472c-.71-1.01-1.537-1.746-2.455-2.165-.91-.418-2-.627-3.228-.627a7.114 7.114 0 00-2.964.636 7.816 7.816 0 00-2.42 1.737 8.304 8.304 0 00-1.645 2.592c-.373.91-.573 1.891-.61 2.955h-.381l.009.291a8.993 8.993 0 002.4 6.038 8.08 8.08 0 002.528 1.818 7.346 7.346 0 003.856.619c.264-.028.527-.073.8-.128.264-.054.527-.109.773-.172.255-.064.482-.119.691-.182l.882-.328v-.381c.127-.037.264-.1.418-.191.228-.137.455-.291.673-.464.21-.173.4-.364.6-.582.191-.21.337-.428.437-.628l.209-.409h-1.355l-.082.137z" fill="#000"></path>
+				</g>
+				<mask id="cbh-top-logo-e" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+					<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+				</mask>
+				<g mask="url(#cbh-top-logo-e)">
+					<path d="M40.508 15.277a7.673 7.673 0 00-2.427-1.773 6.95 6.95 0 00-2.82-.646v-.427h-.29a7.584 7.584 0 00-3.137.709 7.875 7.875 0 00-2.537 1.864 8.834 8.834 0 00-1.7 2.746 9.168 9.168 0 00-.628 3.355v.291h.49c.02.564.092 1.11.21 1.628.145.618.355 1.2.6 1.719l.082.163h1.182l-.2-.409a9.214 9.214 0 01-.573-1.6 7.192 7.192 0 01-.209-1.491h.473v-.291c0-.919.154-1.783.473-2.583.318-.8.745-1.518 1.282-2.119a6.18 6.18 0 011.882-1.427 5.375 5.375 0 012.3-.537l.282-.009v-.49a5.736 5.736 0 012.356.554 6.725 6.725 0 012.073 1.51 7.03 7.03 0 011.391 2.264c.337.873.51 1.81.51 2.791 0 .846-.128 1.655-.373 2.4a6.944 6.944 0 01-.983 1.938h-.527l-.09.1a6.35 6.35 0 01-1.983 1.563 5.322 5.322 0 01-2.446.573h-.419v.519a5.19 5.19 0 01-.39-.037 9.393 9.393 0 01-.673-.109l-.337-.063v1.109l.228.045c.381.073.763.119 1.172.137v.418h.419c1.418 0 2.728-.345 3.892-1.037a8.357 8.357 0 002.837-2.773l.272-.436h-.627a8.64 8.64 0 00.8-1.774 8.44 8.44 0 00.391-2.564c0-1.136-.2-2.21-.609-3.182a8.034 8.034 0 00-1.619-2.62z" fill="#000"></path>
+				</g>
+				<mask id="cbh-top-logo-f" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+					<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+				</mask>
+				<g mask="url(#cbh-top-logo-f)">
+					<path d="M50.329 27.77h-.391c-.682 0-1.291-.127-1.81-.372a3.941 3.941 0 01-1.29-1c-.346-.41-.62-.9-.82-1.464a5.82 5.82 0 01-.308-1.783l.018-9.856H44.6v9.865c.018.955.182 1.8.482 2.51.31.71.71 1.31 1.2 1.782a4.892 4.892 0 001.683 1.064 5.422 5.422 0 001.936.364c.255 0 .546-.027.855-.073l.246-.036v-1.11l-.346.073c-.109.018-.218.037-.327.037z" fill="#000"></path>
+				</g>
+				<mask id="cbh-top-logo-g" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+					<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+				</mask>
+				<g mask="url(#cbh-top-logo-g)">
+					<path d="M78.09 27.77h-.391c-.682 0-1.291-.127-1.81-.372a3.859 3.859 0 01-1.3-1c-.346-.41-.618-.9-.818-1.464a5.81 5.81 0 01-.31-1.774l.019-9.856H55.667v9.466h.454c0 .336 0 .554-.009.654-.01.137-.01.237-.01.255-.072.71-.235 1.31-.49 1.8a4.3 4.3 0 01-1.01 1.273l-.1.091v1.337l.455-.318a5.149 5.149 0 001.482-1.655c.391-.682.637-1.51.755-2.51.01-.036.018-.09.027-.227.01-.091.01-.218.01-.382v-.328h.636v-7.274h6.12v4.574h.545v9.093h1.21V20.06h.527v-4.638h6.101v7.73c.019.954.173 1.79.482 2.51a5.41 5.41 0 001.21 1.781 4.892 4.892 0 001.682 1.064 5.422 5.422 0 001.937.364c.254 0 .536-.027.854-.073l.246-.036v-1.11l-.346.073a1.72 1.72 0 01-.345.046z" fill="#000"></path>
+				</g>
+				<mask id="cbh-top-logo-h" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+					<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+				</mask>
+				<g mask="url(#cbh-top-logo-h)">
+					<path d="M83.427 22.76h.455c0 .337-.009.555-.009.655-.009.137-.009.227-.009.255-.073.709-.237 1.31-.491 1.8-.264.491-.6.919-1.01 1.273l-.1.091v1.337l.455-.319c.582-.409 1.082-.972 1.473-1.654.391-.682.646-1.51.755-2.51.01-.037.018-.091.027-.227.01-.091.01-.219.01-.373v-.328h.636v-9.465h-2.192v9.465z" fill="#000"></path>
+				</g>
+				<mask id="cbh-top-logo-i" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+					<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+				</mask>
+				<g mask="url(#cbh-top-logo-i)">
+					<path d="M98.276 21.133c.491-.31.9-.682 1.228-1.1.318-.419.564-.873.718-1.383.155-.5.237-1 .237-1.49 0-.52-.091-1.028-.255-1.51a4.07 4.07 0 00-.755-1.328 3.748 3.748 0 00-1.254-.946c-.51-.245-1.1-.372-1.755-.372h-3.41v-.346h-5.065v11.485h.436v5.01h1.164v-5.01h.437v-2.365h4.928l3.983 7.384h1.473l-4.137-7.384h.282c.672-.118 1.254-.336 1.745-.645zm-8.265-6.438h3.019v-.455h3.41c.809 0 1.409.2 1.855.619.445.418.736.954.873 1.618.054.173.081.418.081.71 0 .363-.063.736-.2 1.109-.127.364-.309.69-.554 1-.246.3-.546.564-.9.782a3.803 3.803 0 01-1.2.473h-6.393v-5.856h.009z" fill="#000"></path>
+				</g>
+				<path d="M95.14 4.72v2.146h25.351v59.26H95.139v2.154H121.5V4.72H95.14zm-90.64 0v63.56h26.37v-2.155H5.51V6.865h25.36V4.72H4.5z" fill="#000"></path>
+				<path d="M103.014 42.983l10.848-9.73h-2.046L97.558 46.13V33.254H96.03v18.768h-.89v7.793h3.136v-7.793h-.718V48.02l4.419-4.056 5.02 6.875h1.664l-5.647-7.857zm9.238 11.157l-.045-.054h-1.055l-.564-.791h-1.664l.564.79h-1.155l3.992 5.73h3.956l-4.029-5.674zm1.392-40.89h-5.411v1.1h5.411v-1.1zm-9.575 13.666v-4.374h4.737v-.445h4.137v-1.228h-4.137v-.527h-4.737v-2.71h-.5v-3.283h1.909v-1.127h-3.119v4.41h-.564v11.52h12.131v-2.236h-9.857z" fill="#000"></path>
+			</svg>
+		</a>
+		<div class="cbh-actions">
+			<details class="cbh-account">
+				<summary aria-label="Личный кабинет" aria-controls="cbh-account-panel">
+					<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="19" viewBox="0 0 36 39" fill="none">
+						<path d="M18.0298 16.96C22.1609 16.96 25.5098 13.6111 25.5098 9.48C25.5098 5.34891 22.1609 2 18.0298 2C13.8987 2 10.5498 5.34891 10.5498 9.48C10.5498 13.6111 13.8987 16.96 18.0298 16.96Z" stroke="black" stroke-width="2.126" stroke-miterlimit="10"></path>
+						<path d="M33.98 38.4708C33.98 28.7108 26.82 20.8008 17.99 20.8008C9.16 20.8008 2 28.7108 2 38.4708" stroke="black" stroke-width="2.126" stroke-miterlimit="10"></path>
+					</svg>
+				</summary>
+				<div class="cbh-account-panel" id="cbh-account-panel">
+					<div class="cbh-account-heading">
+                        
+                            <span class="cb-user-actions__name-user" data-cbh-user-name="">Гость</span>
+                        
+                        
+                    </div>
+					<nav aria-label="Меню пользователя">
+						<ul>
+                            
+                            
+							<li class="cbh-account-divider"><a href="/registration">Регистрация</a></li>
+							<li><a href="/login">Войти</a></li>
+                            
+							
+							
+						</ul>
+					</nav>
+				</div>
+			</details>
+			<a class="cbh-cart-link" href="/cart" aria-label="Корзина">
+				<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="18" height="19" viewBox="0 0 36 39" fill="none">
+					<path d="M26.9101 11.85C26.9101 6.41 23.0901 2 18.3701 2C13.6501 2 9.83008 6.41 9.83008 11.85" stroke="black" stroke-width="2.126" stroke-miterlimit="10"></path>
+					<path d="M34.73 37.48H2L4 9.54004H32.73L34.73 37.48Z" stroke="black" stroke-width="2.126" stroke-miterlimit="10"></path>
+				</svg>
+				<span class="count-shopping-cart-icon" style="display: none;"></span>
+			</a>
+		</div>
+	</div>
+	<div class="cbh-menu-bar">
+		<p class="cbh-menu-intro">Город: <button class="cbh-menu-city" type="button" aria-label="Выбрать город" aria-haspopup="dialog"><span class="city-location-name" data-cbh-current-city></span></button></p>
+		<button class="cbh-menu-close" type="button" aria-label="Закрыть меню"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+	</div>
+	<nav class="cbh-nav" id="cbh-navigation" aria-label="Главная навигация">
+		<ul class="cbh-list">
+				<li class="cbh-item">
+					<div class="cbh-item-row">
+						<a href="/happy-new-year">Новый год</a>
+					</div>
+				</li>
+				<li class="cbh-item">
+					<div class="cbh-item-row">
+						<a href="/fotoknigi">Фотокниги</a>
+						<button class="cbh-expand" aria-label="Раздел Фотокниги" aria-expanded="false" aria-controls="cbh-panel-1"><span></span></button>
+					</div>
+					<div class="cbh-panel" id="cbh-panel-1" hidden>
+						<div class="cbh-mobile-panel-heading">
+							<button class="cbh-menu-back" type="button" aria-label="Назад в меню"><span aria-hidden="true"></span></button>
+							<p>Фотокниги</p>
+						</div>
+						<a class="cbh-mobile-view-all" href="/fotoknigi">Смотреть всё</a>
+						<div class="cbh-panel-inner">
+							<div class="cbh-group">
+								<p>Идеи фотокниг</p>
+								<ul>
+									<li><a href="/happy-new-year">Новый год</a></li>
+									<li><a href="/travel">Путешествия</a></li>
+									<li><a href="/family">Семья</a></li>
+									<li><a href="/forher">Для неё</a></li>
+									<li><a href="/love">Про любовь</a></li>
+									<li><a href="/svadba">Свадьба</a></li>
+									<li><a href="/pregnancy">Беременность</a></li>
+									<li><a href="/kids">Детство</a></li>
+									<li><a href="/arhiv">Архив</a></li>
+								</ul>
+							</div>
+							<div class="cbh-group">
+								<p>Коллекции</p>
+								<ul>
+                                                                        <li><a href="/status-collection">Коллекция Status</a></li>
+									<li><a href="/heritage-collection">Коллекция Heritage</a></li>
+									<li><a href="/kollekciya-klassika">Коллекция Classic</a></li>
+									<li><a href="/kollekciya-light">Коллекция Light</a></li>
+									<li><a href="/premium-collection">Коллекция Premium</a></li>
+									<li><a href="/kollekciya-minimalizm">Коллекция Minimalism</a></li>
+									<li><a class="cbh-view-all" href="/kollekcii">Все коллекции</a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</li>
+				<li class="cbh-item">
+					<div class="cbh-item-row">
+						<a href="/photocards">Фотокарточки</a>
+					</div>
+				</li>
+				<li class="cbh-item">
+					<div class="cbh-item-row">
+						<a href="/lyubitelyam">Услуги</a>
+						<button class="cbh-expand" aria-label="Раздел Услуги" aria-expanded="false" aria-controls="cbh-panel-3"><span></span></button>
+					</div>
+					<div class="cbh-panel" id="cbh-panel-3" hidden>
+						<div class="cbh-mobile-panel-heading">
+							<button class="cbh-menu-back" type="button" aria-label="Назад в меню"><span aria-hidden="true"></span></button>
+							<p>Услуги</p>
+						</div>
+						<a class="cbh-mobile-view-all" href="/lyubitelyam">Смотреть всё</a>
+						<div class="cbh-panel-inner">
+							<div class="cbh-group">
+								<ul>
+									<li><a href="/fotokniga-za-vas">Соберем за вас</a></li>
+									<li><a href="/produkciya/cvetoproba-couture-book">Цветопроба</a></li>
+									<li><a href="/individual-noe-ulishe">Индивидуальное тиснение</a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</li>
+				<li class="cbh-item">
+					<div class="cbh-item-row">
+						<a href="/sertificat">Сертификаты</a>
+					</div>
+				</li>
+				<li class="cbh-item">
+					<div class="cbh-item-row">
+						<a href="/profi-all">Фотографам</a>
+						<button class="cbh-expand" aria-label="Раздел Фотографам" aria-expanded="false" aria-controls="cbh-panel-5"><span></span></button>
+					</div>
+					<div class="cbh-panel" id="cbh-panel-5" hidden>
+						<div class="cbh-mobile-panel-heading">
+							<button class="cbh-menu-back" type="button" aria-label="Назад в меню"><span aria-hidden="true"></span></button>
+							<p>Фотографам</p>
+						</div>
+						<a class="cbh-mobile-view-all" href="/profi-all">Смотреть всё</a>
+						<div class="cbh-panel-inner">
+							<div class="cbh-group">
+								<p>Виды фотокниг</p>
+								<ul>
+									<li><a href="/photobook-flexbind">Фотокниги Flexbind</a></li>
+									<li><a href="/fotoknigi-kshs">Фотокниги в шитом переплёте</a></li>
+									<li><a href="/produkciya/katalog-kshs">Фотокниги в мягком переплёте</a></li>
+									<li><a href="/unpas_photobook">Фотокниги с фотохимией</a></li>
+									<li><a class="cbh-view-all" href="/professionalam">Все фотокниги</a></li>
+								</ul>
+							</div>
+							<div class="cbh-group">
+								<p>Подарочная упаковка</p>
+								<ul>
+									<li><a href="/produkciya/cbk-sliver">Сливер</a></li>
+									<li><a href="/produkciya/cbk-bureau">Бюро</a></li>
+									<li><a href="/produkciya/cbk-bombe">Бомбе</a></li>
+									<li><a href="/produkciya/kofr">Кофр</a></li>
+								</ul>
+							</div>
+							<div class="cbh-group">
+								<p>Предложения</p>
+								<ul>
+									<li><a href="/about_project/pro-photographer">Привилегии</a></li>
+									<li><a href="/ambassador-cbk">Амбассадорство</a></li>
+									<li><a href="/materialcatalog">Каталог материалов</a></li>
+									<li><a href="/produkciya/cvetoproba-couture-book">Цветопроба</a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</li>
+				<li class="cbh-item">
+					<div class="cbh-item-row">
+						<a href="/korporativnie-knigi">Компаниям</a>
+						<button class="cbh-expand" aria-label="Раздел Компаниям" aria-expanded="false" aria-controls="cbh-panel-6"><span></span></button>
+					</div>
+					<div class="cbh-panel" id="cbh-panel-6" hidden>
+						<div class="cbh-mobile-panel-heading">
+							<button class="cbh-menu-back" type="button" aria-label="Назад в меню"><span aria-hidden="true"></span></button>
+							<p>Компаниям</p>
+						</div>
+						<a class="cbh-mobile-view-all" href="/korporativnie-knigi">Смотреть всё</a>
+						<div class="cbh-panel-inner">
+							<div class="cbh-group">
+								<ul>
+									<li><a href="/creating-a-concept">Дизайн и концепция</a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</li>
+				<li class="cbh-item cbh-item--mobile-only">
+					<div class="cbh-item-row">
+						<a href="/blog">Блог</a>
+					</div>
+				</li>
+				<li class="cbh-item cbh-item--mobile-only">
+					<div class="cbh-item-row">
+						<a href="/common-faq">Помощь</a>
+						<button class="cbh-expand" aria-label="Раздел Помощь" aria-expanded="false" aria-controls="cbh-panel-8"><span></span></button>
+					</div>
+					<div class="cbh-panel" id="cbh-panel-8" hidden>
+						<div class="cbh-mobile-panel-heading">
+							<button class="cbh-menu-back" type="button" aria-label="Назад в меню"><span aria-hidden="true"></span></button>
+							<p>Помощь</p>
+						</div>
+						<a class="cbh-mobile-view-all" href="/common-faq">Смотреть всё</a>
+						<div class="cbh-panel-inner">
+							<div class="cbh-group">
+								<ul>
+									<li><a href="/kak-zakazat-fotoknigu">Как заказать</a></li>
+									<li><a href="/pay-faq">Оплата и доставка</a></li>
+									<li><a href="/common-faq">FAQ</a></li>
+									<li><a href="/report-defect">Если вы столкнулись с браком</a></li>
+									<li><a href="/fotokniga-za-vas">Поможем собрать фотокнигу</a></li>
+									<li><a href="/prepletnie/cover_material">Материалы для обложек книг</a></li>
+									<li><a href="/book-construction">Как устроены книги</a></li>
+                                                                        <li><a href="/how-to-store-photobooks">Как устроены книги</a></li>
+									<li><a href="/kak-zagruzit-foto-v-oblachnyy-servis-yandeks-disk">Как загрузить фото на Яндекс.Диск</a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</li>
+				<li class="cbh-item cbh-item--mobile-only">
+					<div class="cbh-item-row">
+						<a href="/about_project">О бренде</a>
+						<button class="cbh-expand" aria-label="Раздел О бренде" aria-expanded="false" aria-controls="cbh-panel-9"><span></span></button>
+					</div>
+					<div class="cbh-panel" id="cbh-panel-9" hidden>
+						<div class="cbh-mobile-panel-heading">
+							<button class="cbh-menu-back" type="button" aria-label="Назад в меню"><span aria-hidden="true"></span></button>
+							<p>О бренде</p>
+						</div>
+						<a class="cbh-mobile-view-all" href="/about_project">Смотреть всё</a>
+						<div class="cbh-panel-inner">
+							<div class="cbh-group">
+								<ul>
+									<li><a href="/about_project/offer">Договор оферты</a></li>
+									<li><a href="/about_project/personal-data-consent">Согласие на обработку персональных данных</a></li>
+									<li><a href="/about_project/privacy-policy">Положение на обработку персональных данных</a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</li>
+				<li class="cbh-item cbh-item--mobile-only">
+					<div class="cbh-item-row">
+						<a href="/contacts">Контакты</a>
+					</div>
+				</li>
+		</ul>
+		<div class="cbh-extra">
+			<details class="cbh-more">
+				<summary>Ещё</summary>
+				<div class="cbh-more-links">
+					<a href="/kollekcii">Коллекции</a>
+					<a href="/newyeardeadline">Новогодние дедлайны</a>
+					<a href="/about_project/pro-photographer">Привилегии для фотографов</a>
+					<a href="/connoisseurs">Привилегии для ценителей</a>
+				</div>
+			</details>
+		</div>
+		<div class="cbh-contact">
+			<div class="cbh-contact-group">
+				<p>Поддержка Couture Book</p>
+				<span>Пн⁠–⁠Пт: 10:00⁠–⁠19:00 (Мск)</span>
+				<a href="tel:+74952150418">+7 (495) 215‑04‑18</a>
+			</div>
+			<div class="cbh-contact-group">
+				<p>Электронная почта</p>
+				<a href="mailto:support@couturebook.ru">support@couturebook.ru</a>
+			</div>
+		</div>
+		<div class="cbh-social">
+			<p>Мы в социальных сетях</p>
+			<div class="cbh-social-links">
+				<a href="https://ru.pinterest.com/couturebookofficial/" aria-label="Pinterest"><img src="https://static0.wow2print.com/storage/1619/content/image/11032700926b0e7971c8d524.45932551.svg" width="26" height="26" alt="" /></a>
+				<a href="https://max.ru/id00131" aria-label="Макс"><img src="https://static0.wow2print.com/storage/1619/content/image/49797126b0e7971152bb1.44318848.svg" width="26" height="26" alt="" /></a>
+				<a href="https://vk.com/couturebook" aria-label="ВКонтакте"><img src="https://static0.wow2print.com/storage/1619/content/image/11140595026b0e796f98cb14.84899989.svg" width="26" height="26" alt="" /></a>
+				<a href="https://t.me/couturebooktg" aria-label="Telegram"><img src="https://static0.wow2print.com/storage/1619/content/image/6280132756b0e797043ee51.14539299.svg" width="26" height="26" alt="" /></a>
+			</div>
+		</div>
+	</nav>
+</header>
+<div class="cbh-mobile-dock" data-cb-bottom-layer="navigation" aria-label="Быстрые переходы">
+	<a class="cbh-dock-catalog" href="/fotoknigi">Каталог</a>
+	<a href="/profile">Профиль</a>
+	<a class="cbh-dock-home" href="/" aria-label="Couture Book, главная">
+		<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="126" height="73" viewBox="0 0 126 73" fill="none">
+			<mask id="cbh-dock-logo-a" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+				<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+			</mask>
+			<g mask="url(#cbh-dock-logo-a)">
+				<path d="M33.889 50.894c-.255-1.164-.837-2.282-1.737-3.319a11.102 11.102 0 00-2.955-2.373c1.336-.882 2.264-2.291 2.746-4.192l.045-.182h-.473c.037-.1.064-.218.11-.363.063-.246.1-.519.1-.846 0-.837-.146-1.664-.437-2.455a7.107 7.107 0 00-1.264-2.146c-.545-.637-1.236-1.146-2.055-1.537-.81-.382-1.755-.573-2.81-.573H14.157v11.185h-.755v8.21h.71v7.502h12.693c1.146 0 2.155-.209 2.992-.609a6.317 6.317 0 002.119-1.627 7.109 7.109 0 001.263-2.301 8.183 8.183 0 00.419-2.619 4.13 4.13 0 00-.091-.873c-.055-.254-.1-.482-.146-.709h.573l-.045-.173zm-4.483-9.957a5.014 5.014 0 01-.546 1.237 3.723 3.723 0 01-.773.864c-.3.245-.682.445-1.127.6-.464.164-1.01.318-1.582.455h-9.912v-9.884h9.384c1 0 1.855.154 2.555.463.691.3 1.255.7 1.7 1.2a4.52 4.52 0 01.946 1.71 7.27 7.27 0 01.291 2.046c0 .491-.072.891-.209 1.21h-.69l-.037.1zM15.42 52.286h.79v-5.72h9.285a9.637 9.637 0 013.628 1.637c1.073.79 1.782 1.718 2.119 2.755l.027.1h.636c.155.627.228 1.155.228 1.582 0 .737-.11 1.473-.319 2.182-.2.682-.536 1.3-1.009 1.837-.445.528-1.037.955-1.746 1.273-.709.319-1.555.473-2.61.473H15.42v-6.12z" fill="#000"></path>
+			</g>
+			<mask id="cbh-dock-logo-b" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+				<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+			</mask>
+			<g mask="url(#cbh-dock-logo-b)">
+				<path d="M59.104 36.618a13.107 13.107 0 00-4.047-2.964 11.618 11.618 0 00-4.946-1.082h-.082v-.719h-.146c-1.873.028-3.637.428-5.246 1.183a13.424 13.424 0 00-4.247 3.11c-1.191 1.309-2.146 2.855-2.846 4.6-.691 1.746-1.046 3.638-1.046 5.629v.145h.828a14.06 14.06 0 00.355 3.065 13.78 13.78 0 001.009 2.855l.036.082h1.255l-.09-.21c-.41-.854-.747-1.8-1.001-2.8a12.368 12.368 0 01-.382-2.992h.827v-.145c0-1.6.282-3.137.837-4.547.555-1.409 1.31-2.664 2.264-3.728a10.816 10.816 0 013.337-2.518 9.767 9.767 0 014.092-.964h.136v-.864h.082c1.573 0 3.083.327 4.465.982a11.822 11.822 0 013.655 2.673c1.028 1.11 1.855 2.455 2.447 3.992.59 1.528.89 3.174.89 4.901 0 1.482-.218 2.901-.654 4.22a12.717 12.717 0 01-1.828 3.564h-.936l-.046.055a11.017 11.017 0 01-3.5 2.755 9.584 9.584 0 01-4.347 1.018h-.364v.9c-.373 0-.727-.027-1.055-.072-.4-.046-.79-.11-1.182-.182l-.163-.037v1.191l.118.019c.727.145 1.5.218 2.291.227v.718h.364c2.373 0 4.556-.582 6.492-1.727a13.786 13.786 0 004.738-4.647l.136-.218h-1.082a14.207 14.207 0 001.673-3.492c.428-1.337.646-2.782.646-4.292 0-1.882-.337-3.673-1.01-5.32a14.227 14.227 0 00-2.727-4.364z" fill="#000"></path>
+			</g>
+			<mask id="cbh-dock-logo-c" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+				<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+			</mask>
+			<g mask="url(#cbh-dock-logo-c)">
+				<path d="M88.301 36.61a13.002 13.002 0 00-4.055-2.965 11.589 11.589 0 00-4.947-1.082h-.082v-.719h-.145c-1.873.028-3.637.428-5.247 1.182a13.424 13.424 0 00-4.246 3.11c-1.2 1.319-2.155 2.865-2.846 4.601-.691 1.737-1.046 3.628-1.046 5.629v.145h.818c.01 1.037.137 2.064.364 3.065.237 1.01.573 1.973 1.01 2.864l.036.082h1.264l-.1-.21a16.09 16.09 0 01-1-2.8 12.475 12.475 0 01-.382-2.992h.827v-.145c0-1.6.282-3.128.837-4.547.554-1.418 1.318-2.673 2.264-3.728a10.678 10.678 0 013.337-2.518 9.768 9.768 0 014.092-.964h.136v-.864h.073c1.573 0 3.082.327 4.465.982a11.823 11.823 0 013.655 2.673c1.037 1.119 1.855 2.455 2.446 3.983.591 1.528.891 3.173.891 4.901 0 1.491-.218 2.91-.655 4.22a12.37 12.37 0 01-1.827 3.564H87.3l-.045.054a11.308 11.308 0 01-3.501 2.765 9.583 9.583 0 01-4.347 1.018h-.363v.9a9.93 9.93 0 01-1.064-.072c-.41-.055-.8-.119-1.173-.182l-.173-.037v1.191l.118.019c.737.145 1.5.218 2.292.227v.718h.363c2.365 0 4.547-.582 6.493-1.727a13.813 13.813 0 004.746-4.647l.137-.218h-1.082a14.165 14.165 0 001.664-3.492c.427-1.327.645-2.773.645-4.292 0-1.882-.336-3.673-1-5.328a13.85 13.85 0 00-2.71-4.365z" fill="#000"></path>
+			</g>
+			<mask id="cbh-dock-logo-d" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+				<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+			</mask>
+			<g mask="url(#cbh-dock-logo-d)">
+				<path d="M25.632 26.107c-.109.19-.3.373-.555.563a3.345 3.345 0 01-.363.228v-.582l-.4.182c-.846.382-1.564.645-2.146.782-.728.163-1.073.2-1.237.2h-.109a5.135 5.135 0 01-2.291-.519 6.342 6.342 0 01-1.91-1.418 6.848 6.848 0 01-1.328-2.082 6.807 6.807 0 01-.518-2.51v-.3l-.41.027c.028-.864.201-1.71.52-2.491a7.148 7.148 0 011.4-2.255 6.713 6.713 0 012.073-1.519 5.8 5.8 0 012.518-.564c.973 0 1.828.164 2.547.482.7.318 1.364.837 1.946 1.546l.081.1 1.373.036-.327-.472c-.71-1.01-1.537-1.746-2.455-2.165-.91-.418-2-.627-3.228-.627a7.114 7.114 0 00-2.964.636 7.816 7.816 0 00-2.42 1.737 8.304 8.304 0 00-1.645 2.592c-.373.91-.573 1.891-.61 2.955h-.381l.009.291a8.993 8.993 0 002.4 6.038 8.08 8.08 0 002.528 1.818 7.346 7.346 0 003.856.619c.264-.028.527-.073.8-.128.264-.054.527-.109.773-.172.255-.064.482-.119.691-.182l.882-.328v-.381c.127-.037.264-.1.418-.191.228-.137.455-.291.673-.464.21-.173.4-.364.6-.582.191-.21.337-.428.437-.628l.209-.409h-1.355l-.082.137z" fill="#000"></path>
+			</g>
+			<mask id="cbh-dock-logo-e" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+				<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+			</mask>
+			<g mask="url(#cbh-dock-logo-e)">
+				<path d="M40.508 15.277a7.673 7.673 0 00-2.427-1.773 6.95 6.95 0 00-2.82-.646v-.427h-.29a7.584 7.584 0 00-3.137.709 7.875 7.875 0 00-2.537 1.864 8.834 8.834 0 00-1.7 2.746 9.168 9.168 0 00-.628 3.355v.291h.49c.02.564.092 1.11.21 1.628.145.618.355 1.2.6 1.719l.082.163h1.182l-.2-.409a9.214 9.214 0 01-.573-1.6 7.192 7.192 0 01-.209-1.491h.473v-.291c0-.919.154-1.783.473-2.583.318-.8.745-1.518 1.282-2.119a6.18 6.18 0 011.882-1.427 5.375 5.375 0 012.3-.537l.282-.009v-.49a5.736 5.736 0 012.356.554 6.725 6.725 0 012.073 1.51 7.03 7.03 0 011.391 2.264c.337.873.51 1.81.51 2.791 0 .846-.128 1.655-.373 2.4a6.944 6.944 0 01-.983 1.938h-.527l-.09.1a6.35 6.35 0 01-1.983 1.563 5.322 5.322 0 01-2.446.573h-.419v.519a5.19 5.19 0 01-.39-.037 9.393 9.393 0 01-.673-.109l-.337-.063v1.109l.228.045c.381.073.763.119 1.172.137v.418h.419c1.418 0 2.728-.345 3.892-1.037a8.357 8.357 0 002.837-2.773l.272-.436h-.627a8.64 8.64 0 00.8-1.774 8.44 8.44 0 00.391-2.564c0-1.136-.2-2.21-.609-3.182a8.034 8.034 0 00-1.619-2.62z" fill="#000"></path>
+			</g>
+			<mask id="cbh-dock-logo-f" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+				<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+			</mask>
+			<g mask="url(#cbh-dock-logo-f)">
+				<path d="M50.329 27.77h-.391c-.682 0-1.291-.127-1.81-.372a3.941 3.941 0 01-1.29-1c-.346-.41-.62-.9-.82-1.464a5.82 5.82 0 01-.308-1.783l.018-9.856H44.6v9.865c.018.955.182 1.8.482 2.51.31.71.71 1.31 1.2 1.782a4.892 4.892 0 001.683 1.064 5.422 5.422 0 001.936.364c.255 0 .546-.027.855-.073l.246-.036v-1.11l-.346.073c-.109.018-.218.037-.327.037z" fill="#000"></path>
+			</g>
+			<mask id="cbh-dock-logo-g" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+				<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+			</mask>
+			<g mask="url(#cbh-dock-logo-g)">
+				<path d="M78.09 27.77h-.391c-.682 0-1.291-.127-1.81-.372a3.859 3.859 0 01-1.3-1c-.346-.41-.618-.9-.818-1.464a5.81 5.81 0 01-.31-1.774l.019-9.856H55.667v9.466h.454c0 .336 0 .554-.009.654-.01.137-.01.237-.01.255-.072.71-.235 1.31-.49 1.8a4.3 4.3 0 01-1.01 1.273l-.1.091v1.337l.455-.318a5.149 5.149 0 001.482-1.655c.391-.682.637-1.51.755-2.51.01-.036.018-.09.027-.227.01-.091.01-.218.01-.382v-.328h.636v-7.274h6.12v4.574h.545v9.093h1.21V20.06h.527v-4.638h6.101v7.73c.019.954.173 1.79.482 2.51a5.41 5.41 0 001.21 1.781 4.892 4.892 0 001.682 1.064 5.422 5.422 0 001.937.364c.254 0 .536-.027.854-.073l.246-.036v-1.11l-.346.073a1.72 1.72 0 01-.345.046z" fill="#000"></path>
+			</g>
+			<mask id="cbh-dock-logo-h" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+				<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+			</mask>
+			<g mask="url(#cbh-dock-logo-h)">
+				<path d="M83.427 22.76h.455c0 .337-.009.555-.009.655-.009.137-.009.227-.009.255-.073.709-.237 1.31-.491 1.8-.264.491-.6.919-1.01 1.273l-.1.091v1.337l.455-.319c.582-.409 1.082-.972 1.473-1.654.391-.682.646-1.51.755-2.51.01-.037.018-.091.027-.227.01-.091.01-.219.01-.373v-.328h.636v-9.465h-2.192v9.465z" fill="#000"></path>
+			</g>
+			<mask id="cbh-dock-logo-i" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
+				<path d="M121.5 4.72H4.5v63.56h117V4.72z" fill="#fff"></path>
+			</mask>
+			<g mask="url(#cbh-dock-logo-i)">
+				<path d="M98.276 21.133c.491-.31.9-.682 1.228-1.1.318-.419.564-.873.718-1.383.155-.5.237-1 .237-1.49 0-.52-.091-1.028-.255-1.51a4.07 4.07 0 00-.755-1.328 3.748 3.748 0 00-1.254-.946c-.51-.245-1.1-.372-1.755-.372h-3.41v-.346h-5.065v11.485h.436v5.01h1.164v-5.01h.437v-2.365h4.928l3.983 7.384h1.473l-4.137-7.384h.282c.672-.118 1.254-.336 1.745-.645zm-8.265-6.438h3.019v-.455h3.41c.809 0 1.409.2 1.855.619.445.418.736.954.873 1.618.054.173.081.418.081.71 0 .363-.063.736-.2 1.109-.127.364-.309.69-.554 1-.246.3-.546.564-.9.782a3.803 3.803 0 01-1.2.473h-6.393v-5.856h.009z" fill="#000"></path>
+			</g>
+			<path d="M95.14 4.72v2.146h25.351v59.26H95.139v2.154H121.5V4.72H95.14zm-90.64 0v63.56h26.37v-2.155H5.51V6.865h25.36V4.72H4.5z" fill="#000"></path>
+			<path d="M103.014 42.983l10.848-9.73h-2.046L97.558 46.13V33.254H96.03v18.768h-.89v7.793h3.136v-7.793h-.718V48.02l4.419-4.056 5.02 6.875h1.664l-5.647-7.857zm9.238 11.157l-.045-.054h-1.055l-.564-.791h-1.664l.564.79h-1.155l3.992 5.73h3.956l-4.029-5.674zm1.392-40.89h-5.411v1.1h5.411v-1.1zm-9.575 13.666v-4.374h4.737v-.445h4.137v-1.228h-4.137v-.527h-4.737v-2.71h-.5v-3.283h1.909v-1.127h-3.119v4.41h-.564v11.52h12.131v-2.236h-9.857z" fill="#000"></path>
+		</svg>
+	</a>
+	<a href="/kollekcii">Коллекции</a>
+	<a href="/cart">Корзина</a>
+</div>
+<button class="cbh-backdrop" aria-label="Закрыть меню" hidden></button>
+<script defer src="/js/cbh.min.js?v=7"></script>
+<template class="cb-button-pfy">
+      <a href="/fotokniga-za-vas" class="btn btn-primary btn-full mt-2">Соберите за меня</a>
+</template>
+<style>
+@media (max-width: 991.99px) {
+.home-hero__progress{display:none}
+}
+</style>

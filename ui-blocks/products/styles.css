@@ -1,0 +1,51 @@
+.cb-ui-products,.cb-ui-products *,.cb-ui-products *::before,.cb-ui-products *::after{box-sizing:border-box}.cb-ui-products{width:100%;padding:24px 0;color:var(--cb-ui-ink, var(--color-black, #231f20));font:400 13px/1.5 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);background:#fff}.cb-ui-products .cb-ui-products__grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px}.cb-ui-products .category-block{position:relative;display:flex!important;flex-direction:column;justify-content:flex-start!important;width:auto!important;min-width:0;margin:0!important;padding:0!important;background:none;border:0!important;box-shadow:none}.cb-ui-products .widget-products__item-image{display:block!important;position:relative}.cb-ui-products .card-image{position:relative!important;aspect-ratio:1;margin:0 0 18px!important;overflow:hidden;background:var(--cb-ui-light, #f2f2f3)}.cb-ui-products .card-image img{display:block!important;width:100%!important;height:100%!important;object-fit:cover}.cb-ui-products .slider__product_block-hover-image{position:absolute;inset:0;opacity:0;transition:opacity .2s}.cb-ui-products .card-image:hover .slider__product_block-hover-image{opacity:1}.cb-ui-products .product-tags{position:absolute;left:16px;top:16px;z-index:1;list-style:none;margin:0;padding:0;pointer-events:none}.cb-ui-products .product-tag{list-style:none;background:transparent;padding:0;color:var(--cb-ui-bronze-dark, #98825f)!important;font:400 10px/1.5 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif)!important;letter-spacing:.16em;text-transform:uppercase}.cb-ui-products .category-title{display:block;color:var(--cb-ui-ink, var(--color-black, #231f20))!important;font:300 26px/1.2 var(--cb-ui-font-display, Font2Light, "TT Livret Display", Georgia, serif)!important;text-decoration:none!important}.cb-ui-products[data-cb-ui-ready] .category-title{display:none!important}.cb-ui-products .cb-ui-products__heading{display:block;text-decoration:none!important;color:var(--cb-ui-ink, var(--color-black, #231f20))!important}.cb-ui-products .cb-ui-products__collection{display:block;color:var(--cb-ui-bronze-dark, #98825f);font:400 10.5px/1.5 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif)!important;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}.cb-ui-products .cb-ui-products__name{display:block;color:var(--cb-ui-ink, var(--color-black, #231f20));font:300 26px/1.2 var(--cb-ui-font-display, Font2Light, "TT Livret Display", Georgia, serif)!important;margin-bottom:10px}.cb-ui-products .cb-ui-products__description{margin:0 0 10px;color:var(--cb-ui-muted, var(--color-gray-5, #848381));font:400 13px/1.5 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif)!important}.cb-ui-products .additional-description-wrapper{display:flex;flex-direction:column;flex:1}.cb-ui-products .additional-description{order:0;color:var(--cb-ui-muted, var(--color-gray-5, #848381))!important;margin:0 0 10px!important;font:400 13px/1.5 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif)!important}.cb-ui-products .product-min-price-container{order:1;display:block;margin:auto 0 0!important;padding:0!important;color:var(--cb-ui-ink, var(--color-black, #231f20))!important;font:400 16px/1.4 var(--cb-ui-font-display, Font2Light, "TT Livret Display", Georgia, serif)!important}.cb-ui-products .product-min-price-container .text-3,.cb-ui-products .price{font:inherit!important;color:inherit!important}.cb-ui-products[data-cb-ui-ready] .product-min-price-container{font-size:0!important}.cb-ui-products .cb-ui-products__price{display:block;font:400 16px/1.4 var(--cb-ui-font-display, Font2Light, "TT Livret Display", Georgia, serif)!important}.cb-ui-products .currency-icon-type-2,.cb-ui-products .quantity,.cb-ui-products .product-min-price-container>div,.cb-ui-products .widget-products__button-wrapper{display:none!important}.cb-ui-products :is(a,button,input):focus-visible{outline:2px solid currentColor;outline-offset:5px}@media(max-width:1024px) and (min-width:768px){.cb-ui-products .cb-ui-products__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:767px){.cb-ui-products .cb-ui-products__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.cb-ui-products .card-image{margin-bottom:14px!important}.cb-ui-products .cb-ui-products__name,.cb-ui-products .category-title{font-size:17px!important}.cb-ui-products .cb-ui-products__collection{font-size:9px!important;letter-spacing:.13em}.cb-ui-products .product-tags{left:12px;top:12px}.cb-ui-products .cb-ui-products__description,.cb-ui-products .additional-description{font-size:12px!important}}
+.cb-ui-products{container-type:inline-size;container-name:cb-ui-products}.cb-ui-products[data-cb-ui-ready] .product-min-price-container>:not(.cb-ui-products__price){display:none!important}@container cb-ui-products (max-width:767px){.cb-ui-products .cb-ui-products__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.cb-ui-products .cb-ui-products__name{font-size:17px!important}.cb-ui-products .cb-ui-products__collection{font-size:9px!important}}
+/* cb-ui-appearance: element choices are independent of panel themes */
+.cb-ui-products .cb-ui-custom__heading--text-black{color:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-products .cb-ui-custom__heading--text-white{color:#fff!important}
+.cb-ui-products .cb-ui-custom__heading--text-bronze{color:var(--cb-ui-bronze-dark, #98825f)!important}
+.cb-ui-products.cb-ui-custom__heading--type-normal,.cb-ui-products .cb-ui-custom__heading--type-normal,.cb-ui-products .cb-ui-custom__heading--type-normal :where(em,i,span,strong){font-family:var(--cb-ui-font-display, Font2Light, "TT Livret Display", Georgia, serif)!important;font-style:normal!important}
+.cb-ui-products.cb-ui-custom__heading--type-italic,.cb-ui-products .cb-ui-custom__heading--type-italic,.cb-ui-products .cb-ui-custom__heading--type-italic :where(em,i,span,strong){font-family:var(--cb-ui-font-accent, var(--font-unique, "TT Livret Display")), Georgia, serif!important;font-style:italic!important}
+.cb-ui-products .cb-ui-custom__element--text-black{color:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-products .cb-ui-custom__element--text-white{color:#fff!important}
+.cb-ui-products .cb-ui-custom__element--text-bronze{color:var(--cb-ui-bronze-dark, #98825f)!important}
+.cb-ui-products.cb-ui-custom__element--type-normal,.cb-ui-products .cb-ui-custom__element--type-normal,.cb-ui-products .cb-ui-custom__element--type-normal :where(em,i,span,strong){font-family:var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif)!important;font-style:normal!important}
+.cb-ui-products.cb-ui-custom__element--type-italic,.cb-ui-products .cb-ui-custom__element--type-italic,.cb-ui-products .cb-ui-custom__element--type-italic :where(em,i,span,strong){font-family:var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif)!important;font-style:italic!important}
+/* cb-ui-palette-v2 */
+.cb-ui-products.cb-ui-text--black,.cb-ui-products .cb-ui-text--black{color:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-products.cb-ui-bg--black,.cb-ui-products .cb-ui-bg--black{background:var(--cb-ui-ink, var(--color-black, #231f20))!important}
+.cb-ui-products.cb-ui-text--white,.cb-ui-products .cb-ui-text--white{color:#fff!important}
+.cb-ui-products.cb-ui-bg--white,.cb-ui-products .cb-ui-bg--white{background:#fff!important}
+.cb-ui-products.cb-ui-text--bronze,.cb-ui-products .cb-ui-text--bronze{color:var(--cb-ui-bronze-dark, #98825f)!important}
+.cb-ui-products.cb-ui-bg--bronze,.cb-ui-products .cb-ui-bg--bronze{background:var(--cb-ui-bronze-dark, #98825f)!important}
+.cb-ui-products.cb-ui-text--bronze-fill,.cb-ui-products .cb-ui-text--bronze-fill{color:var(--cb-ui-bronze, var(--color-brown, #ab9371))!important}
+.cb-ui-products.cb-ui-bg--bronze-fill,.cb-ui-products .cb-ui-bg--bronze-fill{background:var(--cb-ui-bronze, var(--color-brown, #ab9371))!important}
+.cb-ui-products.cb-ui-text--gray,.cb-ui-products .cb-ui-text--gray{color:var(--cb-ui-gray, #d7d9d9)!important}
+.cb-ui-products.cb-ui-bg--gray,.cb-ui-products .cb-ui-bg--gray{background:var(--cb-ui-gray, #d7d9d9)!important}
+.cb-ui-products.cb-ui-text--light,.cb-ui-products .cb-ui-text--light{color:var(--cb-ui-light, #f2f2f3)!important}
+.cb-ui-products.cb-ui-bg--light,.cb-ui-products .cb-ui-bg--light{background:var(--cb-ui-light, #f2f2f3)!important}
+.cb-ui-products.cb-ui-text--red,.cb-ui-products .cb-ui-text--red{color:var(--cb-ui-red, #860808)!important}
+.cb-ui-products.cb-ui-bg--red,.cb-ui-products .cb-ui-bg--red{background:var(--cb-ui-red, #860808)!important}
+.cb-ui-products.cb-ui-text--green,.cb-ui-products .cb-ui-text--green{color:var(--cb-ui-green, #1c3b2a)!important}
+.cb-ui-products.cb-ui-bg--green,.cb-ui-products .cb-ui-bg--green{background:var(--cb-ui-green, #1c3b2a)!important}
+.cb-ui-products.cb-ui-bg--transparent,.cb-ui-products .cb-ui-bg--transparent{background:transparent!important}
+.cb-ui-products.cb-ui-bg--tartan,.cb-ui-products .cb-ui-bg--tartan{background:#1c3b2a url("https://static0.wow2print.com/storage/1619/content/image/3888415056af6ea949b4942.49804096.jpg") repeat center/326px 326px!important}
+
+
+
+
+
+
+/* cb-ui-standard-start */
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-products.cb-ui-products.cb-ui-products :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-products.cb-ui-products.cb-ui-products h1{line-height:1.2!important}
+.cb-ui-products.cb-ui-products.cb-ui-products :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-products.cb-ui-products.cb-ui-products [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-products.cb-ui-products.cb-ui-products :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-products.cb-ui-products.cb-ui-products :is(h1,h2){font-size:32px!important}.cb-ui-products.cb-ui-products.cb-ui-products [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-products.cb-ui-products.cb-ui-products :is(h1,h2){font-size:36px!important}}
+}
+
+/* cb-ui-standard-end */

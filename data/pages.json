@@ -1,0 +1,99 @@
+[
+  {
+    "id": "status-collection",
+    "title": "Коллекция Статус · Status",
+    "type": "category",
+    "source": "https://couturebook.ru/status-collection",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "importedAt": "2026-12-10T10:13:38.097Z"
+  },
+  {
+    "id": "happy-new-year",
+    "url": "/happy-new-year",
+    "title": "Новый год",
+    "type": "landing",
+    "slots": [
+      "content"
+    ],
+    "source": "https://couturebook.ru/happy-new-year",
+    "shell": "imports/happy-new-year/shell.html",
+    "remoteImages": true,
+    "importedAt": "2026-12-10T12:39:20.538Z",
+    "image": "https://static0.wow2print.com/storage/1619/content/image/8373387046af6ea862ae783.83962963.jpg"
+  },
+  {
+    "id": "home",
+    "url": "/",
+    "title": "Главная",
+    "type": "landing",
+    "slots": [
+      "content"
+    ],
+    "source": "https://couturebook.ru/",
+    "shell": "imports/home/shell.html",
+    "remoteImages": true,
+    "importedAt": "2026-12-10T12:39:20.976Z",
+    "image": "https://static0.wow2print.com/storage/1619/content/image/12777715086afdc22a6a8953.97399030.jpg"
+  },
+  {
+    "id": "fotokniga-za-vas",
+    "url": "/fotokniga-za-vas",
+    "title": "Соберем за вас",
+    "type": "landing",
+    "slots": [
+      "content"
+    ],
+    "source": "https://couturebook.ru/fotokniga-za-vas",
+    "shell": "imports/fotokniga-za-vas/shell.html",
+    "remoteImages": true,
+    "importedAt": "2026-12-10T12:39:21.220Z",
+    "image": "https://static0.wow2print.com/storage/1619/content/image/7349047196b0456dc673128.95444975.jpg"
+  },
+  {
+    "id": "fotoknigi",
+    "url": "/fotoknigi",
+    "title": "Фотокниги",
+    "type": "category",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "source": "https://couturebook.ru/fotoknigi",
+    "shell": "imports/fotoknigi/shell.html",
+    "remoteImages": true,
+    "importedAt": "2026-12-10T12:39:21.283Z",
+    "image": "https://static0.wow2print.com/storage/1619/content/image/18363556006b0002851ed302.91718824.jpg"
+  },
+  {
+    "id": "photocards",
+    "url": "/photocards",
+    "title": "Фотокарточки",
+    "type": "category",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "source": "https://couturebook.ru/photocards",
+    "shell": "imports/photocards/shell.html",
+    "remoteImages": true,
+    "importedAt": "2026-12-10T12:39:21.451Z",
+    "image": "https://static0.wow2print.com/storage/1619/content/image/12774192546b192c6515bf68.52206217.webp"
+  },
+  {
+    "id": "heritage-collection",
+    "title": "Коллекция Heritage Наследие",
+    "type": "category",
+    "url": "/heritage-collection",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "shell": "pages/heritage-collection/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-10T15:45:36.268Z",
+    "source": "https://couturebook.ru/heritage-collection"
+  }
+]

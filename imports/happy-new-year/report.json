@@ -1,0 +1,22 @@
+{
+  "id": "happy-new-year",
+  "url": "/happy-new-year",
+  "title": "Новый год",
+  "type": "landing",
+  "slots": [
+    "content"
+  ],
+  "source": "https://couturebook.ru/happy-new-year",
+  "shell": "imports/happy-new-year/shell.html",
+  "remoteImages": true,
+  "importedAt": "2026-12-10T12:39:20.538Z",
+  "image": "https://static0.wow2print.com/storage/1619/content/image/8373387046af6ea862ae783.83962963.jpg",
+  "cmsProducts": 0,
+  "images": "remote",
+  "failures": [
+    {
+      "url": "https://couturebook.ru/fonts/site/TT-LIVRET-DISPLAY-MEDIUM_0_69f1fadde500c6.61045879.ttf",
+      "error": "HTTP 404"
+    }
+  ]
+}

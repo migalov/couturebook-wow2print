@@ -1,0 +1,141 @@
+
+
+<link rel="stylesheet" href="/css/global.css?v=3"  fetchpriority="high">
+<link rel="stylesheet" type="text/css" href="/css/site-css.css">
+<link rel="stylesheet" type="text/css" href="/css/product-page.css">
+
+<script src="/files/slider.js"></script>
+
+<link href="/css/seo.css" rel="stylesheet" fetchpriority="low" />
+<script src="/js/seo.js" fetchpriority="low"></script>
+
+<style>
+a:hover, .btn-link:hover, .link:hover {
+    text-decoration: inherit;
+}
+label[for="client-type-2"] {
+   display: none;
+}
+h1.product-name {
+font-family: var(--font-title)!important;
+font-size: clamp(1rem, 0.648rem + 1.502vw, 2rem);
+font-weight: 300;
+}
+</style>
+<!-- BEGIN BITRIX24 -->
+<script>
+        (function(w,d,u){
+                var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/60000|0);
+                var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);
+        })(window,document,'https://cdn-ru.bitrix24.ru/b35515002/crm/site_button/loader_5_eeeif0.js');
+</script>
+<!-- END BITRIX24 -->
+<!-- VK -->
+<script src="https://vk.com/js/api/openapi.js"></script>
+<script>VK.Retargeting.Init('VK-RTRG-1225185-9tbew');</script>
+<script type="text/javascript"> $(function () { if (typeof VK !== 'VK-RTRG-1225185-9tbew') { $('.btn-create-layout').click(function () { VK.Goal('conversion'); return true; }); $('#create-order-button').click(function () { VK.Goal('conversion'); return true; }); $('.button-start-payment').click(function () { VK.Goal('conversion'); return true; }); } });</script>
+<!-- Roistat Counter Start -->
+<script>
+(function(w, d, s, h, id) {
+    w.roistatProjectId = id; w.roistatHost = h;
+    var p = d.location.protocol == "https:" ? "https://" : "http://";
+    var u = /^.*roistat_visit=[^;]+(.*)?$/.test(d.cookie) ? "/dist/module.js" : "/api/site/1.0/"+id+"/init?referrer="+encodeURIComponent(d.location.href);
+    var js = d.createElement(s); js.charset="UTF-8"; js.async = 1; js.src = p+h+u; var js2 = d.getElementsByTagName(s)[0]; js2.parentNode.insertBefore(js, js2);
+})(window, document, 'script', 'cloud.roistat.com', 'cdf1b01aea4568a94f89e3e99f0cfe93');
+</script>
+<!-- Roistat Counter End -->
+<script>
+$(".feedback-form-container").submit(function() {
+    yaCounter36077015.reachGoal('zayavkapp');
+    return true;
+});
+</script>
+
+
+
+
+<div id="unisender-subscribe-form" data-url="https://cp.unisender.com/ru/v5/subscribe-form/view/63k48r979mdqxw4rujfw17p3dwdixir48wodw7no" data-settings="6kmzx7k9w5objr5ks4t9cep49zg66ori44odkiinx9moueis4oduo" style="display: none"></div>
+<script src="https://sf2df4j6wzf.s3.eu-central-1.amazonaws.com/popups/popup.js"></script>
+<script>
+  window.popupForSubscriptionsForm("https://apig.unisender.com");
+</script>
+<template id="cb-gallery-widget">
+    <div class="cb-gallery-widget-splide splide" role="group" aria-label="Splide Basic HTML Example">
+        <div class="cb-gallery-widget-track splide__track">
+              <ul class="cb-gallery-widget-list splide__list">
+              </ul>
+        </div>
+    </div>
+</template>
+
+<template id="cb-gallery-widget-image">
+    <li class="cb-gallery-widget-slide splide__slide">
+        <img src="" alt="">
+    </li>
+</template>
+<script src="/splide.min.js"  fetchpriority="high"></script>
+<script>
+document.addEventListener( 'DOMContentLoaded', function() {
+    if (document.querySelectorAll(".gallery-widget")) {
+        let     script = document.createElement('script');
+                /*script.src = "./splide.min.js";
+                document.getElementsByTagName('body')[0].appendChild(script);*/
+
+                let     style = document.createElement('style');
+                style.href = "./splide.min.css";
+                style.rel = "stylesheet";
+
+                document.getElementsByTagName('head')[0].appendChild(style);
+                /*document.getElementsByTagName('body')[0].appendChild(script);*/
+
+
+        let newSliders = [];
+        let options = {
+                lazyLoad: "nearby",
+                perPage: 4,
+                gap: "2rem",
+                arrows: true,
+                pagination: false,
+                breakpoints: {
+                    992: {
+                        perPage: 3
+                    },
+                    768: {
+                        perPage: 2,
+                    },
+                    540: {
+                        perPage: 2,
+                        fixedWidth: "16.4rem",
+                        focus: "center"
+                    }
+                }
+                
+            };
+        document.querySelectorAll(".gallery-widget").forEach( (gallery, index) => {
+            let newGallery = document.querySelector("#cb-gallery-widget").content.cloneNode(true);
+            let id = gallery.classList.value.match(/\d+/g)[0];
+            gallery.after(newGallery);
+
+            gallery.querySelectorAll("img").forEach( img => {
+
+                let newSlide = document.querySelector("#cb-gallery-widget-image").content.cloneNode(true);
+                newSlide.querySelector("img").setAttribute("src", img.src);
+                gallery.nextElementSibling.querySelector(".cb-gallery-widget-list").append(newSlide);
+
+            });
+            gallery.nextElementSibling.setAttribute("data-id", id);
+            newSliders[index] = new Splide(`.${gallery.nextElementSibling.classList[0]}[data-id="${id}"]`, options).mount();
+        });
+    }
+});
+</script>
+<!-- BEGIN BITRIX24 WIDGET INTEGRATION WITH ROISTAT -->
+<script>
+(function(w, d, s, h) {
+    w.roistatLanguage = '';
+    var p = d.location.protocol == "https:" ? "https://" : "http://";
+    var u = "/static/marketplace/Bitrix24Widget/script.js";
+    var js = d.createElement(s); js.async = 1; js.src = p+h+u; var js2 = d.getElementsByTagName(s)[0]; js2.parentNode.insertBefore(js, js2);
+    })(window, document, 'script', 'cloud.roistat.com');
+</script>
+<!-- END BITRIX24 WIDGET INTEGRATION WITH ROISTAT -->

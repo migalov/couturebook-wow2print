@@ -1,0 +1,11 @@
+# Dependencies restored with npm ci
+node_modules/
+.npm-cache/
+
+# Downloaded site resources; original URLs are in data/assets.json
+/public/assets/mirror/
+
+# Local logs and editor history
+*.log
+data/history/
+

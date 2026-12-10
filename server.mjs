@@ -1,0 +1,119 @@
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { ROOT, json, list, getResource, saveResource, createWidget, exportCode, previewPage, rewriteAssets, widgetUses } from './lib/project.mjs';
+import { extractWidgetSection } from './lib/widget-extraction.mjs';
+import { uiBlocks, uiBlock, uiKitPage, uiBlockPage } from './lib/ui-blocks.mjs';
+import { createPage } from './lib/page-creation.mjs';
+
+const port = Number(process.env.PORT || 3000);
+const mime = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2','.ttf':'font/ttf','.otf':'font/otf','.ico':'image/x-icon' };
+const send = (res,status,body,type='application/json; charset=utf-8') => { res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}); res.end(typeof body === 'object' && !Buffer.isBuffer(body) ? JSON.stringify(body) : body); };
+async function body(req) {
+  const chunks = []; let size = 0;
+  for await (const chunk of req) { size += chunk.length; if (size > 2_100_000) throw new Error('Request too large'); chunks.push(chunk); }
+  return JSON.parse(Buffer.concat(chunks).toString());
+}
+const previewCsp = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'";
+const previews = new Map();
+function uiOptions(url){
+  const raw=url.searchParams.get('appearance')||'{}';
+  if(raw.length>16000)throw new Error('Too many appearance settings');
+  return {appearance:JSON.parse(raw),background:url.searchParams.get('background')||'default'};
+}
+
+export const server = http.createServer(async (req,res) => {
+  try {
+    const host = req.headers.host;
+    if (![ `127.0.0.1:${port}`, `localhost:${port}` ].includes(host)) return send(res,403,{error:'Localhost only'});
+    const url = new URL(req.url,`http://${host}`);
+    if (!['GET','HEAD'].includes(req.method) && req.headers.origin !== `http://${host}`) return send(res,403,{error:'Invalid origin'});
+    if (url.pathname === '/api/health') return send(res,200,{ok:true});
+    if(url.pathname==='/ui-components.css'&&['GET','HEAD'].includes(req.method)){
+      const filename=path.join(ROOT,'public','ui-components.css'),stat=await fs.stat(filename);
+      const etag=`W/"${stat.size}-${stat.mtimeMs}"`;
+      res.setHeader('ETag',etag);res.setHeader('Cache-Control','no-cache');
+      res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Content-Type','text/css; charset=utf-8');
+      if(req.headers['if-none-match']===etag){res.writeHead(304);return res.end();}
+      const bytes=req.method==='HEAD'?'':await fs.readFile(filename);
+      res.writeHead(200);return res.end(bytes);
+    }
+    if(url.pathname==='/api/export-code'&&req.method==='POST')return send(res,200,await exportCode((await body(req)).content),'text/plain; charset=utf-8');
+    if(url.pathname==='/api/pages'&&req.method==='POST')return send(res,201,{page:await createPage(await body(req))});
+    if(url.pathname==='/api/categories'&&req.method==='POST')return send(res,201,{page:await createPage({...await body(req),type:'category'})});
+    if(url.pathname==='/api/widgets'&&req.method==='POST'){
+      const data=await body(req);
+      const content=data.marker ? extractWidgetSection(data.content,data.marker) : (data.content || '<section class="cb-custom-widget"><p>Новый виджет</p></section>');
+      const widget=await createWidget(data.title,content);
+      return send(res,201,{widget,insertion:`<div class="widget-container" data-local-widget="${widget.id}"></div>`});
+    }
+    const draft=url.pathname.match(/^\/preview\/([a-f0-9-]+)$/);
+    if(draft && req.method === 'GET'){
+      const cached=previews.get(draft[1]);
+      if(!cached || Date.now()-cached.createdAt>30*60*1000)return send(res,404,{error:'Preview expired'});
+      res.setHeader('Content-Security-Policy',previewCsp);
+      return send(res,200,cached.html,'text/html; charset=utf-8');
+    }
+    if (url.pathname === '/api/ui-blocks' && req.method === 'GET') return send(res,200,await uiBlocks());
+    const uiApi = url.pathname.match(/^\/api\/ui-blocks\/([a-z0-9-]+)\/([a-z0-9-]+)$/);
+    if (uiApi && req.method === 'GET') return send(res,200,await uiBlock(uiApi[1],uiApi[2],uiOptions(url)));
+    const uiPreview = url.pathname.match(/^\/ui-kit\/block\/([a-z0-9-]+)\/([a-z0-9-]+)$/);
+    if (url.pathname === '/ui-kit' || uiPreview) {
+      res.setHeader('Content-Security-Policy',previewCsp.replace("connect-src 'none'","connect-src 'self'"));
+      return send(res,200,uiPreview ? await uiBlockPage(uiPreview[1],uiPreview[2],uiOptions(url)) : await uiKitPage(),'text/html; charset=utf-8');
+    }
+    if (url.pathname === '/api/project') {
+      const project = await list(); project.widgets = await widgetUses();
+      return send(res,200,project);
+    }
+    const resource = url.pathname.match(/^\/api\/(resource|export|preview)\/(pages|categories|products|widgets|layout)\/([a-z0-9-]+)(?:\/([a-z-]+))?$/);
+    if (resource) {
+      const [,action,kind,id,slot] = resource;
+      if (action === 'resource' && req.method === 'GET') return send(res,200,await getResource(kind,id));
+      if (action === 'resource' && req.method === 'PUT') {
+        const data = await body(req); const content=await saveResource(kind,id,data.slot,data.content);
+        return send(res,200,{saved:true,content});
+      }
+      if (action === 'export' && req.method === 'GET') {
+        const value = (await getResource(kind,id)).content[slot];
+        if (value === undefined) throw new Error('Unknown area');
+        return send(res,200,await exportCode(value),'text/plain; charset=utf-8');
+      }
+      if (action === 'preview' && req.method === 'POST') {
+        const data = await body(req);
+        const resource = await getResource(kind,id);
+        if (!resource.slots.includes(data.slot) || typeof data.content !== 'string') throw new Error('Invalid area');
+        const override = kind === 'layout' ? {[id]:data.content} : {[data.slot]:data.content};
+        let html = await previewPage(kind === 'layout' ? 'categories' : kind,kind === 'layout' ? 'status-collection' : id,override);
+        if(data.editor===true)html=html.replace('</body>','<script src="/editor-preview.js"></script></body>');
+        const token=randomUUID();
+        previews.set(token,{html,createdAt:Date.now()});
+        while(previews.size>20)previews.delete(previews.keys().next().value);
+        return send(res,200,{url:`/preview/${token}`});
+      }
+      return send(res,405,{error:'Method not allowed'});
+    }
+    const page=(await json('data/pages.json')).find(p=>(p.url||'/'+p.id)===url.pathname);
+    if(page){
+      res.setHeader('Content-Security-Policy',previewCsp);
+      return send(res,200,await previewPage(page.type==='landing'?'pages':'categories',page.id),'text/html; charset=utf-8');
+    }
+    if (url.pathname === '/status-collection' || url.pathname.startsWith('/produkciya/') || url.pathname.startsWith('/widget/')) {
+      const [kind,id] = url.pathname === '/status-collection' ? ['categories','status-collection'] : url.pathname.startsWith('/widget/') ? ['widgets',url.pathname.split('/').pop()] : ['products',url.pathname.split('/').pop()];
+      res.setHeader('Content-Security-Policy',previewCsp);
+      return send(res,200,await previewPage(kind,id),'text/html; charset=utf-8');
+    }
+    const relative = url.pathname === '/' || url.pathname === '/admin' ? 'index.html' : decodeURIComponent(url.pathname).replace(/^\//,'');
+    const publicRoot = path.join(ROOT,'public'), filename = path.resolve(publicRoot,relative);
+    if (!filename.startsWith(publicRoot + path.sep)) return send(res,403,{error:'Forbidden'});
+    if (req.method !== 'GET' && req.method !== 'HEAD') return send(res,405,{error:'Method not allowed'});
+    const bytes = await fs.readFile(filename);
+    res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; frame-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'");
+    return send(res,200,req.method === 'HEAD' ? '' : bytes,mime[path.extname(filename)] || 'application/octet-stream');
+  } catch (error) {
+    send(res,error.code === 'ENOENT' ? 404 : 400,{error:error.code === 'ENOENT' ? 'Not found' : error.message});
+  }
+});
+
+server.listen(port,'127.0.0.1',() => console.log(`COUTURE BOOK: http://127.0.0.1:${port}/admin`));

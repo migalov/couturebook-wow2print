@@ -1,0 +1,1505 @@
+[
+  {
+    "id": "typography",
+    "title": "Типографика",
+    "className": "cb-ui-type",
+    "description": "Заголовки, курсивный акцент, рубрики, основной текст, подписи и цена.",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-type__kicker"
+      },
+      {
+        "key": "h1",
+        "title": "Заголовок H1",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-type__h1"
+      },
+      {
+        "key": "h2",
+        "title": "Заголовок H2",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-type__h2"
+      },
+      {
+        "key": "h3",
+        "title": "Заголовок H3",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-type__h3"
+      },
+      {
+        "key": "collection",
+        "title": "Коллекция",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-type__collection"
+      },
+      {
+        "key": "body",
+        "title": "Основной текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-type__body"
+      },
+      {
+        "key": "description",
+        "title": "Описание",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-type__description"
+      },
+      {
+        "key": "price",
+        "title": "Цена",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-type__price"
+      },
+      {
+        "key": "caption",
+        "title": "Подпись",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-type__caption"
+      }
+    ],
+    "variants": [
+      {
+        "id": "default",
+        "title": "Система текста",
+        "layout": "default"
+      }
+    ],
+    "legacyVariants": []
+  },
+  {
+    "id": "heading",
+    "title": "Заголовок секции",
+    "className": "cb-ui-heading",
+    "description": "Самостоятельная шапка секции с надзаголовком, линиями и описанием.",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-heading__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-heading__title"
+      },
+      {
+        "key": "description",
+        "title": "Описание",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-heading__description"
+      }
+    ],
+    "variants": [
+      {
+        "id": "white",
+        "title": "Белый фон",
+        "layout": "default"
+      }
+    ],
+    "legacyVariants": [
+      {
+        "id": "bronze",
+        "title": "Бронзовый фон"
+      },
+      {
+        "id": "gray",
+        "title": "Серый фон"
+      },
+      {
+        "id": "photocards-02",
+        "title": "Личные кадры как часть интерьера · /photocards",
+        "imported": true
+      },
+      {
+        "id": "photocards-04",
+        "title": "Соберите личную галерею ваших воспоминаний · /photocards",
+        "imported": true
+      },
+      {
+        "id": "photocards-08",
+        "title": "Открытки и арт‑открытки · /photocards",
+        "imported": true
+      },
+      {
+        "id": "photocards-11",
+        "title": "Фотокарточки и услуга специалиста · /photocards",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "buttons",
+    "title": "Кнопки",
+    "className": "cb-ui-buttons",
+    "description": "Три оформления и компактный размер. Стили ограничены собственной оберткой.",
+    "appearance": [
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-buttons__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "default",
+        "title": "Бронзовая, темная, контурная",
+        "layout": "default"
+      },
+      {
+        "id": "compact",
+        "title": "Компактные кнопки",
+        "layout": "compact"
+      }
+    ],
+    "legacyVariants": []
+  },
+  {
+    "id": "link",
+    "title": "Ссылка со стрелкой",
+    "className": "cb-ui-link",
+    "description": "Текстовая ссылка с самостоятельными типографикой и состояниями.",
+    "appearance": [
+      {
+        "key": "anchor",
+        "title": "Ссылка",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-link__anchor"
+      }
+    ],
+    "variants": [
+      {
+        "id": "default",
+        "title": "Ссылка в каталог",
+        "layout": "default"
+      }
+    ],
+    "legacyVariants": []
+  },
+  {
+    "id": "tag",
+    "title": "Тег «Новинка»",
+    "className": "cb-ui-tag",
+    "description": "Метка поверх изображения, с отступом 16 px на ПК и 12 px на телефоне.",
+    "appearance": [
+      {
+        "key": "label",
+        "title": "Надпись",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-tag__label"
+      }
+    ],
+    "variants": [
+      {
+        "id": "default",
+        "title": "Тег на фоне карточки",
+        "layout": "default"
+      }
+    ],
+    "legacyVariants": []
+  },
+  {
+    "id": "note",
+    "title": "Информационная плашка",
+    "className": "cb-ui-note",
+    "description": "Короткое пояснение о материале или параметрах книги.",
+    "appearance": [
+      {
+        "key": "text",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-note__text"
+      }
+    ],
+    "variants": [
+      {
+        "id": "default",
+        "title": "Светлая плашка",
+        "layout": "default"
+      }
+    ],
+    "legacyVariants": []
+  },
+  {
+    "id": "filters",
+    "title": "Вкладки и чипы",
+    "className": "cb-ui-filters",
+    "description": "Локальные переключатели с клавиатурным управлением и событием выбора.",
+    "appearance": [],
+    "variants": [
+      {
+        "id": "default",
+        "title": "Категории и поводы",
+        "layout": "default"
+      }
+    ],
+    "legacyVariants": []
+  },
+  {
+    "id": "products",
+    "title": "Карточки продукции CMS",
+    "className": "cb-ui-products",
+    "description": "Реальная разметка CMS. Коллекция и короткое название добавляются скриптом, оригинал остается в HTML.",
+    "appearance": [],
+    "variants": [
+      {
+        "id": "default",
+        "title": "Сетка: 4 колонки / 2 на телефоне",
+        "layout": "default"
+      }
+    ],
+    "legacyVariants": []
+  },
+  {
+    "id": "collection",
+    "title": "Баннер коллекции",
+    "className": "cb-ui-collection",
+    "description": "Фото с затемнением, названием коллекции, описанием и ценой.",
+    "appearance": [
+      {
+        "key": "title",
+        "title": "Название коллекции",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-collection__title"
+      },
+      {
+        "key": "description",
+        "title": "Описание",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-collection__description"
+      },
+      {
+        "key": "price",
+        "title": "Цена",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-collection__price"
+      }
+    ],
+    "variants": [
+      {
+        "id": "default",
+        "title": "Карточка коллекции",
+        "layout": "default"
+      }
+    ],
+    "legacyVariants": []
+  },
+  {
+    "id": "quantity",
+    "title": "Переключатель количества",
+    "className": "cb-ui-quantity",
+    "description": "Независимый счетчик с ограничениями min/max и ручным вводом.",
+    "appearance": [],
+    "variants": [
+      {
+        "id": "default",
+        "title": "Количество экземпляров",
+        "layout": "default"
+      }
+    ],
+    "legacyVariants": []
+  },
+  {
+    "id": "icons",
+    "title": "Линейные иконки",
+    "className": "cb-ui-icons",
+    "description": "Девять иконок с бронзовым контуром; каждая доступна вместе с подписью.",
+    "appearance": [],
+    "variants": [
+      {
+        "id": "default",
+        "title": "Тематики и сервисы",
+        "layout": "default"
+      }
+    ],
+    "legacyVariants": []
+  },
+  {
+    "id": "events",
+    "title": "События года",
+    "className": "cb-ui-events",
+    "description": "Пять карточек поводов: ряд на ПК и вертикальный список на телефоне.",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-events__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-events__title"
+      },
+      {
+        "key": "description",
+        "title": "Описание",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-events__description"
+      },
+      {
+        "key": "name",
+        "title": "Название карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-events__name"
+      },
+      {
+        "key": "summary",
+        "title": "Описание карточки",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-events__summary"
+      }
+    ],
+    "variants": [
+      {
+        "id": "bronze",
+        "title": "Бронзовый фон",
+        "layout": "default"
+      }
+    ],
+    "legacyVariants": [
+      {
+        "id": "gray",
+        "title": "Серый фон"
+      },
+      {
+        "id": "happy-new-year-09",
+        "title": "События года · /happy-new-year",
+        "imported": true
+      },
+      {
+        "id": "home-06",
+        "title": "События года · /",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "quote",
+    "title": "Цитата на плашке",
+    "className": "cb-ui-quote",
+    "description": "Крупный текст с курсивными акцентами; бронзовый и светлый варианты.",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-quote__kicker"
+      },
+      {
+        "key": "text",
+        "title": "Текст цитаты",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-quote__text"
+      }
+    ],
+    "variants": [
+      {
+        "id": "bronze",
+        "title": "Белый текст на бронзе",
+        "layout": "default"
+      }
+    ],
+    "legacyVariants": [
+      {
+        "id": "gray",
+        "title": "Темный текст на сером"
+      },
+      {
+        "id": "happy-new-year-03",
+        "title": "А большие кадры, напечатанные на текстурной бумаге, в книге ручного пе · /happy-new-year",
+        "imported": true
+      },
+      {
+        "id": "happy-new-year-06",
+        "title": "Семейная библиотека фотокниг растет с каждым годом · /happy-new-year",
+        "imported": true
+      },
+      {
+        "id": "home-10",
+        "title": "Яркие кадры, текстура бумаги, объем книги.Все что не передать через эк · /",
+        "imported": true
+      },
+      {
+        "id": "photocards-06",
+        "title": "Комплимент к подарку. Авторская графика,дизайнерская бумага, деликатны · /photocards",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "hero",
+    "title": "Первый экран · текстовая панель",
+    "className": "cb-ui-hero",
+    "description": "Правая часть первого экрана. На телефоне кнопки располагаются друг под другом.",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-hero__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-hero__title"
+      },
+      {
+        "key": "description",
+        "title": "Описание",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-hero__description"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-hero__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "bronze",
+        "title": "Бронза / темные кнопки",
+        "layout": "default"
+      }
+    ],
+    "legacyVariants": [
+      {
+        "id": "gray",
+        "title": "Серый / бронзовые кнопки"
+      }
+    ]
+  },
+  {
+    "id": "split",
+    "title": "Баннер с изображением",
+    "description": "Первый экран, сертификат или команда: изображение и самостоятельная текстовая панель.",
+    "className": "cb-ui-split",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-split__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-split__title"
+      },
+      {
+        "key": "description",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-split__description"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-split__item-title"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-split__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "happy-new-year-01",
+        "title": "Соберите самые приятныемгновения годав новогоднюю фотокнигу · /happy-new-year",
+        "imported": true,
+        "layout": "hero"
+      },
+      {
+        "id": "happy-new-year-11",
+        "title": "Некоторые моменты переживут тренды, и смену гаджетов · /happy-new-year",
+        "imported": true,
+        "layout": "certificate"
+      },
+      {
+        "id": "home-08",
+        "title": "Ваша история в надежных руках · /",
+        "imported": true,
+        "layout": "team"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": [
+      {
+        "id": "home-09",
+        "title": "Некоторые моменты переживут тренды, и смену гаджетов · /",
+        "imported": true
+      },
+      {
+        "id": "fotokniga-za-vas-01",
+        "title": "Отправьте фото* — соберем фотокнигу за вас · /fotokniga-za-vas",
+        "imported": true
+      },
+      {
+        "id": "fotokniga-za-vas-04",
+        "title": "Подарите сертификат на фотокнигу · /fotokniga-za-vas",
+        "imported": true
+      },
+      {
+        "id": "fotokniga-za-vas-07",
+        "title": "Ваша история в надежных руках · /fotokniga-za-vas",
+        "imported": true
+      },
+      {
+        "id": "fotoknigi-03",
+        "title": "Ваша история в надежных руках · /fotoknigi",
+        "imported": true
+      },
+      {
+        "id": "photocards-01",
+        "title": "Любимые фотографиив стиле винтажного ателье · /photocards",
+        "imported": true
+      },
+      {
+        "id": "photocards-14",
+        "title": "Некоторые впечатления переживут тренды и смену гаджетов в телефоне · /photocards",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "feature-grid",
+    "title": "Преимущества и возможности",
+    "description": "Сетка преимуществ, тематик или способов заказа.",
+    "className": "cb-ui-feature-grid",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-feature-grid__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-feature-grid__title"
+      },
+      {
+        "key": "description",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-feature-grid__description"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-feature-grid__item-title"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-feature-grid__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "happy-new-year-02",
+        "title": "Воспоминания года — в подарочной книге · /happy-new-year",
+        "imported": true,
+        "layout": "features"
+      },
+      {
+        "id": "home-12",
+        "title": "Для искусства и бизнеса · /",
+        "imported": true,
+        "layout": "business"
+      },
+      {
+        "id": "fotoknigi-02",
+        "title": "Нет времени,но нужен подарок? · /fotoknigi",
+        "imported": true,
+        "layout": "promotions"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": [
+      {
+        "id": "home-14",
+        "title": "С нами комфортно · /",
+        "imported": true
+      },
+      {
+        "id": "fotokniga-za-vas-02",
+        "title": "Как вам удобнее? · /fotokniga-za-vas",
+        "imported": true
+      },
+      {
+        "id": "fotokniga-za-vas-06",
+        "title": "Создание макета фотокниги · /fotokniga-za-vas",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "story-gallery",
+    "title": "Галерея историй",
+    "description": "Фотографии с подписями и прокруткой.",
+    "className": "cb-ui-story-gallery",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-story-gallery__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-story-gallery__title"
+      },
+      {
+        "key": "description",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-story-gallery__description"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-story-gallery__item-title"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-story-gallery__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "happy-new-year-04",
+        "title": "Фото живут в телефоне,счастливые истории — на бумаге · /happy-new-year",
+        "imported": true,
+        "layout": "carousel"
+      },
+      {
+        "id": "home-04",
+        "title": "Коллекции от COUTURE BOOK · /",
+        "imported": true,
+        "layout": "grid"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": [
+      {
+        "id": "photocards-03",
+        "title": "Галерея историй · /photocards",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "steps",
+    "title": "Шаги заказа",
+    "description": "Единый блок на три или четыре шага. Числа Font2Light; цвет каждого числа, заголовка и текста задается отдельно.",
+    "className": "cb-ui-steps",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-steps__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок секции",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-steps__title"
+      },
+      {
+        "key": "number",
+        "title": "Число шага",
+        "font": "number",
+        "button": false,
+        "className": "cb-ui-steps__number"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок шага",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-steps__item-title"
+      },
+      {
+        "key": "item-text",
+        "title": "Текст шага",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-steps__item-text"
+      },
+      {
+        "key": "item-link",
+        "title": "Ссылка шага",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-steps__item-link"
+      }
+    ],
+    "variants": [
+      {
+        "id": "three",
+        "title": "Три шага",
+        "layout": "three"
+      },
+      {
+        "id": "four",
+        "title": "Четыре шага",
+        "layout": "four"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": [
+      {
+        "id": "happy-new-year-05",
+        "title": "Семейная библиотека фотокниг растет с каждым годом · /happy-new-year",
+        "imported": true
+      },
+      {
+        "id": "home-05",
+        "title": "Начните создавать с COUTURE BOOK · /",
+        "imported": true
+      },
+      {
+        "id": "fotokniga-za-vas-03",
+        "title": "От заявки до фотокниги — четыре шага · /fotokniga-za-vas",
+        "imported": true
+      },
+      {
+        "id": "photocards-09",
+        "title": "Три шага до готовых фотокарточек · /photocards",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "product-selection",
+    "title": "Подборка продукции",
+    "description": "Авторские карточки или неизмененная разметка CMS с вкладками и поводами.",
+    "className": "cb-ui-product-selection",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-product-selection__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-product-selection__title"
+      },
+      {
+        "key": "description",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-product-selection__description"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-product-selection__item-title"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-product-selection__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "happy-new-year-07",
+        "title": "Выбирайте подарок по своему вкусу · /happy-new-year",
+        "imported": true,
+        "layout": "grid"
+      },
+      {
+        "id": "happy-new-year-10",
+        "title": "Фотокнига для любого события · /happy-new-year",
+        "imported": true,
+        "layout": "tabs"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": [
+      {
+        "id": "home-03",
+        "title": "Фотокниги в тренде · /",
+        "imported": true
+      },
+      {
+        "id": "home-07",
+        "title": "Каждой истории своя фотокнига · /",
+        "imported": true
+      },
+      {
+        "id": "photocards-05",
+        "title": "Фотокарточка с паспарту в упаковке · /photocards",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "service-table",
+    "title": "Таблица стоимости",
+    "description": "Изображение и таблица стоимости услуги.",
+    "className": "cb-ui-service-table",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-service-table__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-service-table__title"
+      },
+      {
+        "key": "description",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-service-table__description"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-service-table__item-title"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-service-table__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "happy-new-year-08",
+        "title": "Персональная сборка вашей фотокниги в коллекциях фотокниг · /happy-new-year",
+        "imported": true,
+        "layout": "default"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": [
+      {
+        "id": "photocards-12",
+        "title": "Таблица стоимости · /photocards",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "gift-grid",
+    "title": "Оформление подарка",
+    "description": "Варианты оформления и упаковки.",
+    "className": "cb-ui-gift-grid",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-gift-grid__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-gift-grid__title"
+      },
+      {
+        "key": "description",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-gift-grid__description"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-gift-grid__item-title"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-gift-grid__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "happy-new-year-12",
+        "title": "Оформите фотокнигу как подарок · /happy-new-year",
+        "imported": true,
+        "layout": "default"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": [
+      {
+        "id": "home-11",
+        "title": "Оформите фотокнигу как подарок · /",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "community",
+    "title": "Соцсети и подписка",
+    "description": "Социальные сети и подписка с независимым оформлением карточек.",
+    "className": "cb-ui-community",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-community__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-community__title"
+      },
+      {
+        "key": "description",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-community__description"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-community__item-title"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-community__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "happy-new-year-13",
+        "title": "Будьте в курсе трендов и событий · /happy-new-year",
+        "imported": true,
+        "layout": "default"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": [
+      {
+        "id": "photocards-15",
+        "title": "Будьте в курсе трендов и событий · /photocards",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "faq",
+    "title": "Вопросы и ответы",
+    "description": "Раскрывающиеся ответы и перечни услуг.",
+    "className": "cb-ui-faq",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-faq__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-faq__title"
+      },
+      {
+        "key": "description",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-faq__description"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-faq__item-title"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-faq__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "happy-new-year-14",
+        "title": "FAQ · /happy-new-year",
+        "imported": true,
+        "layout": "default"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": [
+      {
+        "id": "fotokniga-za-vas-10",
+        "title": "Дополнительные услуги · /fotokniga-za-vas",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "editorial",
+    "title": "Текстовый раздел",
+    "description": "Вступление, статьи и SEO-текст с возможностью раскрытия.",
+    "className": "cb-ui-editorial",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-editorial__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-editorial__title"
+      },
+      {
+        "key": "description",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-editorial__description"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-editorial__item-title"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-editorial__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "happy-new-year-15",
+        "title": "Новогодние подарки, которые сохраняют воспоминания · /happy-new-year",
+        "imported": true,
+        "layout": "default"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": [
+      {
+        "id": "home-02",
+        "title": "Фотокниги как искусство · /",
+        "imported": true
+      },
+      {
+        "id": "home-15",
+        "title": "Добро пожаловать в мир COUTURE BOOK! · /",
+        "imported": true
+      },
+      {
+        "id": "fotoknigi-04",
+        "title": "Что такое фотокнига? · /fotoknigi",
+        "imported": true
+      },
+      {
+        "id": "photocards-16",
+        "title": "Печать фото с паспарту: достоинства и недостатки · /photocards",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "banner-slider",
+    "title": "Слайдер первого экрана",
+    "description": "Серия баннеров с управлением и доступной навигацией.",
+    "className": "cb-ui-banner-slider",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-banner-slider__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-banner-slider__title"
+      },
+      {
+        "key": "description",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-banner-slider__description"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-banner-slider__item-title"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-banner-slider__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "home-01",
+        "title": "Самые приятные мгновения в новогодней книге · /",
+        "imported": true,
+        "layout": "default"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": []
+  },
+  {
+    "id": "reviews",
+    "title": "Отзывы клиентов",
+    "description": "Отзывы с навигацией и исходными ссылками.",
+    "className": "cb-ui-reviews",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-reviews__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-reviews__title"
+      },
+      {
+        "key": "description",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-reviews__description"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-reviews__item-title"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-reviews__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "home-13",
+        "title": "Что говорят клиенты · /",
+        "imported": true,
+        "layout": "default"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": [
+      {
+        "id": "fotokniga-za-vas-08",
+        "title": "Что говорят клиенты · /fotokniga-za-vas",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "service-price",
+    "title": "Стоимость услуги",
+    "description": "Коллекции, варианты сборки и исходные тарифы.",
+    "className": "cb-ui-service-price",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-service-price__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-service-price__title"
+      },
+      {
+        "key": "description",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-service-price__description"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-service-price__item-title"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-service-price__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "fotokniga-za-vas-05",
+        "title": "Выберите коллекцию, чтобы узнать стоимость услуги · /fotokniga-za-vas",
+        "imported": true,
+        "layout": "fotokniga-za-vas-05"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": []
+  },
+  {
+    "id": "request",
+    "title": "Заявка на сборку",
+    "description": "Описание услуги и исходная интеграция формы. В локальном предпросмотре форма отключена.",
+    "className": "cb-ui-request",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-request__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-request__title"
+      },
+      {
+        "key": "description",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-request__description"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-request__item-title"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-request__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "fotokniga-za-vas-09",
+        "title": "Собрать фотокнигу с помощью специалиста · /fotokniga-za-vas",
+        "imported": true,
+        "layout": "default"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": [
+      {
+        "id": "photocards-13",
+        "title": "Подготовить фотокарточки с помощью специалиста · /photocards",
+        "imported": true
+      }
+    ]
+  },
+  {
+    "id": "catalog-controls",
+    "title": "Навигация каталога",
+    "description": "Коллекции и фильтры над системным каталогом.",
+    "className": "cb-ui-catalog-controls",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Надзаголовок",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-catalog-controls__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-catalog-controls__title"
+      },
+      {
+        "key": "description",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-catalog-controls__description"
+      },
+      {
+        "key": "item-title",
+        "title": "Заголовок карточки",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-catalog-controls__item-title"
+      },
+      {
+        "key": "button",
+        "title": "Кнопка",
+        "font": "body",
+        "button": true,
+        "className": "cb-ui-catalog-controls__button"
+      }
+    ],
+    "variants": [
+      {
+        "id": "fotoknigi-01",
+        "title": "Коллекции · /fotoknigi",
+        "imported": true,
+        "layout": "default"
+      }
+    ],
+    "imported": true,
+    "legacyVariants": []
+  }
+]

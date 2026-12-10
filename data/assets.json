@@ -1,0 +1,3175 @@
+{
+  "importedAt": "2026-12-10T10:15:19.531Z",
+  "assets": {
+    "https://couturebook.ru/assets/bd5417eb/css/city-confirmation-modal.css?v=5.1.5.82": {
+      "local": "/assets/mirror/6c848df133ca0b07a5d7.css",
+      "bytes": 1557
+    },
+    "https://couturebook.ru/assets/ce9ca653/css/icomoon/icomoon.eot?9upbxq#iefix": {
+      "local": "/assets/mirror/d146d22ea2021e8b0c0c.eot",
+      "bytes": 150972
+    },
+    "https://couturebook.ru/assets/ce9ca653/css/icomoon/icomoon.eot?9upbxq": {
+      "local": "/assets/mirror/f33247c295a5938db917.eot",
+      "bytes": 150972
+    },
+    "https://couturebook.ru/images/flags/1x1/ad.svg": {
+      "local": "/assets/mirror/3e13d3a9b60ca9460c22.svg",
+      "bytes": 32253
+    },
+    "https://couturebook.ru/images/flags/4x3/ae.svg": {
+      "local": "/assets/mirror/b3a4bfea477ca8ae0319.svg",
+      "bytes": 254
+    },
+    "https://couturebook.ru/images/flags/4x3/ad.svg": {
+      "local": "/assets/mirror/b326a42cbc81dff8825a.svg",
+      "bytes": 33473
+    },
+    "https://couturebook.ru/css/couturebook-mobile-chat.css?v=2": {
+      "local": "/assets/mirror/b6cd8d6e2e9cc571e46f.css",
+      "bytes": 3931
+    },
+    "https://couturebook.ru/css/couturebook-cookie.css?v=1": {
+      "local": "/assets/mirror/db03d669024465f936da.css",
+      "bytes": 2359
+    },
+    "https://couturebook.ru/splide.min.css": {
+      "local": "/assets/mirror/5b5ba0976b9d6303939f.css",
+      "bytes": 5002
+    },
+    "https://couturebook.ru/css/header.css": {
+      "local": "/assets/mirror/3c546c1f0e2fb786b377.css",
+      "bytes": 10098
+    },
+    "https://code.jquery.com/jquery-3.6.0.min.js": {
+      "local": "/assets/mirror/a3133eb07bfae987565a.js",
+      "bytes": 89501
+    },
+    "https://couturebook.ru/fonts/Inter-Regular.ttf": {
+      "local": "/assets/mirror/a0e5329f2f3c0382f810.ttf",
+      "bytes": 537524
+    },
+    "https://couturebook.ru/fonts/TT-Livret-Display-Medium.ttf": {
+      "local": "/assets/mirror/28e7cee39e5b766b131d.ttf",
+      "bytes": 167576
+    },
+    "https://couturebook.ru/fonts/Liter-Regular.ttf": {
+      "local": "/assets/mirror/c9801b32769151f9592a.ttf",
+      "bytes": 76408
+    },
+    "https://couturebook.ru/fonts/TT-Livret-Display-Regular.ttf": {
+      "local": "/assets/mirror/828dea32480e9c35c00a.ttf",
+      "bytes": 168012
+    },
+    "https://couturebook.ru/fonts/Inter-Medium.ttf": {
+      "local": "/assets/mirror/3c5126419826f4e02331.ttf",
+      "bytes": 548356
+    },
+    "https://couturebook.ru/fonts/Inter-Bold.ttf": {
+      "local": "/assets/mirror/14bbf03953fa2d727715.ttf",
+      "bytes": 545540
+    },
+    "https://couturebook.ru/fonts/TT-Livret-Display-Italic.ttf": {
+      "local": "/assets/mirror/9679af9e6500cfaf700c.ttf",
+      "bytes": 182916
+    },
+    "https://couturebook.ru/fonts/Inter-ExtraLight.ttf": {
+      "local": "/assets/mirror/f0cd1c151b00337908d1.ttf",
+      "bytes": 536820
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/7185233856afeb99b75a630.85373362.jpg": {
+      "local": "/assets/mirror/9f774e5af31952976783.jpg",
+      "bytes": 128829
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/12541746326afeb974163d96.12008371.jpg": {
+      "local": "/assets/mirror/39496ebc8ebd653899b5.jpg",
+      "bytes": 68194
+    },
+    "https://couturebook.ru/assets/ce9ca653/css/icomoon/icomoon.ttf?9upbxq": {
+      "local": "/assets/mirror/b743a11143a967c5317c.ttf",
+      "bytes": 150808
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/9422311946b055751e4fe12.73789231.jpg": {
+      "local": "/assets/mirror/c0cf9fdf4f971f6b3def.jpg",
+      "bytes": 126800
+    },
+    "https://couturebook.ru/images/flags/4x3/bs.svg": {
+      "local": "/assets/mirror/fd9042e8e3b0fc7f9dbd.svg",
+      "bytes": 552
+    },
+    "https://couturebook.ru/assets/ce9ca653/fonts/icomoon/icomoon.ttf?z1gnsw": {
+      "local": "/assets/mirror/ebeac5add508b6c11aa1.ttf",
+      "bytes": 2524
+    },
+    "https://couturebook.ru/images/flags/4x3/ao.svg": {
+      "local": "/assets/mirror/60872ef482dc2fa70b57.svg",
+      "bytes": 1588
+    },
+    "https://couturebook.ru/fonts/site/TT-Livret-Display-Regular_6b0d57ad857d99.43823833.ttf": {
+      "local": "/assets/mirror/42d74f2fe7a9708bcbbe.ttf",
+      "bytes": 168012
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/3845114356b055cb773d570.94881394.jpg": {
+      "local": "/assets/mirror/d0710b1d43180b503c04.jpg",
+      "bytes": 74853
+    },
+    "https://couturebook.ru/images/flags/1x1/aq.svg": {
+      "local": "/assets/mirror/f667e0e8b786b6acfb5f.svg",
+      "bytes": 5958
+    },
+    "https://couturebook.ru/images/flags/1x1/ag.svg": {
+      "local": "/assets/mirror/267eb1a6a0ee98cb9da5.svg",
+      "bytes": 767
+    },
+    "https://couturebook.ru/images/flags/4x3/ai.svg": {
+      "local": "/assets/mirror/ba8b5d031bfacedfe833.svg",
+      "bytes": 48259
+    },
+    "https://couturebook.ru/images/flags/4x3/af.svg": {
+      "local": "/assets/mirror/33b17e7c4fd6ca1528a2.svg",
+      "bytes": 21066
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/21209638356b055d1aa31d52.68851086.jpg": {
+      "local": "/assets/mirror/507796cf04c77bb17784.jpg",
+      "bytes": 64561
+    },
+    "https://couturebook.ru/images/flags/1x1/am.svg": {
+      "local": "/assets/mirror/2968a44066e2925ed692.svg",
+      "bytes": 231
+    },
+    "https://couturebook.ru/images/flags/4x3/ag.svg": {
+      "local": "/assets/mirror/9cec9fa9ab6888e3f8ff.svg",
+      "bytes": 749
+    },
+    "https://couturebook.ru/assets/ce9ca653/fonts/icomoon/icomoon.eot?z1gnsw": {
+      "local": "/assets/mirror/f22a649174567c810934.eot",
+      "bytes": 2688
+    },
+    "https://couturebook.ru/images/flags/1x1/bd.svg": {
+      "local": "/assets/mirror/2fde16dc04794f46135b.svg",
+      "bytes": 192
+    },
+    "https://couturebook.ru/assets/e848ccd/images/svg/tcs_rus_logo_2026.svg": {
+      "local": "/assets/mirror/ed5e94680f81f9f6ccfc.svg",
+      "bytes": 2460
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/8830742826b055cd920e107.63636881.jpg": {
+      "local": "/assets/mirror/16a98826edc2e2b82faa.jpg",
+      "bytes": 115616
+    },
+    "https://couturebook.ru/images/flags/1x1/ai.svg": {
+      "local": "/assets/mirror/d7b4701ad9de95b6c29e.svg",
+      "bytes": 48202
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/5388631176afeb9a584bda2.53822985.jpg": {
+      "local": "/assets/mirror/41fa6b794503611bd49c.jpg",
+      "bytes": 127622
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/19261751256b0557f9acc129.54222067.jpg": {
+      "local": "/assets/mirror/552ec038292c98c05d2f.jpg",
+      "bytes": 116849
+    },
+    "https://couturebook.ru/images/flags/4x3/bo.svg": {
+      "local": "/assets/mirror/77947fad8ca5de186a2e.svg",
+      "bytes": 116903
+    },
+    "https://couturebook.ru/images/flags/1x1/ae.svg": {
+      "local": "/assets/mirror/e22c567fa36ff924c1b4.svg",
+      "bytes": 262
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/18662199826b055cefdbd942.74119446.jpg": {
+      "local": "/assets/mirror/b1738c432372a73a3e22.jpg",
+      "bytes": 82443
+    },
+    "https://couturebook.ru/images/flags/4x3/ar.svg": {
+      "local": "/assets/mirror/ed05068f36aaf0b8516d.svg",
+      "bytes": 3402
+    },
+    "https://couturebook.ru/images/flags/1x1/az.svg": {
+      "local": "/assets/mirror/3e9dfcc8eb9ce7b0508c.svg",
+      "bytes": 498
+    },
+    "https://couturebook.ru/images/flags/1x1/ax.svg": {
+      "local": "/assets/mirror/b90df71ab22dbe8820fd.svg",
+      "bytes": 547
+    },
+    "https://couturebook.ru/images/flags/4x3/bh.svg": {
+      "local": "/assets/mirror/f9e3438dec44273dbb6d.svg",
+      "bytes": 517
+    },
+    "https://couturebook.ru/images/flags/1x1/bi.svg": {
+      "local": "/assets/mirror/fce5c3910372071d5979.svg",
+      "bytes": 1048
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/5249008806b055866a873a3.33140122.jpg": {
+      "local": "/assets/mirror/388986a8a78c7aa3ae56.jpg",
+      "bytes": 39978
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/8620245936b055c9d8bd000.10634318.jpg": {
+      "local": "/assets/mirror/4b06a40546f0d1a2c86a.jpg",
+      "bytes": 74651
+    },
+    "https://couturebook.ru/images/flags/4x3/as.svg": {
+      "local": "/assets/mirror/9d17516ac08646db8eb0.svg",
+      "bytes": 8068
+    },
+    "https://couturebook.ru/images/flags/4x3/au.svg": {
+      "local": "/assets/mirror/f3d4198505ce5064e8f2.svg",
+      "bytes": 1546
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/16793303906b055cee274e62.16416780.jpg": {
+      "local": "/assets/mirror/cea226005a635d6f36c8.jpg",
+      "bytes": 72145
+    },
+    "https://couturebook.ru/images/flags/1x1/bm.svg": {
+      "local": "/assets/mirror/e97ef0340141de83d37b.svg",
+      "bytes": 22270
+    },
+    "https://couturebook.ru/images/flags/1x1/bo.svg": {
+      "local": "/assets/mirror/919e201033b8a99e2b76.svg",
+      "bytes": 118500
+    },
+    "https://couturebook.ru/images/flags/4x3/bm.svg": {
+      "local": "/assets/mirror/5d84b2c58bfc8e75e16b.svg",
+      "bytes": 22569
+    },
+    "https://couturebook.ru/assets/ce9ca653/fonts/icomoon/icomoon.woff?z1gnsw": {
+      "local": "/assets/mirror/618822167a49dcd8620b.woff",
+      "bytes": 2600
+    },
+    "https://couturebook.ru/images/flags/4x3/bj.svg": {
+      "local": "/assets/mirror/b774923adbae5ea5dc47.svg",
+      "bytes": 502
+    },
+    "https://couturebook.ru/images/flags/1x1/ar.svg": {
+      "local": "/assets/mirror/488ad7902b670cfa8238.svg",
+      "bytes": 3473
+    },
+    "https://couturebook.ru/images/flags/1x1/bn.svg": {
+      "local": "/assets/mirror/cf17d90dc275d2fe01bf.svg",
+      "bytes": 14359
+    },
+    "https://couturebook.ru/images/flags/1x1/al.svg": {
+      "local": "/assets/mirror/834a398085952b21bdd9.svg",
+      "bytes": 3205
+    },
+    "https://couturebook.ru/images/flags/4x3/bn.svg": {
+      "local": "/assets/mirror/66c0609ccb9026023bed.svg",
+      "bytes": 14213
+    },
+    "https://couturebook.ru/images/flags/1x1/by.svg": {
+      "local": "/assets/mirror/8579a985991bec5fa431.svg",
+      "bytes": 6092
+    },
+    "https://couturebook.ru/images/flags/1x1/as.svg": {
+      "local": "/assets/mirror/eb1fe98d01b794309160.svg",
+      "bytes": 7834
+    },
+    "https://couturebook.ru/images/flags/1x1/bf.svg": {
+      "local": "/assets/mirror/6b5787ffbec20b632741.svg",
+      "bytes": 383
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/9022666846b055d1c202496.98033656.jpg": {
+      "local": "/assets/mirror/426470c0c3b091c3415c.jpg",
+      "bytes": 74997
+    },
+    "https://couturebook.ru/assets/ce9ca653/css/icomoon/icomoon.woff?9upbxq": {
+      "local": "/assets/mirror/a136d4c48338b19365e1.woff",
+      "bytes": 150884
+    },
+    "https://couturebook.ru/images/flags/1x1/ao.svg": {
+      "local": "/assets/mirror/c3235977bd85c66f68d2.svg",
+      "bytes": 1588
+    },
+    "https://couturebook.ru/images/flags/4x3/bb.svg": {
+      "local": "/assets/mirror/9f11f75ec13fd557a099.svg",
+      "bytes": 609
+    },
+    "https://couturebook.ru/images/flags/1x1/cu.svg": {
+      "local": "/assets/mirror/1716f1ce346ed20b4cfc.svg",
+      "bytes": 579
+    },
+    "https://couturebook.ru/images/flags/1x1/cf.svg": {
+      "local": "/assets/mirror/425d6da25e782b1d7446.svg",
+      "bytes": 638
+    },
+    "https://couturebook.ru/images/flags/4x3/cm.svg": {
+      "local": "/assets/mirror/f9ffa401af94fb3dec97.svg",
+      "bytes": 824
+    },
+    "https://couturebook.ru/images/flags/1x1/bh.svg": {
+      "local": "/assets/mirror/a32b82e519d390b74ac3.svg",
+      "bytes": 541
+    },
+    "https://couturebook.ru/images/flags/4x3/bw.svg": {
+      "local": "/assets/mirror/32232af8639993c6d207.svg",
+      "bytes": 252
+    },
+    "https://couturebook.ru/images/flags/4x3/bi.svg": {
+      "local": "/assets/mirror/11e3cc153ae289523c97.svg",
+      "bytes": 1074
+    },
+    "https://couturebook.ru/images/flags/4x3/bl.svg": {
+      "local": "/assets/mirror/a8b1182769a3b4d00d9a.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/4x3/bd.svg": {
+      "local": "/assets/mirror/e3a1cd7856b5694600da.svg",
+      "bytes": 190
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/20279584276b05582c3d0837.36868794.jpg": {
+      "local": "/assets/mirror/b4afcf50d210fee0f3b7.jpg",
+      "bytes": 120779
+    },
+    "https://couturebook.ru/assets/ce9ca653/fonts/icomoon/icomoon.svg?z1gnsw#icomoon": {
+      "local": "/assets/mirror/5f994eb0b5c41ca1ca8c.svg",
+      "bytes": 5563
+    },
+    "https://couturebook.ru/images/flags/1x1/bb.svg": {
+      "local": "/assets/mirror/298bfcdf58d1f179cd6a.svg",
+      "bytes": 609
+    },
+    "https://couturebook.ru/images/flags/1x1/bw.svg": {
+      "local": "/assets/mirror/44dbd4f647d06864e913.svg",
+      "bytes": 254
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/1781571276afeb9b8309400.05614301.jpg": {
+      "local": "/assets/mirror/d6938b8f4b240f9c256b.jpg",
+      "bytes": 35013
+    },
+    "https://couturebook.ru/images/flags/1x1/br.svg": {
+      "local": "/assets/mirror/b1cb172d88befc01fda1.svg",
+      "bytes": 7686
+    },
+    "https://couturebook.ru/images/flags/4x3/bf.svg": {
+      "local": "/assets/mirror/221f5063d37b80f3501a.svg",
+      "bytes": 357
+    },
+    "https://couturebook.ru/images/flags/4x3/ci.svg": {
+      "local": "/assets/mirror/250fcad477c956d94a0f.svg",
+      "bytes": 280
+    },
+    "https://couturebook.ru/images/flags/1x1/aw.svg": {
+      "local": "/assets/mirror/a845f8f9bd365a682181.svg",
+      "bytes": 12090
+    },
+    "https://couturebook.ru/images/flags/1x1/cc.svg": {
+      "local": "/assets/mirror/9c009451be1f12b83060.svg",
+      "bytes": 3083
+    },
+    "https://couturebook.ru/images/flags/1x1/bs.svg": {
+      "local": "/assets/mirror/1b3e988d24703386223f.svg",
+      "bytes": 574
+    },
+    "https://couturebook.ru/images/flags/4x3/aq.svg": {
+      "local": "/assets/mirror/e513a2c194c1dff230c0.svg",
+      "bytes": 6143
+    },
+    "https://couturebook.ru/images/flags/1x1/dk.svg": {
+      "local": "/assets/mirror/566eac0ba84a617a5eb4.svg",
+      "bytes": 235
+    },
+    "https://couturebook.ru/images/flags/4x3/at.svg": {
+      "local": "/assets/mirror/addaa332ca90b3688ca9.svg",
+      "bytes": 240
+    },
+    "https://couturebook.ru/images/flags/4x3/am.svg": {
+      "local": "/assets/mirror/d03eaa35a0ddbab52d8f.svg",
+      "bytes": 223
+    },
+    "https://couturebook.ru/fonts/site/TT-Livret-Display-Medium_6b0d57ad8595c5.44491538.ttf": {
+      "local": "/assets/mirror/171c140d8077a109a401.ttf",
+      "bytes": 167576
+    },
+    "https://couturebook.ru/images/flags/1x1/bt.svg": {
+      "local": "/assets/mirror/9e8808837a825e19f5ac.svg",
+      "bytes": 25045
+    },
+    "https://couturebook.ru/images/flags/1x1/bv.svg": {
+      "local": "/assets/mirror/6d5b9ffd20ce2682b030.svg",
+      "bytes": 588
+    },
+    "https://couturebook.ru/images/flags/1x1/be.svg": {
+      "local": "/assets/mirror/a65ba8ba684ae245c5a8.svg",
+      "bytes": 290
+    },
+    "https://couturebook.ru/images/flags/1x1/bg.svg": {
+      "local": "/assets/mirror/f4f680d377bef794b8cd.svg",
+      "bytes": 294
+    },
+    "https://couturebook.ru/images/flags/4x3/by.svg": {
+      "local": "/assets/mirror/e4040c4da066b1023d7f.svg",
+      "bytes": 5962
+    },
+    "https://couturebook.ru/images/flags/4x3/bz.svg": {
+      "local": "/assets/mirror/c85365b9fec4476af06a.svg",
+      "bytes": 46427
+    },
+    "https://couturebook.ru/images/flags/4x3/cc.svg": {
+      "local": "/assets/mirror/42fc3d32a8a14ce17e4b.svg",
+      "bytes": 3123
+    },
+    "https://couturebook.ru/images/flags/4x3/cw.svg": {
+      "local": "/assets/mirror/10eb68d5808fbee3d887.svg",
+      "bytes": 681
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/2797050766b055981b831c9.36238580.jpg": {
+      "local": "/assets/mirror/ba5f9e2a209148c1959c.jpg",
+      "bytes": 110076
+    },
+    "https://couturebook.ru/images/flags/1x1/ci.svg": {
+      "local": "/assets/mirror/2b17d8fb5a9ea830048f.svg",
+      "bytes": 283
+    },
+    "https://couturebook.ru/images/flags/4x3/al.svg": {
+      "local": "/assets/mirror/1a83f0f0b0a90497a05b.svg",
+      "bytes": 3206
+    },
+    "https://couturebook.ru/images/flags/4x3/bq.svg": {
+      "local": "/assets/mirror/f31a6542a57d37ec98a3.svg",
+      "bytes": 224
+    },
+    "https://couturebook.ru/images/flags/1x1/ck.svg": {
+      "local": "/assets/mirror/1d1daadbafeba0c8cf74.svg",
+      "bytes": 2020
+    },
+    "https://couturebook.ru/images/flags/1x1/bz.svg": {
+      "local": "/assets/mirror/cf32946e765e3c318667.svg",
+      "bytes": 46678
+    },
+    "https://couturebook.ru/images/flags/4x3/bg.svg": {
+      "local": "/assets/mirror/c119c279d4ce20423f99.svg",
+      "bytes": 286
+    },
+    "https://couturebook.ru/images/flags/1x1/af.svg": {
+      "local": "/assets/mirror/3ba9e6d5c468b9a733d7.svg",
+      "bytes": 20928
+    },
+    "https://couturebook.ru/images/flags/4x3/bt.svg": {
+      "local": "/assets/mirror/cacbc32d890ef1e9d9e1.svg",
+      "bytes": 25227
+    },
+    "https://couturebook.ru/images/flags/1x1/cg.svg": {
+      "local": "/assets/mirror/de780e7e62d3e47e2d54.svg",
+      "bytes": 475
+    },
+    "https://couturebook.ru/images/flags/4x3/cz.svg": {
+      "local": "/assets/mirror/9454033c9ea651ec52d5.svg",
+      "bytes": 231
+    },
+    "https://couturebook.ru/images/flags/1x1/cm.svg": {
+      "local": "/assets/mirror/8c8374d7a982120b98e2.svg",
+      "bytes": 824
+    },
+    "https://couturebook.ru/images/flags/4x3/ec.svg": {
+      "local": "/assets/mirror/73f4faadbd7f33ca868d.svg",
+      "bytes": 29320
+    },
+    "https://couturebook.ru/images/flags/1x1/cr.svg": {
+      "local": "/assets/mirror/daf670f921179e81f83d.svg",
+      "bytes": 293
+    },
+    "https://couturebook.ru/images/flags/4x3/cr.svg": {
+      "local": "/assets/mirror/e136dc4800fcd8eadcf2.svg",
+      "bytes": 293
+    },
+    "https://couturebook.ru/images/flags/1x1/cw.svg": {
+      "local": "/assets/mirror/32b8df33b5a4cbfbbc3e.svg",
+      "bytes": 688
+    },
+    "https://couturebook.ru/images/flags/1x1/au.svg": {
+      "local": "/assets/mirror/c97208c6842f179515b6.svg",
+      "bytes": 1483
+    },
+    "https://couturebook.ru/images/flags/1x1/cd.svg": {
+      "local": "/assets/mirror/ef113912a57e61294e81.svg",
+      "bytes": 513
+    },
+    "https://couturebook.ru/images/flags/4x3/cx.svg": {
+      "local": "/assets/mirror/502267d3f7b9250bc2fa.svg",
+      "bytes": 2455
+    },
+    "https://couturebook.ru/images/flags/1x1/de.svg": {
+      "local": "/assets/mirror/c72895b7a14e0258ae9b.svg",
+      "bytes": 221
+    },
+    "https://couturebook.ru/images/flags/1x1/ba.svg": {
+      "local": "/assets/mirror/724cb325f254cebf9312.svg",
+      "bytes": 1248
+    },
+    "https://couturebook.ru/images/flags/4x3/bv.svg": {
+      "local": "/assets/mirror/a79f175f1b6141ee0022.svg",
+      "bytes": 585
+    },
+    "https://couturebook.ru/images/flags/4x3/be.svg": {
+      "local": "/assets/mirror/745018c3be8772fa1534.svg",
+      "bytes": 290
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/7151403066b0556f6e0fe20.36504319.jpg": {
+      "local": "/assets/mirror/f3c64bac914ac95b6cfb.jpg",
+      "bytes": 39856
+    },
+    "https://couturebook.ru/images/flags/4x3/cl.svg": {
+      "local": "/assets/mirror/5a031954c77de391a812.svg",
+      "bytes": 563
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/2753984076b055cd6eb8886.82175543.jpg": {
+      "local": "/assets/mirror/560d73f1082dcdd0c7e9.jpg",
+      "bytes": 76259
+    },
+    "https://couturebook.ru/images/flags/1x1/ch.svg": {
+      "local": "/assets/mirror/5bdfd4caad449232d090.svg",
+      "bytes": 295
+    },
+    "https://couturebook.ru/images/flags/1x1/bj.svg": {
+      "local": "/assets/mirror/fdd4139bb4857c30c129.svg",
+      "bytes": 505
+    },
+    "https://couturebook.ru/images/flags/4x3/cd.svg": {
+      "local": "/assets/mirror/c14ca489ceadd2c8941b.svg",
+      "bytes": 349
+    },
+    "https://couturebook.ru/images/flags/4x3/cn.svg": {
+      "local": "/assets/mirror/c45ac43fc1796fe05354.svg",
+      "bytes": 801
+    },
+    "https://couturebook.ru/images/flags/1x1/at.svg": {
+      "local": "/assets/mirror/92a38c59103f09994702.svg",
+      "bytes": 242
+    },
+    "https://couturebook.ru/images/flags/1x1/bl.svg": {
+      "local": "/assets/mirror/68cb8fce73421375b4a7.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/4x3/br.svg": {
+      "local": "/assets/mirror/592da0aa2193e747b729.svg",
+      "bytes": 8097
+    },
+    "https://couturebook.ru/images/flags/4x3/ba.svg": {
+      "local": "/assets/mirror/bcc2a0b9c9a2508c0ba3.svg",
+      "bytes": 1310
+    },
+    "https://couturebook.ru/images/flags/4x3/ax.svg": {
+      "local": "/assets/mirror/fca5a7449534be304c17.svg",
+      "bytes": 559
+    },
+    "https://couturebook.ru/images/flags/4x3/az.svg": {
+      "local": "/assets/mirror/00e4c46427d5e02589e8.svg",
+      "bytes": 512
+    },
+    "https://couturebook.ru/images/flags/4x3/cf.svg": {
+      "local": "/assets/mirror/414ed586a336ace3de0d.svg",
+      "bytes": 691
+    },
+    "https://couturebook.ru/assets/ce9ca653/fonts/icomoon/icomoon.eot?z1gnsw#iefix": {
+      "local": "/assets/mirror/9e3c4287af57fa15911c.eot",
+      "bytes": 2688
+    },
+    "https://couturebook.ru/images/flags/1x1/dz.svg": {
+      "local": "/assets/mirror/c5d08a70f32ab04c3118.svg",
+      "bytes": 305
+    },
+    "https://couturebook.ru/images/flags/1x1/gn.svg": {
+      "local": "/assets/mirror/f5f68184f29e238fd788.svg",
+      "bytes": 295
+    },
+    "https://couturebook.ru/images/flags/4x3/dz.svg": {
+      "local": "/assets/mirror/924cb901a9ce5fd98207.svg",
+      "bytes": 294
+    },
+    "https://couturebook.ru/images/flags/1x1/bq.svg": {
+      "local": "/assets/mirror/8a9d4a6e26c7f5c46d33.svg",
+      "bytes": 228
+    },
+    "https://couturebook.ru/images/flags/4x3/cu.svg": {
+      "local": "/assets/mirror/45fb050c331709a18cfc.svg",
+      "bytes": 622
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/18155078386b0559a67d7d18.20295301.jpg": {
+      "local": "/assets/mirror/87d90500c262e1a5e8f4.jpg",
+      "bytes": 98759
+    },
+    "https://couturebook.ru/images/flags/4x3/er.svg": {
+      "local": "/assets/mirror/41181b3a6fb2f6f98d31.svg",
+      "bytes": 3187
+    },
+    "https://couturebook.ru/images/flags/4x3/ca.svg": {
+      "local": "/assets/mirror/f0ff695fcf4733df4160.svg",
+      "bytes": 728
+    },
+    "https://couturebook.ru/images/flags/4x3/aw.svg": {
+      "local": "/assets/mirror/732c9cc20e51667bedc6.svg",
+      "bytes": 9951
+    },
+    "https://couturebook.ru/images/flags/4x3/dj.svg": {
+      "local": "/assets/mirror/eb2ce919f5d2ce610e48.svg",
+      "bytes": 591
+    },
+    "https://couturebook.ru/images/flags/4x3/ch.svg": {
+      "local": "/assets/mirror/4b25df118ffe44ba0766.svg",
+      "bytes": 297
+    },
+    "https://couturebook.ru/images/flags/4x3/cv.svg": {
+      "local": "/assets/mirror/580870292d0abdbd76fc.svg",
+      "bytes": 1415
+    },
+    "https://couturebook.ru/images/flags/4x3/ee.svg": {
+      "local": "/assets/mirror/97758b4fc7db7add987d.svg",
+      "bytes": 321
+    },
+    "https://couturebook.ru/images/flags/1x1/cl.svg": {
+      "local": "/assets/mirror/49e8ca832af6f662ca06.svg",
+      "bytes": 580
+    },
+    "https://couturebook.ru/images/flags/1x1/dm.svg": {
+      "local": "/assets/mirror/f03e5c22c98802b33a19.svg",
+      "bytes": 16463
+    },
+    "https://couturebook.ru/images/flags/4x3/dk.svg": {
+      "local": "/assets/mirror/c717497b4dd3b2747ec9.svg",
+      "bytes": 239
+    },
+    "https://couturebook.ru/images/flags/4x3/de.svg": {
+      "local": "/assets/mirror/af9c4123e09260f3941f.svg",
+      "bytes": 213
+    },
+    "https://couturebook.ru/images/flags/4x3/fi.svg": {
+      "local": "/assets/mirror/4683ba0516e21d525bbd.svg",
+      "bytes": 237
+    },
+    "https://couturebook.ru/images/flags/1x1/dj.svg": {
+      "local": "/assets/mirror/b433a4ee42d1234b5272.svg",
+      "bytes": 591
+    },
+    "https://couturebook.ru/images/flags/1x1/eh.svg": {
+      "local": "/assets/mirror/11438c64260e33f5ae62.svg",
+      "bytes": 823
+    },
+    "https://couturebook.ru/images/flags/1x1/gb.svg": {
+      "local": "/assets/mirror/f004cadd74fc9abb52ee.svg",
+      "bytes": 541
+    },
+    "https://couturebook.ru/images/flags/1x1/ge.svg": {
+      "local": "/assets/mirror/96506b62c5c0073a1b47.svg",
+      "bytes": 1541
+    },
+    "https://couturebook.ru/images/flags/1x1/gl.svg": {
+      "local": "/assets/mirror/678a78b3038eb76a21c6.svg",
+      "bytes": 237
+    },
+    "https://couturebook.ru/images/flags/1x1/fo.svg": {
+      "local": "/assets/mirror/8a5af9fc95dbf12a4d79.svg",
+      "bytes": 540
+    },
+    "https://couturebook.ru/images/flags/1x1/ga.svg": {
+      "local": "/assets/mirror/e5d23121639371a10256.svg",
+      "bytes": 278
+    },
+    "https://couturebook.ru/images/flags/1x1/fi.svg": {
+      "local": "/assets/mirror/fbdae5218a91ac798631.svg",
+      "bytes": 240
+    },
+    "https://couturebook.ru/images/flags/4x3/ge.svg": {
+      "local": "/assets/mirror/e00ad61903dd1080055f.svg",
+      "bytes": 1397
+    },
+    "https://couturebook.ru/images/flags/4x3/et.svg": {
+      "local": "/assets/mirror/f67085f6f55250194bd4.svg",
+      "bytes": 1233
+    },
+    "https://couturebook.ru/images/flags/4x3/ck.svg": {
+      "local": "/assets/mirror/0c1f5b46a298b16f3ca0.svg",
+      "bytes": 2097
+    },
+    "https://couturebook.ru/images/flags/4x3/gi.svg": {
+      "local": "/assets/mirror/2a61e235d3e4e91c05d3.svg",
+      "bytes": 2938
+    },
+    "https://couturebook.ru/images/flags/1x1/fk.svg": {
+      "local": "/assets/mirror/a382e5e02b5d1cf391d1.svg",
+      "bytes": 31798
+    },
+    "https://couturebook.ru/images/flags/4x3/gg.svg": {
+      "local": "/assets/mirror/07c5ed93415841d81eff.svg",
+      "bytes": 595
+    },
+    "https://couturebook.ru/images/flags/4x3/gf.svg": {
+      "local": "/assets/mirror/6df5e507050ffc73d5c8.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/1x1/co.svg": {
+      "local": "/assets/mirror/0dcec286f25639b063ff.svg",
+      "bytes": 289
+    },
+    "https://couturebook.ru/images/flags/1x1/fj.svg": {
+      "local": "/assets/mirror/44ede127d652f8216c77.svg",
+      "bytes": 27518
+    },
+    "https://couturebook.ru/images/flags/1x1/cy.svg": {
+      "local": "/assets/mirror/25526b4a9d8e0c036f65.svg",
+      "bytes": 5955
+    },
+    "https://couturebook.ru/images/flags/1x1/gf.svg": {
+      "local": "/assets/mirror/dbe0660be2d63f1fa2b7.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/4x3/fr.svg": {
+      "local": "/assets/mirror/ae1c9c7481a3fe2e418f.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/4x3/gl.svg": {
+      "local": "/assets/mirror/2611d05fa318d788a105.svg",
+      "bytes": 223
+    },
+    "https://couturebook.ru/images/flags/4x3/ga.svg": {
+      "local": "/assets/mirror/b090aebd82955eb06c80.svg",
+      "bytes": 274
+    },
+    "https://couturebook.ru/images/flags/4x3/eg.svg": {
+      "local": "/assets/mirror/7333297af247de21b3a4.svg",
+      "bytes": 9899
+    },
+    "https://couturebook.ru/images/flags/4x3/fo.svg": {
+      "local": "/assets/mirror/9e3ef6f3db41e7663d2b.svg",
+      "bytes": 570
+    },
+    "https://couturebook.ru/images/flags/4x3/es.svg": {
+      "local": "/assets/mirror/9b111888b2cbe0d6f954.svg",
+      "bytes": 90819
+    },
+    "https://couturebook.ru/images/flags/1x1/er.svg": {
+      "local": "/assets/mirror/e7f01fa8e2316590f5e6.svg",
+      "bytes": 3377
+    },
+    "https://couturebook.ru/images/flags/4x3/gd.svg": {
+      "local": "/assets/mirror/f939aa224060441c53fd.svg",
+      "bytes": 1681
+    },
+    "https://couturebook.ru/images/flags/1x1/ca.svg": {
+      "local": "/assets/mirror/fb3dfa12b81a164ea88b.svg",
+      "bytes": 708
+    },
+    "https://couturebook.ru/images/flags/4x3/gb.svg": {
+      "local": "/assets/mirror/b370b3491cea7647ade9.svg",
+      "bytes": 538
+    },
+    "https://couturebook.ru/images/flags/1x1/fm.svg": {
+      "local": "/assets/mirror/0532868fe3dff6cf9445.svg",
+      "bytes": 765
+    },
+    "https://couturebook.ru/images/flags/1x1/cz.svg": {
+      "local": "/assets/mirror/59bf96182e3ce8407f06.svg",
+      "bytes": 232
+    },
+    "https://couturebook.ru/images/flags/1x1/es.svg": {
+      "local": "/assets/mirror/7fe96cf2c6df62d16e51.svg",
+      "bytes": 92546
+    },
+    "https://couturebook.ru/images/flags/1x1/cx.svg": {
+      "local": "/assets/mirror/c969a4c3093ca4599da3.svg",
+      "bytes": 2496
+    },
+    "https://couturebook.ru/images/flags/1x1/gu.svg": {
+      "local": "/assets/mirror/c3fdf33651866b3bd25d.svg",
+      "bytes": 4614
+    },
+    "https://couturebook.ru/images/flags/1x1/cv.svg": {
+      "local": "/assets/mirror/f06bc85d5e83b07221f5.svg",
+      "bytes": 1363
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/4546447166afeb987260d02.35589495.jpg": {
+      "local": "/assets/mirror/1fd0fdff48bec968edbd.jpg",
+      "bytes": 104691
+    },
+    "https://couturebook.ru/images/flags/4x3/co.svg": {
+      "local": "/assets/mirror/ac826e0f157585d7969e.svg",
+      "bytes": 289
+    },
+    "https://couturebook.ru/images/flags/1x1/fr.svg": {
+      "local": "/assets/mirror/2d7afc75dbf326b4abb1.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/4x3/fj.svg": {
+      "local": "/assets/mirror/df7d312d7a624b67ef16.svg",
+      "bytes": 27237
+    },
+    "https://couturebook.ru/images/flags/4x3/iq.svg": {
+      "local": "/assets/mirror/52b5904501d246c048ae.svg",
+      "bytes": 1470
+    },
+    "https://couturebook.ru/images/flags/1x1/eg.svg": {
+      "local": "/assets/mirror/3c71eb2c4313f6ad9a9d.svg",
+      "bytes": 9913
+    },
+    "https://couturebook.ru/images/flags/4x3/eh.svg": {
+      "local": "/assets/mirror/d91242e49cde5c3d6a11.svg",
+      "bytes": 873
+    },
+    "https://couturebook.ru/images/flags/4x3/cy.svg": {
+      "local": "/assets/mirror/8c21edd8b1e79e99e6eb.svg",
+      "bytes": 5866
+    },
+    "https://couturebook.ru/images/flags/4x3/fm.svg": {
+      "local": "/assets/mirror/9dcf191c744e74d064bb.svg",
+      "bytes": 776
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/17766559276b055ca0705a32.16973578.jpg": {
+      "local": "/assets/mirror/29fb902e75676f06edd2.jpg",
+      "bytes": 87469
+    },
+    "https://couturebook.ru/images/flags/4x3/dm.svg": {
+      "local": "/assets/mirror/f1f5dcd75a9403ea9189.svg",
+      "bytes": 15975
+    },
+    "https://couturebook.ru/images/flags/1x1/et.svg": {
+      "local": "/assets/mirror/72395e3d8bbdbe941211.svg",
+      "bytes": 1232
+    },
+    "https://couturebook.ru/images/flags/4x3/fk.svg": {
+      "local": "/assets/mirror/82e380dcfbfcbb487c40.svg",
+      "bytes": 31973
+    },
+    "https://couturebook.ru/images/flags/1x1/ee.svg": {
+      "local": "/assets/mirror/cc378b130f558c5255aa.svg",
+      "bytes": 352
+    },
+    "https://couturebook.ru/images/flags/4x3/hk.svg": {
+      "local": "/assets/mirror/f93f4ab28e01d49813f7.svg",
+      "bytes": 3494
+    },
+    "https://couturebook.ru/images/flags/1x1/iq.svg": {
+      "local": "/assets/mirror/8a8c7fc07b44cdcf0827.svg",
+      "bytes": 1475
+    },
+    "https://couturebook.ru/images/flags/1x1/cn.svg": {
+      "local": "/assets/mirror/ca1b97dee1e02905b46f.svg",
+      "bytes": 743
+    },
+    "https://couturebook.ru/images/flags/1x1/ir.svg": {
+      "local": "/assets/mirror/281fd8a8f474d21c87cd.svg",
+      "bytes": 15362
+    },
+    "https://couturebook.ru/images/flags/1x1/io.svg": {
+      "local": "/assets/mirror/4b0624b625edce576c9b.svg",
+      "bytes": 27363
+    },
+    "https://couturebook.ru/images/flags/4x3/io.svg": {
+      "local": "/assets/mirror/6dd56eaa60f1954cc7ae.svg",
+      "bytes": 27341
+    },
+    "https://couturebook.ru/images/flags/4x3/in.svg": {
+      "local": "/assets/mirror/74a05768bd2413fff428.svg",
+      "bytes": 1074
+    },
+    "https://couturebook.ru/images/flags/1x1/gd.svg": {
+      "local": "/assets/mirror/fae23770c5e7e9f529bf.svg",
+      "bytes": 1828
+    },
+    "https://couturebook.ru/images/flags/4x3/km.svg": {
+      "local": "/assets/mirror/025dd08adc10da630112.svg",
+      "bytes": 1064
+    },
+    "https://couturebook.ru/images/flags/1x1/ky.svg": {
+      "local": "/assets/mirror/c172b434102129bdefce.svg",
+      "bytes": 22363
+    },
+    "https://couturebook.ru/images/flags/4x3/jm.svg": {
+      "local": "/assets/mirror/e14f6cb3e2816a402984.svg",
+      "bytes": 389
+    },
+    "https://couturebook.ru/images/flags/4x3/hm.svg": {
+      "local": "/assets/mirror/1583028dee465eb5aa90.svg",
+      "bytes": 1324
+    },
+    "https://couturebook.ru/images/flags/4x3/gy.svg": {
+      "local": "/assets/mirror/5cb16b2405d033270893.svg",
+      "bytes": 488
+    },
+    "https://couturebook.ru/images/flags/1x1/gw.svg": {
+      "local": "/assets/mirror/2b56ce4ef48019c84d56.svg",
+      "bytes": 889
+    },
+    "https://couturebook.ru/images/flags/1x1/km.svg": {
+      "local": "/assets/mirror/93b93037b76896158406.svg",
+      "bytes": 1043
+    },
+    "https://couturebook.ru/images/flags/1x1/im.svg": {
+      "local": "/assets/mirror/5157ecf2a6377d597213.svg",
+      "bytes": 10203
+    },
+    "https://couturebook.ru/images/flags/4x3/ir.svg": {
+      "local": "/assets/mirror/c7772b82b54cecc3e491.svg",
+      "bytes": 15451
+    },
+    "https://couturebook.ru/images/flags/1x1/je.svg": {
+      "local": "/assets/mirror/b4d80c8899d8c8fbbb0b.svg",
+      "bytes": 4684
+    },
+    "https://couturebook.ru/images/flags/4x3/hr.svg": {
+      "local": "/assets/mirror/331c29ed3d4184fd12b1.svg",
+      "bytes": 40615
+    },
+    "https://couturebook.ru/images/flags/4x3/gu.svg": {
+      "local": "/assets/mirror/baa299af9592081e4fae.svg",
+      "bytes": 4840
+    },
+    "https://couturebook.ru/images/flags/1x1/ie.svg": {
+      "local": "/assets/mirror/8ccfeec443d1e9b7f7e4.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/4x3/kn.svg": {
+      "local": "/assets/mirror/f2c2e423c15f478fb5f5.svg",
+      "bytes": 819
+    },
+    "https://couturebook.ru/images/flags/1x1/hm.svg": {
+      "local": "/assets/mirror/9d1fda5c08003cae80d9.svg",
+      "bytes": 1308
+    },
+    "https://couturebook.ru/images/flags/4x3/gn.svg": {
+      "local": "/assets/mirror/7099e29665bfc05d511e.svg",
+      "bytes": 295
+    },
+    "https://couturebook.ru/images/flags/1x1/jp.svg": {
+      "local": "/assets/mirror/44e9b36f1eb5c6ac4b1c.svg",
+      "bytes": 490
+    },
+    "https://couturebook.ru/images/flags/1x1/gs.svg": {
+      "local": "/assets/mirror/788afdd93311a3a62fc4.svg",
+      "bytes": 35067
+    },
+    "https://couturebook.ru/images/flags/4x3/gw.svg": {
+      "local": "/assets/mirror/2b11c1b455572485bd51.svg",
+      "bytes": 813
+    },
+    "https://couturebook.ru/images/flags/1x1/il.svg": {
+      "local": "/assets/mirror/9ef390aecc862f69a839.svg",
+      "bytes": 854
+    },
+    "https://couturebook.ru/images/flags/4x3/kh.svg": {
+      "local": "/assets/mirror/91913dabf0354b7bbf02.svg",
+      "bytes": 7261
+    },
+    "https://couturebook.ru/images/flags/4x3/kz.svg": {
+      "local": "/assets/mirror/0b83f6adcc308d55b30d.svg",
+      "bytes": 11327
+    },
+    "https://couturebook.ru/images/flags/1x1/it.svg": {
+      "local": "/assets/mirror/427300a617a1707228e6.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/1x1/do.svg": {
+      "local": "/assets/mirror/24aefe2e3a69c59c208d.svg",
+      "bytes": 391375
+    },
+    "https://couturebook.ru/images/flags/4x3/do.svg": {
+      "local": "/assets/mirror/f020d5962bdf70934694.svg",
+      "bytes": 393849
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/19160569566b055d0375aab2.39968106.jpg": {
+      "local": "/assets/mirror/114f06b573b7acb4fe5d.jpg",
+      "bytes": 83574
+    },
+    "https://couturebook.ru/images/flags/4x3/im.svg": {
+      "local": "/assets/mirror/b70d84a7cc347ac982c9.svg",
+      "bytes": 9870
+    },
+    "https://couturebook.ru/images/flags/1x1/jm.svg": {
+      "local": "/assets/mirror/40f9acfed09df5aae3bd.svg",
+      "bytes": 389
+    },
+    "https://couturebook.ru/images/flags/1x1/gq.svg": {
+      "local": "/assets/mirror/3189283c48b2d5b02e5e.svg",
+      "bytes": 5273
+    },
+    "https://couturebook.ru/images/flags/1x1/hk.svg": {
+      "local": "/assets/mirror/a8bf246b88e485c56633.svg",
+      "bytes": 3535
+    },
+    "https://couturebook.ru/images/flags/1x1/hu.svg": {
+      "local": "/assets/mirror/a52d2a933090810f9b70.svg",
+      "bytes": 276
+    },
+    "https://couturebook.ru/images/flags/1x1/ht.svg": {
+      "local": "/assets/mirror/9b7e42eccc9cb689fbc2.svg",
+      "bytes": 15094
+    },
+    "https://couturebook.ru/images/flags/4x3/ie.svg": {
+      "local": "/assets/mirror/054587b6acd49005fcdb.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/4x3/gq.svg": {
+      "local": "/assets/mirror/1b8877d0035354a6e41b.svg",
+      "bytes": 5182
+    },
+    "https://couturebook.ru/images/flags/4x3/mf.svg": {
+      "local": "/assets/mirror/d164c86de561f8d43471.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/4x3/gh.svg": {
+      "local": "/assets/mirror/2ecbd331308849161e4b.svg",
+      "bytes": 281
+    },
+    "https://couturebook.ru/images/flags/1x1/lk.svg": {
+      "local": "/assets/mirror/af17885e4ccb5ae169f1.svg",
+      "bytes": 11254
+    },
+    "https://couturebook.ru/images/flags/4x3/gt.svg": {
+      "local": "/assets/mirror/c6acfaf75647450b0d6c.svg",
+      "bytes": 37255
+    },
+    "https://couturebook.ru/images/flags/4x3/kg.svg": {
+      "local": "/assets/mirror/95c7c3e54e6ce7638e1d.svg",
+      "bytes": 3374
+    },
+    "https://couturebook.ru/images/flags/1x1/ec.svg": {
+      "local": "/assets/mirror/58ea1dc327db391c2f41.svg",
+      "bytes": 29875
+    },
+    "https://couturebook.ru/images/flags/4x3/kr.svg": {
+      "local": "/assets/mirror/d89b2c3cd0706af6dc02.svg",
+      "bytes": 1822
+    },
+    "https://couturebook.ru/images/flags/4x3/mk.svg": {
+      "local": "/assets/mirror/ccb5d484747600c3c630.svg",
+      "bytes": 382
+    },
+    "https://couturebook.ru/images/flags/1x1/ki.svg": {
+      "local": "/assets/mirror/b338a63113f72e5b1dd6.svg",
+      "bytes": 5947
+    },
+    "https://couturebook.ru/images/flags/4x3/je.svg": {
+      "local": "/assets/mirror/dffd4c42d454e61cbc0e.svg",
+      "bytes": 4706
+    },
+    "https://couturebook.ru/images/flags/4x3/gr.svg": {
+      "local": "/assets/mirror/be7869fe96f57d98df7b.svg",
+      "bytes": 1096
+    },
+    "https://couturebook.ru/images/flags/4x3/is.svg": {
+      "local": "/assets/mirror/50cbf2e74ad6fe0b6aa9.svg",
+      "bytes": 524
+    },
+    "https://couturebook.ru/images/flags/1x1/gg.svg": {
+      "local": "/assets/mirror/973cce986d1dfa2d0f8d.svg",
+      "bytes": 625
+    },
+    "https://couturebook.ru/images/flags/4x3/id.svg": {
+      "local": "/assets/mirror/40f24a6fcf9cb81c23f5.svg",
+      "bytes": 237
+    },
+    "https://couturebook.ru/images/flags/4x3/cg.svg": {
+      "local": "/assets/mirror/0a9399e90a7bb7b334ce.svg",
+      "bytes": 487
+    },
+    "https://couturebook.ru/images/flags/1x1/gr.svg": {
+      "local": "/assets/mirror/b4ffbf5d8778a7f1f785.svg",
+      "bytes": 1085
+    },
+    "https://couturebook.ru/images/flags/4x3/lc.svg": {
+      "local": "/assets/mirror/4a71a0e0917028edd3fc.svg",
+      "bytes": 370
+    },
+    "https://couturebook.ru/images/flags/1x1/gm.svg": {
+      "local": "/assets/mirror/5e7cb891206a8d1c47cf.svg",
+      "bytes": 382
+    },
+    "https://couturebook.ru/images/flags/1x1/id.svg": {
+      "local": "/assets/mirror/67538798111e098f65d6.svg",
+      "bytes": 239
+    },
+    "https://couturebook.ru/images/flags/4x3/gm.svg": {
+      "local": "/assets/mirror/bc47220aa6e91ca2f2cd.svg",
+      "bytes": 546
+    },
+    "https://couturebook.ru/images/flags/1x1/hn.svg": {
+      "local": "/assets/mirror/7ecf2336894d690432d7.svg",
+      "bytes": 1116
+    },
+    "https://couturebook.ru/images/flags/4x3/la.svg": {
+      "local": "/assets/mirror/4e1f5944929757702f86.svg",
+      "bytes": 457
+    },
+    "https://couturebook.ru/images/flags/4x3/lu.svg": {
+      "local": "/assets/mirror/5e10eec36f223f018f1b.svg",
+      "bytes": 228
+    },
+    "https://couturebook.ru/images/flags/4x3/ly.svg": {
+      "local": "/assets/mirror/90ef37958f2859972192.svg",
+      "bytes": 533
+    },
+    "https://couturebook.ru/images/flags/1x1/gh.svg": {
+      "local": "/assets/mirror/f2ee56760248844e43dc.svg",
+      "bytes": 296
+    },
+    "https://couturebook.ru/images/flags/1x1/gp.svg": {
+      "local": "/assets/mirror/05ec598e1a35cc919721.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/4x3/lv.svg": {
+      "local": "/assets/mirror/6c018d094cb6beee4fc5.svg",
+      "bytes": 233
+    },
+    "https://couturebook.ru/fonts/TT-Livret-Display-Light.ttf": {
+      "local": "/assets/mirror/3a0a96d05e2eeabe5519.ttf",
+      "bytes": 167584
+    },
+    "https://couturebook.ru/images/flags/1x1/la.svg": {
+      "local": "/assets/mirror/f96d44a013fdd98d6f6d.svg",
+      "bytes": 507
+    },
+    "https://couturebook.ru/images/flags/1x1/ly.svg": {
+      "local": "/assets/mirror/7677bb9a48c52dca1eb4.svg",
+      "bytes": 532
+    },
+    "https://couturebook.ru/images/flags/1x1/gi.svg": {
+      "local": "/assets/mirror/fd6fa5a8fd0e0bce438a.svg",
+      "bytes": 2930
+    },
+    "https://couturebook.ru/images/flags/4x3/ls.svg": {
+      "local": "/assets/mirror/92ac17ff1321a466f407.svg",
+      "bytes": 1219
+    },
+    "https://couturebook.ru/images/flags/1x1/is.svg": {
+      "local": "/assets/mirror/3c4fb7b311d122ae37d7.svg",
+      "bytes": 532
+    },
+    "https://couturebook.ru/images/flags/1x1/li.svg": {
+      "local": "/assets/mirror/b22e6cb2711838a75dcb.svg",
+      "bytes": 8291
+    },
+    "https://couturebook.ru/images/flags/4x3/ky.svg": {
+      "local": "/assets/mirror/42ca1255650b7878c561.svg",
+      "bytes": 21724
+    },
+    "https://couturebook.ru/images/flags/4x3/lt.svg": {
+      "local": "/assets/mirror/4b5f93d43cd4ef1f98d6.svg",
+      "bytes": 442
+    },
+    "https://couturebook.ru/images/flags/4x3/li.svg": {
+      "local": "/assets/mirror/7f935abf1b5796f25820.svg",
+      "bytes": 8268
+    },
+    "https://couturebook.ru/images/flags/4x3/jo.svg": {
+      "local": "/assets/mirror/b95dbdd8924dcf9ea3ed.svg",
+      "bytes": 720
+    },
+    "https://couturebook.ru/images/flags/1x1/md.svg": {
+      "local": "/assets/mirror/e956671d493197ac0e85.svg",
+      "bytes": 11337
+    },
+    "https://couturebook.ru/images/flags/4x3/it.svg": {
+      "local": "/assets/mirror/194f4c980854e49be963.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/1x1/lr.svg": {
+      "local": "/assets/mirror/e8aed2bf88b597b86c27.svg",
+      "bytes": 700
+    },
+    "https://couturebook.ru/images/flags/4x3/lb.svg": {
+      "local": "/assets/mirror/0c4e22d0b546f59de7f6.svg",
+      "bytes": 2816
+    },
+    "https://couturebook.ru/images/flags/4x3/ht.svg": {
+      "local": "/assets/mirror/682138718d19cb7e75e2.svg",
+      "bytes": 15005
+    },
+    "https://couturebook.ru/images/flags/4x3/kp.svg": {
+      "local": "/assets/mirror/80f748d317e78fcc3b31.svg",
+      "bytes": 795
+    },
+    "https://couturebook.ru/images/flags/1x1/kp.svg": {
+      "local": "/assets/mirror/77ebbd84605532038bec.svg",
+      "bytes": 858
+    },
+    "https://couturebook.ru/images/flags/4x3/hu.svg": {
+      "local": "/assets/mirror/ebf54fbe43f46eaf4282.svg",
+      "bytes": 274
+    },
+    "https://couturebook.ru/images/flags/1x1/lu.svg": {
+      "local": "/assets/mirror/dfe9c6fe4612cf348196.svg",
+      "bytes": 232
+    },
+    "https://couturebook.ru/images/flags/4x3/mh.svg": {
+      "local": "/assets/mirror/9afb17382fd52a199304.svg",
+      "bytes": 741
+    },
+    "https://couturebook.ru/images/flags/4x3/il.svg": {
+      "local": "/assets/mirror/32878ff0c2cf6150fae2.svg",
+      "bytes": 901
+    },
+    "https://couturebook.ru/images/flags/1x1/gt.svg": {
+      "local": "/assets/mirror/752850f6e61eaf755302.svg",
+      "bytes": 37255
+    },
+    "https://couturebook.ru/images/flags/4x3/hn.svg": {
+      "local": "/assets/mirror/56cbcf10fb7ea78dcb2c.svg",
+      "bytes": 1112
+    },
+    "https://couturebook.ru/images/flags/1x1/in.svg": {
+      "local": "/assets/mirror/2bc3e40220b5fe448efe.svg",
+      "bytes": 1088
+    },
+    "https://couturebook.ru/images/flags/4x3/gp.svg": {
+      "local": "/assets/mirror/b5cd43fbbef5ddfefd6b.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/1x1/mf.svg": {
+      "local": "/assets/mirror/3e07cb1c75a9aa8caebc.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/1x1/jo.svg": {
+      "local": "/assets/mirror/e5df805cade66dd64f7e.svg",
+      "bytes": 697
+    },
+    "https://couturebook.ru/images/flags/4x3/kw.svg": {
+      "local": "/assets/mirror/cb2a58e25bb5a26ee7c1.svg",
+      "bytes": 509
+    },
+    "https://couturebook.ru/images/flags/1x1/kg.svg": {
+      "local": "/assets/mirror/0698714b4ff1cbafc93e.svg",
+      "bytes": 3322
+    },
+    "https://couturebook.ru/images/flags/4x3/md.svg": {
+      "local": "/assets/mirror/7af509601f876c44c251.svg",
+      "bytes": 11237
+    },
+    "https://couturebook.ru/images/flags/4x3/mw.svg": {
+      "local": "/assets/mirror/7b473b1f58df037017df.svg",
+      "bytes": 3652
+    },
+    "https://couturebook.ru/images/flags/1x1/mc.svg": {
+      "local": "/assets/mirror/51edd555018ef4a596cc.svg",
+      "bytes": 237
+    },
+    "https://couturebook.ru/images/flags/1x1/kz.svg": {
+      "local": "/assets/mirror/08124f1173bae9e19e6f.svg",
+      "bytes": 11415
+    },
+    "https://couturebook.ru/images/flags/1x1/mz.svg": {
+      "local": "/assets/mirror/7df7980782f68df3b04a.svg",
+      "bytes": 2603
+    },
+    "https://couturebook.ru/images/flags/4x3/mt.svg": {
+      "local": "/assets/mirror/026b33e597d9e0882a62.svg",
+      "bytes": 8733
+    },
+    "https://couturebook.ru/images/flags/1x1/lv.svg": {
+      "local": "/assets/mirror/b663d11922f9281ee46d.svg",
+      "bytes": 237
+    },
+    "https://couturebook.ru/images/flags/1x1/mq.svg": {
+      "local": "/assets/mirror/258f70959109bae6460b.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/1x1/mt.svg": {
+      "local": "/assets/mirror/16246e6354b51f68d265.svg",
+      "bytes": 10422
+    },
+    "https://couturebook.ru/images/flags/1x1/nz.svg": {
+      "local": "/assets/mirror/ac6c9ea681937b28ec72.svg",
+      "bytes": 2972
+    },
+    "https://couturebook.ru/images/flags/1x1/nf.svg": {
+      "local": "/assets/mirror/483a329b6ecd9d142f7d.svg",
+      "bytes": 5591
+    },
+    "https://couturebook.ru/images/flags/4x3/mo.svg": {
+      "local": "/assets/mirror/73755132458569afb229.svg",
+      "bytes": 1463
+    },
+    "https://couturebook.ru/images/flags/4x3/lk.svg": {
+      "local": "/assets/mirror/ea0754d3d0cf0dabe592.svg",
+      "bytes": 11242
+    },
+    "https://couturebook.ru/images/flags/4x3/no.svg": {
+      "local": "/assets/mirror/8e39b3299c15fb736e66.svg",
+      "bytes": 321
+    },
+    "https://couturebook.ru/images/flags/4x3/mz.svg": {
+      "local": "/assets/mirror/350647f56ec69ad57a41.svg",
+      "bytes": 2622
+    },
+    "https://couturebook.ru/images/flags/4x3/mr.svg": {
+      "local": "/assets/mirror/a03b0cccd6f8cefaef91.svg",
+      "bytes": 442
+    },
+    "https://couturebook.ru/images/flags/4x3/nl.svg": {
+      "local": "/assets/mirror/b77b919d58b73d0c5cc0.svg",
+      "bytes": 224
+    },
+    "https://couturebook.ru/images/flags/1x1/lt.svg": {
+      "local": "/assets/mirror/789b9759037a3efd766a.svg",
+      "bytes": 442
+    },
+    "https://couturebook.ru/images/flags/4x3/mq.svg": {
+      "local": "/assets/mirror/78febfff88a499ecec35.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/1x1/mn.svg": {
+      "local": "/assets/mirror/118bc539f0995d47fcf1.svg",
+      "bytes": 1251
+    },
+    "https://couturebook.ru/images/flags/4x3/ki.svg": {
+      "local": "/assets/mirror/f4851884efc51b0d54c3.svg",
+      "bytes": 5813
+    },
+    "https://couturebook.ru/images/flags/4x3/gs.svg": {
+      "local": "/assets/mirror/1a02c83ed84a13095ce9.svg",
+      "bytes": 34568
+    },
+    "https://couturebook.ru/images/flags/1x1/ke.svg": {
+      "local": "/assets/mirror/7229165547db7c6597db.svg",
+      "bytes": 1485
+    },
+    "https://couturebook.ru/images/flags/4x3/lr.svg": {
+      "local": "/assets/mirror/4eac80448469ef4bcd03.svg",
+      "bytes": 727
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/20034107416b055cb910a4d2.93951668.jpg": {
+      "local": "/assets/mirror/b32078d8385677f2dbf2.jpg",
+      "bytes": 90371
+    },
+    "https://couturebook.ru/images/flags/4x3/jp.svg": {
+      "local": "/assets/mirror/34cebf2ad84a07e9f864.svg",
+      "bytes": 474
+    },
+    "https://couturebook.ru/images/flags/1x1/lb.svg": {
+      "local": "/assets/mirror/aa8b2563c646c653c2f9.svg",
+      "bytes": 2753
+    },
+    "https://couturebook.ru/images/flags/1x1/kn.svg": {
+      "local": "/assets/mirror/d98265de191e5c8b6875.svg",
+      "bytes": 823
+    },
+    "https://couturebook.ru/images/flags/4x3/mg.svg": {
+      "local": "/assets/mirror/62a1c5377d8e47300d06.svg",
+      "bytes": 302
+    },
+    "https://couturebook.ru/images/flags/1x1/ml.svg": {
+      "local": "/assets/mirror/6e0b3949c8ee5b80f635.svg",
+      "bytes": 279
+    },
+    "https://couturebook.ru/images/flags/1x1/nc.svg": {
+      "local": "/assets/mirror/1328f6e45b9fccfabe5b.svg",
+      "bytes": 1406
+    },
+    "https://couturebook.ru/images/flags/1x1/np.svg": {
+      "local": "/assets/mirror/3dcecc80e8d52b0de69b.svg",
+      "bytes": 1205
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/5190794446b055d05618639.93694525.jpg": {
+      "local": "/assets/mirror/39fd00110eb6d30601f3.jpg",
+      "bytes": 97080
+    },
+    "https://couturebook.ru/images/flags/1x1/ls.svg": {
+      "local": "/assets/mirror/44ef7c22467b78945eb6.svg",
+      "bytes": 1242
+    },
+    "https://couturebook.ru/images/flags/4x3/mp.svg": {
+      "local": "/assets/mirror/53ca701fc2d3fd6b690d.svg",
+      "bytes": 23398
+    },
+    "https://couturebook.ru/images/flags/1x1/kr.svg": {
+      "local": "/assets/mirror/650c29ab72ab2cba7ffe.svg",
+      "bytes": 1725
+    },
+    "https://couturebook.ru/images/flags/4x3/me.svg": {
+      "local": "/assets/mirror/b5b5488de82e48159888.svg",
+      "bytes": 62373
+    },
+    "https://couturebook.ru/images/flags/1x1/ps.svg": {
+      "local": "/assets/mirror/7594d518afb528e17f1f.svg",
+      "bytes": 547
+    },
+    "https://couturebook.ru/images/flags/1x1/no.svg": {
+      "local": "/assets/mirror/e51ea48bb886c4bc8519.svg",
+      "bytes": 321
+    },
+    "https://couturebook.ru/images/flags/1x1/pw.svg": {
+      "local": "/assets/mirror/119c8e2cf0a71c46ce03.svg",
+      "bytes": 513
+    },
+    "https://couturebook.ru/images/flags/4x3/qa.svg": {
+      "local": "/assets/mirror/0942411ccf1a9b2b49a5.svg",
+      "bytes": 359
+    },
+    "https://couturebook.ru/images/flags/4x3/mu.svg": {
+      "local": "/assets/mirror/dd0db6aa4c1a11ae917d.svg",
+      "bytes": 319
+    },
+    "https://couturebook.ru/images/flags/1x1/kw.svg": {
+      "local": "/assets/mirror/75e1a01b5becd98b65b1.svg",
+      "bytes": 513
+    },
+    "https://couturebook.ru/images/flags/1x1/me.svg": {
+      "local": "/assets/mirror/d785b2a3ea6ca343172a.svg",
+      "bytes": 63354
+    },
+    "https://couturebook.ru/images/flags/1x1/gy.svg": {
+      "local": "/assets/mirror/ce14b316c2b8fb9cf4d5.svg",
+      "bytes": 481
+    },
+    "https://couturebook.ru/images/flags/1x1/hr.svg": {
+      "local": "/assets/mirror/c7f595f4b1eb5d6b8c4d.svg",
+      "bytes": 40852
+    },
+    "https://couturebook.ru/images/flags/1x1/nu.svg": {
+      "local": "/assets/mirror/733ec2a48f66241470aa.svg",
+      "bytes": 1757
+    },
+    "https://couturebook.ru/images/flags/1x1/pr.svg": {
+      "local": "/assets/mirror/77c0660468fb21010465.svg",
+      "bytes": 625
+    },
+    "https://couturebook.ru/images/flags/4x3/mc.svg": {
+      "local": "/assets/mirror/c0d5e88f2603b0f1ad57.svg",
+      "bytes": 237
+    },
+    "https://couturebook.ru/images/flags/1x1/ph.svg": {
+      "local": "/assets/mirror/cad269e44e29c7b207cc.svg",
+      "bytes": 1510
+    },
+    "https://couturebook.ru/fonts/site/Inter-Regular_6b0d56a1edbdb4.38172899.ttf": {
+      "local": "/assets/mirror/89570c8cbf11ae6b441b.ttf",
+      "bytes": 537524
+    },
+    "https://couturebook.ru/assets/ce9ca653/css/icomoon/icomoon.svg?9upbxq#icomoon": {
+      "local": "/assets/mirror/58af3327fdd954bf47fd.svg",
+      "bytes": 608144
+    },
+    "https://couturebook.ru/fonts/site/Inter-Medium_6b0d56a1edf531.84243808.ttf": {
+      "local": "/assets/mirror/c2c29965d40965562a0e.ttf",
+      "bytes": 548356
+    },
+    "https://couturebook.ru/images/flags/4x3/sg.svg": {
+      "local": "/assets/mirror/a24378adfc5f0f4c6b5e.svg",
+      "bytes": 887
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/5573459246afeb982d5b793.89336484.jpg": {
+      "local": "/assets/mirror/db01c0681919a2b16d22.jpg",
+      "bytes": 117068
+    },
+    "https://couturebook.ru/images/flags/1x1/nr.svg": {
+      "local": "/assets/mirror/8805afe9143ab43c9ea3.svg",
+      "bytes": 674
+    },
+    "https://couturebook.ru/images/flags/4x3/my.svg": {
+      "local": "/assets/mirror/67a832ab8e619413c944.svg",
+      "bytes": 1270
+    },
+    "https://couturebook.ru/images/flags/1x1/ni.svg": {
+      "local": "/assets/mirror/df7530c3859fd1897e17.svg",
+      "bytes": 18469
+    },
+    "https://couturebook.ru/images/flags/4x3/nf.svg": {
+      "local": "/assets/mirror/3e6e121eba3280fd1fab.svg",
+      "bytes": 5837
+    },
+    "https://couturebook.ru/images/flags/1x1/mr.svg": {
+      "local": "/assets/mirror/661ba318dc0b21070c59.svg",
+      "bytes": 431
+    },
+    "https://couturebook.ru/images/flags/4x3/om.svg": {
+      "local": "/assets/mirror/2131df478b86b9371fbd.svg",
+      "bytes": 22636
+    },
+    "https://couturebook.ru/images/flags/4x3/pf.svg": {
+      "local": "/assets/mirror/035977fa839a49131e30.svg",
+      "bytes": 4290
+    },
+    "https://couturebook.ru/images/flags/1x1/mx.svg": {
+      "local": "/assets/mirror/1aa10ed891aec0594d92.svg",
+      "bytes": 90505
+    },
+    "https://couturebook.ru/images/flags/4x3/nz.svg": {
+      "local": "/assets/mirror/e91a53f2e82989ec51bf.svg",
+      "bytes": 2947
+    },
+    "https://couturebook.ru/images/flags/1x1/my.svg": {
+      "local": "/assets/mirror/c4b5483c5d089075eaa5.svg",
+      "bytes": 1262
+    },
+    "https://couturebook.ru/images/flags/4x3/nc.svg": {
+      "local": "/assets/mirror/b41b23f3698abbe1b0c0.svg",
+      "bytes": 1409
+    },
+    "https://couturebook.ru/images/flags/4x3/nu.svg": {
+      "local": "/assets/mirror/7df19df4f39773edf22a.svg",
+      "bytes": 1769
+    },
+    "https://couturebook.ru/images/flags/1x1/ma.svg": {
+      "local": "/assets/mirror/c4f6799e227605678c83.svg",
+      "bytes": 250
+    },
+    "https://couturebook.ru/images/flags/4x3/mx.svg": {
+      "local": "/assets/mirror/d189dd4968698d5644f6.svg",
+      "bytes": 94979
+    },
+    "https://couturebook.ru/images/flags/4x3/ne.svg": {
+      "local": "/assets/mirror/b7d78f40c7d85dc6c415.svg",
+      "bytes": 276
+    },
+    "https://couturebook.ru/images/flags/1x1/lc.svg": {
+      "local": "/assets/mirror/5c3891a95551dec7d1ca.svg",
+      "bytes": 370
+    },
+    "https://couturebook.ru/images/flags/1x1/om.svg": {
+      "local": "/assets/mirror/b3a1fa27e3c849a8528b.svg",
+      "bytes": 22620
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/8260771056afeb9ad79ae68.11931598.jpg": {
+      "local": "/assets/mirror/700aa2a1e9ce5866dca5.jpg",
+      "bytes": 134578
+    },
+    "https://couturebook.ru/images/flags/4x3/sx.svg": {
+      "local": "/assets/mirror/b5cad161908c689d02b5.svg",
+      "bytes": 13209
+    },
+    "https://couturebook.ru/images/flags/4x3/nr.svg": {
+      "local": "/assets/mirror/3c3e13d0ddf57973f6f9.svg",
+      "bytes": 651
+    },
+    "https://couturebook.ru/images/flags/4x3/pn.svg": {
+      "local": "/assets/mirror/a3db8c1e34fe83c02f31.svg",
+      "bytes": 10878
+    },
+    "https://couturebook.ru/images/flags/1x1/mp.svg": {
+      "local": "/assets/mirror/0646caac26d1dc69ce3a.svg",
+      "bytes": 23634
+    },
+    "https://couturebook.ru/images/flags/4x3/pg.svg": {
+      "local": "/assets/mirror/c2b75856afd6180ffc6a.svg",
+      "bytes": 1661
+    },
+    "https://couturebook.ru/images/flags/4x3/rw.svg": {
+      "local": "/assets/mirror/40311418b65d1582d4ba.svg",
+      "bytes": 747
+    },
+    "https://couturebook.ru/images/flags/1x1/na.svg": {
+      "local": "/assets/mirror/a6c567f8906242f5c499.svg",
+      "bytes": 983
+    },
+    "https://couturebook.ru/images/flags/4x3/tz.svg": {
+      "local": "/assets/mirror/de3b5d98203fa98f0751.svg",
+      "bytes": 549
+    },
+    "https://couturebook.ru/images/flags/4x3/re.svg": {
+      "local": "/assets/mirror/ded652d66868dcdc23f0.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/4x3/us.svg": {
+      "local": "/assets/mirror/5c20fefaa26b9ccc3840.svg",
+      "bytes": 4461
+    },
+    "https://couturebook.ru/images/flags/1x1/va.svg": {
+      "local": "/assets/mirror/84ddb7978bbc27c9d47d.svg",
+      "bytes": 90711
+    },
+    "https://couturebook.ru/images/flags/4x3/pe.svg": {
+      "local": "/assets/mirror/c332d9f43bb4be1bb33a.svg",
+      "bytes": 73609
+    },
+    "https://couturebook.ru/images/flags/4x3/uy.svg": {
+      "local": "/assets/mirror/e01f792547282e61ed17.svg",
+      "bytes": 1718
+    },
+    "https://couturebook.ru/images/flags/4x3/pr.svg": {
+      "local": "/assets/mirror/af86610945b9f8f712b8.svg",
+      "bytes": 637
+    },
+    "https://couturebook.ru/images/flags/4x3/se.svg": {
+      "local": "/assets/mirror/c89e2beb5741cef274b6.svg",
+      "bytes": 231
+    },
+    "https://couturebook.ru/images/flags/4x3/ng.svg": {
+      "local": "/assets/mirror/109a3d8a95df62db0a6e.svg",
+      "bytes": 260
+    },
+    "https://couturebook.ru/images/flags/1x1/ug.svg": {
+      "local": "/assets/mirror/c158905f0c1672c4d524.svg",
+      "bytes": 4030
+    },
+    "https://couturebook.ru/images/flags/1x1/pk.svg": {
+      "local": "/assets/mirror/80d1f16531b7f4d71d08.svg",
+      "bytes": 690
+    },
+    "https://couturebook.ru/images/flags/4x3/tk.svg": {
+      "local": "/assets/mirror/e7408b86959c24cf7db0.svg",
+      "bytes": 788
+    },
+    "https://couturebook.ru/images/flags/4x3/sz.svg": {
+      "local": "/assets/mirror/0cc03fb918671a2fb419.svg",
+      "bytes": 6742
+    },
+    "https://couturebook.ru/images/flags/4x3/sj.svg": {
+      "local": "/assets/mirror/5c8b806776165629afc8.svg",
+      "bytes": 321
+    },
+    "https://couturebook.ru/images/flags/4x3/vn.svg": {
+      "local": "/assets/mirror/61d11c327512e5e0dc1e.svg",
+      "bytes": 494
+    },
+    "https://couturebook.ru/images/flags/1x1/mv.svg": {
+      "local": "/assets/mirror/42e6837326f1a41a0c4b.svg",
+      "bytes": 307
+    },
+    "https://couturebook.ru/images/flags/1x1/sg.svg": {
+      "local": "/assets/mirror/1da2539777a6d0b9ec07.svg",
+      "bytes": 954
+    },
+    "https://couturebook.ru/images/flags/1x1/us.svg": {
+      "local": "/assets/mirror/8d11f9b75143b4e7b5f6.svg",
+      "bytes": 3921
+    },
+    "https://couturebook.ru/images/flags/1x1/vu.svg": {
+      "local": "/assets/mirror/8b1e53974195ff8208a3.svg",
+      "bytes": 3738
+    },
+    "https://couturebook.ru/images/flags/4x3/uz.svg": {
+      "local": "/assets/mirror/8dc2f509f710af2cb438.svg",
+      "bytes": 1454
+    },
+    "https://couturebook.ru/images/flags/1x1/st.svg": {
+      "local": "/assets/mirror/17e9d7e313c05cb513c5.svg",
+      "bytes": 920
+    },
+    "https://couturebook.ru/images/flags/1x1/rw.svg": {
+      "local": "/assets/mirror/37986a6606297de55c04.svg",
+      "bytes": 748
+    },
+    "https://couturebook.ru/images/flags/1x1/vc.svg": {
+      "local": "/assets/mirror/2955b9dd70e32273a901.svg",
+      "bytes": 498
+    },
+    "https://couturebook.ru/images/flags/1x1/ye.svg": {
+      "local": "/assets/mirror/8c2d41eefe165441f909.svg",
+      "bytes": 275
+    },
+    "https://couturebook.ru/images/flags/1x1/um.svg": {
+      "local": "/assets/mirror/312093db0819c7359346.svg",
+      "bytes": 3978
+    },
+    "https://couturebook.ru/images/flags/1x1/un.svg": {
+      "local": "/assets/mirror/2ffa4757f208b354cebf.svg",
+      "bytes": 20185
+    },
+    "https://couturebook.ru/images/flags/4x3/va.svg": {
+      "local": "/assets/mirror/3c0e2c1f7cc12210e108.svg",
+      "bytes": 91076
+    },
+    "https://couturebook.ru/images/flags/4x3/sh.svg": {
+      "local": "/assets/mirror/db6aaa70db3219025fe4.svg",
+      "bytes": 29501
+    },
+    "https://couturebook.ru/images/flags/4x3/tg.svg": {
+      "local": "/assets/mirror/3d31c557412beab85257.svg",
+      "bytes": 728
+    },
+    "https://couturebook.ru/images/flags/1x1/vn.svg": {
+      "local": "/assets/mirror/068a4473233444b3bfa4.svg",
+      "bytes": 504
+    },
+    "https://couturebook.ru/images/flags/1x1/uz.svg": {
+      "local": "/assets/mirror/7094c7931af21547a399.svg",
+      "bytes": 1454
+    },
+    "https://couturebook.ru/images/flags/4x3/td.svg": {
+      "local": "/assets/mirror/0b9992dad75e11ad2bd2.svg",
+      "bytes": 267
+    },
+    "https://couturebook.ru/images/flags/4x3/tm.svg": {
+      "local": "/assets/mirror/814b6f4a3c0c7c70e0b7.svg",
+      "bytes": 32287
+    },
+    "https://couturebook.ru/images/flags/4x3/vg.svg": {
+      "local": "/assets/mirror/12f34a3ee43e5601397d.svg",
+      "bytes": 24640
+    },
+    "https://couturebook.ru/images/flags/1x1/to.svg": {
+      "local": "/assets/mirror/a07a9ea0090ca5d67a08.svg",
+      "bytes": 361
+    },
+    "https://couturebook.ru/images/flags/1x1/mw.svg": {
+      "local": "/assets/mirror/5634f98f9983491164b7.svg",
+      "bytes": 3803
+    },
+    "https://couturebook.ru/images/flags/4x3/um.svg": {
+      "local": "/assets/mirror/b5c9edfb8a3d7296c009.svg",
+      "bytes": 4523
+    },
+    "https://couturebook.ru/images/flags/1x1/sm.svg": {
+      "local": "/assets/mirror/af4784163e2ac26ddf3b.svg",
+      "bytes": 15729
+    },
+    "https://couturebook.ru/images/flags/1x1/uy.svg": {
+      "local": "/assets/mirror/e01829bcceed78a57970.svg",
+      "bytes": 1715
+    },
+    "https://couturebook.ru/images/flags/4x3/tr.svg": {
+      "local": "/assets/mirror/8e03d8656f58021724b0.svg",
+      "bytes": 554
+    },
+    "https://couturebook.ru/images/flags/1x1/ro.svg": {
+      "local": "/assets/mirror/6c06e555a67813e7d767.svg",
+      "bytes": 305
+    },
+    "https://couturebook.ru/images/flags/4x3/vc.svg": {
+      "local": "/assets/mirror/e0c8c7b8c2a80db7a95a.svg",
+      "bytes": 451
+    },
+    "https://couturebook.ru/images/flags/1x1/pe.svg": {
+      "local": "/assets/mirror/a000c891b551501035f3.svg",
+      "bytes": 72907
+    },
+    "https://couturebook.ru/images/flags/4x3/ni.svg": {
+      "local": "/assets/mirror/a8fc830051420d5f61f2.svg",
+      "bytes": 18408
+    },
+    "https://couturebook.ru/images/flags/4x3/sv.svg": {
+      "local": "/assets/mirror/feab58184f78806542bc.svg",
+      "bytes": 82697
+    },
+    "https://couturebook.ru/images/flags/4x3/si.svg": {
+      "local": "/assets/mirror/b9f489a080ccce68d610.svg",
+      "bytes": 2053
+    },
+    "https://couturebook.ru/images/flags/1x1/sx.svg": {
+      "local": "/assets/mirror/321847fbc1c9f521ac73.svg",
+      "bytes": 12998
+    },
+    "https://couturebook.ru/images/flags/1x1/pl.svg": {
+      "local": "/assets/mirror/aeb03b35894a9cb4a0e8.svg",
+      "bytes": 222
+    },
+    "https://couturebook.ru/images/flags/1x1/sz.svg": {
+      "local": "/assets/mirror/0a638c939d18eacd9b8f.svg",
+      "bytes": 6695
+    },
+    "https://couturebook.ru/images/flags/4x3/sn.svg": {
+      "local": "/assets/mirror/a95128b95bc5511310db.svg",
+      "bytes": 424
+    },
+    "https://couturebook.ru/images/flags/1x1/tr.svg": {
+      "local": "/assets/mirror/30cf0148f0fa7fa6a7dc.svg",
+      "bytes": 575
+    },
+    "https://couturebook.ru/images/flags/4x3/so.svg": {
+      "local": "/assets/mirror/db72982ab0d7050b28d0.svg",
+      "bytes": 497
+    },
+    "https://couturebook.ru/images/flags/1x1/sh.svg": {
+      "local": "/assets/mirror/5c504a4cb200a94e851d.svg",
+      "bytes": 30119
+    },
+    "https://couturebook.ru/images/flags/1x1/tk.svg": {
+      "local": "/assets/mirror/e59b13fd0bedbf65ff4f.svg",
+      "bytes": 778
+    },
+    "https://couturebook.ru/images/flags/1x1/td.svg": {
+      "local": "/assets/mirror/039404718ce88ef0e4d5.svg",
+      "bytes": 279
+    },
+    "https://couturebook.ru/images/flags/1x1/sa.svg": {
+      "local": "/assets/mirror/c252b15839e442204522.svg",
+      "bytes": 10185
+    },
+    "https://couturebook.ru/images/flags/1x1/sl.svg": {
+      "local": "/assets/mirror/c17c0f17eacd6dcd85a5.svg",
+      "bytes": 444
+    },
+    "https://couturebook.ru/fonts/site/TT-Livret-Display-Light_6b17c4b75217d1.76902255.ttf": {
+      "local": "/assets/mirror/1049cfde4f5ea41b42a8.ttf",
+      "bytes": 167584
+    },
+    "https://couturebook.ru/images/flags/1x1/nl.svg": {
+      "local": "/assets/mirror/1f3707b36947599679f4.svg",
+      "bytes": 228
+    },
+    "https://couturebook.ru/images/flags/1x1/pg.svg": {
+      "local": "/assets/mirror/99ea8ef066b7a75fa463.svg",
+      "bytes": 2101
+    },
+    "https://couturebook.ru/images/flags/4x3/pk.svg": {
+      "local": "/assets/mirror/e8086ea6b988f3befe30.svg",
+      "bytes": 739
+    },
+    "https://couturebook.ru/images/flags/4x3/tl.svg": {
+      "local": "/assets/mirror/a801571fd15599b491e5.svg",
+      "bytes": 603
+    },
+    "https://couturebook.ru/images/flags/1x1/tv.svg": {
+      "local": "/assets/mirror/e7c00c26b7b706965f9b.svg",
+      "bytes": 1719
+    },
+    "https://couturebook.ru/images/flags/1x1/tt.svg": {
+      "local": "/assets/mirror/00288c65a4c1caf7b39c.svg",
+      "bytes": 320
+    },
+    "https://couturebook.ru/images/flags/1x1/mk.svg": {
+      "local": "/assets/mirror/c90c4c7bd568d78c648a.svg",
+      "bytes": 410
+    },
+    "https://couturebook.ru/images/flags/1x1/mo.svg": {
+      "local": "/assets/mirror/1bea4720a9a11328bcfa.svg",
+      "bytes": 1497
+    },
+    "https://couturebook.ru/images/flags/1x1/pt.svg": {
+      "local": "/assets/mirror/3357872e1ce08965b647.svg",
+      "bytes": 8661
+    },
+    "https://couturebook.ru/images/flags/4x3/pm.svg": {
+      "local": "/assets/mirror/1cc736c5f3dd74e94d90.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/4x3/mv.svg": {
+      "local": "/assets/mirror/3fcff705bfc1d31ae2d8.svg",
+      "bytes": 289
+    },
+    "https://couturebook.ru/images/flags/4x3/ua.svg": {
+      "local": "/assets/mirror/4c0c061565e15c95710c.svg",
+      "bytes": 238
+    },
+    "https://couturebook.ru/images/flags/1x1/tl.svg": {
+      "local": "/assets/mirror/221ecd36707a5cc2b87b.svg",
+      "bytes": 583
+    },
+    "https://couturebook.ru/images/flags/1x1/ss.svg": {
+      "local": "/assets/mirror/07516989716cb57eb12d.svg",
+      "bytes": 397
+    },
+    "https://couturebook.ru/images/flags/1x1/ms.svg": {
+      "local": "/assets/mirror/56ecdd4f1d5164eade46.svg",
+      "bytes": 12140
+    },
+    "https://couturebook.ru/images/flags/1x1/re.svg": {
+      "local": "/assets/mirror/f059b25208ca54a909a2.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/4x3/pt.svg": {
+      "local": "/assets/mirror/70a4279c421eb6f85480.svg",
+      "bytes": 8280
+    },
+    "https://couturebook.ru/images/flags/4x3/sa.svg": {
+      "local": "/assets/mirror/86300915660bc76202da.svg",
+      "bytes": 10238
+    },
+    "https://couturebook.ru/images/flags/1x1/tn.svg": {
+      "local": "/assets/mirror/360cbee46ab6868f0cc9.svg",
+      "bytes": 739
+    },
+    "https://couturebook.ru/images/flags/4x3/sk.svg": {
+      "local": "/assets/mirror/82dafb336133b7c3e6cb.svg",
+      "bytes": 1202
+    },
+    "https://couturebook.ru/images/flags/1x1/gb-sct.svg": {
+      "local": "/assets/mirror/fdea841422d3bab12f3e.svg",
+      "bytes": 239
+    },
+    "https://couturebook.ru/images/flags/4x3/rs.svg": {
+      "local": "/assets/mirror/0e94ab9c23393f6c7b43.svg",
+      "bytes": 187134
+    },
+    "https://couturebook.ru/images/flags/1x1/mg.svg": {
+      "local": "/assets/mirror/b60331570e00a1b550ba.svg",
+      "bytes": 302
+    },
+    "https://couturebook.ru/images/flags/4x3/ms.svg": {
+      "local": "/assets/mirror/d39be4c89022e255e132.svg",
+      "bytes": 9279
+    },
+    "https://couturebook.ru/images/flags/4x3/pl.svg": {
+      "local": "/assets/mirror/606deeecd85e40b7aa99.svg",
+      "bytes": 222
+    },
+    "https://couturebook.ru/images/flags/4x3/sd.svg": {
+      "local": "/assets/mirror/d2544d417b6569579063.svg",
+      "bytes": 497
+    },
+    "https://couturebook.ru/images/flags/1x1/kh.svg": {
+      "local": "/assets/mirror/001b1ffbba564267968c.svg",
+      "bytes": 7262
+    },
+    "https://couturebook.ru/images/flags/1x1/pa.svg": {
+      "local": "/assets/mirror/ab826bb1d32dd7586349.svg",
+      "bytes": 665
+    },
+    "https://couturebook.ru/images/flags/4x3/ml.svg": {
+      "local": "/assets/mirror/ec973320cbd0193bc72f.svg",
+      "bytes": 276
+    },
+    "https://couturebook.ru/images/flags/1x1/se.svg": {
+      "local": "/assets/mirror/a8f4fbf9b6820f0a53b8.svg",
+      "bytes": 239
+    },
+    "https://couturebook.ru/images/flags/1x1/sd.svg": {
+      "local": "/assets/mirror/d30fc5170fd85a543330.svg",
+      "bytes": 499
+    },
+    "https://couturebook.ru/images/flags/1x1/py.svg": {
+      "local": "/assets/mirror/add382598e234b35777d.svg",
+      "bytes": 17246
+    },
+    "https://couturebook.ru/images/flags/1x1/rs.svg": {
+      "local": "/assets/mirror/8435987dd2f2f372b154.svg",
+      "bytes": 186995
+    },
+    "https://couturebook.ru/images/flags/1x1/zm.svg": {
+      "local": "/assets/mirror/f5170a6137993b7f4e84.svg",
+      "bytes": 5407
+    },
+    "https://couturebook.ru/images/flags/1x1/qa.svg": {
+      "local": "/assets/mirror/c5f53b4712c08ebf3943.svg",
+      "bytes": 356
+    },
+    "https://couturebook.ru/images/flags/1x1/sv.svg": {
+      "local": "/assets/mirror/f3b01c6ebd33e634d0b4.svg",
+      "bytes": 83238
+    },
+    "https://couturebook.ru/images/flags/4x3/py.svg": {
+      "local": "/assets/mirror/84109b2fce180390c4db.svg",
+      "bytes": 17097
+    },
+    "https://couturebook.ru/images/flags/4x3/gb-wls.svg": {
+      "local": "/assets/mirror/60ff97286a3780eae607.svg",
+      "bytes": 9161
+    },
+    "https://couturebook.ru/images/flags/4x3/ps.svg": {
+      "local": "/assets/mirror/7fbe6340a29b4c420109.svg",
+      "bytes": 561
+    },
+    "https://couturebook.ru/images/flags/4x3/gb-sct.svg": {
+      "local": "/assets/mirror/bb08c387780ac8669721.svg",
+      "bytes": 231
+    },
+    "https://couturebook.ru/images/flags/4x3/pw.svg": {
+      "local": "/assets/mirror/5e8655e8712f27c32b07.svg",
+      "bytes": 467
+    },
+    "https://couturebook.ru/images/flags/1x1/sc.svg": {
+      "local": "/assets/mirror/6ec7af448ab9b4d524e1.svg",
+      "bytes": 576
+    },
+    "https://couturebook.ru/images/flags/4x3/ke.svg": {
+      "local": "/assets/mirror/5c10179a96673b7a9dc8.svg",
+      "bytes": 1379
+    },
+    "https://couturebook.ru/images/flags/1x1/ng.svg": {
+      "local": "/assets/mirror/27ec7ad545ccd1bf7692.svg",
+      "bytes": 260
+    },
+    "https://couturebook.ru/images/flags/4x3/ug.svg": {
+      "local": "/assets/mirror/445fba789af0299e9798.svg",
+      "bytes": 3951
+    },
+    "https://couturebook.ru/images/flags/4x3/es-ga.svg": {
+      "local": "/assets/mirror/b13055cbd78c622b00b8.svg",
+      "bytes": 28260
+    },
+    "https://couturebook.ru/images/flags/1x1/ne.svg": {
+      "local": "/assets/mirror/1db0567d87ccc53e1a3f.svg",
+      "bytes": 282
+    },
+    "https://couturebook.ru/images/flags/1x1/gb-nir.svg": {
+      "local": "/assets/mirror/b967ff85c09f9a47f5e3.svg",
+      "bytes": 26487
+    },
+    "https://couturebook.ru/images/flags/1x1/tm.svg": {
+      "local": "/assets/mirror/3946b456ebdd40107f69.svg",
+      "bytes": 31572
+    },
+    "https://couturebook.ru/images/flags/1x1/mu.svg": {
+      "local": "/assets/mirror/584ce76ab34e72172df5.svg",
+      "bytes": 319
+    },
+    "https://couturebook.ru/images/flags/4x3/zw.svg": {
+      "local": "/assets/mirror/94fc247298bcbb9a573e.svg",
+      "bytes": 6641
+    },
+    "https://couturebook.ru/images/flags/1x1/zw.svg": {
+      "local": "/assets/mirror/934653a076722393119c.svg",
+      "bytes": 6620
+    },
+    "https://couturebook.ru/images/flags/1x1/gb-wls.svg": {
+      "local": "/assets/mirror/6194ab06f8d1a80d2417.svg",
+      "bytes": 9055
+    },
+    "https://couturebook.ru/images/flags/4x3/xk.svg": {
+      "local": "/assets/mirror/a1f5e84c3e8f6aa8a0f5.svg",
+      "bytes": 9643
+    },
+    "https://couturebook.ru/images/flags/4x3/gb-eng.svg": {
+      "local": "/assets/mirror/fd3ece41d9702afa4060.svg",
+      "bytes": 242
+    },
+    "https://couturebook.ru/images/flags/1x1/ru.svg": {
+      "local": "/assets/mirror/e7f8240a0f1d0e990b55.svg",
+      "bytes": 290
+    },
+    "https://couturebook.ru/images/flags/4x3/tw.svg": {
+      "local": "/assets/mirror/5e2a308bda800ea9d5f0.svg",
+      "bytes": 2582
+    },
+    "https://couturebook.ru/images/flags/4x3/ph.svg": {
+      "local": "/assets/mirror/f725a5dacbc510eb650e.svg",
+      "bytes": 1565
+    },
+    "https://couturebook.ru/images/flags/1x1/mm.svg": {
+      "local": "/assets/mirror/68407bea65c0e0e20196.svg",
+      "bytes": 865
+    },
+    "https://couturebook.ru/images/flags/4x3/ve.svg": {
+      "local": "/assets/mirror/e54ac6fff18c8df84c05.svg",
+      "bytes": 1168
+    },
+    "https://couturebook.ru/images/flags/4x3/na.svg": {
+      "local": "/assets/mirror/fc966a122875d08a56f4.svg",
+      "bytes": 1005
+    },
+    "https://couturebook.ru/images/flags/4x3/ye.svg": {
+      "local": "/assets/mirror/3f472a4d2e39f9c57bc9.svg",
+      "bytes": 275
+    },
+    "https://couturebook.ru/images/flags/1x1/vi.svg": {
+      "local": "/assets/mirror/399905665a3b00d4fcb1.svg",
+      "bytes": 8697
+    },
+    "https://couturebook.ru/images/flags/1x1/pn.svg": {
+      "local": "/assets/mirror/6cf1b453cc0b2c73a5eb.svg",
+      "bytes": 8529
+    },
+    "https://couturebook.ru/images/flags/1x1/es-ga.svg": {
+      "local": "/assets/mirror/b630cbf76892d3a112a6.svg",
+      "bytes": 28263
+    },
+    "https://couturebook.ru/images/flags/4x3/vi.svg": {
+      "local": "/assets/mirror/26fd7a3d6eb25ba78622.svg",
+      "bytes": 8742
+    },
+    "https://couturebook.ru/images/flags/1x1/sy.svg": {
+      "local": "/assets/mirror/916c2557f3bec57daf17.svg",
+      "bytes": 579
+    },
+    "https://couturebook.ru/images/flags/4x3/np.svg": {
+      "local": "/assets/mirror/7a4a9ce2ba6480b45c7c.svg",
+      "bytes": 1061
+    },
+    "https://couturebook.ru/images/flags/1x1/sn.svg": {
+      "local": "/assets/mirror/de85844a16af2eca1005.svg",
+      "bytes": 414
+    },
+    "https://couturebook.ru/images/flags/1x1/pm.svg": {
+      "local": "/assets/mirror/b13c2e9a9bf354d1bcd6.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/1x1/vg.svg": {
+      "local": "/assets/mirror/235da14b0b59d26b5113.svg",
+      "bytes": 24820
+    },
+    "https://couturebook.ru/images/flags/1x1/mh.svg": {
+      "local": "/assets/mirror/134e7f635e3f9a8f5a65.svg",
+      "bytes": 763
+    },
+    "https://couturebook.ru/images/flags/4x3/tv.svg": {
+      "local": "/assets/mirror/c6b116d24e4d3afc1808.svg",
+      "bytes": 1783
+    },
+    "https://couturebook.ru/images/flags/1x1/pf.svg": {
+      "local": "/assets/mirror/17d5575738e5e576272a.svg",
+      "bytes": 4235
+    },
+    "https://couturebook.ru/images/flags/4x3/un.svg": {
+      "local": "/assets/mirror/37b736e4c1ad6cae061f.svg",
+      "bytes": 19935
+    },
+    "https://couturebook.ru/images/flags/4x3/ru.svg": {
+      "local": "/assets/mirror/9410ef403bf6ac177cdf.svg",
+      "bytes": 286
+    },
+    "https://couturebook.ru/images/flags/4x3/tf.svg": {
+      "local": "/assets/mirror/eacc9cf9925518fc388f.svg",
+      "bytes": 1088
+    },
+    "https://couturebook.ru/images/flags/1x1/wf.svg": {
+      "local": "/assets/mirror/9d78f645f724e3026873.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/1x1/sj.svg": {
+      "local": "/assets/mirror/29108e20848ca302e2a1.svg",
+      "bytes": 321
+    },
+    "https://couturebook.ru/images/flags/4x3/ws.svg": {
+      "local": "/assets/mirror/83bdd0a520432ef7cb22.svg",
+      "bytes": 693
+    },
+    "https://couturebook.ru/images/flags/1x1/tw.svg": {
+      "local": "/assets/mirror/844a22182d318ce3d418.svg",
+      "bytes": 2616
+    },
+    "https://couturebook.ru/images/flags/4x3/mn.svg": {
+      "local": "/assets/mirror/88c34e4171204b1fd369.svg",
+      "bytes": 1245
+    },
+    "https://couturebook.ru/images/flags/1x1/tf.svg": {
+      "local": "/assets/mirror/aa3666d9345f6a7758f1.svg",
+      "bytes": 1196
+    },
+    "https://couturebook.ru/images/flags/4x3/ma.svg": {
+      "local": "/assets/mirror/8a51900b44c414500608.svg",
+      "bytes": 250
+    },
+    "https://couturebook.ru/images/flags/4x3/mm.svg": {
+      "local": "/assets/mirror/7780f9692de87d5684cc.svg",
+      "bytes": 848
+    },
+    "https://couturebook.ru/images/flags/4x3/sb.svg": {
+      "local": "/assets/mirror/cdde3c76196adbb52e4a.svg",
+      "bytes": 953
+    },
+    "https://couturebook.ru/images/flags/1x1/es-ct.svg": {
+      "local": "/assets/mirror/e0e43938e431faed9533.svg",
+      "bytes": 257
+    },
+    "https://couturebook.ru/images/flags/1x1/za.svg": {
+      "local": "/assets/mirror/62f6d85dee7b56aa87f0.svg",
+      "bytes": 878
+    },
+    "https://couturebook.ru/images/flags/4x3/yt.svg": {
+      "local": "/assets/mirror/1c6cc0d7a0ae1987b02c.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/1x1/gb-eng.svg": {
+      "local": "/assets/mirror/015533140660f4495677.svg",
+      "bytes": 232
+    },
+    "https://couturebook.ru/images/flags/4x3/es-ct.svg": {
+      "local": "/assets/mirror/3bfe3af457121e77beaa.svg",
+      "bytes": 258
+    },
+    "https://couturebook.ru/images/flags/4x3/sc.svg": {
+      "local": "/assets/mirror/1c059c82bdb3e900fcb1.svg",
+      "bytes": 571
+    },
+    "https://couturebook.ru/images/flags/1x1/ws.svg": {
+      "local": "/assets/mirror/e4b6072af07ad516d96d.svg",
+      "bytes": 706
+    },
+    "https://couturebook.ru/images/flags/1x1/ua.svg": {
+      "local": "/assets/mirror/b2b292726f283ad5a13c.svg",
+      "bytes": 238
+    },
+    "https://couturebook.ru/images/flags/4x3/tj.svg": {
+      "local": "/assets/mirror/360173e9954e5051a216.svg",
+      "bytes": 1812
+    },
+    "https://couturebook.ru/images/flags/4x3/sr.svg": {
+      "local": "/assets/mirror/86b5ca30c41bbc650a06.svg",
+      "bytes": 315
+    },
+    "https://couturebook.ru/images/flags/1x1/so.svg": {
+      "local": "/assets/mirror/0866e20847c9a10ba06d.svg",
+      "bytes": 504
+    },
+    "https://couturebook.ru/images/flags/4x3/to.svg": {
+      "local": "/assets/mirror/1187b5160377443cbd4f.svg",
+      "bytes": 355
+    },
+    "https://couturebook.ru/images/flags/1x1/yt.svg": {
+      "local": "/assets/mirror/b30a4a18ae134db8dfc0.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/1x1/sk.svg": {
+      "local": "/assets/mirror/792a166ed7965ad8e1cf.svg",
+      "bytes": 1173
+    },
+    "https://couturebook.ru/images/flags/1x1/sb.svg": {
+      "local": "/assets/mirror/8e2bd8cca304f52edd4d.svg",
+      "bytes": 958
+    },
+    "https://couturebook.ru/images/flags/1x1/tg.svg": {
+      "local": "/assets/mirror/86b89a8a86b78c6eca30.svg",
+      "bytes": 739
+    },
+    "https://couturebook.ru/images/flags/1x1/tc.svg": {
+      "local": "/assets/mirror/994565cbaf58c7826cdd.svg",
+      "bytes": 14762
+    },
+    "https://couturebook.ru/images/flags/4x3/tn.svg": {
+      "local": "/assets/mirror/2e559d764381bebe2b9e.svg",
+      "bytes": 751
+    },
+    "https://couturebook.ru/images/flags/1x1/si.svg": {
+      "local": "/assets/mirror/e737de657412e3a887f5.svg",
+      "bytes": 2071
+    },
+    "https://couturebook.ru/images/flags/4x3/za.svg": {
+      "local": "/assets/mirror/71ae3e102e272c4072e8.svg",
+      "bytes": 859
+    },
+    "https://couturebook.ru/images/flags/1x1/sr.svg": {
+      "local": "/assets/mirror/0c2ec84b98b51d27489c.svg",
+      "bytes": 320
+    },
+    "https://couturebook.ru/images/flags/4x3/tt.svg": {
+      "local": "/assets/mirror/93992b125b5d6239a75f.svg",
+      "bytes": 315
+    },
+    "https://couturebook.ru/images/flags/1x1/ve.svg": {
+      "local": "/assets/mirror/5dda2678d9a7240ff868.svg",
+      "bytes": 1188
+    },
+    "https://couturebook.ru/images/flags/4x3/sm.svg": {
+      "local": "/assets/mirror/024be882614cbef1afb7.svg",
+      "bytes": 15801
+    },
+    "https://couturebook.ru/images/flags/4x3/st.svg": {
+      "local": "/assets/mirror/873c38d8c483d113a5c2.svg",
+      "bytes": 916
+    },
+    "https://couturebook.ru/images/flags/4x3/tc.svg": {
+      "local": "/assets/mirror/f1fc0105bd21d119b87b.svg",
+      "bytes": 14497
+    },
+    "https://couturebook.ru/images/flags/1x1/tj.svg": {
+      "local": "/assets/mirror/d340570de5d12dc60f4e.svg",
+      "bytes": 1767
+    },
+    "https://couturebook.ru/images/flags/4x3/sl.svg": {
+      "local": "/assets/mirror/2cc5d3fac83b91bef7d8.svg",
+      "bytes": 275
+    },
+    "https://couturebook.ru/images/flags/4x3/wf.svg": {
+      "local": "/assets/mirror/c1302e21ca6c785c7baa.svg",
+      "bytes": 292
+    },
+    "https://couturebook.ru/images/flags/4x3/eu.svg": {
+      "local": "/assets/mirror/89c5911d7ef61534d67e.svg",
+      "bytes": 1249
+    },
+    "https://couturebook.ru/images/flags/4x3/ro.svg": {
+      "local": "/assets/mirror/b21a820566001d4bb059.svg",
+      "bytes": 305
+    },
+    "https://couturebook.ru/images/flags/1x1/xk.svg": {
+      "local": "/assets/mirror/b3056af444d82d4ac0d5.svg",
+      "bytes": 8963
+    },
+    "https://couturebook.ru/images/flags/4x3/sy.svg": {
+      "local": "/assets/mirror/11c25d1e3286c4447097.svg",
+      "bytes": 565
+    },
+    "https://couturebook.ru/images/flags/4x3/vu.svg": {
+      "local": "/assets/mirror/b0df2dc506a18e7e1a78.svg",
+      "bytes": 3772
+    },
+    "https://couturebook.ru/images/flags/4x3/ss.svg": {
+      "local": "/assets/mirror/ac5645ca8d78e985d8d7.svg",
+      "bytes": 386
+    },
+    "https://couturebook.ru/images/flags/1x1/tz.svg": {
+      "local": "/assets/mirror/f677f1c249f5a3547e6b.svg",
+      "bytes": 608
+    },
+    "https://couturebook.ru/images/flags/4x3/gb-nir.svg": {
+      "local": "/assets/mirror/73b4a12e6c61053e925b.svg",
+      "bytes": 25061
+    },
+    "https://couturebook.ru/images/flags/4x3/pa.svg": {
+      "local": "/assets/mirror/aff0aa5b5ff541bbe9cd.svg",
+      "bytes": 749
+    },
+    "https://couturebook.ru/images/flags/4x3/th.svg": {
+      "local": "/assets/mirror/b18215697c7228390a30.svg",
+      "bytes": 287
+    },
+    "https://couturebook.ru/images/flags/1x1/eu.svg": {
+      "local": "/assets/mirror/7f98e5da425c0f92b521.svg",
+      "bytes": 1250
+    },
+    "https://couturebook.ru/images/flags/1x1/th.svg": {
+      "local": "/assets/mirror/921a3f767b2726981c79.svg",
+      "bytes": 288
+    },
+    "https://couturebook.ru/images/flags/4x3/zm.svg": {
+      "local": "/assets/mirror/b2fd5a3edc3953127678.svg",
+      "bytes": 5497
+    },
+    "https://couturebook.ru/fonts/site/Inter-Bold_6b0d56a1ee2579.10006591.ttf": {
+      "local": "/assets/mirror/e045a9ea0d51b86a7f15.ttf",
+      "bytes": 545540
+    },
+    "https://couturebook.ru/fonts/site/Inter-Light_6b17c4cd83d403.75454194.ttf": {
+      "local": "/assets/mirror/aa87dc59e6b9667ef894.ttf",
+      "bytes": 537164
+    },
+    "https://couturebook.ru/css/product-page.css": {
+      "local": "/assets/mirror/eb40bfb58757d198571d.css",
+      "bytes": 378
+    },
+    "https://couturebook.ru/css/global.css?v=3": {
+      "local": "/assets/mirror/b79209b0de567bd61b7a.css",
+      "bytes": 4963
+    },
+    "https://couturebook.ru/assets/ce9ca653/css/icomoon/icomoon.css?v=5.1.5.82": {
+      "local": "/assets/mirror/6616bb6bd63ef2c59790.css",
+      "bytes": 27514
+    },
+    "https://couturebook.ru/fonts/icomoon.eot#iefix": {
+      "local": "/assets/mirror/daa3dfdd119105e83875.eot",
+      "bytes": 3740
+    },
+    "https://couturebook.ru/css/5.1.5.82/a48e1781180064f8322ef18e7ff3ce46.css": {
+      "local": "/assets/mirror/826358d201e390d006ab.css",
+      "bytes": 297245
+    },
+    "https://couturebook.ru/fonts/TT-Livret-Display-Light-Italic.ttf": {
+      "local": "/assets/mirror/b4ee73f387b3a26a9b94.ttf",
+      "bytes": 180684
+    },
+    "https://couturebook.ru/fonts/icomoon.eot": {
+      "local": "/assets/mirror/b50a1ebf7b2f73e6eae6.eot",
+      "bytes": 3740
+    },
+    "https://couturebook.ru/splide.min.js": {
+      "local": "/assets/mirror/b5558c6fd78156a8f899.js",
+      "bytes": 29803
+    },
+    "https://couturebook.ru/js/seo.js": {
+      "local": "/assets/mirror/bc99aba3a1f58a0f27a0.js",
+      "bytes": 253
+    },
+    "https://couturebook.ru/fonts/Inter-Light.ttf": {
+      "local": "/assets/mirror/aba5a64790923d7e9cd0.ttf",
+      "bytes": 537164
+    },
+    "https://couturebook.ru/fonts/icomoon.svg#icomoon": {
+      "local": "/assets/mirror/80adc1d644267cf372e8.svg",
+      "bytes": 8878
+    },
+    "https://couturebook.ru/fonts/TT-Livret-Display-Medium-Italic.ttf": {
+      "local": "/assets/mirror/e0304b944063ea904cde.ttf",
+      "bytes": 182872
+    },
+    "https://couturebook.ru/css/site-css.css": {
+      "local": "/assets/mirror/7980d1c03cbc38d84eca.css",
+      "bytes": 5444
+    },
+    "https://couturebook.ru/fonts/icomoon.ttf": {
+      "local": "/assets/mirror/6a6dfc4761c0e1a8d7b0.ttf",
+      "bytes": 3548
+    },
+    "https://couturebook.ru/css/fonts.css": {
+      "local": "/assets/mirror/ebfc23748c85d771af6c.css",
+      "bytes": 3071
+    },
+    "https://couturebook.ru/css/seo.css": {
+      "local": "/assets/mirror/c9b4805cfc265b7eeb10.css",
+      "bytes": 2371
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/14544671366b12c8c860a1a0.33002869.webp": {
+      "local": "/assets/mirror/dfd44c10a54659a3ffd6.webp",
+      "bytes": 48758
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/3296916116b12c8c780af97.48630847.webp": {
+      "local": "/assets/mirror/2dee9800fca9d0fe2297.webp",
+      "bytes": 58264
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/17805741236b12c8c647ae72.35721605.webp": {
+      "local": "/assets/mirror/da8a941c1e7659bf92c3.webp",
+      "bytes": 274032
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/20552841496b12c8c8c08150.58992662.webp": {
+      "local": "/assets/mirror/81f625e6392bbf4ce7e4.webp",
+      "bytes": 49336
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/3190263866b12c8c965bdb0.88691720.webp": {
+      "local": "/assets/mirror/11ff5a1ec57279fb1831.webp",
+      "bytes": 45010
+    },
+    "https://couturebook.ru/css/collection.min.css": {
+      "local": "/assets/mirror/7826b230fe9c38cff311.css",
+      "bytes": 32033
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/250898276b12c8c703a9f6.49827723.webp": {
+      "local": "/assets/mirror/34678b2a775857c9cd6d.webp",
+      "bytes": 140498
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/7746513926ab13d83dc1e03.04652738.jpg": {
+      "local": "/assets/mirror/90edabfadb6fd875acd8.jpg",
+      "bytes": 162253
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/19655324766b081a16d6c438.98283254.jpg": {
+      "local": "/assets/mirror/86f4ad663d8d721be7c4.jpg",
+      "bytes": 83986
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/18576696536af728866cfcb2.06827421.svg": {
+      "local": "/assets/mirror/0a0aa2b3219b7a50113b.svg",
+      "bytes": 1123
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/2160261036b081a164f4a37.57870138.jpg": {
+      "local": "/assets/mirror/0551cf39f4a5621bbf68.jpg",
+      "bytes": 135567
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/12942391486af72888b92002.62783633.svg": {
+      "local": "/assets/mirror/f28c3ceab1697451211b.svg",
+      "bytes": 631
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/12839267246af72888697e30.16692063.svg": {
+      "local": "/assets/mirror/227df11971d08bdb4be1.svg",
+      "bytes": 1041
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/4918209316b040cd407c759.02214014.jpg": {
+      "local": "/assets/mirror/fefeede979eccdcc71c3.jpg",
+      "bytes": 50967
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/7349047196b0456dc673128.95444975.jpg": {
+      "local": "/assets/mirror/4f76d6f104b145164cf3.jpg",
+      "bytes": 160285
+    },
+    "https://couturebook.ru/js/collection.min.js": {
+      "local": "/assets/mirror/6e66b3e8da1ff11369ff.js",
+      "bytes": 11260
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/11032700926b0e7971c8d524.45932551.svg": {
+      "local": "/assets/mirror/adc4bc40ee9da3070f15.svg",
+      "bytes": 2372
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/49797126b0e7971152bb1.44318848.svg": {
+      "local": "/assets/mirror/6a4bf812baa5ae42bb9c.svg",
+      "bytes": 2357
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/6280132756b0e797043ee51.14539299.svg": {
+      "local": "/assets/mirror/56605b7e4961457fac5c.svg",
+      "bytes": 2444
+    },
+    "https://couturebook.ru/images/calcModule/create-layout.svg": {
+      "local": "/assets/mirror/2acf85284495b3a72b81.svg",
+      "bytes": 1708
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/11140595026b0e796f98cb14.84899989.svg": {
+      "local": "/assets/mirror/8af3fd34881735fe6b06.svg",
+      "bytes": 2626
+    },
+    "https://couturebook.ru/images/calcModule/upload-layout.svg": {
+      "local": "/assets/mirror/e41467e0bd6533d654a7.svg",
+      "bytes": 1140
+    },
+    "https://couturebook.ru/images/calcModule/use-design.svg": {
+      "local": "/assets/mirror/923e651df62b2fcbb1da.svg",
+      "bytes": 1214
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/3188765196b055ce1d2a475.07419150.jpg": {
+      "local": "/assets/mirror/d84151436e771353a408.jpg",
+      "bytes": 76259
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/16280643786b055ce2819281.47966282.jpg": {
+      "local": "/assets/mirror/ae11b23ff0659ac0176e.jpg",
+      "bytes": 115616
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/21302643276038cb6ee22073.74762062.jpg": {
+      "local": "/assets/mirror/102a45502dabfb54203f.jpg",
+      "bytes": 11799
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/1426725566038cb6f1ae509.00267635.jpg": {
+      "local": "/assets/mirror/3ce9c1d40749cc570c65.jpg",
+      "bytes": 11799
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/1444315363601bdfb54d8850.25555258.jpg": {
+      "local": "/assets/mirror/880b0fc2104b6c3c7cc7.jpg",
+      "bytes": 10497
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/1616378041601bdfb57b2aa3.41003208.jpg": {
+      "local": "/assets/mirror/2b30655aab946a8189a2.jpg",
+      "bytes": 10497
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/1990102584605d8ef1b03426.03620764.jpg": {
+      "local": "/assets/mirror/0b0cddf04c5c565764b3.jpg",
+      "bytes": 43084
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/15213297256afd82815a9c37.01402720.jpg": {
+      "local": "/assets/mirror/937bd3ae2d77693de312.jpg",
+      "bytes": 59554
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/2472118206afd827cdfa931.10347277.jpg": {
+      "local": "/assets/mirror/d5611e072982b4f96e31.jpg",
+      "bytes": 59554
+    },
+    "https://couturebook.ru/css/footer.css": {
+      "local": "/assets/mirror/d9237800cb147ecb4375.css",
+      "bytes": 7259
+    },
+    "https://couturebook.ru/css/cbh.min.css?v=10": {
+      "local": "/assets/mirror/c41e906e744f982eeaee.css",
+      "bytes": 28349
+    },
+    "https://couturebook.ru/js/cbh.min.js?v=7": {
+      "local": "/assets/mirror/a0a50d58345e845306c5.js",
+      "bytes": 10902
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/8518576086afda4d1c1af46.41746096.jpg": {
+      "local": "/assets/mirror/0be359fd47b00593e194.jpg",
+      "bytes": 40017
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/1255562017605d8f02ae7b70.88829601.jpg": {
+      "local": "/assets/mirror/38bd7180022bd9711dd2.jpg",
+      "bytes": 36875
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/13724810146afda4ce4d74d7.97021165.jpg": {
+      "local": "/assets/mirror/379d506e1937c3989753.jpg",
+      "bytes": 40017
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/210347085601be0da0ec849.10756381.jpg": {
+      "local": "/assets/mirror/c2d3a70d4ea1d5c372ac.jpg",
+      "bytes": 12317
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/6678301566b055ce22f6702.72303427.jpg": {
+      "local": "/assets/mirror/28caff92fae6c0cb6d6a.jpg",
+      "bytes": 197501
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/877573298601be0da3b7130.26471980.jpg": {
+      "local": "/assets/mirror/3830977a597efaa80849.jpg",
+      "bytes": 12317
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/11279522706b055d235daea7.97816512.jpg": {
+      "local": "/assets/mirror/7f0ee17a8b6500a075ce.jpg",
+      "bytes": 74997
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/20721748066038cc2f280225.94716722.jpg": {
+      "local": "/assets/mirror/60bc35a6bcda46fc801f.jpg",
+      "bytes": 2484
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/13312353666038cc2eef5cd6.15013374.jpg": {
+      "local": "/assets/mirror/891abcf56a797420c7e9.jpg",
+      "bytes": 2484
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/13706629866b055d23c3e986.71114538.jpg": {
+      "local": "/assets/mirror/ce6d0efd856daabb022b.jpg",
+      "bytes": 172273
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/2144187736601be43dd432e3.10394111.jpg": {
+      "local": "/assets/mirror/d1733f21d80acb08e86b.jpg",
+      "bytes": 11132
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/1112456696601be43da57563.71542489.jpg": {
+      "local": "/assets/mirror/3c6a45ef6b9edd5b01ba.jpg",
+      "bytes": 11132
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/1172465756b055d24355c72.09378206.jpg": {
+      "local": "/assets/mirror/787f138dd58caba5ee0e.jpg",
+      "bytes": 64561
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/21211250936b055d0f043f62.74888268.jpg": {
+      "local": "/assets/mirror/9dd636acab0b0b15def6.jpg",
+      "bytes": 97080
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/13167987816b055d0f6e24e9.08510059.jpg": {
+      "local": "/assets/mirror/faf6ef01a85d62594ffa.jpg",
+      "bytes": 83574
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/415985708601be41887ce46.72063342.jpg": {
+      "local": "/assets/mirror/571a89dda45e8fb7a144.jpg",
+      "bytes": 13898
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/1632680523601be4185b3a82.11068434.jpg": {
+      "local": "/assets/mirror/5497977841a9112bee7b.jpg",
+      "bytes": 13898
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/1419021106038cb20256dc0.85830183.jpg": {
+      "local": "/assets/mirror/e6ee332e5ae0725e1613.jpg",
+      "bytes": 7750
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/4379525116038cb1fec40a5.29924658.jpg": {
+      "local": "/assets/mirror/2eb9a8597e7509fa6ec1.jpg",
+      "bytes": 7750
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/12966267076b055d0f35e7b1.46188481.jpg": {
+      "local": "/assets/mirror/6a7d3a40ae48d5d00a9f.jpg",
+      "bytes": 161293
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/1031137039601be8eb9d7da2.06392471.jpg": {
+      "local": "/assets/mirror/842db6bb8a6924a3402f.jpg",
+      "bytes": 15850
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/4789235146b055cfa9c69e4.39473199.jpg": {
+      "local": "/assets/mirror/a44c1bff70ba621f2437.jpg",
+      "bytes": 72145
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/6897959756b055cfad54450.09887948.jpg": {
+      "local": "/assets/mirror/c59aacb714f3a912618c.jpg",
+      "bytes": 109391
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/11963852106b055cfb272636.03117874.jpg": {
+      "local": "/assets/mirror/5cba4b70896a676039f1.jpg",
+      "bytes": 82443
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/17116964176038cbe4465567.84389738.jpg": {
+      "local": "/assets/mirror/f94e731de200c5fae08f.jpg",
+      "bytes": 10173
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/20381829056038cbe4734a05.46457939.jpg": {
+      "local": "/assets/mirror/d46d7b026136e72fe4f0.jpg",
+      "bytes": 10173
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/891541696601be8ebcbd822.02912616.jpg": {
+      "local": "/assets/mirror/e251a5c95d5b6491d87e.jpg",
+      "bytes": 15850
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/13672299496038cb0c2def50.04860834.jpg": {
+      "local": "/assets/mirror/018a8f7e3b37095ca1d1.jpg",
+      "bytes": 7338
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/2463718766b055cabd44974.51257586.jpg": {
+      "local": "/assets/mirror/e9c38e68fc087ac6d8ba.jpg",
+      "bytes": 87469
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/18063939426b055cab351603.80239335.jpg": {
+      "local": "/assets/mirror/9028097e113fe89124a7.jpg",
+      "bytes": 74651
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/1671191279601be230df5435.18728762.jpg": {
+      "local": "/assets/mirror/6f6d5639e6788647a430.jpg",
+      "bytes": 15108
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/5790635486b055cabac8812.86798166.jpg": {
+      "local": "/assets/mirror/4d2263309a1b3dfdb582.jpg",
+      "bytes": 197501
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/233970312601be23118f170.01691274.jpg": {
+      "local": "/assets/mirror/03cd58db8f022ebe77f8.jpg",
+      "bytes": 15108
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/2692362796038cb0be4dd02.94675283.jpg": {
+      "local": "/assets/mirror/9e353a5645569e04a767.jpg",
+      "bytes": 7338
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/2392219656b055cab87cd10.46843221.jpg": {
+      "local": "/assets/mirror/367330118fc0c3de574a.jpg",
+      "bytes": 194797
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/19315184056b055cc9b50446.76264146.jpg": {
+      "local": "/assets/mirror/4076354286ced4c33476.jpg",
+      "bytes": 90371
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/17754211386038cb551c2329.34678300.jpg": {
+      "local": "/assets/mirror/cbeba8afb2fb2cacbbc2.jpg",
+      "bytes": 6700
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/10333562446038cb55496be3.67780804.jpg": {
+      "local": "/assets/mirror/bcb9b41964c0f7abbb92.jpg",
+      "bytes": 6700
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/19779918706b055cc98a46b7.80899620.jpg": {
+      "local": "/assets/mirror/4532f40aa98b060c0d59.jpg",
+      "bytes": 74853
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/8290724416b055cc64c3ed1.57062717.jpg": {
+      "local": "/assets/mirror/e71135e70161e5c1b8fb.jpg",
+      "bytes": 88108
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/11549545536b055bb2dbc2a1.26439319.jpg": {
+      "local": "/assets/mirror/e174ce9c31c92eaac527.jpg",
+      "bytes": 39856
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/14756234946b05571a6abfb9.93968136.jpg": {
+      "local": "/assets/mirror/86d287de72d36443fdf0.jpg",
+      "bytes": 88108
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/12602491266b055719a797f2.30826591.jpg": {
+      "local": "/assets/mirror/b5d92e0402fc59e44a18.jpg",
+      "bytes": 172273
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/5225548886b05571a2e1633.38035591.jpg": {
+      "local": "/assets/mirror/4646ebbe323cbb65947f.jpg",
+      "bytes": 109391
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/5517175166b055bb3779a28.00626715.jpg": {
+      "local": "/assets/mirror/df9ffcb695d622aac8c2.jpg",
+      "bytes": 35531
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/5639149716b055bb41dff24.29572255.jpg": {
+      "local": "/assets/mirror/484944ce220d20a6404e.jpg",
+      "bytes": 35013
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/10302917216b055bb3c78ed3.69598198.jpg": {
+      "local": "/assets/mirror/2b9530160ad2e82adebd.jpg",
+      "bytes": 72869
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/15408714616b055bb43da283.63045506.jpg": {
+      "local": "/assets/mirror/85f227a959177277cc1d.jpg",
+      "bytes": 72562
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/90134145469fb269584a927.73297161.jpg": {
+      "local": "/assets/mirror/754bb4a3cf89e489c515.jpg",
+      "bytes": 24584
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/249610845603912f22ef923.94936090.jpg": {
+      "local": "/assets/mirror/1d1dd1ada2ae763ef5af.jpg",
+      "bytes": 15383
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/699010093603912f25c3e68.89541833.jpg": {
+      "local": "/assets/mirror/02dc106236eb51c18641.jpg",
+      "bytes": 15383
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/19391410766ac78243d4e185.23246426.jpg": {
+      "local": "/assets/mirror/0a2cfe799391971d975b.jpg",
+      "bytes": 39523
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/20395254286ac7824222ab81.13142435.jpg": {
+      "local": "/assets/mirror/8c4cfe20cd3cf194b738.jpg",
+      "bytes": 39523
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/145228937869fb26907fd504.34836752.jpg": {
+      "local": "/assets/mirror/4684ae06235ce072cdfc.jpg",
+      "bytes": 411135
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/9842125356b055bd9d44d97.79865225.jpg": {
+      "local": "/assets/mirror/6d3596156a2f0746cb27.jpg",
+      "bytes": 126800
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/14026748656b055bdb553051.57699749.jpg": {
+      "local": "/assets/mirror/ce36aaf6e24175625c0c.jpg",
+      "bytes": 134578
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/4008726606038c3cb63c8b5.42233301.jpg": {
+      "local": "/assets/mirror/7dfed3566f9db2649fb0.jpg",
+      "bytes": 22100
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/319537424601be157c00c02.49554562.jpg": {
+      "local": "/assets/mirror/8d4263cb72db4b1568f0.jpg",
+      "bytes": 13026
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/10138275426b055bdba77277.43604076.jpg": {
+      "local": "/assets/mirror/8335166ee7b63f742282.jpg",
+      "bytes": 144695
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/7553249536ac78296735329.29812004.jpg": {
+      "local": "/assets/mirror/c515163bed48fa02e1f5.jpg",
+      "bytes": 48760
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/12958337366ac78294799ec4.48406691.jpg": {
+      "local": "/assets/mirror/eea055fbe4e4c9d9c4e8.jpg",
+      "bytes": 48760
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/15843780116038c3cbac29f0.82384533.jpg": {
+      "local": "/assets/mirror/830b998a75117233a2c7.jpg",
+      "bytes": 22100
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/7833339476b055bdb0549b2.35772514.jpg": {
+      "local": "/assets/mirror/a10964a405ba4389dcf8.jpg",
+      "bytes": 144162
+    },
+    "https://static0.wow2print.com/storage/245/handbook/material/1029085507601be15792bab0.29721102.jpg": {
+      "local": "/assets/mirror/a8dd25a5c06f7e13950d.jpg",
+      "bytes": 13026
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/16280642046b055bda8d8969.23883096.jpg": {
+      "local": "/assets/mirror/b516c48610f717d70747.jpg",
+      "bytes": 134055
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/15852087506b055c0074fdd1.65953567.jpg": {
+      "local": "/assets/mirror/8e9df3839117b9d1afde.jpg",
+      "bytes": 116849
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/10570654146b055c01404f70.88387490.jpg": {
+      "local": "/assets/mirror/f81cc829da99364a8450.jpg",
+      "bytes": 127622
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/20629842276b05580e4bd0b3.47837854.jpg": {
+      "local": "/assets/mirror/8e3c3afaacdddbe1d92e.jpg",
+      "bytes": 161293
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/10564487426b055c00c5cfc3.96381036.jpg": {
+      "local": "/assets/mirror/4774778b9f1accac71e0.jpg",
+      "bytes": 127942
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/12590888846038c3745fa018.86834325.jpg": {
+      "local": "/assets/mirror/c470430a177da369853b.jpg",
+      "bytes": 23486
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/9257780796038c374186522.87368198.jpg": {
+      "local": "/assets/mirror/59040a9805b870080700.jpg",
+      "bytes": 23486
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/5108532316b055c01642784.10233607.jpg": {
+      "local": "/assets/mirror/4ff800415201ca686f68.jpg",
+      "bytes": 132600
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/20021301446ac782899f41d8.07007988.jpg": {
+      "local": "/assets/mirror/adc2a63a245156f57629.jpg",
+      "bytes": 37422
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/15258937756ac7828b70d3a3.74958822.jpg": {
+      "local": "/assets/mirror/0f07bb7180197fa47810.jpg",
+      "bytes": 37422
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/9080605306b055c010778f7.77979067.jpg": {
+      "local": "/assets/mirror/6227bd9d5838c135d6ce.jpg",
+      "bytes": 132805
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/784501536b055c1d5d1009.89576649.jpg": {
+      "local": "/assets/mirror/10242d3ee512ea2f7aa5.jpg",
+      "bytes": 120779
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/15578592616b0558526ac134.73904100.jpg": {
+      "local": "/assets/mirror/e6d512beba44481532a1.jpg",
+      "bytes": 197501
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/2506519736038c422ec3693.30226929.jpg": {
+      "local": "/assets/mirror/706c915194ed30c3e415.jpg",
+      "bytes": 21922
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/5591161806038c423260ea9.20676625.jpg": {
+      "local": "/assets/mirror/c18a285b36724b1a3d17.jpg",
+      "bytes": 21922
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/10695089346ac7827dcc98f4.81077778.jpg": {
+      "local": "/assets/mirror/64319ea8625f2e2f4541.jpg",
+      "bytes": 43486
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/10289542696b055c1e19c4f6.48843407.jpg": {
+      "local": "/assets/mirror/760b231a49d5f40dc63c.jpg",
+      "bytes": 128829
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/3515383896ac7827fdcba94.72010699.jpg": {
+      "local": "/assets/mirror/d806a5abc2398dd460d6.jpg",
+      "bytes": 43486
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/19626211806b055c1e38dee1.52301871.jpg": {
+      "local": "/assets/mirror/cdd5c452d63b15c7e848.jpg",
+      "bytes": 134591
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/2911728906b055c1d7cbfe6.06749058.jpg": {
+      "local": "/assets/mirror/3740a0bfb185f3f2d0a1.jpg",
+      "bytes": 129012
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/12610833486b05584e51e474.09749896.jpg": {
+      "local": "/assets/mirror/0cf1305fd58c79cfcfdf.jpg",
+      "bytes": 194797
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/8542166206b055c1dd59ca8.58970816.jpg": {
+      "local": "/assets/mirror/823b242964286576f08b.jpg",
+      "bytes": 134765
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/4881272586b05587771ae80.64622250.jpg": {
+      "local": "/assets/mirror/c3cd098069e712d829fa.jpg",
+      "bytes": 172273
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/14225792996b05587808fd44.87543746.jpg": {
+      "local": "/assets/mirror/23b0c4f05da4f7fc9d48.jpg",
+      "bytes": 109391
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/6471853866ac7826fb426d3.61302273.jpg": {
+      "local": "/assets/mirror/76076ec28fed8e2927e5.jpg",
+      "bytes": 42634
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/18296865776b055c3be22df9.62139528.jpg": {
+      "local": "/assets/mirror/2d77e753dd0b38817bfe.jpg",
+      "bytes": 39978
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/14780767026b055c3c56d397.33785300.jpg": {
+      "local": "/assets/mirror/0ca90293c511d6046906.jpg",
+      "bytes": 68495
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/5726102266b055c3cc55c81.30748748.jpg": {
+      "local": "/assets/mirror/1d4054e71db7c77893f9.jpg",
+      "bytes": 68194
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/15447761316b055c3d171d58.55191432.jpg": {
+      "local": "/assets/mirror/18ae65accfaf982fd276.jpg",
+      "bytes": 72961
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/21392517666b055c3c999652.16840958.jpg": {
+      "local": "/assets/mirror/d7aa1ea1670acc373f02.jpg",
+      "bytes": 73226
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/20354235676ac7826e1e71a3.92585134.jpg": {
+      "local": "/assets/mirror/36661cfbba3995998105.jpg",
+      "bytes": 42634
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/19146871856b055c69c4d5a6.52038051.jpg": {
+      "local": "/assets/mirror/a09a016bed7da640c2c3.jpg",
+      "bytes": 110076
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/7158115256038c4a28822d6.94956887.jpg": {
+      "local": "/assets/mirror/34f7b347b2e1e2faeaa4.jpg",
+      "bytes": 24665
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/2783347226b055c6b067340.32790778.jpg": {
+      "local": "/assets/mirror/e9a6c1d1d64649c3a548.jpg",
+      "bytes": 117068
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/8328981716b055c6aa6b0a3.36844489.jpg": {
+      "local": "/assets/mirror/f0bd9ee8ca4126b30df4.jpg",
+      "bytes": 123657
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/13260085526ac78264ef8057.24135804.jpg": {
+      "local": "/assets/mirror/32109b1838d49dcdd791.jpg",
+      "bytes": 45724
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/7990285836b055c6a18efe2.84321039.jpg": {
+      "local": "/assets/mirror/65a05462c1dee1a0d72a.jpg",
+      "bytes": 117539
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/2055392076038c4a2cbd840.40472920.jpg": {
+      "local": "/assets/mirror/dc68c0840fecd7109dff.jpg",
+      "bytes": 24665
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/13575961306b055c6b36cce5.90362934.jpg": {
+      "local": "/assets/mirror/ff9b84e22ed54cecc5e8.jpg",
+      "bytes": 123288
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/21007232196ac78262de9796.40919728.jpg": {
+      "local": "/assets/mirror/145fd26008788ab5381e.jpg",
+      "bytes": 45724
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/19754432486b055c86f27878.30731711.jpg": {
+      "local": "/assets/mirror/d7dcf61b0d17901fa288.jpg",
+      "bytes": 117085
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/14135903276b055c86bebee3.54036007.jpg": {
+      "local": "/assets/mirror/a3454fe67974f8564f8c.jpg",
+      "bytes": 105229
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/16843298196b055c87733c54.66495606.jpg": {
+      "local": "/assets/mirror/2959385cd3cd5cd9ab7f.jpg",
+      "bytes": 116695
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/18402960146038c481d244b0.90972852.jpg": {
+      "local": "/assets/mirror/8c8cf3a5a03219c17c00.jpg",
+      "bytes": 24294
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/18804910626038c48222ef45.37118537.jpg": {
+      "local": "/assets/mirror/b5e5b68d2616c37d7c21.jpg",
+      "bytes": 24294
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/10650733526b055c86a03759.34599546.jpg": {
+      "local": "/assets/mirror/93cf1745ec2326c62648.jpg",
+      "bytes": 98759
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/7472702286ac782506465f4.68220351.jpg": {
+      "local": "/assets/mirror/90b9dcc7733dcf0e0f12.jpg",
+      "bytes": 39232
+    },
+    "https://static0.wow2print.com/storage/1619/gallery/image/3012630286b055c873857b3.28450878.jpg": {
+      "local": "/assets/mirror/6be052d6ccb62ab9026e.jpg",
+      "bytes": 104691
+    },
+    "https://static0.wow2print.com/storage/245/handbook/property/14020769466ac7824e7de164.72550931.jpg": {
+      "local": "/assets/mirror/a2e239b8e02e22caddd1.jpg",
+      "bytes": 39232
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/57824526269284f611d3983.98970216.jpg": {
+      "local": "/assets/mirror/50244290bc54f06ba4fd.jpg",
+      "bytes": 70311
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/99482506069c51a33729737.84059450.jpg": {
+      "local": "/assets/mirror/33b077a46538b3ced908.jpg",
+      "bytes": 55244
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/18626829216928502bd56ba9.90669804.jpg": {
+      "local": "/assets/mirror/8a1efe5898270a58c2ca.jpg",
+      "bytes": 82319
+    },
+    "https://static0.wow2print.com/storage/1619/widget/assets/widget-js-be659a2c9055d541bb958b76227a01d4.js": {
+      "local": "/assets/mirror/c8a99bbd79c07613439c.js",
+      "bytes": 222
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/17843201496981db674e0410.21678995.webp": {
+      "local": "/assets/mirror/20bf0df7c31d067c1a0c.webp",
+      "bytes": 43038
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/12660933266981db6a8b2ac0.92108934.webp": {
+      "local": "/assets/mirror/28a2163ccb46c489b460.webp",
+      "bytes": 43038
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/11788040446925bae1970a41.43505681.jpg": {
+      "local": "/assets/mirror/8d171a5668d2c0ae5478.jpg",
+      "bytes": 211486
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/120340982369284c5d20ab33.83806603.jpg": {
+      "local": "/assets/mirror/01ffc6e18d12fbd0a752.jpg",
+      "bytes": 60821
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/23493421969284f7b6eab21.69285963.jpg": {
+      "local": "/assets/mirror/f5374895bb5d8ef8d996.jpg",
+      "bytes": 55244
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/9324342536925bae435a648.39995246.jpg": {
+      "local": "/assets/mirror/ee476ef5b9389616f36c.jpg",
+      "bytes": 211486
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/175325644767efdff6e929c1.83386844.jpg": {
+      "local": "/assets/mirror/4ffc931c00ed9176c7d6.jpg",
+      "bytes": 127769
+    },
+    "https://static0.wow2print.com/storage/1619/widget/assets/widget-js-832eb07a030bac1cbd350ede83bb9c92.js": {
+      "local": "/assets/mirror/87f0cffe6f82669a1fd4.js",
+      "bytes": 222
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/175656846467efeb478f9547.53628113.jpg": {
+      "local": "/assets/mirror/6be04a814d4ad2c4dca4.jpg",
+      "bytes": 85735
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/161321236667eff837c6feb4.75497616.jpg": {
+      "local": "/assets/mirror/37e35b084e1f21c61f0e.jpg",
+      "bytes": 153007
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/152648170267efeb45c046c2.16195492.jpg": {
+      "local": "/assets/mirror/5ea1563a47bac225cc5f.jpg",
+      "bytes": 73498
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/41900831567efdff8d84c79.67561978.jpg": {
+      "local": "/assets/mirror/d3b0155fe573fe8aa41e.jpg",
+      "bytes": 127769
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/1965306996a4e00f65de600.24739528.jpg": {
+      "local": "/assets/mirror/1c7dfeefa5309d55f4ff.jpg",
+      "bytes": 168253
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/6093332467eff835b3cb87.15442052.jpg": {
+      "local": "/assets/mirror/313a31b054463f781c08.jpg",
+      "bytes": 153007
+    },
+    "https://static0.wow2print.com/storage/1619/store/product/68876079069284cd2406f36.42769899.jpg": {
+      "local": "/assets/mirror/ed31bf2a516d2d5993b2.jpg",
+      "bytes": 57732
+    },
+    "https://static0.wow2print.com/storage/1619/content/image/3888415056af6ea949b4942.49804096.jpg": {
+      "local": "/assets/section-texture.jpg",
+      "bytes": 7184
+    },
+    "https://couturebook.ru/js/5.1.5.82/b43778aee2966ea9fa30c95f584119ef.js": {
+      "local": "/assets/mirror/3069342f683de82e0837.js",
+      "bytes": 3079
+    },
+    "https://couturebook.ru/assets/17929405/jquery.min.js": {
+      "local": "/assets/mirror/be8308e48284dfa3410e.js",
+      "bytes": 97162
+    },
+    "https://couturebook.ru/js/5.1.5.82/b4bafe6c7310c7b7fc9103e774ef99a5.js": {
+      "local": "/assets/mirror/92d246e79db25bf8a769.js",
+      "bytes": 640051
+    },
+    "https://couturebook.ru/files/slider.js": {
+      "local": "/assets/mirror/4654d47466b5a82248af.js",
+      "bytes": 5603
+    },
+    "https://couturebook.ru/js/couturebook-mobile-chat.js?v=1": {
+      "local": "/assets/mirror/1e139a7b8c5ddd5264e4.js",
+      "bytes": 7073
+    },
+    "https://couturebook.ru/files/script.js": {
+      "local": "/assets/mirror/f137fd23945671b5f15f.js",
+      "bytes": 709
+    },
+    "https://static0.wow2print.com/storage/1619/widget/assets/widget-css-52295827f2245e8f7e9742f470b385e4.css": {
+      "local": "/assets/mirror/e756f35fc68f509deabc.css",
+      "bytes": 2009
+    },
+    "https://static0.wow2print.com/storage/1619/widget/assets/widget-js-ab01034e42cf7ae000ab727954d010cd.js": {
+      "local": "/assets/mirror/cb7c4fb99ea3c911ce89.js",
+      "bytes": 7442
+    },
+    "https://static0.wow2print.com/storage/1619/widget/assets/widget-css-98796780c2b9b10129ee72fe2e089155.css": {
+      "local": "/assets/mirror/5f02babf3809beacf47b.css",
+      "bytes": 19371
+    },
+    "https://static0.wow2print.com/storage/1619/widget/assets/widget-css-5517a0fa1125c0aa3d12ddb7f7e1ba8f.css": {
+      "local": "/assets/mirror/d381244f6742056e3a82.css",
+      "bytes": 2377
+    },
+    "https://static0.wow2print.com/storage/1619/widget/assets/widget-js-e40517e90e0402452fe79531689268fb.js": {
+      "local": "/assets/mirror/ce7f1d1da1f39124a345.js",
+      "bytes": 27260
+    },
+    "https://static0.wow2print.com/storage/1619/widget/assets/widget-css-f9753985c94d661f7498b4380409e2a9.css": {
+      "local": "/assets/mirror/19b6ab48aecd932d6a15.css",
+      "bytes": 63
+    },
+    "https://couturebook.ru/css/catalog-banner.css": {
+      "local": "/assets/mirror/d2fedf44574f2e1f536c.css",
+      "bytes": 2182
+    },
+    "https://static0.wow2print.com/storage/1619/widget/assets/widget-js-6362b16356490d11270aa43c03e2d80c.js": {
+      "local": "/assets/mirror/e34785ea2b15f10a097a.js",
+      "bytes": 1704
+    },
+    "https://static0.wow2print.com/widgets/fd3eb6b0988042e44bb608725c44b501/assets/Inter-Light.ttf": {
+      "local": "/assets/mirror/19c618b28634edccf123.ttf",
+      "bytes": 77
+    },
+    "https://static0.wow2print.com/storage/1619/widget/assets/widget-css-ae39c41d382b2fdde77bceed345ef1c0.css": {
+      "local": "/assets/mirror/a42f433c2cced4d6c1cf.css",
+      "bytes": 1980
+    },
+    "https://static0.wow2print.com/widgets/fd3eb6b0988042e44bb608725c44b501/assets/Inter-Regular.ttf": {
+      "local": "/assets/mirror/5c4e7473595d79378dce.ttf",
+      "bytes": 77
+    },
+    "https://static0.wow2print.com/storage/1619/widget/assets/widget-css-9c39c727a71a0263355fb08d84d04b62.css": {
+      "local": "/assets/mirror/68b0ddd1d29cd85ed03d.css",
+      "bytes": 5154
+    },
+    "https://couturebook.ru/css/banners/type-4.css": {
+      "local": "/assets/mirror/f722fb99236001913c71.css",
+      "bytes": 3808
+    },
+    "https://couturebook.ru/css/catalog-page.css": {
+      "local": "/assets/mirror/97e9db86ab5689288650.css",
+      "bytes": 4179
+    },
+    "https://static0.wow2print.com/storage/1619/widget/assets/widget-css-4b80ac733e720a5f48c8683c08b7cb89.css": {
+      "local": "/assets/mirror/a05cc9d2ba85c59a8ae3.css",
+      "bytes": 895
+    },
+    "https://couturebook.ru/js/catalog-page.js": {
+      "local": "/assets/mirror/248347a8cefbd00f1844.js",
+      "bytes": 7045
+    }
+  },
+  "failures": [
+    {
+      "url": "https://couturebook.ru/fonts/site/TT-LIVRET-DISPLAY-MEDIUM_0_69f1fadde500c6.61045879.ttf",
+      "error": "HTTP 404"
+    }
+  ],
+  "disabledIntegrations": [
+    "/files/script.js",
+    "\n  (function(m, e, t, r, i, k, a) {\n    m[i] = m[i] || function() {\n      (m[i].a = m[i].a || []).pu",
+    "\n  ! function() {\n    var t = document.createElement(\"script\");\n    t.type = \"text/javascript\", t.as",
+    "\n  var digiScript = document.createElement('script');\n  digiScript.src = '//aq.dolyame.ru/8541/clien",
+    "\n  var _tmr = window._tmr || (window._tmr = []);\n  _tmr.push({\n    id: \"3322194\",\n    type: \"pageVie",
+    "\n\t(() => {\n\t\tif (location.pathname.replace(/\\/+$/, '') !== '/fotoknigi') return;\n\t\tdocument.document",
+    "\n// Run synchronously in HEAD, before the CMS can paint its cookie notice.\n(function () {\n\t'use stri",
+    "/assets/17929405/jquery.min.js",
+    "\n    window.isMobile = false;\n    var yupeTokenName = 'YUPE_TOKEN';\n    var yupeToken = 'NFJxNTFnZFl",
+    "\n\n    window.showCityModal = false;\n    window.CityName = 'Москва (Московская область)';\n\n    if (wi",
+    "\n\n    function reloadPage() {\n        let html = document.getElementsByTagName('html');\n        for ",
+    "\n\n    $(function () {\n        if ($('.tag-item.active').length) {\n            $('.reset-tags-filter'",
+    "\n\t\t\t\t\t\t\t\t\t\t(function (w, d, u) {\n\t\t\t\t\t\t\t\t\t\t\tvar s = d.createElement(\"script\");\n\t\t\t\t\t\t\t\t\t\t\ts.async = ",
+    "\nconst pricesArray = document.querySelectorAll(\".widget-products__item .price\");\nif (pricesArray.len",
+    "\nif (document.location.pathname.includes(\"blog/\")) {\n   document.querySelector(\"h1\").style.margin = ",
+    "/js/couturebook-mobile-chat.js?v=1",
+    "\nconst buttonPhotobookForYou = document.querySelector(\".cb-button-pfy\").content.cloneNode(true);\nif ",
+    "\n    $(document).ready(function () {\n        $('.footer-developed-by-link').remove();\n        let ht",
+    "\n    $(function () {\n        var cookieName = 'agreeCookie';\n        if (getCookie(cookieName) != 1)",
+    "\n    window.useOrientation = false;\n    $(function () {\n                window.layoutSizeLimit = 100",
+    "/files/slider.js",
+    "\n        (function(w,d,u){\n                var s=d.createElement('script');s.async=true;s.src=u+'?'+",
+    "https://vk.com/js/api/openapi.js",
+    "VK.Retargeting.Init('VK-RTRG-1225185-9tbew');",
+    " $(function () { if (typeof VK !== 'VK-RTRG-1225185-9tbew') { $('.btn-create-layout').click(function",
+    "\n(function(w, d, s, h, id) {\n    w.roistatProjectId = id; w.roistatHost = h;\n    var p = d.location.",
+    "\n$(\".feedback-form-container\").submit(function() {\n    yaCounter36077015.reachGoal('zayavkapp');\n   ",
+    "https://sf2df4j6wzf.s3.eu-central-1.amazonaws.com/popups/popup.js",
+    "\n  window.popupForSubscriptionsForm(\"https://apig.unisender.com\");\n",
+    "\ndocument.addEventListener( 'DOMContentLoaded', function() {\n    if (document.querySelectorAll(\".gal",
+    "\n(function(w, d, s, h) {\n    w.roistatLanguage = '';\n    var p = d.location.protocol == \"https:\" ? \"",
+    " (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)}; m[i].l=1*new D",
+    "\n        $(function () {\n            if (typeof ym !== 'undefined') {\n                              ",
+    "\n    (function () {\n        var params = new URLSearchParams(window.location.search);\n        var yc",
+    "\n    (function () {\n        var counter = 36077015;\n        function capture(attempt) {\n            ",
+    "\n    $(function () {\n        $('.modal-change-city-location .city-container, .modal-change-city-loca",
+    "/js/5.1.5.82/b43778aee2966ea9fa30c95f584119ef.js",
+    "/js/5.1.5.82/b4bafe6c7310c7b7fc9103e774ef99a5.js"
+  ]
+}

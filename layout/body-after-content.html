@@ -1,0 +1,18 @@
+
+
+<script src="/js/couturebook-mobile-chat.js?v=1"></script>
+
+<style>
+@media (min-width: 768px) {
+.product-add-cart {
+display: flex; gap: 1rem
+}
+}
+</style>
+<!--<script defer src="/js/catalog-page.js"></script>-->
+<script defer>
+const buttonPhotobookForYou = document.querySelector(".cb-button-pfy").content.cloneNode(true);
+if (document?.querySelector(".product-add-cart")) {
+document.querySelector(".product-add-cart").appendChild(buttonPhotobookForYou );
+}
+</script>

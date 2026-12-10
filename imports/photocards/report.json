@@ -1,0 +1,23 @@
+{
+  "id": "photocards",
+  "url": "/photocards",
+  "title": "Фотокарточки",
+  "type": "category",
+  "slots": [
+    "top",
+    "bottom"
+  ],
+  "source": "https://couturebook.ru/photocards",
+  "shell": "imports/photocards/shell.html",
+  "remoteImages": true,
+  "importedAt": "2026-12-10T12:39:21.451Z",
+  "image": "https://static0.wow2print.com/storage/1619/content/image/12774192546b192c6515bf68.52206217.webp",
+  "cmsProducts": 12,
+  "images": "remote",
+  "failures": [
+    {
+      "url": "https://couturebook.ru/fonts/site/TT-LIVRET-DISPLAY-MEDIUM_0_69f1fadde500c6.61045879.ttf",
+      "error": "HTTP 404"
+    }
+  ]
+}

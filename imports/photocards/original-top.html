@@ -1,0 +1,1199 @@
+
+                <!-- BEGIN HEAD SECTION -->
+<style data-collection-critical="">
+
+	body:has(#cb-collection-catalog-settings) .container.container-breadcrumb { display:none!important; }
+			.content-html-source > div:has(> .cb-collection-page > .cb-collection-hero) { margin-top:0!important; }
+		  .container.container-breadcrumbs { display:none!important; }
+			.container.content-html-source:has(.cb-collection-page) { width:100%; max-width:none; padding-inline:0; }
+			.cb-collection-page { --cb-collection-gold:#aa9470; --cb-collection-ink:#292724; color:var(--cb-collection-ink); font:400 16px/1.55 FontRegular,Arial,sans-serif; width:100%; }
+			.cb-collection-page *, .cb-collection-page *::before,.cb-collection-page *::after { box-sizing:border-box; }
+			.cb-collection-page :is(h1,h2,h3) { color:inherit; font-family:Font2Light, "TT Livret Display", sans-serif,Georgia,serif!important; font-weight:400!important;  line-height:1.2; margin:0 0 24px; text-transform:none; }
+			.cb-collection-page h1,.cb-collection-page h2 { font-size:clamp(28px,2.1vw,40px); }
+			.cb-collection-page em { font-family:Font2Light, "TT Livret Display", sans-serif,Georgia,serif!important;  }
+			.cb-collection-page p { margin:0 0 20px; }
+			.cb-collection-page a { color:inherit; text-decoration:none; }
+			.cb-collection-page a:hover { text-decoration:underline; text-underline-offset:5px; }
+			.cb-collection-page :is(a,button,input,summary):focus-visible { outline:2px solid currentColor; outline-offset:5px; }
+			.cb-collection-page img { display:block; width:100%; height:auto; }
+			.cb-collection-page .cb-collection-kicker { font:400 12px/1.5 FontRegular,Arial,sans-serif; text-transform:uppercase; letter-spacing:.18em; color:#806946; margin-bottom:30px; }
+			.cb-collection-hero { display:grid; grid-template-columns:1fr 1fr; background:var(--cb-collection-gold); color:white; }
+			.cb-collection-hero>picture { position:relative; display:block; min-width:0; aspect-ratio:1458 / 1620; }
+			.cb-collection-hero>picture>img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+			.cb-collection-hero-copy { display:flex; flex-direction:column; justify-content:center; padding:60px clamp(28px,6vw,120px); text-align:center; }
+			.cb-collection-hero-copy .cb-collection-kicker { color:inherit; }
+			.cb-collection-hero-copy ul { text-align:left; padding-left:20px; margin-top:16px; }
+			.cb-collection-page :is(.cb-collection-heading > .cb-collection-kicker, .cb-collection-hero-copy > .cb-collection-kicker, .ny-kicker) {
+			 display:flex;
+			 align-items:center;
+			 justify-content:center;
+			 gap:clamp(12px,1.5vw,28px);
+			}
+			.cb-collection-page :is(.cb-collection-heading > .cb-collection-kicker, .cb-collection-hero-copy > .cb-collection-kicker, .ny-kicker)::before,
+			.cb-collection-page :is(.cb-collection-heading > .cb-collection-kicker, .cb-collection-hero-copy > .cb-collection-kicker, .ny-kicker)::after {
+			 content:"";
+			 flex:0 0 clamp(20px,2.5vw,48px);
+			 height:1px;
+			 background:currentColor;
+			 opacity:.65;
+			}
+			.cb-collection-hero-copy > :is(h1,h2) { max-width:380px; margin-inline:auto; }
+			.cb-collection-hero-copy > :is(p:not(.cb-collection-kicker),ul) { max-width:610px; margin-inline:auto; }
+			.cb-collection-hero + .cb-collection-heading > h2 { max-width:680px; margin-inline:auto; }
+			.cb-collection-hero + .cb-collection-heading > p:not(.cb-collection-kicker) { max-width:680px; margin-inline:auto; }
+			@media(max-width:1000px) {
+			 .cb-collection-hero-copy { padding:40px 30px; }
+			}
+			@media(max-width:650px) {
+			
+			 .cb-collection-hero-copy { padding:44px 24px; }
+			}
+			@media(max-width:767px) {
+				.cb-collection-hero { grid-template-columns:1fr; }
+				.cb-collection-hero>picture { aspect-ratio:780 / 926; }
+			}
+	
+			.cb-collection-hero { height:var(--cb-collection-hero-height,calc(100dvh - var(--cbh-header-height,112px))); min-height:0; grid-template-rows:minmax(0,1fr); overflow:hidden; }
+			.cb-collection-hero>picture { height:100%; min-height:0; aspect-ratio:auto; }
+			.cb-collection-hero .cb-collection-hero-copy { min-height:0; min-width:0; overflow-y:auto; justify-content:safe center; padding:clamp(20px,4dvh,48px) clamp(24px,4vw,80px); }
+			.cb-collection-hero-copy > * { flex-shrink:0; }
+			@media(max-width:767px) {
+				.cb-collection-hero { grid-template-rows:repeat(2,minmax(0,1fr)); }
+				.cb-collection-hero>picture { height:100%; aspect-ratio:auto; }
+				.cb-collection-hero .cb-collection-hero-copy { container-type:size; padding:12px 16px; overflow-y:auto; font-size:clamp(11px,3.8cqh,14px); line-height:1.25; }
+				.cb-collection-hero-copy > :is(h1,h2,p:not(.cb-collection-kicker),ul) { width:100%; max-width:none; }
+				.cb-collection-hero-copy > .cb-collection-kicker { font-size:clamp(9px,2.9cqh,11px); line-height:1.3; letter-spacing:.12em; margin:0 0 8px; gap:10px; }
+				.cb-collection-hero-copy > .cb-collection-kicker::before,
+				.cb-collection-hero-copy > .cb-collection-kicker::after { flex-basis:20px; }
+				.cb-collection-hero-copy > h1 { font-size:clamp(20px,7cqh,28px); line-height:1.08; margin:0 auto 10px; }
+				.cb-collection-hero-copy > p:not(.cb-collection-kicker) { font-size:clamp(11px,3.8cqh,14px); line-height:1.25; margin:0 auto 8px; }
+				.cb-collection-hero-copy > ul { font-size:clamp(11px,3.8cqh,14px); line-height:1.25; margin:0 auto; padding-left:16px; }
+			}
+	
+			.cb-collection-page .cb-collection-mobile-copy { display:none!important; }
+			@media(max-width:767px) {
+				.cb-collection-page .cb-collection-desktop-copy { display:none!important; }
+				.cb-collection-page .cb-collection-mobile-copy { display:block!important; }
+			}
+				
+.content-html-source:has(.cb-collection-cms){width:100%;max-width:none;padding-inline:0}
+
+	.cb-collection-page :is(h1,h2,h3,h4,h5,h6) em { font-family: var(--font-unique) !important; font-weight: 300 !important; }
+	
+.cb-collection-page h3{font-size:28px}.cb-collection-heading{max-width:860px;padding:70px 24px 55px;margin:auto;text-align:center}.cb-collection-heading>p{color:#6c6964}.cb-collection-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;overflow:hidden}.cb-collection-gallery figure{position:relative;margin:0}.cb-collection-gallery img{aspect-ratio:3/4;object-fit:cover}.cb-collection-gallery figcaption{position:absolute;bottom:0;padding:32px 22px 18px;color:#fff;font-size:14px;background:linear-gradient(transparent,#000000b3);width:100%}.cb-collection-manifesto{background:var(--cb-collection-gold);color:#fff;margin-top:80px}.cb-collection-manifesto .cb-collection-heading{max-width:1600px;padding:60px 8%}.cb-collection-manifesto .cb-collection-kicker,.cb-collection-steps>.cb-collection-heading .cb-collection-kicker,.cb-collection-events>.cb-collection-heading .cb-collection-kicker{color:inherit}.cb-collection-manifesto h2{margin:0}.cb-collection-products,.cb-collection-featured{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:42px 20px;width:min(1620px,calc(100% - 64px));margin:0 auto 80px}.cb-collection-product{position:relative;display:flex;flex-direction:column;min-width:0;color:#231f20}.cb-collection-product>a{display:block}.cb-collection-product>a:hover{text-decoration:none}.cb-collection-product img{aspect-ratio:1;object-fit:cover;background:#f3f3f3;margin-bottom:14px}.cb-collection-page .cb-collection-product h3{margin:0;color:#231f20;font-size:clamp(22px,1.95vw,26px);line-height:1.13}.cb-collection-product>a:hover h3{color:#8b714e}.cb-collection-page .cb-collection-product .cb-collection-kicker{display:block;margin:0 0 6px;color:var(--color-bronze-dark);font:400 11px/1.5 Inter,sans-serif;letter-spacing:.12em}.cb-collection-product>p:not(.cb-collection-price){margin:6px 0 0;color:#848381;font:400 13px/1.45 Inter,sans-serif}.cb-collection-product .cb-collection-price{margin:auto 0 0;padding-top:12px;color:#231f20;font:400 16px/1.5 var(--font-unique)}.cb-collection-product-badge{position:absolute;top:19px;left:16px;z-index:1;color:var(--color-bronze-dark);font:400 10px/1.5 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase;pointer-events:none}.cb-collection-wrap{width:min(1620px,calc(100% - 64px));margin-inline:auto}.cb-collection-steps{background:#f2f2f2;padding-inline:0;padding-bottom:70px;margin-top:clamp(64px,calc(52px + 3.125vw),96px)}.cb-collection-steps>.cb-collection-heading{background:var(--cb-collection-gold);color:#fff;max-width:none}.cb-collection-step-grid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px;padding-block:0}.cb-collection-step-grid li{background:#fff;padding:28px;display:flex;flex-direction:column}.cb-collection-step-grid span{color:#947b54;font:68px/1 Font2Light,TT Livret Display,sans-serif;margin-bottom:32px}.cb-collection-step-grid h3{font:400 19px/1.4 FontRegular,Arial,sans-serif!important}.cb-collection-step-grid p{color:#6c6964}.cb-collection-step-grid a{position:relative;margin-top:auto;padding-top:45px;color:#806946}.cb-collection-step-grid a:before{content:"";display:block;width:min(100%,280px);height:1px;margin-bottom:16px;background:var(--color-bronze,#ab9371)}.cb-collection-service,.cb-collection-certificate{display:grid;grid-template-columns:1fr 1fr}.cb-collection-service{background:var(--cb-collection-gold);color:#fff}.cb-collection-service>picture{display:block;min-width:0;height:620px;overflow:hidden}.cb-collection-service>picture>img{width:100%;height:100%;object-fit:cover;object-position:center}.cb-collection-service>div{padding:50px clamp(24px,5.208333vw,100px);display:flex;flex-direction:column;justify-content:space-between;gap:30px}.cb-collection-service table{width:100%;border-collapse:collapse;font-size:15px}.cb-collection-service>div>p{margin:0;padding-inline:24px}.cb-collection-service :is(td,th){text-align:left;padding:18px 24px;border-bottom:1px solid #ffffff50;font-weight:400}.cb-collection-service th{background:#ffffff20;font-size:12px;text-transform:uppercase}.cb-collection-button{display:inline-block;padding:18px 28px;color:#fff!important;background:#89724e;text-transform:uppercase;font:400 15px/1.4 FontRegular,Arial,sans-serif;text-align:center;align-self:center}.cb-collection-page .cb-request{--request-red:#806946;margin:80px auto}.cb-collection-events{background:var(--cb-collection-gold);color:#fff;padding-bottom:70px}.cb-collection-events>.cb-collection-heading>p{color:inherit!important}.cb-collection-event-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}.cb-collection-event-grid article{background:#fff;color:#292724;padding:30px 24px}.cb-collection-event-grid h3{color:#806946}.cb-collection-event-grid p{font-size:14px;color:#6c6964;min-height:80px}.cb-collection-event-grid a{display:flex;justify-content:space-between;border-top:1px solid #ddd;padding:16px 0;font-size:14px;gap:8px}.cb-collection-certificate{background:#f2f2f2}.cb-collection-certificate>picture{position:relative;display:block;min-width:0;aspect-ratio:3 / 2}.cb-collection-certificate>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cb-collection-certificate>div{text-align:center;padding:70px 24px;display:flex;flex-direction:column;justify-content:center;gap:44px}.cb-collection-certificate p{color:#6c6964}.cb-collection-certificate .cb-collection-button{margin-top:16px}.cb-collection-page .cb-collection-certificate .cb-collection-button,.cb-collection-page .cb-request .request-bitrix .b24-form-btn[type=submit],.cb-collection-page .cb-collection-certificate .cb-collection-button:hover,.cb-collection-page .cb-request .request-bitrix .b24-form-btn[type=submit]:hover{background:var(--color-bronze,#ab9371);border-color:var(--color-bronze,#ab9371);text-decoration:none}.cb-collection-page .ny-community{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:min(1620px,calc(100% - 64px));margin:100px auto;text-align:center}.cb-collection-page .ny-community-card{background:#f2f2f2;padding:60px 35px}.cb-collection-page .ny-community-card--subscribe{background:var(--cb-collection-gold);color:#fff}.cb-collection-page .ny-community h2{font:400 26px/1.3 FontRegular,Arial,sans-serif!important}.cb-collection-page .ny-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:35px}.cb-collection-page .ny-social{display:flex;justify-content:center;gap:30px}.cb-collection-page .cb-request .request-section .request-kicker:before,.cb-collection-page .cb-request .request-section .request-kicker:after{content:"";display:block;flex:0 0 clamp(20px,2.5vw,48px);height:1px;background:currentColor;opacity:.65}.cb-collection-page .ny-social img{width:24px;height:24px}.cb-collection-page .ny-subscribe-row{display:flex;gap:15px;margin:30px 0 20px}.cb-collection-page .ny-email{min-width:0;flex:1;border:0;padding:16px;color:#292724;background:#fff}.cb-collection-page .ny-button{background:#292724;border:0;color:#fff;padding:16px 24px}.cb-collection-page .ny-privacy{font-size:12px}.cb-collection-seo{color:#666;margin-bottom:80px}.cb-collection-seo summary{cursor:pointer;padding:20px 0}.cb-collection-seo>div{columns:2;column-gap:40px;font-size:14px}.cb-collection-page .cb-seo-column h2{color:#00000080;font-family:FontMedium!important;font-size:.875rem;font-weight:500!important;line-height:1.25}.cb-collection-page .cb-seo-column :is(p,li){font-family:var(--font-text);font-size:.75rem;font-weight:400;line-height:1.4}.cb-collection-steps+.cb-collection-heading>:is(h2,p:not(.cb-collection-kicker)){max-width:760px;margin-inline:auto}.cb-collection-events>.cb-collection-heading>p:not(.cb-collection-kicker){max-width:620px;margin-inline:auto}.cb-collection-certificate h2{width:100%;max-width:800px;margin:0 auto}.cb-collection-certificate p{width:100%;max-width:620px;margin:0 auto}@media(max-width:1000px){.cb-collection-event-grid{grid-template-columns:repeat(3,1fr)}.cb-collection-service>div{padding:30px}.cb-collection-gallery{gap:16px;grid-template-columns:repeat(4,minmax(250px,1fr));overflow-x:auto}.cb-collection-page .ny-subscribe-row{flex-direction:column}}@media(max-width:650px){.cb-collection-service,.cb-collection-certificate{grid-template-columns:1fr}.cb-collection-heading{padding:48px 24px 32px}.cb-collection-products,.cb-collection-featured{grid-template-columns:repeat(2,minmax(0,1fr));width:calc(100% - 32px);gap:32px 16px}.cb-collection-step-grid,.cb-collection-event-grid{grid-template-columns:1fr}.cb-collection-wrap{width:calc(100% - 32px)}.cb-collection-step-grid{margin-top:32px}.cb-collection-service>picture{height:auto;aspect-ratio:390 / 300}.cb-collection-service>div{padding:28px 16px}.cb-collection-service :is(th,td){padding:12px 6px;font-size:12px}.cb-collection-service>div>p{padding-inline:6px}.cb-collection-page .cb-request{margin:45px auto}.cb-collection-certificate>div{padding:48px 24px}.cb-collection-certificate>picture{aspect-ratio:1}.cb-collection-page .ny-community{grid-template-columns:1fr;margin:50px auto;width:calc(100% - 32px)}.cb-collection-page .ny-community-card{padding:40px 24px}.cb-collection-seo>div{columns:1}.cb-collection-event-grid p{min-height:0}}@media(min-width:1600px){.cb-collection-products,.cb-collection-featured{gap:48px 24px}}@media(max-width:1100px){.cb-collection-products,.cb-collection-featured{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:767px){.cb-collection-products,.cb-collection-featured{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.cb-collection-page .cb-collection-product h3{font-size:22px}.cb-collection-page .cb-collection-product .cb-collection-kicker{font-size:10px;letter-spacing:.08em}.cb-collection-product>p:not(.cb-collection-price){font-size:12px}.cb-collection-product .cb-collection-price{font-size:15px}.cb-collection-product-badge{top:10px;left:10px}}@media(max-width:700px){.cb-collection-products,.cb-collection-featured{gap:24px 16px}.cb-collection-product img{margin-bottom:12px}.cb-collection-page .cb-collection-product h3{font-size:18px;line-height:1.2}.cb-collection-page .cb-collection-product .cb-collection-kicker{font-size:9px}.cb-collection-product>p:not(.cb-collection-price){line-height:1.5}.cb-collection-product-badge{font-size:9px}}body:has(.cb-collection-hero) .widget-products .category-block{display:flex!important;flex-direction:column;justify-content:flex-start!important;position:relative;width:auto;min-width:0;max-width:none;margin:0;padding:0;border:0;background:transparent}body:has(.cb-collection-hero) .widget-products .widget-products__item-image{justify-content:flex-start!important}body:has(.cb-collection-hero) .widget-products .card-image{width:100%;aspect-ratio:1;margin:0 0 14px!important;overflow:hidden;background:#f3f3f3}body:has(.cb-collection-hero) .widget-products .card-image img{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover;transition:opacity .3s ease}body:has(.cb-collection-hero) .widget-products .card-image img+img{opacity:0}@media(hover:hover){body:has(.cb-collection-hero) .widget-products .category-block:hover .card-image img+img{opacity:1}}body:has(.cb-collection-hero) .widget-products .product-tags{position:absolute;top:19px;left:16px;z-index:1;display:flex;margin:0;padding:0;list-style:none;pointer-events:none}body:has(.cb-collection-hero) .widget-products .product-tag{padding:0;background:transparent;color:var(--color-bronze-dark);font:400 10px/1.5 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase}body:has(.cb-collection-hero) .cb-book-collection{display:block;margin:0 0 6px;color:var(--color-bronze-dark);font:400 11px/1.5 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}body:has(.cb-collection-hero) .widget-products .category-title{display:block;margin:0;color:#231f20!important;font-family:Font2Light,TT Livret Display,sans-serif!important;font-weight:400!important;font-size:clamp(22px,1.95vw,26px);line-height:1.13;text-decoration:none}body:has(.cb-collection-hero) .widget-products .category-title:hover{color:#8b714e!important}body:has(.cb-collection-hero) .cb-book-description{margin:6px 0 0;color:#848381;font:400 13px/1.45 Inter,sans-serif}body:has(.cb-collection-hero) .widget-products .additional-description-wrapper{display:flex;flex-direction:column;justify-content:flex-start;flex:1}body:has(.cb-collection-hero) .widget-products .additional-description{display:block!important;order:0;margin:6px 0 0!important;color:#848381!important;font:400 13px/1.45 Inter,sans-serif}body:has(.cb-collection-hero) .widget-products .product-min-price-container{display:block;order:1;margin:auto 0 0!important;padding-top:12px;color:#231f20!important}body:has(.cb-collection-hero) .widget-products .product-min-price-container>:is(div,.quantity){display:none}body:has(.cb-collection-hero) .widget-products .product-min-price-container .text-3{font:400 16px/1.5 var(--font-unique)!important;color:#231f20}body:has(.cb-collection-hero) .widget-products .currency-icon-type-2{font-size:.85em}body:has(.cb-collection-hero) .widget-products__button-wrapper{display:none}body:has(.cb-collection-hero) .widget-products .widget-products__items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:42px 20px;margin:0;padding:0}@media(min-width:1600px){body:has(.cb-collection-hero) .widget-products .widget-products__items{gap:48px 24px}}@media(max-width:1100px){body:has(.cb-collection-hero) .widget-products .widget-products__items{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:767px){body:has(.cb-collection-hero) .widget-products .widget-products__items{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}body:has(.cb-collection-hero) .widget-products .category-title{font-size:22px}body:has(.cb-collection-hero) .widget-products .additional-description{font-size:12px}body:has(.cb-collection-hero) .widget-products .product-min-price-container .text-3{font-size:15px}}@media(max-width:700px){body:has(.cb-collection-hero) .widget-products .widget-products__items{gap:24px 16px}body:has(.cb-collection-hero) .widget-products .category-title{font-size:18px;line-height:1.2}body:has(.cb-collection-hero) .widget-products .card-image{margin-bottom:12px!important}body:has(.cb-collection-hero) .widget-products .product-tags{top:10px;left:10px}body:has(.cb-collection-hero) .widget-products .product-tag{font-size:9px}}body:has(.cb-collection-hero) .bg-content-site>.container>.row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;margin:0}body:has(.cb-collection-hero) .bg-content-site .row>:is(.col-sm-3,.col-sm-9,.col-sm-12){width:100%;max-width:none;min-width:0;padding:0}body:has(.cb-collection-hero) .widget-products .product-tag{border:0;border-radius:0}@media(max-width:767px){body:has(.cb-collection-hero) .bg-content-site>.container>.row{grid-template-columns:minmax(0,1fr)}body:has(.cb-collection-hero) .bg-content-site .tags-block{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}body:has(#cb-collection-catalog-settings) .bg-content-site>.container>.row{grid-template-columns:minmax(0,1fr)}body:has(#cb-collection-catalog-settings) .bg-content-site :is(.tags-block,.row>.col-sm-3){display:none!important}body:has(#cb-collection-catalog-settings) .widget-products{padding:0!important}body:has(#cb-collection-catalog-settings) .widget-products .category-title:before{display:block;margin:0 0 6px;color:var(--color-bronze-dark);font:400 11px/1.5 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}body:has(#cb-collection-catalog-settings) .widget-products .category-title:after{display:block;color:#231f20;font:clamp(22px,1.95vw,26px)/1.13 Font2Light,"TT Livret Display",sans-serif}body:has(#cb-collection-catalog-settings) .widget-products .category-title:hover:after{color:#8b714e}body:has(#cb-collection-catalog-settings) .widget-products .widget-products__item-image:after{display:block;margin:6px 0 0;color:#848381;font:400 13px/1.45 Inter,sans-serif}@media(max-width:767px){body:has(#cb-collection-catalog-settings) .widget-products .category-title:before{font-size:10px;letter-spacing:.08em}body:has(#cb-collection-catalog-settings) .widget-products .category-title:after{font-size:22px}body:has(#cb-collection-catalog-settings) .widget-products .widget-products__item-image:after{font-size:12px}}@media(max-width:700px){body:has(#cb-collection-catalog-settings) .widget-products .category-title:before{font-size:9px}body:has(#cb-collection-catalog-settings) .widget-products .category-title:after{font-size:18px;line-height:1.2}body:has(#cb-collection-catalog-settings) .widget-products .widget-products__item-image:after{line-height:1.5}}.cb-collection-selection{scroll-margin-top:calc(var(--cbh-header-height,112px) + 24px)}.cb-collection-selection [hidden]{display:none!important}.cb-collection-selection button{font-family:FontRegular,Arial,sans-serif;cursor:pointer}.cb-collection-tabs{display:flex;justify-content:safe center;gap:36px;overflow-x:auto;overscroll-behavior-inline:contain;margin:0 0 20px;padding:0;scrollbar-width:thin}.cb-collection-tabs button{flex:0 0 auto;position:relative;margin:0 0 9px;padding:0;min-height:0;border:0;border-radius:0;background:none;color:#848381;font:400 13px/20px FontRegular,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;white-space:nowrap}.cb-collection-tabs button[aria-selected=true]{color:#231f20}.cb-collection-tabs button:after{content:"";position:absolute;inset:auto 0 -9px;height:1px;background:transparent}.cb-collection-tabs button[aria-selected=true]:after{background:var(--color-bronze-dark,#98825f)}.cb-collection-occasions{display:flex;justify-content:safe center;gap:8px;overflow-x:auto;overscroll-behavior-inline:contain;margin:0 0 48px;padding:0;scrollbar-width:thin}.cb-collection-occasions button{flex:0 0 auto;min-height:32px;padding:6px 18px;border:1px solid #d7d8d9;border-radius:0;background:#fff;color:#231f20;font:400 13px/18px FontRegular,Arial,sans-serif;white-space:nowrap}.cb-collection-occasions button[aria-pressed=true]{border-color:var(--color-bronze);background:var(--color-bronze);color:#fff}.cb-collection-selection :is(button,[tabindex]):focus:not(:focus-visible){outline:none;box-shadow:none}.cb-collection-selection-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cb-collection-selection :is(button,[tabindex]):focus-visible{outline:2px solid #705533;outline-offset:5px}@media(max-width:767px){.cb-collection-tabs{justify-content:flex-start;gap:24px;margin-bottom:16px}.cb-collection-occasions{justify-content:flex-start;margin-bottom:16px}}.cb-collection-events{padding-block:calc(clamp(64px,calc(52px + 3.125vw),96px)/2)}.cb-collection-events>.cb-collection-heading{padding:0 14px;margin:0 auto}.cb-collection-events>.cb-collection-heading .cb-collection-kicker{margin:0 auto 26px}.cb-collection-events>.cb-collection-heading h2{margin:0}.cb-collection-events>.cb-collection-heading>p:not(.cb-collection-kicker){margin:22px auto 0}.cb-collection-events .cb-collection-event-grid{width:min(1620px,calc(100% - 48px));gap:clamp(14px,1.25vw,24px);margin:clamp(36px,3.65vw,70px) auto 0}.cb-collection-events .cb-collection-event-grid article{padding:clamp(20px,1.48vw,29px)}.cb-collection-events .cb-collection-event-grid h3{margin:0}.cb-collection-events .cb-collection-event-grid p{margin:18px 0;min-height:3em}.cb-collection-events .cb-collection-event-grid a{min-height:44px;padding:9px 0;margin:0;align-items:center}@media(max-width:767px){.cb-collection-events>.cb-collection-heading{width:min(100%,515px)}.cb-collection-events>.cb-collection-heading .cb-collection-kicker{margin-bottom:22px}.cb-collection-events>.cb-collection-heading>p:not(.cb-collection-kicker){margin-top:20px}.cb-collection-events .cb-collection-event-grid{width:calc(100% - 32px);gap:12px;margin-top:48px}.cb-collection-events .cb-collection-event-grid article{padding:26px 20px 20px}.cb-collection-events .cb-collection-event-grid p{margin:16px 0}}.cb-collection-page :is(h1,h2,h3,h4,h5,h6) em{font-family:var(--font-unique)!important;font-weight:300!important}.cb-request{--request-paper: #f1f1f1;--request-white: #fff;--request-ink: #252321;--request-muted: #62605d;--request-red: #860808;--request-sans: FontRegular, Arial, sans-serif;--request-pad: clamp(16px, 1.25vw, 24px);color:var(--request-ink);font:400 16px/1.55 var(--request-sans);text-align:left}.cb-request,.cb-request *{box-sizing:border-box}.cb-request :where(p,h2,ol){margin:0;padding:0}.cb-request .request-wrap{width:min(1360px,calc(100% - 2 * var(--request-pad)));margin-inline:auto;scroll-margin-top:var(--header-height, 100px)}.cb-request h2.request-display{font:400 clamp(27px,1.7vw,34px)/1.13 Font2Regular,Georgia,serif!important;color:inherit;letter-spacing:-.018em;margin:0}.cb-request em{font-family:TT Livret Display;font-style:italic}.cb-request a{color:inherit;text-decoration:none}.cb-request :is(a,button,input,textarea,[tabindex]):focus-visible{outline:2px solid currentColor;outline-offset:4px}.cb-request .request-kicker{display:flex;align-items:center;gap:clamp(12px,1.8vw,36px);margin:0 0 clamp(20px,1.55vw,30px);color:var(--request-red);font:500 clamp(10px,.73vw,14px)/1.45 var(--request-sans);text-transform:uppercase;letter-spacing:.17em}.cb-request .request-section{background:#fff;display:grid;grid-template-columns:35% 1fr;gap:clamp(28px,6vw,116px);padding:clamp(26px,3.35vw,64px)}.cb-request .request-section .request-kicker{justify-content:start;text-align:left}.cb-request .request-section .request-kicker:before,.cb-request .request-section .request-kicker:after{display:none}.cb-request .request-section .request-display{font-size:clamp(27px,1.7vw,34px)!important;text-wrap:initial}.cb-request .request-info>p:not(.request-kicker){color:var(--request-muted);margin-top:24px}.cb-request .request-info a,.cb-request .request-privacy a{text-decoration:underline;text-underline-offset:.15em;overflow-wrap:anywhere;font-size:inherit}.cb-request .request-steps{margin-top:24px;list-style:none;counter-reset:request}.cb-request .request-steps li{display:flex;gap:22px;padding-block:7px;border-bottom:1px solid #dedbd8}.cb-request .request-steps li:before{counter-increment:request;content:counter(request,decimal-leading-zero);color:var(--request-red)}.cb-request .request-bitrix{min-width:0;container:request-bitrix / inline-size}.cb-request .request-bitrix .b24-form-wrapper{--b24-font-family: var(--request-sans);--b24-text-color: var(--request-ink);--b24-primary-color: var(--request-red);--b24-primary-hover-color: var(--request-red);--b24-field-background-color: #eff0f0;--b24-field-border-color: transparent;--b24-field-focus-background-color: #f7f7f7;max-width:none;min-height:0;margin:0;border:0;border-radius:0;background:#fff;box-shadow:none}.cb-request .request-bitrix .b24-form-wrapper.b24-from-state-on{min-height:283px}.cb-request .request-bitrix:has(.b24-form-success[style*="display: block"]){display:flex;align-items:center;justify-content:center}.cb-request .request-bitrix:has(.b24-form-success[style*="display: block"]) .b24-form-sign{display:none}.cb-request .request-bitrix .b24-form-wrapper{width:100%}.cb-request .request-bitrix>.b24-form{width:100%;min-width:0;flex:0 0 100%}.cb-request .request-bitrix .b24-form-success{position:relative;inset:auto;width:100%;height:auto;min-height:283px;padding:0;border:0;border-radius:0;box-shadow:none;background:#d7d9d9;color:#000}.cb-request .request-bitrix .b24-form-success .b24-form-state-inner{position:static;transform:none;display:flex;align-items:center;justify-content:center;width:100%;max-width:none;min-height:283px;padding:32px 8px}.cb-request .request-bitrix .b24-form-success .b24-form-state-text{margin:0;padding:0;opacity:1;color:#000;font:clamp(26px,5.6vw,36px)/1.22 Font2Light,"TT Livret Display",Georgia,serif;letter-spacing:0;text-align:center;text-transform:none}.cb-request .request-bitrix .b24-form-success .b24-form-state-text p{margin:0;padding:0;font:inherit;color:inherit}.cb-request .request-bitrix .b24-form-success .b24-form-state-text em{font-family:inherit;font-weight:300;font-style:italic;color:inherit}.cb-request .request-bitrix .b24-form-success-icon,.cb-request .request-bitrix .b24-form-success .b24-form-inner-box,.cb-request .request-bitrix .b24-form-header-padding{display:none}.cb-request .request-bitrix .b24-form-content{padding:0}.cb-request .request-bitrix .b24-form-sign{margin:16px 0 0;padding:0;justify-content:flex-start}.cb-request .request-bitrix .b24-form-sign-abuse{display:block;margin:0;padding:0;text-align:left}.cb-request .request-bitrix .b24-form-content form>div:has(>.b24-form-field):not([data-testid=crm-agreements-root]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px 24px;grid-auto-flow:row dense;reading-flow:grid-columns}.cb-request .request-bitrix .b24-form-field{min-width:0;margin-bottom:0}.cb-request .request-bitrix .b24-form-field[data-request-field]{order:var(--request-field-order);grid-column:2}.cb-request .request-bitrix .b24-form-field:is([data-request-field=name],[data-request-field=phone],[data-request-field=email],[data-request-field=contact-method],[data-request-field=contact]){grid-column:1}.cb-request .request-bitrix [data-request-field=urgency]:not(:has([required],[aria-required=true])){display:none!important}.cb-request .request-bitrix :is(.b24-form-control-file,.b24-form-field-agreement),.cb-request .request-bitrix .b24-form-field[data-request-field=comment]{grid-column:1 / -1}.cb-request .request-bitrix :is(.b24-form-control-string,.b24-form-control-list,.b24-form-control-text) .b24-form-control-container{display:grid;grid-template-columns:minmax(0,1fr);margin:0}.cb-request .request-bitrix :is(.b24-form-control-string,.b24-form-control-list,.b24-form-control-text) .b24-form-control-label{position:static;grid-area:1 / 1;transform:none;padding:0;margin-bottom:7px;font:400 13px/1.4 var(--request-sans);color:#666;opacity:1;overflow:visible;white-space:normal}.cb-request .request-bitrix .b24-form-control-label .b24-form-control-required{color:inherit}.cb-request .request-bitrix :is(.b24-form-control-string,.b24-form-control-list,.b24-form-control-text) .b24-form-control{grid-area:2 / 1;width:100%;min-width:0;height:52px;margin:0;padding:12px 15px;border-radius:0;font:400 15px/1.4 var(--request-sans)}.cb-request .request-bitrix .b24-form-control-list .b24-form-control{padding-right:52px}.cb-request .request-bitrix .b24-form-control-list .b24-form-control-not-empty{padding-right:76px}.cb-request .request-bitrix .b24-form-control-text textarea.b24-form-control{height:auto;min-height:104px;resize:vertical}.cb-request .request-bitrix .b24-form-control::placeholder{color:#646461;opacity:1}.cb-request .request-bitrix :is(.b24-form-icon-after,.b24-form-icon-before),.cb-request .request-bitrix .b24-form-control-list .b24-form-control-container:after{position:relative;grid-area:2 / 1;top:auto;bottom:auto;align-self:center}.cb-request .request-bitrix .b24-form-icon-before{justify-self:start}.cb-request .request-bitrix .b24-form-icon-after{justify-self:end}.cb-request .request-bitrix .b24-form-control-list .b24-form-icon-remove{right:30px}.cb-request .request-bitrix .b24-form-control-list .b24-form-control-container:after{right:16px;width:0;height:0;justify-self:end;opacity:1;transform:none;pointer-events:none;border:3px solid transparent;border-top:5px solid #666;border-bottom:0}.cb-request .request-bitrix .b24-form-control-container:has(>.b24-form-icon-before)>.b24-form-control{padding-left:38px}.cb-request .request-bitrix .b24-form-control-container:not([role=combobox]):has(>.b24-form-icon-after)>.b24-form-control{padding-right:40px}.cb-request .request-bitrix :is(.b24-form-control:focus-visible,.b24-form-btn:focus-visible),.cb-request .request-bitrix [role=combobox]:focus-visible>.b24-form-control{outline:2px solid var(--request-red);outline-offset:1px}.cb-request .request-bitrix .b24-form-control-comment{margin-top:5px;font-size:12px;color:#666}.cb-request .request-bitrix [data-request-book-hint]{display:block;grid-column:1 / -1;margin:16px 0;font-size:12px;line-height:1.4;color:#666}.cb-request .request-bitrix [data-request-book-hint]>div+div{margin-top:4px}.cb-request .request-bitrix .b24-form-control-comment[data-request-inline-hint]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}.cb-request .request-bitrix .b24-form-control-alert .b24-form-control{border:1px solid var(--request-red);background:#faf4f6;box-shadow:none}.cb-request .request-bitrix .b24-form-control-alert .b24-form-control:focus{border-color:var(--request-red);background:#faf4f6}.cb-request .request-bitrix .b24-form-control-alert .b24-form-control,.cb-request .request-bitrix .b24-form-control-alert .b24-form-control:focus{border:1px solid var(--request-red);background:#faf5f6;box-shadow:none}.cb-request .request-bitrix .b24-form-control-alert-message{position:relative;inset:auto;grid-column:1;grid-row:3;width:auto;max-width:100%;margin:7px 0 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--request-red);font:400 12px/1.5 var(--request-sans);text-align:left;white-space:normal;overflow-wrap:anywhere}.cb-request .request-bitrix .b24-form-control-alert-message:before,.cb-request .request-bitrix .b24-form-control-alert-message:after{display:none}.cb-request .request-bitrix .b24-form-control-alert{margin-bottom:0!important}.cb-request .request-bitrix .b24-form-field-agreement{margin-top:24px}.cb-request .request-bitrix .b24-form-field-agreement label{display:flex;align-items:start;gap:11px}.cb-request .request-bitrix .b24-form-field-agreement input[type=checkbox]{flex:0 0 18px;width:18px;height:18px;margin:1px 0 0;accent-color:var(--request-red);appearance:none;border:1px solid #888;border-radius:2px;background:#fff center / 14px 14px no-repeat}.cb-request .request-bitrix .b24-form-field-agreement input[type=checkbox]:checked{border-color:var(--request-red);background-color:var(--request-red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7l3 3 5-6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}@media(forced-colors:active){.cb-request .request-bitrix .b24-form-field-agreement input[type=checkbox]{appearance:auto}}.cb-request .request-bitrix .b24-form-field-agreement :is(.b24-form-control-desc,.b24-form-field-agreement-link,.b24-form-control-required){font:400 12px/1.45 var(--request-sans);color:#666}.cb-request .request-bitrix .b24-form-field-agreement .b24-form-field-agreement-link:hover{text-decoration:underline}.cb-request .request-bitrix .b24-form-content .b24-form-btn-container{margin:27px 0 0}.cb-request .request-bitrix .b24-form-content .b24-form-btn-block{flex:0 1 auto;max-width:100%;padding:0}.cb-request .request-bitrix .b24-form-btn[type=submit]{width:min(300px,100cqw);min-height:64px;border-radius:0;box-shadow:none;font:400 17px/1.35 var(--request-sans);letter-spacing:.025em;text-transform:uppercase}@container request-bitrix (max-width: 490px){.cb-request .request-bitrix .b24-form-content form>div:has(>.b24-form-field):not([data-testid=crm-agreements-root]){grid-template-columns:minmax(0,1fr);gap:16px;grid-auto-flow:row;reading-flow:grid-rows}.cb-request .request-bitrix .b24-form-field[data-request-field]{grid-column:1 / -1}.cb-request .request-bitrix .b24-form-content .b24-form-btn-block{flex:1}.cb-request .request-bitrix .b24-form-btn[type=submit]{width:100%;min-height:56px}.cb-request .request-bitrix :is(.b24-form-control-string,.b24-form-control-list,.b24-form-control-text) .b24-form-control{font-size:16px}}@media(max-width:1100px){.cb-request .request-section{grid-template-columns:31% 1fr;gap:28px}}@media(max-width:767px){.cb-request .request-desktop{display:none}.cb-request .request-section{grid-template-columns:minmax(0,1fr);gap:26px;padding:26px clamp(15px,5.4vw,24px)}.cb-request .request-info{text-align:center}.cb-request .request-info .request-kicker{justify-content:center;text-align:center}}.cb-request h2.request-display em{font-family:var(--font-unique)!important;font-weight:300!important}.cb-request :is(h1,h2,h3,h4,h5,h6) em{font-family:var(--font-unique)!important;font-weight:300!important}
+
+/* Extensions of the approved Status layout, scoped to the new collection pages. */
+.cb-collection-page[data-collection] .cb-collection-hero-copy > h1 {
+	max-width: 520px;
+	color: var(--color-black)
+}
+.cb-collection-page[data-collection] .cb-collection-hero-copy li + li {
+	margin-top: 5px;
+}
+body:has(.cb-collection-page[data-collection]) .bg-content-site > .container {
+	width: min(1620px, calc(100% - 64px));
+	max-width: none;
+	padding: 0;
+}
+body:has(.cb-collection-page[data-collection]) .heading-line {
+	display: none;
+}
+.cb-collection-inline-catalog {
+	width: min(1620px, calc(100% - 64px));
+	margin-inline: auto;
+}
+.cb-collection-inline-catalog > .container {
+	width: 100%;
+	max-width: none;
+	padding: 0;
+}
+.cb-collection-inline-catalog > .container > .row {
+	margin: 0;
+}
+.cb-collection-inline-catalog .col-sm-12 {
+	width: 100%;
+	padding: 0;
+}
+.cb-collection-page[data-collection] .cb-seo-wrap {
+	max-height: 180px;
+	overflow: hidden;
+}
+.cb-collection-page[data-collection] .cb-seo---show .cb-seo-wrap {
+	max-height: none;
+}
+.cb-collection-page[data-collection] .cb-seo-buttton-spoiler {
+	display: block;
+	min-height: 44px;
+	margin: 16px auto 0;
+	padding: 8px 16px;
+	border: 0;
+	background: transparent;
+	color: #806946;
+	font: inherit;
+	cursor: pointer;
+}
+.cb-collection-page[data-collection] .cb-seo-buttton-spoiler > span:nth-child(2),
+.cb-collection-page[data-collection] .cb-seo---show .cb-seo-buttton-spoiler > span:first-child {
+	display: none;
+}
+.cb-collection-page[data-collection] .cb-seo---show .cb-seo-buttton-spoiler > span:nth-child(2) {
+	display: inline;
+}
+body:has(.cb-collection-page[data-collection]) .widget-products .card-image {
+	position: relative;
+}
+.cb-collection-page[data-collection] .cb-collection-hero,
+.cb-collection-page[data-collection] .cb-collection-manifesto {
+	text-wrap: pretty;
+}
+@media (max-width: 767px) {
+	/* Longer PDF copy stays legible and can scroll within the first screen. */
+	.cb-collection-page[data-collection] .cb-collection-hero-copy > ul {
+		font-size: 13px;
+		line-height: 1.4;
+	}
+	.cb-collection-page[data-collection] .cb-collection-hero-copy > p:not(.cb-collection-kicker) {
+		font-size: 13px;
+		line-height: 1.4;
+	}
+	.cb-collection-page[data-collection] .cb-collection-hero .cb-collection-hero-copy {
+		padding-bottom: calc(12px + var(--cbh-dock-height, 0px));
+	}
+	body:has(.cb-collection-page[data-collection]) .bg-content-site > .container {
+		width: calc(100% - 32px);
+	}
+	.cb-collection-inline-catalog {
+		width: calc(100% - 32px);
+	}
+}
+@media (max-width: 650px) {
+	.cb-collection-page[data-collection] .cb-collection-service {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.cb-collection-page[data-collection] .cb-collection-service > div {
+		min-width: 0;
+	}
+	.cb-collection-page[data-collection] .cb-collection-service table {
+		table-layout: fixed;
+	}
+	.cb-collection-page[data-collection] .cb-collection-service :is(th, td):first-child {
+		width: 44%;
+	}
+	.cb-collection-page[data-collection] .cb-collection-service :is(th, td):nth-child(2) {
+		width: 22%;
+	}
+	.cb-collection-page[data-collection] .cb-collection-service td:last-child {
+		white-space: nowrap;
+	}
+}
+
+#cb-photocards-archive-widget .widget-products__item-image::after { display: none !important; }
+#cb-photocards-archive-widget .category-title { display: block !important; }
+#cb-photocards-archive-widget .product-signature { display: none; }
+#cb-photocards-archive-widget h3 { margin: 0; }
+#cb-photocards-archive-widget h3::after { display: block; margin-top: 6px; color: #848381; font: 400 13px/1.45 Inter, sans-serif; }
+
+#cb-photocards-archive-widget .category-block > div:first-child { display: flex; flex-direction: column; flex: 1; }
+
+body:has(#cb-collection-catalog-settings) .widget-products .category-title:has(> .cb-product-title-text)::after { content: none !important; display: none; }
+body:has(#cb-collection-catalog-settings) .widget-products .category-title > .cb-product-title-text { display: block; color: #231f20; font: 400 clamp(22px, 1.95vw, 26px)/1.13 Font2Light, "TT Livret Display", sans-serif; user-select: text; -webkit-user-select: text; }
+body:has(#cb-collection-catalog-settings) .widget-products .category-title:hover > .cb-product-title-text { color: #8b714e; }
+@media (max-width: 767px) {
+	body:has(#cb-collection-catalog-settings) .widget-products .category-title > .cb-product-title-text { font-size: 22px; }
+}
+@media (max-width: 700px) {
+	body:has(#cb-collection-catalog-settings) .widget-products .category-title > .cb-product-title-text { font-size: 18px; line-height: 1.2; }
+}
+
+</style>
+<div class="cb-collection-page cb-collection-cms" data-collection="photocards">
+	<section class="cb-collection-hero" id="cb-hero-main">
+		<picture>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/12774192546b192c6515bf68.52206217.webp" alt="Фотокарточки: Ваши фотографии в&nbsp;классическом  стиле" fetchpriority="high" width="1400" height="1237">
+		</picture>
+		<div class="cb-collection-hero-copy" tabindex="0" role="region" aria-label="О&nbsp;коллекции Фотокарточки">
+			<p class="cb-collection-kicker">Фотокарточки · Photographs</p>
+			<h1>Любимые <em>фотографии</em><br>в&nbsp;<em>стиле</em> винтажного ателье</h1>
+			<p class="cb-collection-desktop-copy">Для&nbsp;тех, кто хочет оформить фотографии в&nbsp;классическом стиле&nbsp;— чтобы&nbsp;любые цифровые файлы выглядели как&nbsp;музейное произведение</p>
+			<ul class="cb-collection-desktop-copy">
+				<li>Всего 10 или&nbsp;12 фото в&nbsp;комплекте</li>
+				<li>Фотография в&nbsp;паспарту как&nbsp;в&nbsp;музее</li>
+				<li>2 варианта&nbsp;— с&nbsp;паспарту или&nbsp;без, 6 форматов</li>
+				<li>Быстрое и&nbsp;стильное оформление подарка или&nbsp;любимых снимков</li>
+				<li>Подарочная упаковка в&nbsp;комплекте: распаковка как&nbsp;часть впечатления</li>
+			</ul>
+			<p class="cb-collection-mobile-copy">Личные фотографии в&nbsp;классическом стиле&nbsp;— для&nbsp;интерьера и&nbsp;подарка.</p>
+			<ul class="cb-collection-mobile-copy">
+				<li>С&nbsp;паспарту или&nbsp;без: 10 или&nbsp;12 кадров в&nbsp;подарочной упаковке.</li>
+			</ul>
+		</div>
+	</section>
+	<div class="cb-collection-heading">
+		<p class="cb-collection-kicker">Галерея из&nbsp;фотоснимков</p>
+		<h2>Личные <em>кадры</em> как&nbsp;часть интерьера</h2>
+		<p>Музейная классика из&nbsp;ваших снимков. Превратите любимые кадры в&nbsp;домашнюю галерею. Благородное паспарту, тактильная бумага и&nbsp;красивая упаковка, с&nbsp;которой начинается впечатление</p>
+	</div>
+	<div class="cb-collection-gallery">
+		<figure>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/12610928046b192c63dab752.99231989.webp" alt="Фотография в&nbsp;паспарту в&nbsp;руках" loading="lazy">
+			<figcaption>
+			Неповторимые ощущения: фотографии в&nbsp;плотном паспарту становятся вашей личной историей на&nbsp;кофейном столике
+			</figcaption>
+		</figure>
+		<figure>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/8893283046b192c64322dd9.17093329.webp" alt="Фотокарточка в&nbsp;интерьере" loading="lazy">
+			<figcaption>
+			Больше чем цифровой файл: это настоящий арт‑объект для&nbsp;вашего семейного наследия
+			</figcaption>
+		</figure>
+		<figure>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/9922459076b192c647a98c5.42369387.webp" alt="Портрет в&nbsp;паспарту" loading="lazy">
+			<figcaption>
+			Осязаемые прикосновения: настоящие письма в&nbsp;будущее как&nbsp;послание для&nbsp;детей и&nbsp;внуков
+			</figcaption>
+		</figure>
+		<figure>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/17488158796b192c64b28086.20457584.webp" alt="Авторская фотокарточка" loading="lazy">
+			<figcaption>Эстетика впечатлений: фотокарточки в&nbsp;духе фотоателье усиливают атмосферность и&nbsp;красоту ваших кадров</figcaption>
+		</figure>
+	</div>
+	<div class="cb-collection-heading">
+		<p class="cb-collection-kicker">Для&nbsp;архива и&nbsp;наследия</p>
+		<h2>Соберите личную <em>галерею</em> ваших воспоминаний</h2>
+	</div>
+</div>
+<script type="application/json" id="cb-collection-catalog-settings">
+	{
+		"hideFilters": true,
+		"hiddenProductUrlFragments":
+        [
+        	"/fotokartochki-s-paspartu-cbk",
+        	"/produkciya/fotokartochki-cbk",
+        	"/produkciya/fotokartochka-s-paspartu-cbk",
+        	"/produkciya/fotokartochka-cbk"
+        ],
+		"layout": {
+			"desktop": {
+				"columns": 4,
+				"rowGap": 42,
+				"columnGap": 20
+			},
+			"wide": {
+				"columns": 4,
+				"rowGap": 48,
+				"columnGap": 24
+			},
+			"tablet": {
+				"columns": 3,
+				"rowGap": 42,
+				"columnGap": 20
+			},
+			"mobile": {
+				"columns": 2,
+				"rowGap": 24,
+				"columnGap": 16
+			}
+		},
+		"collectionLabel": "Фотокарточки · Photographs",
+		"recommendedOrder": [
+			"/produkciya/fotokartochki-s-paspartu-cbk",
+			"/produkciya/fotokartochki-cbk",
+			"/produkciya/fotokartochka-s-paspartu-cbk",
+			"/produkciya/fotokartochka-cbk",
+			"/produkciya/cbk-otkritki-2",
+			"/produkciya/cbk-otkritki-1",
+			"/produkciya/cbk-otkritki-4",
+			"/produkciya/art-cards",
+			"/produkciya/cbk-otkritki-6",
+			"/produkciya/cbk-otkritki-5",
+			"/produkciya/cbk-otkritki-7",
+			"/produkciya/cbk-otkritki-3"
+		],
+		"products": {
+			"/produkciya/fotokartochki-s-paspartu-cbk": {
+				"shortTitle": "Фотокарточки с паспарту",
+				"description": "Комплект фотокарточек с паспарту в упаковке",
+				"collectionLabel": "Комплект фотокарточек · Set of Photocards"
+			},
+			"/produkciya/fotokartochki-cbk": {
+				"shortTitle": "Фотокарточки без паспарту",
+				"description": "Комплект фотокарточек без паспарту в упаковке",
+				"collectionLabel": "Комплект фотокарточек · Set of Photocards"
+			},
+			"/produkciya/fotokartochka-s-paspartu-cbk": {
+				"shortTitle": "Фотокарточка с паспарту",
+				"description": "Фотокарточка с паспарту в упаковке",
+				"collectionLabel": "Фотокарточка · Photocard"
+			},
+			"/produkciya/fotokartochka-cbk": {
+				"shortTitle": "Фотокарточка без паспарту",
+				"description": "Фотокарточка без паспарту с подставкой",
+				"collectionLabel": "Фотокарточка · Photocard"
+			},
+			"/produkciya/cbk-otkritki-2": {
+				"shortTitle": "Берегиня",
+				"collectionLabel": "Открытка · Postcard",
+				"description": "Авторская открытка"
+			},
+			"/produkciya/cbk-otkritki-1": {
+				"shortTitle": "Алконост",
+				"collectionLabel": "Открытка · Postcard",
+				"description": "Авторская открытка"
+			},
+			"/produkciya/cbk-otkritki-4": {
+				"shortTitle": "Фараонка",
+				"collectionLabel": "Открытка · Postcard",
+				"description": "Авторская открытка"
+			},
+			"/produkciya/art-cards": {
+				"shortTitle": "Арт‑открытки",
+				"collectionLabel": "Комплект открыток · Set of Art‑cards",
+				"description": "Комплект арт‑открыток в конверте"
+			},
+			"/produkciya/cbk-otkritki-6": {
+				"shortTitle": "Девочка Снежинка",
+				"collectionLabel": "Открытка · Postcard",
+				"description": "Авторская открытка"
+			},
+			"/produkciya/cbk-otkritki-5": {
+				"shortTitle": "Эгле",
+				"collectionLabel": "Открытка · Postcard",
+				"description": "Авторская открытка"
+			},
+			"/produkciya/cbk-otkritki-7": {
+				"shortTitle": "Щелкунчик",
+				"collectionLabel": "Открытка · Postcard",
+				"description": "Авторская открытка"
+			},
+			"/produkciya/cbk-otkritki-3": {
+				"shortTitle": "Елка",
+				"collectionLabel": "Открытка · Postcard",
+				"description": "Авторская открытка"
+			}
+		}
+	}
+	</script>
+<div class="cb-collection-inline-catalog" id="cb-photocards-archive-widget">
+		<div class="container container-widget container-widget-my3">
+    <div class="widget-products widget-products-408">
+                            <div class="widget-products__items">
+                                                        <div class="widget-products__item category-block d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="widget-products__item-image">
+                                                                    <ul class="product-tags">
+                                                                            </ul>
+                                                                <a href="/produkciya/fotokartochka-s-paspartu-cbk" id="/produkciya/fotokartochka-s-paspartu-cbk">
+    <div class="position-relative h-auto card-image mb-2">
+            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокарточка с паспарту в упаковке" title="Фотокарточка с паспарту в упаковке" src="https://static0.wow2print.com/storage/1619/store/product/8697027176925ba93c56c09.86556747.jpg">
+    </div>
+</a>
+
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/1512781821691dd2cbd6eb15.08979814.jpg";
+            imgElement.alt = "Фотокарточка с паспарту в упаковке";
+            imgElement.title = "Фотокарточка с паспарту в упаковке";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/fotokartochka-s-paspartu-cbk').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
+
+<style>
+    .preview-image {
+        display: block;
+        padding-top: 0;
+        object-fit: cover;
+        object-position: center;
+        background-repeat: no-repeat;
+        aspect-ratio: 1 / 1;
+    }
+</style>                            </div>
+                            <h3>
+                                <a href="/produkciya/fotokartochka-s-paspartu-cbk" class="d-inline-block category-title text-3 text-gray-900">
+                                    Фотокарточка с паспарту в упаковке                                </a>
+                            </h3>
+                                                            <div class="product-signature small-text"><span>Фотокарточка с паспарту</span></div>
+                                                            <div class="product-min-price-container mb-2 text-gray-700">
+        <span class="text-3">от</span>
+        <span class="price text-3">
+            1 490.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+
+                    <span class="quantity">&nbsp;</span>
+        
+                    <div>
+                Изготовим: 19 декабря            </div>
+            </div>
+                        </div>
+                        <div class="widget-products__button-wrapper">
+                            <a href="/produkciya/fotokartochka-s-paspartu-cbk" class="btn btn-primary">Заказать</a>
+                        </div>
+                    </div>
+                                                                            <div class="widget-products__item category-block d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="widget-products__item-image">
+                                                                    <ul class="product-tags">
+                                                                            </ul>
+                                                                <a href="/produkciya/fotokartochka-cbk" id="/produkciya/fotokartochka-cbk">
+    <div class="position-relative h-auto card-image mb-2">
+            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокарточка без паспарту с подставкой" title="Фотокарточка без паспарту с подставкой" src="https://static0.wow2print.com/storage/1619/store/product/19693642016925bab15f8cf3.60841526.jpg">
+    </div>
+</a>
+
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/1637979691dd29699f111.10709777.jpg";
+            imgElement.alt = "Фотокарточка без паспарту с подставкой";
+            imgElement.title = "Фотокарточка без паспарту с подставкой";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/fotokartochka-cbk').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
+
+<style>
+    .preview-image {
+        display: block;
+        padding-top: 0;
+        object-fit: cover;
+        object-position: center;
+        background-repeat: no-repeat;
+        aspect-ratio: 1 / 1;
+    }
+</style>                            </div>
+                            <h3>
+                                <a href="/produkciya/fotokartochka-cbk" class="d-inline-block category-title text-3 text-gray-900">
+                                    Фотокарточка без паспарту с подставкой                                </a>
+                            </h3>
+                                                            <div class="product-min-price-container mb-2 text-gray-700">
+        <span class="text-3">от</span>
+        <span class="price text-3">
+            1 260.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+
+                    <span class="quantity">&nbsp;</span>
+        
+                    <div>
+                Изготовим: 16 декабря            </div>
+            </div>
+                        </div>
+                        <div class="widget-products__button-wrapper">
+                            <a href="/produkciya/fotokartochka-cbk" class="btn btn-primary">Заказать</a>
+                        </div>
+                    </div>
+                                                                            <div class="widget-products__item category-block d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="widget-products__item-image">
+                                                                    <ul class="product-tags">
+                                                                            </ul>
+                                                                <a href="/produkciya/fotokartochki-cbk" id="/produkciya/fotokartochki-cbk">
+    <div class="position-relative h-auto card-image mb-2">
+            <img class="slider__product_block-image preview-image w-100 h-100" alt="Комплект фотокарточек без паспарту в упаковке" title="Комплект фотокарточек без паспарту в упаковке" src="https://static0.wow2print.com/storage/1619/store/product/11788040446925bae1970a41.43505681.jpg">
+    </div>
+</a>
+
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/9324342536925bae435a648.39995246.jpg";
+            imgElement.alt = "Комплект фотокарточек без паспарту в упаковке";
+            imgElement.title = "Комплект фотокарточек без паспарту в упаковке";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/fotokartochki-cbk').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
+
+<style>
+    .preview-image {
+        display: block;
+        padding-top: 0;
+        object-fit: cover;
+        object-position: center;
+        background-repeat: no-repeat;
+        aspect-ratio: 1 / 1;
+    }
+</style>                            </div>
+                            <h3>
+                                <a href="/produkciya/fotokartochki-cbk" class="d-inline-block category-title text-3 text-gray-900">
+                                    Комплект фотокарточек без паспарту в упаковке                                </a>
+                            </h3>
+                                                            <div class="product-signature small-text"><span>Фотокарточки без паспарту</span></div>
+                                                            <div class="product-min-price-container mb-2 text-gray-700">
+        <span class="text-3">от</span>
+        <span class="price text-3">
+            7 150.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+
+                    <span class="quantity">&nbsp;</span>
+        
+                    <div>
+                Изготовим: 16 декабря            </div>
+            </div>
+                        </div>
+                        <div class="widget-products__button-wrapper">
+                            <a href="/produkciya/fotokartochki-cbk" class="btn btn-primary">Заказать</a>
+                        </div>
+                    </div>
+                                                                            <div class="widget-products__item category-block d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="widget-products__item-image">
+                                                                    <ul class="product-tags">
+                                                                            </ul>
+                                                                <a href="/produkciya/fotokartochki-s-paspartu-cbk" id="/produkciya/fotokartochki-s-paspartu-cbk">
+    <div class="position-relative h-auto card-image mb-2">
+            <img class="slider__product_block-image preview-image w-100 h-100" alt="Комплект фотокарточек с паспарту в упаковке" title="Комплект фотокарточек с паспарту в упаковке" src="https://static0.wow2print.com/storage/1619/store/product/17843201496981db674e0410.21678995.webp">
+    </div>
+</a>
+
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/12660933266981db6a8b2ac0.92108934.webp";
+            imgElement.alt = "Комплект фотокарточек с паспарту в упаковке";
+            imgElement.title = "Комплект фотокарточек с паспарту в упаковке";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/fotokartochki-s-paspartu-cbk').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
+
+<style>
+    .preview-image {
+        display: block;
+        padding-top: 0;
+        object-fit: cover;
+        object-position: center;
+        background-repeat: no-repeat;
+        aspect-ratio: 1 / 1;
+    }
+</style>                            </div>
+                            <h3>
+                                <a href="/produkciya/fotokartochki-s-paspartu-cbk" class="d-inline-block category-title text-3 text-gray-900">
+                                    Комплект фотокарточек с паспарту в упаковке                                </a>
+                            </h3>
+                                                            <div class="product-signature small-text"><span>Комплект фотокарточек с паспарту</span></div>
+                                                            <div class="product-min-price-container mb-2 text-gray-700">
+        <span class="text-3">от</span>
+        <span class="price text-3">
+            7 900.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+
+                    <span class="quantity">&nbsp;</span>
+        
+                    <div>
+                Изготовим: 21 декабря            </div>
+            </div>
+                        </div>
+                        <div class="widget-products__button-wrapper">
+                            <a href="/produkciya/fotokartochki-s-paspartu-cbk" class="btn btn-primary">Заказать</a>
+                        </div>
+                    </div>
+                                                </div>
+            </div>
+</div>
+<style type="text/css">
+
+    .widget-products-408 .widget-products__items {
+        grid-template-rows: repeat(1, 1fr);
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (min-width: 768px) {
+        .widget-products-408 .widget-products__items {
+            grid-template-rows: repeat(1, 1fr);
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (min-width: 1025px) {
+        .widget-products-408 .widget-products__items {
+            grid-template-columns: repeat(4, 1fr);
+        }
+        .widget-products-title {
+            margin-bottom: 32px;
+        }
+    }
+
+    @media (min-width: 1440px) {
+        .widget-products-408 .widget-products__items {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+</style>
+
+<style>
+        .widget-products .slick-list.draggable {
+        padding-right: 25%;
+    }
+
+    .widget-products .slick-list, .slick-track {
+        display: flex;
+    }
+
+    .preview-image {
+        display: block;
+        padding-top: 0;
+        object-fit: cover;
+        object-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .grid-system {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+</style>
+
+
+
+
+</div>
+<div class="cb-collection-page" data-collection="photocards">
+	<section class="cb-collection-manifesto">
+		<div class="cb-collection-heading">
+			<p class="cb-collection-kicker">Подарок со&nbsp;вкусом</p>
+			<h2><em>Комплимент</em> к&nbsp;подарку. Авторская графика,<br>дизайнерская <em>бумага</em>, деликатный блеск, тактильный конверт.<br>Финальный штрих, который делает сюрприз личным и&nbsp;завершенным</h2>
+		</div>
+	</section>
+	<div class="cb-collection-heading">
+		<p class="cb-collection-kicker">Для&nbsp;подарков и&nbsp;творчества</p>
+		<h2><em>Открытки</em> и&nbsp;<em>арт‑открытки</em></h2>
+		<p>Открытки COUTURE BOOK с&nbsp;деликатным 3D‑блеском, авторской графикой и&nbsp;тактильными конвертами&nbsp;— тот&nbsp;самый завершающий штрих к&nbsp;вашему подарку. Они делают сюрприз более личным и&nbsp;по‑настоящему завершенным.</p>
+		<p>А&nbsp;комплект арт‑открыток в&nbsp;конверте из&nbsp;дизайнерской бумаги&nbsp;— способ красиво визуализировать ваши любимые фотографии или&nbsp;творческие работы, если&nbsp;вы&nbsp;фотограф или&nbsp;художник</p>
+	</div>
+</div>
+<!--
+<link href="/css/collection-page.css" rel="stylesheet" />
+<link href="/css/banners/type-4-animation.css" rel="stylesheet" fetchpriority="high" />
+<style>
+ 
+  .cb-widget-catalog + .container-widget,
+  .container-widget:has(.widget-blog),
+  .widget-products__items:has( + .cb-widget-content),
+  .container-breadcrumb,
+  .alert.alert-danger,
+  .container-widget:has(+ .cb-widget-content),
+  .cb-product-card__tags br {
+    display: none;
+  }
+  .container-widget + .cb-widget-content {
+    display: grid;
+    row-gap: 2rem;
+  }
+  .container-widget + .cb-widget-content > h2 {
+    text-align: center;
+  }
+  .cb-hero {
+    position: relative;
+    min-height: calc(100dvh - (var(--head-logo-user) + var(--preheader-menu)));
+    height: calc(100dvh - (var(--head-logo-user) + var(--preheader-menu)));
+  }
+  @media (min-width: 768px) {
+    .cb-hero {
+      min-height: calc(100vh - var(--header-height));
+      height: calc(100vh - var(--header-height));
+    }
+  }
+  .cb-hero-splide > .full-width-page {
+    row-gap: 0;
+  }
+  
+  .widget-products .cb-widget-content-wrap {
+        grid-template-columns: repeat(2, 1fr)!important;
+  }
+  
+  @media (min-width: 540px) {
+     .widget-products .cb-widget-content-wrap {
+        	grid-template-columns: repeat(2, 1fr)!important;
+      }
+  }
+  
+    @media (min-width: 992px) {
+      .widget-products .cb-widget-content-wrap {
+        	grid-template-columns: repeat(3, 1fr)!important;
+      }
+     .cb-collection-block:nth-of-type(odd) {
+        grid-template-areas: "s s p p";
+      }
+      
+       @media (min-width: 1200px) {
+      .widget-products .cb-widget-content-wrap {
+        	grid-template-columns: repeat(4, 1fr)!important;
+         }
+      }
+  }
+  
+  .cb-collection-products .cb-widget-content-wrap {
+  		grid-template-columns: repeat(2, 1fr)!important;
+  }
+  
+  @media (min-width: 540px) {
+     .cb-collection-products .cb-widget-content-wrap {
+        	grid-template-columns: repeat(2, 1fr)!important;
+      }
+  }
+  
+  .cb-collection-products .container-widget {
+   margin: 0!important;
+  }
+  .cb-collection-products .widget-products {
+  padding: 0!important;
+  }
+  
+
+
+  
+  .container {
+  	max-width: inherit!important;
+    padding: 0;
+  }
+</style>
+<style>
+  .cb-text-center {
+  display: flex;
+  flex-direction: column;
+  row-gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.cb-text-center p {
+  font-family: var(--font-text);
+  font-size: clamp(1rem, 0.8239rem + 0.7512vw, 1.5rem);
+  line-height: 140%;
+}
+.cb-text-center :is(h2, p) {
+  text-align: center;
+  margin: 0;
+}
+ 
+</style>
+<style>
+.cb-text-center {
+  display: flex;
+  flex-direction: column;
+  row-gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.cb-text-center p {
+  font-family: var(--font-text);
+  font-size: clamp(1rem, 0.8239rem + 0.7512vw, 1.5rem);
+  line-height: 140%;
+}
+.cb-text-center p {
+  text-align: center;
+  margin: 0;
+}
+  
+  .cb-widget-content-wrap .cb-product-card:nth-of-type(2) {order: -1}
+  .cb-widget-content-wrap .cb-product-card:nth-of-type(3) {order: -2}
+  .cb-widget-content-wrap .cb-product-card:nth-of-type(4) {order: -3}
+
+  
+
+</style>
+
+<link href="/css/index.DwsvhQO9.css" rel="stylesheet" />
+
+
+
+<h1 class="visually-hidden">Фотокарточки</h1>
+<div class="content-grid">
+    <section class="cb-banner-type-4 full-width-page" data-astro-cid-lu5ixcyb>
+    <div class="cb-banner-type-4-wrap" style="--bg-color-banner:var(--color-gray-3); --slides-count:3; --slide-duration:6s;" data-reverse="false" data-astro-cid-lu5ixcyb>
+      <div class="cb-cell-bg-wrap" data-astro-cid-lu5ixcyb>
+        <picture class="cb-cell-bg" style="--i:0" data-astro-cid-lu5ixcyb>
+          <source media="(min-width: 768px)" srcset="https://static0.wow2print.com/storage/1619/content/image/1556894711698ef6853ea225.24998809.jpg" data-astro-cid-lu5ixcyb>
+          <source media="(max-width: 767.99px)" srcset="https://static0.wow2print.com/storage/1619/content/image/1549882498698ef68498c5b7.37441553.jpg" data-astro-cid-lu5ixcyb>
+          <img src="https://static0.wow2print.com/storage/1619/content/image/1549882498698ef68498c5b7.37441553.jpg" alt="" data-astro-cid-lu5ixcyb>
+        </picture>
+        <picture class="cb-cell-bg" style="--i:1" data-astro-cid-lu5ixcyb>
+          <source media="(min-width: 768px)" srcset="https://static0.wow2print.com/storage/1619/content/image/319924961698c6c5f35eb46.00996412.jpg" data-astro-cid-lu5ixcyb>
+          <source media="(max-width: 767.99px)" srcset="https://static0.wow2print.com/storage/1619/content/image/319924961698c6c5f35eb46.00996412.jpg" data-astro-cid-lu5ixcyb>
+          <img src="https://static0.wow2print.com/storage/1619/content/image/319924961698c6c5f35eb46.00996412.jpg" alt="" data-astro-cid-lu5ixcyb>
+        </picture>
+      </div>
+      <div class="cb-cell-text" data-astro-cid-lu5ixcyb>
+        <h2 data-astro-cid-lu5ixcyb>Фотокарточки</h2>
+        <p data-astro-cid-lu5ixcyb>Для тех, кто хочет оформить фотографии в классическом стиле — чтобы любые цифровые файлы выглядели как музейное произведение</p>
+        <ul data-astro-cid-lu5ixcyb>
+          <li data-astro-cid-lu5ixcyb>
+            <p data-astro-cid-lu5ixcyb>Всего 10 или 12 фото в комплекте </p>
+          </li>
+          <li data-astro-cid-lu5ixcyb>
+            <p data-astro-cid-lu5ixcyb>Фотография в паспарту как в музее </p>
+          </li>
+          <li data-astro-cid-lu5ixcyb>
+            <p data-astro-cid-lu5ixcyb>2 варианта – с паспарту или без, 6 форматов </p>
+          </li>
+          <li data-astro-cid-lu5ixcyb>
+            <p data-astro-cid-lu5ixcyb>Быстрое и стильное оформление подарка или любимых снимков</p>
+          </li>
+          <li data-astro-cid-lu5ixcyb>
+            <p data-astro-cid-lu5ixcyb>Подарочная упаковка в комплекте: распаковка как часть впечатления</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+    <section style="display:flex;flex-direction:column;row-gap:2rem">
+        <h2 class="text-center">Начните <em>создавать</em> с COUTURE BOOK</h2>
+      <div class="widget-container" data-hash="f0fb9a46ada4583875a8e18d6f0d654f">Три шага (v2)</div>
+  	</section>
+</div>
+<div class="content-grid">
+  <h2 class="text-center mt-6">Соберите личную галерею воспоминаний</h2>
+
+	<div class="cb-collection-block">
+      <div class="cb-story-fotobook">
+         <img fetchorigin="high" data-src="https://static0.wow2print.com/storage/1619/content/image/2004780240698ef684065019.59988170.jpg" alt=""> 
+         <div class="cb-collection-short-info">
+            <div class="cb-collection-short-info-wrap">
+               <h3><i>Фотокарточки</i></h3>
+               <p>от 1 260 ₽</p>
+            </div>
+         </div>
+      </div>
+      <div class="cb-collection-products">
+     	<div class="container container-widget container-widget-my3">
+    <div class="widget-products widget-products-408">
+                            <div class="widget-products__items">
+                                                        <div class="widget-products__item category-block d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="widget-products__item-image">
+                                                                    <ul class="product-tags">
+                                                                            </ul>
+                                                                <a href="/produkciya/fotokartochka-s-paspartu-cbk" id="/produkciya/fotokartochka-s-paspartu-cbk">
+    <div class="position-relative h-auto card-image mb-2">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокарточка с паспарту в упаковке"
+                 title="Фотокарточка с паспарту в упаковке"
+                 src="https://static0.wow2print.com/storage/1619/store/product/8697027176925ba93c56c09.86556747.jpg">
+    </div>
+</a>
+
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/1512781821691dd2cbd6eb15.08979814.jpg";
+            imgElement.alt = "Фотокарточка с паспарту в упаковке";
+            imgElement.title = "Фотокарточка с паспарту в упаковке";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/fotokartochka-s-paspartu-cbk').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
+
+<style>
+    .preview-image {
+        display: block;
+        padding-top: 0;
+        object-fit: cover;
+        object-position: center;
+        background-repeat: no-repeat;
+        aspect-ratio: 1 / 1;
+    }
+</style>                            </div>
+                            <h3>
+                                <a href="/produkciya/fotokartochka-s-paspartu-cbk" class="d-inline-block category-title text-3 text-gray-900">
+                                    Фотокарточка с паспарту в упаковке                                </a>
+                            </h3>
+                                                            <div class="product-signature small-text"><span>Фотокарточка с паспарту</span></div>
+                                                            <div class="product-min-price-container mb-2 text-gray-700">
+        <span class="text-3">от</span>
+        <span class="price text-3">
+            1 490.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
+
+                    <span class="quantity">&nbsp;</span>
+        
+                    <div>
+                Изготовим: 19 декабря            </div>
+            </div>
+                        </div>
+                        <div class="widget-products__button-wrapper">
+                            <a href="/produkciya/fotokartochka-s-paspartu-cbk" class="btn btn-primary">Заказать</a>
+                        </div>
+                    </div>
+                                                                            <div class="widget-products__item category-block d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="widget-products__item-image">
+                                                                    <ul class="product-tags">
+                                                                            </ul>
+                                                                <a href="/produkciya/fotokartochka-cbk" id="/produkciya/fotokartochka-cbk">
+    <div class="position-relative h-auto card-image mb-2">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокарточка без паспарту с подставкой"
+                 title="Фотокарточка без паспарту с подставкой"
+                 src="https://static0.wow2print.com/storage/1619/store/product/19693642016925bab15f8cf3.60841526.jpg">
+    </div>
+</a>
+
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/1637979691dd29699f111.10709777.jpg";
+            imgElement.alt = "Фотокарточка без паспарту с подставкой";
+            imgElement.title = "Фотокарточка без паспарту с подставкой";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/fotokartochka-cbk').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
+
+<style>
+    .preview-image {
+        display: block;
+        padding-top: 0;
+        object-fit: cover;
+        object-position: center;
+        background-repeat: no-repeat;
+        aspect-ratio: 1 / 1;
+    }
+</style>                            </div>
+                            <h3>
+                                <a href="/produkciya/fotokartochka-cbk" class="d-inline-block category-title text-3 text-gray-900">
+                                    Фотокарточка без паспарту с подставкой                                </a>
+                            </h3>
+                                                            <div class="product-min-price-container mb-2 text-gray-700">
+        <span class="text-3">от</span>
+        <span class="price text-3">
+            1 260.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
+
+                    <span class="quantity">&nbsp;</span>
+        
+                    <div>
+                Изготовим: 16 декабря            </div>
+            </div>
+                        </div>
+                        <div class="widget-products__button-wrapper">
+                            <a href="/produkciya/fotokartochka-cbk" class="btn btn-primary">Заказать</a>
+                        </div>
+                    </div>
+                                                                            <div class="widget-products__item category-block d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="widget-products__item-image">
+                                                                    <ul class="product-tags">
+                                                                            </ul>
+                                                                <a href="/produkciya/fotokartochki-cbk" id="/produkciya/fotokartochki-cbk">
+    <div class="position-relative h-auto card-image mb-2">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Комплект фотокарточек без паспарту в упаковке"
+                 title="Комплект фотокарточек без паспарту в упаковке"
+                 src="https://static0.wow2print.com/storage/1619/store/product/11788040446925bae1970a41.43505681.jpg">
+    </div>
+</a>
+
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/9324342536925bae435a648.39995246.jpg";
+            imgElement.alt = "Комплект фотокарточек без паспарту в упаковке";
+            imgElement.title = "Комплект фотокарточек без паспарту в упаковке";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/fotokartochki-cbk').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
+
+<style>
+    .preview-image {
+        display: block;
+        padding-top: 0;
+        object-fit: cover;
+        object-position: center;
+        background-repeat: no-repeat;
+        aspect-ratio: 1 / 1;
+    }
+</style>                            </div>
+                            <h3>
+                                <a href="/produkciya/fotokartochki-cbk" class="d-inline-block category-title text-3 text-gray-900">
+                                    Комплект фотокарточек без паспарту в упаковке                                </a>
+                            </h3>
+                                                            <div class="product-signature small-text"><span>Фотокарточки без паспарту</span></div>
+                                                            <div class="product-min-price-container mb-2 text-gray-700">
+        <span class="text-3">от</span>
+        <span class="price text-3">
+            7 150.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
+
+                    <span class="quantity">&nbsp;</span>
+        
+                    <div>
+                Изготовим: 16 декабря            </div>
+            </div>
+                        </div>
+                        <div class="widget-products__button-wrapper">
+                            <a href="/produkciya/fotokartochki-cbk" class="btn btn-primary">Заказать</a>
+                        </div>
+                    </div>
+                                                                            <div class="widget-products__item category-block d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="widget-products__item-image">
+                                                                    <ul class="product-tags">
+                                                                            </ul>
+                                                                <a href="/produkciya/fotokartochki-s-paspartu-cbk" id="/produkciya/fotokartochki-s-paspartu-cbk">
+    <div class="position-relative h-auto card-image mb-2">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Комплект фотокарточек с паспарту в упаковке"
+                 title="Комплект фотокарточек с паспарту в упаковке"
+                 src="https://static0.wow2print.com/storage/1619/store/product/17843201496981db674e0410.21678995.webp">
+    </div>
+</a>
+
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/12660933266981db6a8b2ac0.92108934.webp";
+            imgElement.alt = "Комплект фотокарточек с паспарту в упаковке";
+            imgElement.title = "Комплект фотокарточек с паспарту в упаковке";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/fotokartochki-s-paspartu-cbk').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
+
+<style>
+    .preview-image {
+        display: block;
+        padding-top: 0;
+        object-fit: cover;
+        object-position: center;
+        background-repeat: no-repeat;
+        aspect-ratio: 1 / 1;
+    }
+</style>                            </div>
+                            <h3>
+                                <a href="/produkciya/fotokartochki-s-paspartu-cbk" class="d-inline-block category-title text-3 text-gray-900">
+                                    Комплект фотокарточек с паспарту в упаковке                                </a>
+                            </h3>
+                                                            <div class="product-signature small-text"><span>Комплект фотокарточек с паспарту</span></div>
+                                                            <div class="product-min-price-container mb-2 text-gray-700">
+        <span class="text-3">от</span>
+        <span class="price text-3">
+            7 900.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
+
+                    <span class="quantity">&nbsp;</span>
+        
+                    <div>
+                Изготовим: 21 декабря            </div>
+            </div>
+                        </div>
+                        <div class="widget-products__button-wrapper">
+                            <a href="/produkciya/fotokartochki-s-paspartu-cbk" class="btn btn-primary">Заказать</a>
+                        </div>
+                    </div>
+                                                </div>
+            </div>
+</div>
+<style type="text/css">
+
+    .widget-products-408 .widget-products__items {
+        grid-template-rows: repeat(1, 1fr);
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (min-width: 768px) {
+        .widget-products-408 .widget-products__items {
+            grid-template-rows: repeat(1, 1fr);
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (min-width: 1025px) {
+        .widget-products-408 .widget-products__items {
+            grid-template-columns: repeat(4, 1fr);
+        }
+        .widget-products-title {
+            margin-bottom: 32px;
+        }
+    }
+
+    @media (min-width: 1440px) {
+        .widget-products-408 .widget-products__items {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+</style>
+
+<style>
+        .widget-products .slick-list.draggable {
+        padding-right: 25%;
+    }
+
+    .widget-products .slick-list, .slick-track {
+        display: flex;
+    }
+
+    .preview-image {
+        display: block;
+        padding-top: 0;
+        object-fit: cover;
+        object-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .grid-system {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+</style>
+
+
+
+
+     </div>
+   </div>
+         <script>
+          document.querySelector('.widget-products-408').classList.remove('widget-products-408');
+          document.querySelector('.widget-products-slider-408').classList.remove('widget-products-slider-408');
+        </script> 
+  <section class="cb-brand text-center" data-astro-cid-7eczacpb="">
+    <h2 data-astro-cid-7eczacpb="">
+      <em data-astro-cid-7eczacpb="">Открытки</em> и <em data-astro-cid-7eczacpb="">арт-открытки</em> для подарков и творчества
+    </h2>
+    <p>Открытки COUTURE BOOK с деликатным 3D-блеском, авторской графикой и тактильными конвертами – тот самый завершающий штрих к вашему подарку. Они делают сюрприз более личным и по-настоящему завершенным</p>
+    <p>А комплект арт-открыток в конверте из дизайнерской бумаги – способ красиво визуализировать ваши любимые фотографии или творческие работы, если вы фотограф или художник</p>
+  </section>
+      
+
+</div>
+<div class="widget-container" data-hash="6383fe1bd8c33213fd6689a72a8d9442">Сертификат к Новому году и любому празднику [1]</div>
+<script src="/js/banners/type-4-animation.js"></script>
+<link href="/css/catalog-page.css" rel="stylesheet">
+<script src="/js/catalog-page.js"></script>-->
+<!-- END HEAD SECTION -->            

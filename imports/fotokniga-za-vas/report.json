@@ -1,0 +1,22 @@
+{
+  "id": "fotokniga-za-vas",
+  "url": "/fotokniga-za-vas",
+  "title": "Соберем за вас",
+  "type": "landing",
+  "slots": [
+    "content"
+  ],
+  "source": "https://couturebook.ru/fotokniga-za-vas",
+  "shell": "imports/fotokniga-za-vas/shell.html",
+  "remoteImages": true,
+  "importedAt": "2026-12-10T12:39:21.220Z",
+  "image": "https://static0.wow2print.com/storage/1619/content/image/7349047196b0456dc673128.95444975.jpg",
+  "cmsProducts": 0,
+  "images": "remote",
+  "failures": [
+    {
+      "url": "https://couturebook.ru/fonts/site/TT-LIVRET-DISPLAY-MEDIUM_0_69f1fadde500c6.61045879.ttf",
+      "error": "HTTP 404"
+    }
+  ]
+}

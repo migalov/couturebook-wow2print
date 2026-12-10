@@ -1,0 +1,432 @@
+[
+  {
+    "id": "happy-new-year",
+    "url": "/happy-new-year",
+    "title": "Новый год",
+    "type": "landing",
+    "slots": [
+      "content"
+    ],
+    "source": "https://couturebook.ru/happy-new-year",
+    "shell": "imports/happy-new-year/shell.html",
+    "remoteImages": true,
+    "importedAt": "2026-12-10T12:39:20.538Z",
+    "image": "https://static0.wow2print.com/storage/1619/content/image/8373387046af6ea862ae783.83962963.jpg",
+    "sections": [
+      {
+        "pattern": "split",
+        "variant": "happy-new-year-01",
+        "title": "Соберите самые приятныемгновения годав новогоднюю фотокнигу",
+        "sourceClass": "ny-hero cb-ui-split"
+      },
+      {
+        "pattern": "feature-grid",
+        "variant": "happy-new-year-02",
+        "title": "Воспоминания года — в подарочной книге",
+        "sourceClass": "ny-section ny-features cb-ui-feature-grid"
+      },
+      {
+        "pattern": "quote",
+        "variant": "happy-new-year-03",
+        "title": "А большие кадры, напечатанные на текстурной бумаге, в книге ручного переплета. Это не передать через экран — ваши истории в фотографиях",
+        "sourceClass": "ny-plaid ny-band cb-ui-quote"
+      },
+      {
+        "pattern": "story-gallery",
+        "variant": "happy-new-year-04",
+        "title": "Фото живут в телефоне,счастливые истории — на бумаге",
+        "sourceClass": "ny-section ny-stories cb-ui-story-gallery"
+      },
+      {
+        "pattern": "steps",
+        "variant": "happy-new-year-05",
+        "title": "Семейная библиотека фотокниг растет с каждым годом",
+        "sourceClass": "cb-ui-steps"
+      },
+      {
+        "pattern": "quote",
+        "variant": "happy-new-year-06",
+        "title": "Семейная библиотека фотокниг растет с каждым годом",
+        "sourceClass": "ny-plaid ny-band cb-ui-steps__ny-plaid cb-ui-quote"
+      },
+      {
+        "pattern": "product-selection",
+        "variant": "happy-new-year-07",
+        "title": "Выбирайте подарок по своему вкусу",
+        "sourceClass": "ny-section ny-white cb-ui-product-selection"
+      },
+      {
+        "pattern": "service-table",
+        "variant": "happy-new-year-08",
+        "title": "Персональная сборка вашей фотокниги в коллекциях фотокниг",
+        "sourceClass": "ny-section ny-service cb-ui-service-table"
+      },
+      {
+        "pattern": "events",
+        "variant": "happy-new-year-09",
+        "title": "События года",
+        "sourceClass": "ny-events ny-plaid cb-ui-events"
+      },
+      {
+        "pattern": "product-selection",
+        "variant": "happy-new-year-10",
+        "title": "Фотокнига для любого события",
+        "sourceClass": "ny-section ny-small-products ny-white cb-ui-product-selection"
+      },
+      {
+        "pattern": "split",
+        "variant": "happy-new-year-11",
+        "title": "Некоторые моменты переживут тренды, и смену гаджетов",
+        "sourceClass": "ny-split ny-certificate ny-white cb-ui-split"
+      },
+      {
+        "pattern": "gift-grid",
+        "variant": "happy-new-year-12",
+        "title": "Оформите фотокнигу как подарок",
+        "sourceClass": "ny-section ny-gift-section cb-ui-gift-grid"
+      },
+      {
+        "pattern": "community",
+        "variant": "happy-new-year-13",
+        "title": "Будьте в курсе трендов и событий",
+        "sourceClass": "ny-community ny-wrap cb-ui-community"
+      },
+      {
+        "pattern": "faq",
+        "variant": "happy-new-year-14",
+        "title": "FAQ",
+        "sourceClass": "ny-faq cb-ui-faq"
+      },
+      {
+        "pattern": "editorial",
+        "variant": "happy-new-year-15",
+        "title": "Новогодние подарки, которые сохраняют воспоминания",
+        "sourceClass": "ny-seo cb-ui-editorial"
+      }
+    ]
+  },
+  {
+    "id": "home",
+    "url": "/",
+    "title": "Главная",
+    "type": "landing",
+    "slots": [
+      "content"
+    ],
+    "source": "https://couturebook.ru/",
+    "shell": "imports/home/shell.html",
+    "remoteImages": true,
+    "importedAt": "2026-12-10T12:39:20.976Z",
+    "image": "https://static0.wow2print.com/storage/1619/content/image/12777715086afdc22a6a8953.97399030.jpg",
+    "sections": [
+      {
+        "pattern": "banner-slider",
+        "variant": "home-01",
+        "title": "Самые приятные мгновения в новогодней книге",
+        "sourceClass": "cb-hero-export cb-ui-banner-slider"
+      },
+      {
+        "pattern": "editorial",
+        "variant": "home-02",
+        "title": "Фотокниги как искусство",
+        "sourceClass": "hm-brand hm-section hm-inner cb-ui-editorial"
+      },
+      {
+        "pattern": "product-selection",
+        "variant": "home-03",
+        "title": "Фотокниги в тренде",
+        "sourceClass": "hm-section hm-inner cb-ui-product-selection"
+      },
+      {
+        "pattern": "story-gallery",
+        "variant": "home-04",
+        "title": "Коллекции от COUTURE BOOK",
+        "sourceClass": "hm-section hm-collections cb-ui-story-gallery"
+      },
+      {
+        "pattern": "steps",
+        "variant": "home-05",
+        "title": "Начните создавать с COUTURE BOOK",
+        "sourceClass": "hm-section hm-start cb-ui-steps"
+      },
+      {
+        "pattern": "events",
+        "variant": "home-06",
+        "title": "События года",
+        "sourceClass": "ny-events ny-plaid cb-ui-events"
+      },
+      {
+        "pattern": "product-selection",
+        "variant": "home-07",
+        "title": "Каждой истории своя фотокнига",
+        "sourceClass": "hm-section hm-inner hm-selection cb-ui-product-selection"
+      },
+      {
+        "pattern": "split",
+        "variant": "home-08",
+        "title": "Ваша история в надежных руках",
+        "sourceClass": "hm-team cb-ui-split"
+      },
+      {
+        "pattern": "split",
+        "variant": "home-09",
+        "title": "Некоторые моменты переживут тренды, и смену гаджетов",
+        "sourceClass": "cb-certificate cb-ui-split"
+      },
+      {
+        "pattern": "quote",
+        "variant": "home-10",
+        "title": "Яркие кадры, текстура бумаги, объем книги.Все что не передать через экран, — ваши историив фотографиях, ожившие в печатном виде",
+        "sourceClass": "hm-section hm-manifesto hm-tartan cb-ui-quote"
+      },
+      {
+        "pattern": "gift-grid",
+        "variant": "home-11",
+        "title": "Оформите фотокнигу как подарок",
+        "sourceClass": "ny-section ny-gift-section cb-ui-gift-grid"
+      },
+      {
+        "pattern": "feature-grid",
+        "variant": "home-12",
+        "title": "Для искусства и бизнеса",
+        "sourceClass": "hm-section hm-business cb-ui-feature-grid"
+      },
+      {
+        "pattern": "reviews",
+        "variant": "home-13",
+        "title": "Что говорят клиенты",
+        "sourceClass": "hm-service hm-reviews-module cb-ui-reviews"
+      },
+      {
+        "pattern": "feature-grid",
+        "variant": "home-14",
+        "title": "С нами комфортно",
+        "sourceClass": "hm-section hm-bottom cb-ui-feature-grid"
+      },
+      {
+        "pattern": "editorial",
+        "variant": "home-15",
+        "title": "Добро пожаловать в мир COUTURE BOOK!",
+        "sourceClass": "cb-seo container mt-6 cb-ui-editorial"
+      }
+    ]
+  },
+  {
+    "id": "fotokniga-za-vas",
+    "url": "/fotokniga-za-vas",
+    "title": "Соберем за вас",
+    "type": "landing",
+    "slots": [
+      "content"
+    ],
+    "source": "https://couturebook.ru/fotokniga-za-vas",
+    "shell": "imports/fotokniga-za-vas/shell.html",
+    "remoteImages": true,
+    "importedAt": "2026-12-10T12:39:21.220Z",
+    "image": "https://static0.wow2print.com/storage/1619/content/image/7349047196b0456dc673128.95444975.jpg",
+    "sections": [
+      {
+        "pattern": "split",
+        "variant": "fotokniga-za-vas-01",
+        "title": "Отправьте фото* — соберем фотокнигу за вас",
+        "sourceClass": "hero cb-ui-split"
+      },
+      {
+        "pattern": "feature-grid",
+        "variant": "fotokniga-za-vas-02",
+        "title": "Как вам удобнее?",
+        "sourceClass": "sec cb-ui-feature-grid"
+      },
+      {
+        "pattern": "steps",
+        "variant": "fotokniga-za-vas-03",
+        "title": "От заявки до фотокниги — четыре шага",
+        "sourceClass": "sec gray cb-ui-steps"
+      },
+      {
+        "pattern": "split",
+        "variant": "fotokniga-za-vas-04",
+        "title": "Подарите сертификат на фотокнигу",
+        "sourceClass": "sec gift-sec cb-ui-split"
+      },
+      {
+        "pattern": "service-price",
+        "variant": "fotokniga-za-vas-05",
+        "title": "Выберите коллекцию, чтобы узнать стоимость услуги",
+        "sourceClass": "sec cb-ui-service-price"
+      },
+      {
+        "pattern": "feature-grid",
+        "variant": "fotokniga-za-vas-06",
+        "title": "Создание макета фотокниги",
+        "sourceClass": "sec cb-ui-feature-grid"
+      },
+      {
+        "pattern": "split",
+        "variant": "fotokniga-za-vas-07",
+        "title": "Ваша история в надежных руках",
+        "sourceClass": "cb-service-team cb-ui-split"
+      },
+      {
+        "pattern": "reviews",
+        "variant": "fotokniga-za-vas-08",
+        "title": "Что говорят клиенты",
+        "sourceClass": "sec rev cb-ui-reviews"
+      },
+      {
+        "pattern": "request",
+        "variant": "fotokniga-za-vas-09",
+        "title": "Собрать фотокнигу с помощью специалиста",
+        "sourceClass": "cb-request cb-ui-request"
+      },
+      {
+        "pattern": "faq",
+        "variant": "fotokniga-za-vas-10",
+        "title": "Дополнительные услуги",
+        "sourceClass": "sec cb-ui-faq"
+      }
+    ]
+  },
+  {
+    "id": "fotoknigi",
+    "url": "/fotoknigi",
+    "title": "Фотокниги",
+    "type": "category",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "source": "https://couturebook.ru/fotoknigi",
+    "shell": "imports/fotoknigi/shell.html",
+    "remoteImages": true,
+    "importedAt": "2026-12-10T12:39:21.283Z",
+    "image": "https://static0.wow2print.com/storage/1619/content/image/18363556006b0002851ed302.91718824.jpg",
+    "sections": [
+      {
+        "pattern": "catalog-controls",
+        "variant": "fotoknigi-01",
+        "title": "Коллекции",
+        "sourceClass": "cb-ui-catalog-controls"
+      },
+      {
+        "pattern": "feature-grid",
+        "variant": "fotoknigi-02",
+        "title": "Нет времени,но нужен подарок?",
+        "sourceClass": "container cb-catalog-promotions cb-ui-feature-grid"
+      },
+      {
+        "pattern": "split",
+        "variant": "fotoknigi-03",
+        "title": "Ваша история в надежных руках",
+        "sourceClass": "cb-service-team cb-ui-split"
+      },
+      {
+        "pattern": "editorial",
+        "variant": "fotoknigi-04",
+        "title": "Что такое фотокнига?",
+        "sourceClass": "cb-seo cb-ui-editorial"
+      }
+    ]
+  },
+  {
+    "id": "photocards",
+    "url": "/photocards",
+    "title": "Фотокарточки",
+    "type": "category",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "source": "https://couturebook.ru/photocards",
+    "shell": "imports/photocards/shell.html",
+    "remoteImages": true,
+    "importedAt": "2026-12-10T12:39:21.451Z",
+    "image": "https://static0.wow2print.com/storage/1619/content/image/12774192546b192c6515bf68.52206217.webp",
+    "sections": [
+      {
+        "pattern": "split",
+        "variant": "photocards-01",
+        "title": "Любимые фотографиив стиле винтажного ателье",
+        "sourceClass": "cb-collection-hero cb-ui-split"
+      },
+      {
+        "pattern": "heading",
+        "variant": "photocards-02",
+        "title": "Личные кадры как часть интерьера",
+        "sourceClass": "cb-collection-heading cb-ui-heading"
+      },
+      {
+        "pattern": "story-gallery",
+        "variant": "photocards-03",
+        "title": "Галерея историй",
+        "sourceClass": "cb-collection-gallery cb-ui-story-gallery"
+      },
+      {
+        "pattern": "heading",
+        "variant": "photocards-04",
+        "title": "Соберите личную галерею ваших воспоминаний",
+        "sourceClass": "cb-collection-heading cb-ui-heading"
+      },
+      {
+        "pattern": "product-selection",
+        "variant": "photocards-05",
+        "title": "Фотокарточка с паспарту в упаковке",
+        "sourceClass": "cb-collection-inline-catalog cb-ui-product-selection"
+      },
+      {
+        "pattern": "quote",
+        "variant": "photocards-06",
+        "title": "Комплимент к подарку. Авторская графика,дизайнерская бумага, деликатный блеск, тактильный конверт.Финальный штрих, который делает сюрприз личным и завершенным",
+        "sourceClass": "cb-collection-manifesto cb-ui-quote"
+      },
+      {
+        "pattern": "heading",
+        "variant": "photocards-08",
+        "title": "Открытки и арт‑открытки",
+        "sourceClass": "cb-collection-heading cb-ui-heading"
+      },
+      {
+        "pattern": "steps",
+        "variant": "photocards-09",
+        "title": "Три шага до готовых фотокарточек",
+        "sourceClass": "cb-collection-steps cb-ui-steps"
+      },
+      {
+        "pattern": "heading",
+        "variant": "photocards-11",
+        "title": "Фотокарточки и услуга специалиста",
+        "sourceClass": "cb-collection-heading cb-ui-heading"
+      },
+      {
+        "pattern": "service-table",
+        "variant": "photocards-12",
+        "title": "Таблица стоимости",
+        "sourceClass": "cb-collection-service cb-ui-service-table"
+      },
+      {
+        "pattern": "request",
+        "variant": "photocards-13",
+        "title": "Подготовить фотокарточки с помощью специалиста",
+        "sourceClass": "cb-request cb-ui-request"
+      },
+      {
+        "pattern": "split",
+        "variant": "photocards-14",
+        "title": "Некоторые впечатления переживут тренды и смену гаджетов в телефоне",
+        "sourceClass": "cb-certificate cb-ui-split"
+      },
+      {
+        "pattern": "community",
+        "variant": "photocards-15",
+        "title": "Будьте в курсе трендов и событий",
+        "sourceClass": "cb-community cb-ui-community"
+      },
+      {
+        "pattern": "editorial",
+        "variant": "photocards-16",
+        "title": "Печать фото с паспарту: достоинства и недостатки",
+        "sourceClass": "cb-seo container cb-ui-editorial"
+      }
+    ]
+  }
+]

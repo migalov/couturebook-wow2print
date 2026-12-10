@@ -1,0 +1,121 @@
+{
+  "hideFilters": true,
+  "layout": {
+    "desktop": {
+      "columns": 4,
+      "rowGap": 42,
+      "columnGap": 20
+    },
+    "wide": {
+      "columns": 4,
+      "rowGap": 48,
+      "columnGap": 24
+    },
+    "tablet": {
+      "columns": 3,
+      "rowGap": 42,
+      "columnGap": 20
+    },
+    "mobile": {
+      "columns": 2,
+      "rowGap": 24,
+      "columnGap": 16
+    }
+  },
+  "collectionLabel": "Статус · Status",
+  "recommendedOrder": [
+    "/produkciya/status-tisnenie-2",
+    "/produkciya/status-tisnenie-3",
+    "/produkciya/status-tisnenie-5",
+    "/produkciya/status-tisnenie-1",
+    "/produkciya/status-tisnenie-6",
+    "/produkciya/status-tisnenie-7",
+    "/produkciya/status-combi-01",
+    "/produkciya/status-combi-02",
+    "/produkciya/status-combi-06",
+    "/produkciya/status-combi-03",
+    "/produkciya/status-combi-04",
+    "/produkciya/status-combi-05",
+    "/produkciya/status-tisnenie-4"
+  ],
+  "products": {
+    "/produkciya/status-combi-03": {
+      "collection": "status-status",
+      "shortTitle": "Almond",
+      "description": "Фотокнига в твердой составной обложке с большим фото",
+      "collectionLabel": "Статус · Status Color"
+    },
+    "/produkciya/status-combi-06": {
+      "collection": "status-status",
+      "shortTitle": "Noir",
+      "description": "Фотокнига в твердой составной обложке с большим фото",
+      "collectionLabel": "Статус · Status Color"
+    },
+    "/produkciya/status-combi-01": {
+      "collection": "status-status",
+      "shortTitle": "Orange",
+      "description": "Фотокнига в твердой составной обложке с большим фото",
+      "collectionLabel": "Статус · Status Color"
+    },
+    "/produkciya/status-combi-02": {
+      "collection": "status-status",
+      "shortTitle": "Azure",
+      "description": "Фотокнига в твердой составной обложке с большим фото",
+      "collectionLabel": "Статус · Status Color"
+    },
+    "/produkciya/status-combi-05": {
+      "collection": "status-status",
+      "shortTitle": "Saffron",
+      "description": "Фотокнига в твердой составной обложке с большим фото",
+      "collectionLabel": "Статус · Status Color"
+    },
+    "/produkciya/status-combi-04": {
+      "collection": "status-status",
+      "shortTitle": "Tomato",
+      "description": "Фотокнига в твердой составной обложке с большим фото",
+      "collectionLabel": "Статус · Status Color"
+    },
+    "/produkciya/status-tisnenie-1": {
+      "collection": "status-status",
+      "shortTitle": "Wedding",
+      "description": "Фотокнига в твердой обложке с тиснением",
+      "collectionLabel": "Статус · Status Leather"
+    },
+    "/produkciya/status-tisnenie-7": {
+      "collection": "status-status",
+      "shortTitle": "Юбилей",
+      "description": "Фотокнига в твердой обложке с тиснением",
+      "collectionLabel": "Статус · Status Leather"
+    },
+    "/produkciya/status-tisnenie-6": {
+      "collection": "status-status",
+      "shortTitle": "Счастье",
+      "description": "Фотокнига в твердой обложке с тиснением",
+      "collectionLabel": "Статус · Status Leather"
+    },
+    "/produkciya/status-tisnenie-5": {
+      "collection": "status-status",
+      "shortTitle": "Семья",
+      "description": "Фотокнига в твердой обложке с тиснением",
+      "collectionLabel": "Статус · Status Leather"
+    },
+    "/produkciya/status-tisnenie-4": {
+      "collection": "status-status",
+      "shortTitle": "Свадьба",
+      "description": "Фотокнига в твердой обложке с тиснением",
+      "collectionLabel": "Статус · Status Leather"
+    },
+    "/produkciya/status-tisnenie-3": {
+      "collection": "status-status",
+      "shortTitle": "Летопись",
+      "description": "Фотокнига в твердой обложке с тиснением",
+      "collectionLabel": "Статус · Status Leather"
+    },
+    "/produkciya/status-tisnenie-2": {
+      "collection": "status-status",
+      "shortTitle": "Вместе",
+      "description": "Фотокнига в твердой обложке с тиснением",
+      "collectionLabel": "Статус · Status Leather"
+    }
+  }
+}
