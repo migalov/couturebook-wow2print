@@ -13,6 +13,15 @@ const { server } = await import('../server.mjs');
 await new Promise(resolve=>server.listening ? resolve() : server.once('listening',resolve));
 after(()=>new Promise(resolve=>server.close(resolve)));
 const base = 'http://127.0.0.1:3108';
+test('restart rejects foreign origins and requires a watch process', async () => {
+  const restart = Origin => fetch(base+'/api/restart', {method:'POST', headers:{Origin}});
+  const instance = async () => (await (await fetch(base+'/api/live-reload')).json()).instance;
+  const before = await instance();
+  assert.ok(before);
+  assert.equal((await restart('https://example.org')).status, 403);
+  assert.equal((await restart(base)).status, 409);
+  assert.equal(await instance(), before);
+});
 const put = (kind,id,slot,content,origin=base) => fetch(`${base}/api/resource/${kind}/${id}`,{method:'PUT',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({slot,content})});
 
 const categoryFixture='<!doctype html><html><head><title>Imported category</title><style>.imported-category{color:#231f20;background:#fff}</style></head><body><!-- BEGIN HEADER --><header>CMS header</header><!-- END HEADER --><main class="imported-category"><div class="container content-html-source"><div style="margin:15px auto"><section id="imported-top"><h1>Category top</h1></section></div></div><div class="bg-content-site"><div class="category-block" data-product="actual-product"><a href="/produkciya/actual-product">Actual product</a></div></div><div class="container content-html-source"><div style="margin:15px auto"><section id="imported-bottom"><h2>Category bottom</h2></section></div></div></main><!-- BEGIN FOOTER --><footer>CMS footer</footer><!-- END FOOTER --></body></html>';
@@ -69,7 +78,7 @@ test('category import creates two editable areas and keeps actual catalog only i
     assert.equal(response.status,201);const {page}=await response.json();created.push(page.id);
     assert.equal(page.type,'category');assert.deepEqual(page.slots,['top','bottom']);assert.equal(page.display,undefined);
     const resource=await getResource('categories',page.id);
-    assert.match(resource.content.top,/Category top/);assert.match(resource.content.bottom,/Category bottom/);
+    assert.match(resource.content.top,/Category top/);assert.match(resource.content.bottom,/<section id="imported-bottom">\n\t<h2>Category bottom<\/h2>\n<\/section>/);
     for(const html of Object.values(resource.content))assert.doesNotMatch(html,/Actual product|bg-content-site|Category (top|bottom).*Category (top|bottom)/s);
     assert.equal(await read(`pages/${page.id}/import-source.html`),categoryFixture);
     assert.match(await read(page.shell),/CB:TOP/);assert.match(await read(page.shell),/CB:BOTTOM/);
@@ -77,7 +86,7 @@ test('category import creates two editable areas and keeps actual catalog only i
     assert.equal(rendered('.bg-content-site .category-block').length,1);assert.equal(rendered('[data-product=actual-product]').text(),'Actual product');
     assert.equal(rendered('#imported-top').closest('.content-html-source').nextAll('.bg-content-site').length,1);
     assert.equal((await put('categories',page.id,'top','<h1 id="changed-top">Edited top</h1>')).status,200);
-    rendered=load(await previewPage('categories',page.id));assert.equal(rendered('#changed-top').text(),'Edited top');assert.equal(rendered('#imported-bottom').text(),'Category bottom');assert.equal(rendered('.category-block').length,1);
+    rendered=load(await previewPage('categories',page.id));assert.equal(rendered('#changed-top').text(),'Edited top');assert.equal(rendered('#imported-bottom > h2').text(),'Category bottom');assert.equal(rendered('.category-block').length,1);
     for(const slot of page.slots){const html=await(await fetch(`${base}/api/export/categories/${page.id}/${slot}`)).text();assert.doesNotMatch(html,/Actual product|category-block|<html|<body/);}
     assert.equal((await post({title:'Collision',slug,content:categoryFixture})).status,400);
     for(const content of ['<section>Fragment</section>',categoryFixture.replace('class="bg-content-site"','class="not-catalog"'),categoryFixture.replace('class="bg-content-site"','class="calculation-container"'),categoryFixture.replace('content-html-source','other-root')]){

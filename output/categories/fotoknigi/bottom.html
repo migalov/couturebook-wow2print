@@ -214,6 +214,9 @@
   text-decoration:none;font:400 11px/1.5 var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif);
   letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow-wrap:normal;
 }
+.cb-ui-feature-grid .cb-catalog-promo{position:relative}
+.cb-ui-feature-grid .cb-catalog-promo>.cb-ui-feature-grid__button[href]{position:static}
+.cb-ui-feature-grid .cb-catalog-promo>.cb-ui-feature-grid__button[href]:not([data-cb-preview-node])::before{content:"";position:absolute;inset:0;z-index:1}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__button::after{content:"";flex:none;width:clamp(10px,8cqi,22px);height:1px;background:currentColor}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo){container-type:inline-size}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__button{font-size:clamp(8px,5cqi,11px);gap:clamp(4px,4cqi,10px)}
@@ -429,7 +432,7 @@
 			<a href="https://couturebook.ru/fotokniga-za-vas" class="cb-ui-feature-grid__a cb-ui-feature-grid__button">Подробнее</a>
 		</article>
 </aside>
-<script type="text/javascript" src="https://static0.wow2print.com/storage/1619/widget/assets/widget-js-e40517e90e0402452fe79531689268fb.js"></script>
+<script type="text/javascript" src="/js/cb-photobooks-catalog.js?v=51e61e8ad272"></script>
 <link href="/css/catalog-banner.css" rel="stylesheet">
 <div class="cb-ideas-grid">
     <!--       <style>

@@ -201,6 +201,9 @@
   text-decoration:none;font:400 11px/1.5 var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif);
   letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow-wrap:normal;
 }
+.cb-ui-feature-grid .cb-catalog-promo{position:relative}
+.cb-ui-feature-grid .cb-catalog-promo>.cb-ui-feature-grid__button[href]{position:static}
+.cb-ui-feature-grid .cb-catalog-promo>.cb-ui-feature-grid__button[href]:not([data-cb-preview-node])::before{content:"";position:absolute;inset:0;z-index:1}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__button::after{content:"";flex:none;width:clamp(10px,8cqi,22px);height:1px;background:currentColor}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo){container-type:inline-size}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__button{font-size:clamp(8px,5cqi,11px);gap:clamp(4px,4cqi,10px)}
@@ -264,10 +267,10 @@
 }
 
 </style>
-<link rel="stylesheet" data-cb-collection-css="" href="/css/cb-collections.css?v=a693dbc26f3b">  <div class="cb-collection-page cb-collection-cms cb-status" data-cb-collection-id="heritage-collection">
+<link rel="stylesheet" data-cb-collection-css="" href="/css/cb-collections.css?v=88d162cdde75">  <div class="cb-collection-page cb-collection-cms cb-status" data-cb-collection-id="heritage-collection">
 	<section class="cb-collection-hero cb-ui-split cb-ui-split--viewport cb-ui-split--collection" id="cb-hero-main" data-cb-ui-block="split" data-cb-ui-variant="status" style="background:#ab9371"> <picture class="ny-hero-media"> <source media="(max-width: 767px)" srcset="https://static0.wow2print.com/storage/1619/content/image/14349080446b1d0e8488f5b9.10508641.webp" width="390" height="433"> <img src="https://static0.wow2print.com/storage/1619/content/image/11818589676b1d0e84ce8e29.21707454.webp" alt="Коллекция Наследие · heritage" fetchpriority="high" width="972" height="1080"> </picture> <div class="cb-collection-hero-copy ny-hero-copy" tabindex="0" role="region" aria-label="О коллекции Наследие">
 			<p class="cb-collection-kicker cb-ui-split__description" data-cb-ui-kicker="">Коллекция Наследие · Heritage</p>
-			<h1 class="cb-ui-split__title">Фолиант для&nbsp;самых<br><em>ценных кадров</em> и<br>семейного наследия</h1>
+			<h1 class="cb-ui-split__title" data-cb-original-max-width="[&quot;&quot;,&quot;&quot;]" data-cb-max-width="417px" style="max-width: min(100%, 417px) !important;">Фолиант для&nbsp;самых<br><em>ценных кадров</em> и<br>семейного наследия</h1>
 			<p class="cb-ui-split__description">Всего 22 фотографии в&nbsp;паспарту выглядят эффектно как&nbsp;экспозиция в&nbsp;музее и&nbsp;превращают семейный архив в&nbsp;статусный подарок. Люксовые переплетные материалы и&nbsp;натуральные ткани, дизайнерские бумаги и&nbsp;ручной твердый переплет создают ощущение времени и&nbsp;подлинной ценности. Для&nbsp;свадебных, семейных, портретных фотосессий</p>
 		</div>
 	</section>
@@ -372,8 +375,20 @@
     2,
     3,
     4
+  ],
+  "recommendedOrder": [
+    "/produkciya/heritage-1",
+    "/produkciya/heritage-5",
+    "/produkciya/heritage-4",
+    "/produkciya/heritage-3",
+    "/produkciya/heritage-2"
+  ],
+  "promoOrder": [
+    "new-year",
+    "gift",
+    "service"
   ]
 }
 </script>
-<div class="widget-container" data-hash="07df6e7af1f1f60ee5041f8ef141fc0f">Справочник продукции (JSON)</div>
-<script defer="" data-cb-native-catalog-runtime="" src="/js/cb-native-catalog.js?v=165ac00a54f4"></script>
+<div class="widget-container" data-hash="07df6e7af1f1f60ee5041f8ef141fc0f">Общий справочник карточек товаров</div>
+<script async="" data-cb-native-catalog-runtime="" src="/js/cb-native-catalog.js?v=928aaa8acdf7"></script>

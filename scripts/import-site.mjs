@@ -1,3 +1,4 @@
+import { indentHtml } from '../public/html-indent.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -141,8 +142,8 @@ if (await exists('pages/status-collection/top.html') && !force) {
 const top = region(raw, 'HEAD SECTION');
 const bottom = region(raw, 'FOOT SECTION');
 if (!top || !bottom || $raw('.content-html-source').length !== 2) throw new Error('Category regions not found');
-await write('pages/status-collection/top.html', top);
-await write('pages/status-collection/bottom.html', bottom);
+await write('pages/status-collection/top.html', indentHtml(top));
+await write('pages/status-collection/bottom.html', indentHtml(bottom));
 await write('pages/status-collection/settings.json', settings);
 for (const name of ['HEADER', 'FOOTER', 'HEAD', 'BODY SITE', 'BODY AFTER CONTENT', 'BODY CONSTRUCTOR']) {
   await write(`layout/${name.toLowerCase().replaceAll(' ', '-')}.html`, region(raw, name));

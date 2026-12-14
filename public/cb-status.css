@@ -38,6 +38,13 @@ body:has([data-cb-native-catalog]) .container-breadcrumb,body:has([data-cb-nativ
 .cb-status .cb-seo-buttton-spoiler{display:none}
 body:has([data-cb-native-catalog]) [data-cb-catalog-heading]{padding:48px 16px 64px;text-align:center;margin:auto;color:#514b43}
 body:has([data-cb-native-catalog]) [data-cb-catalog-heading] h2{font:300 36px/1.25 Font2Light,'TT Livret Display',Georgia,serif}
+/* The catalog runtime moves this heading outside .cb-collection-page. */
+[data-cb-catalog-heading] h2 :is(em,i) {
+  font-family: "TT Livret Display", Georgia, serif !important;
+  font-weight: 300 !important;
+  font-style: italic !important;
+  font-synthesis: none;
+}
 body:has([data-cb-native-catalog]) [data-cb-catalog-heading] p{font:14px/1.7 FontRegular,Inter,Arial,sans-serif;color:#716b63}
 @media(max-width:767px){.cb-status .cb-collection-hero{grid-template-columns:1fr}.cb-status .cb-collection-hero-copy{padding:48px 24px}.cb-status .cb-collection-hero>picture{aspect-ratio:1}.cb-status .cb-collection-heading{padding:48px 20px}.cb-status .cb-collection-gallery{gap:16px;padding-left:16px}.cb-status .cb-collection-gallery>figure{flex-basis:80%}.cb-status .cb-collection-manifesto .cb-collection-heading{padding:40px 24px}.cb-status .cb-collection-service,.cb-status .cb-collection-certificate{grid-template-columns:1fr}.cb-status .cb-collection-service>div{padding:32px 16px;gap:32px}.cb-status .cb-request{padding:56px 20px}.cb-status .cb-status-related{padding:0 16px 48px}.cb-status .cb-status-related .cb-native-catalog__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.cb-status .ny-community{padding:0 16px;margin:48px auto}.cb-status .cb-seo{padding:0 20px 48px}body:has([data-cb-native-catalog]) [data-cb-catalog-heading] h2{font-size:26px}}
 /* Colors from the individual collection layouts. Shared split/heading defaults load later in the editor. */

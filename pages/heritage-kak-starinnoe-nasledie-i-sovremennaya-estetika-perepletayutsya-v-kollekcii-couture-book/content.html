@@ -1,0 +1,170 @@
+<style>
+/* COUTURE BOOK — CMS blog. Catalog structure and data stay unchanged. */
+body:has(.blog-posts),body:has(article.blog-post){--cb-blog-ink:#26221f;--cb-blog-muted:#716b65;--cb-blog-bronze:#98825f;background:#fff;color:var(--cb-blog-ink)}
+body:has(.blog-posts) .heading-line{background:transparent;margin:64px 0 0;padding:0}
+body:has(.blog-posts) .heading-line h1{font:300 36px/1.25 Font2Light,'TT Livret Display',Georgia,serif;color:var(--cb-blog-ink);margin:0}
+body:has(.blog-posts) .container:has(>.blog-tags){max-width:1640px;padding:0 40px;margin:32px auto 80px!important;display:flex;flex-direction:column}
+body:has(.blog-posts) .blog-tags{order:-1;text-align:center;margin:0 0 36px}
+body:has(.blog-posts) .blog-tags .category-tag{border:0;border-radius:0;background:transparent;color:var(--cb-blog-bronze);font:11px/1.5 FontRegular,Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;padding:12px}
+body:has(.blog-posts) .blog-tags .category-tag.active{background:#f2efea;box-shadow:inset 0 -1px var(--cb-blog-bronze)}
+body:has(.blog-posts) .blog-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 30px;margin:0!important}
+body:has(.blog-posts) .blog-posts>div{width:auto;max-width:none;padding:0;margin:0!important;min-width:0}
+body:has(.blog-posts) .widget-blog__news_item{border:0!important;border-radius:0!important;height:auto;background:transparent;box-shadow:none}
+body:has(.blog-posts) .blog-post__preview{width:100%;height:auto;aspect-ratio:3/2;background-size:cover;background-position:center;border-radius:0}
+body:has(.blog-posts) .blog-post__content{padding:12px 0 0!important;color:var(--cb-blog-ink)!important}
+body:has(.blog-posts) .blog-post__content_date{font:10px/1.5 FontRegular,Inter,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--cb-blog-muted);margin-bottom:10px!important}
+body:has(.blog-posts) .blog-post__content_title{margin:0 0 12px!important}
+body:has(.blog-posts) .blog-post__content_title a{display:block;font:400 23px/1.22 FontRegular,Inter,Arial,sans-serif;color:var(--cb-blog-ink)!important;text-decoration:none}
+body:has(.blog-posts) .blog-post__content_desc{font:300 14px/1.55 FontLight,Inter,Arial,sans-serif;color:var(--cb-blog-muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-bottom:8px!important}
+body:has(.blog-posts) .blog-post__content_desc :is(p,strong){font:inherit;margin:0;color:inherit}
+body:has(.blog-posts) .widget-blog__news_item_read{font:11px/1.5 FontRegular,Inter,Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--cb-blog-bronze);margin:0!important;padding:8px 0;min-height:32px}
+body:has(.blog-posts) .widget-blog__news_item_read::after{content:' →'}
+body:has(.blog-posts) .blog-post__content_tags:empty{display:none}
+body:has(.blog-posts) .pagination-wrapper{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:48px 0 0}
+body:has(.blog-posts) .pagination{margin:0;padding:0}
+body:has(.blog-posts) .page-link{min-width:44px;min-height:44px;display:grid;place-items:center;border:0;border-radius:0!important;background:transparent;color:var(--cb-blog-ink);font:13px/1.5 FontRegular,Inter,Arial,sans-serif}
+body:has(.blog-posts) .page-item.active .page-link{background:#98825f;color:white}
+body:has(.blog-posts) .page-item.disabled{opacity:.45;pointer-events:none}
+body:has(.blog-posts) :is(a,.category-tag):focus-visible,.cb-blog-article a:focus-visible{outline:2px solid #98825f;outline-offset:4px}
+/* Existing articles receive readable typography without changing their markup. */
+article.blog-post>.container>.row>.content-html-source{font:300 16px/1.7 FontLight,Inter,Arial,sans-serif;color:var(--cb-blog-ink)}
+article.blog-post .content-html-source img{max-width:100%;height:auto}
+article.blog-post:has(.cb-blog-article)>.heading-line,article.blog-post:has(.cb-blog-article)>.container>.row>div:not(.content-html-source){display:none}
+article.blog-post:has(.cb-blog-article)>.container{width:100%;max-width:none;padding:0}
+article.blog-post:has(.cb-blog-article)>.container>.row{margin:0;display:block}
+article.blog-post:has(.cb-blog-article) .content-html-source{width:100%;max-width:none;padding:0}
+.cb-blog-article{font:300 16px/1.7 FontLight,Inter,Arial,sans-serif;color:#26221f}
+.cb-blog-article *{box-sizing:border-box}
+.cb-blog-article p{font:inherit;color:inherit;margin:0 0 20px}
+.cb-blog-article h1,.cb-blog-article h2{color:inherit;font-family:Font2Light,'TT Livret Display',Georgia,serif;font-weight:300;text-transform:none;letter-spacing:normal}
+.cb-blog-article__hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.cb-blog-article__hero>img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.cb-blog-article__hero-copy{display:flex;flex-direction:column;justify-content:center;padding:64px 12%;min-width:0}
+.cb-blog-article__hero h1{font-size:clamp(30px,2.8vw,52px);line-height:1.16;margin:20px 0 28px}
+.cb-blog-article__hero p{color:#716b65;font-size:16px;line-height:1.6}
+.cb-blog-article__label{font:11px/1.5 FontRegular,Inter,Arial,sans-serif;color:#98825f;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:16px}
+.cb-blog-article__label::before{content:'';width:42px;border-top:1px solid #ab9371}
+.cb-blog-article__section{padding:88px max(40px,calc((100vw - 1640px)/2 + 40px));display:grid;grid-template-columns:36% minmax(0,1fr);gap:64px}
+.cb-blog-article__section:nth-of-type(even){background:#f2f2f2}
+.cb-blog-article__section h2{font-size:32px;line-height:1.2;margin:20px 0 0}
+.cb-blog-article__body{min-width:0}
+.cb-blog-article__body img{display:block;max-width:100%;height:auto;float:none!important;margin:24px auto}
+.cb-blog-article__body p:has(>img){display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:16px;font-size:0}
+.cb-blog-article__body p:has(>img)>img{max-width:100%;margin:12px 0;object-fit:contain;flex:0 1 auto}
+.cb-blog-article__products{padding:64px 40px 88px;max-width:1720px;margin:auto}
+.cb-blog-article__products>h2{text-align:center;font-size:32px;margin:0 0 40px}
+.cb-blog-article__products .widget-products__items{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:24px}
+.cb-blog-article__products .widget-products__item{min-width:0;border:0;padding:0;background:transparent}
+.cb-blog-article__products .category-title{font:300 25px/1.2 Font2Light,'TT Livret Display',Georgia,serif}
+.cb-blog-article__products .product-signature{font:13px/1.5 FontLight,Inter,Arial,sans-serif}
+.cb-blog-article__cta{display:grid;grid-template-columns:1fr 1fr;background:#ab9371;color:#fff}
+.cb-blog-article__cta>img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+.cb-blog-article__cta>div{padding:64px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cb-blog-article__cta h2{font-size:32px;margin:0 0 28px;color:inherit}
+.cb-blog-article__cta a{display:inline-flex;align-items:center;justify-content:center;padding:16px 28px;min-height:48px;background:#26221f;color:#fff;font:12px/1.4 FontRegular,Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+@media(hover:hover){body:has(.blog-posts) .blog-post__content_title a:hover{color:#98825f!important}.cb-blog-article__cta a:hover{background:#40372e}}
+@media(max-width:1024px) and (min-width:768px){body:has(.blog-posts) .blog-posts{grid-template-columns:repeat(2,minmax(0,1fr))}.cb-blog-article__hero-copy{padding:32px}.cb-blog-article__section{gap:32px;padding:56px 32px}.cb-blog-article__section h2{font-size:28px}}
+@media(max-width:767px){
+body:has(.blog-posts) .heading-line{margin-top:32px}body:has(.blog-posts) .heading-line h1{font:400 26px/1.25 FontRegular,Inter,Arial,sans-serif}
+body:has(.blog-posts) .container:has(>.blog-tags){padding:0 16px;margin:20px auto 48px!important}
+body:has(.blog-posts) .blog-tags{margin-bottom:24px}body:has(.blog-posts) .blog-posts{grid-template-columns:1fr;gap:28px}
+body:has(.blog-posts) .blog-post__content_title a{font-size:21px}body:has(.blog-posts) .blog-post__content_desc{font-size:14px}
+body:has(.blog-posts) .pagination-wrapper{gap:8px}.cb-blog-article{font-size:15px}
+.cb-blog-article__hero,.cb-blog-article__cta{grid-template-columns:1fr}.cb-blog-article__hero-copy{padding:32px 20px 40px}.cb-blog-article__hero h1{font-size:32px;margin:20px 0}.cb-blog-article__hero p{font-size:15px}
+.cb-blog-article__section{grid-template-columns:1fr;gap:24px;padding:48px 20px}.cb-blog-article__section h2{font-size:26px;margin-top:16px}
+.cb-blog-article__products{padding:48px 16px}.cb-blog-article__products>h2{font-size:26px}.cb-blog-article__products .widget-products__items{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 16px}
+.cb-blog-article__products .category-title{font-size:22px}.cb-blog-article__products .widget-products__button-wrapper a{font-size:12px;padding:12px}
+.cb-blog-article__cta>div{padding:40px 20px}.cb-blog-article__cta h2{font-size:26px}
+}
+
+/* CMS theme uses !important font declarations and dynamic preview heights. */
+body:has(.blog-posts) .blog-posts .blog-post__preview{height:auto!important;min-height:0!important;aspect-ratio:3/2!important;padding:0!important;display:block!important;background-size:cover!important;background-position:center!important}
+body:has(.blog-posts) .blog-post__content_title a{font-family:FontRegular,Inter,Arial,sans-serif!important}
+.cb-blog-article :is(h1,h2){font-family:Font2Light,'TT Livret Display',Georgia,serif!important;font-weight:300!important}
+.cb-blog-article :is(h1,h2) em,.cb-blog-article blockquote{font-family:'TT Livret Display',Georgia,serif!important;font-weight:300;font-style:italic;font-synthesis:none}
+.cb-blog-article blockquote{border-left:1px solid #ab9371;margin:24px 0;padding:0 0 0 24px;font-size:22px;line-height:1.35}
+.cb-blog-article__cta h2{font-family:FontLight,Inter,Arial,sans-serif!important;font-weight:300!important}
+body:has(.blog-posts) .widget-blog__news_item_read{display:block!important;visibility:visible!important}
+body:has(.blog-posts) .blog-post__content_date{color:#716b65!important}
+.cb-blog-article .cb-blog-article__hero>img{height:100%;object-fit:cover}
+@media(max-width:767px){body:has(.blog-posts) .heading-line h1{font-family:FontRegular,Inter,Arial,sans-serif!important}.cb-blog-article .cb-blog-article__hero>img{height:auto}.cb-blog-article__hero h1{font-size:30px}}
+
+body:has(.blog-posts) .widget-blog__news_item_read{opacity:1!important}
+.cb-blog-subscribe{display:none}
+body:has(.blog-posts) .cb-blog-subscribe{display:grid;grid-template-columns:1fr 1fr;background:#ab9371;color:#fff}
+.cb-blog-subscribe>img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+.cb-blog-subscribe>div{padding:64px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cb-blog-subscribe h2{color:#fff;font:400 32px/1.2 FontRegular,Inter,Arial,sans-serif!important;margin:20px 0 24px}
+.cb-blog-subscribe p{font:11px/1.5 FontRegular,Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0}
+.cb-blog-subscribe button{border:0;border-radius:0;background:#26221f;color:#fff;min-height:48px;padding:16px 28px;font:12px/1.4 FontRegular,Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:default}
+.cb-blog-subscribe small{font:13px/1.5 FontLight,Inter,Arial,sans-serif;margin-top:12px;color:#fff}
+@media(max-width:767px){body:has(.blog-posts) .cb-blog-subscribe{grid-template-columns:1fr}.cb-blog-subscribe>div{padding:40px 20px}.cb-blog-subscribe h2{font-size:26px!important}}
+
+.cb-blog-article__gallery{max-width:1640px;padding:48px 40px 0;margin:auto}
+.cb-blog-article__gallery p{display:flex;justify-content:center;gap:16px;font-size:0}
+.cb-blog-article__gallery img{max-width:calc(50% - 8px);height:auto;object-fit:contain}
+@media(max-width:767px){.cb-blog-article__gallery{padding:24px 16px 0}}
+
+</style>
+<div class="cb-blog-article">
+	<header class="cb-blog-article__hero">
+		<img src="https://static0.wow2print.com/storage/1619/content/blog/205834975669e23a02c17b92.01953819.jpg" alt="Heritage: как старинное наследие и современная эстетика переплетаются в коллекции COUTURE BOOK">
+		<div class="cb-blog-article__hero-copy">
+			<time class="cb-blog-article__label">17 апреля 2026</time>
+			<h1>Heritage: как старинное наследие и&nbsp;современная эстетика переплетаются в&nbsp;коллекции COUTURE BOOK</h1>
+		</div>
+	</header>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">01</span>
+			<h2></h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>Как создать <strong>фотокнигу с&nbsp;дизайном</strong> «на&nbsp;века»? Такую, чтобы ее оформление оставалось актуальным сотни лет, пришлось по&nbsp;вкусу и&nbsp;взрослым, и&nbsp;их «знающим жизнь» родным? Креативная команда бренда COUTURE BOOK давно искала формулу для&nbsp;получения «вечно актуального» издания и&nbsp;теперь готова представить вам результат – коллекцию Heritage. В&nbsp;ее основе – винтажная эстетика, пропитанная философией наследия и&nbsp;дополненная современными технологиями.</p>
+			<p>В&nbsp;этой статье вы узнаете, в&nbsp;чем мы черпали вдохновение, и&nbsp;как нам удалось<strong> создать визуально уникальные и&nbsp;культурно насыщенные фотопродукты</strong> для&nbsp;ваших воспоминаний.</p>
+			<p><br></p>
+			<p><img src="https://static0.wow2print.com/storage/1619/content/blog/93604964569e23a90df0338.74742872.jpeg" style="width: 1113px;" data-filename="_DSC7282.jpg"><br></p>
+			<p><br></p>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">02</span>
+			<h2>Заимствование из&nbsp;истории</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p><strong>Прототипы фотокниг – альбомы</strong> – перекочевали в&nbsp;быт дворянских семей из&nbsp;литературной среды в&nbsp;19 веке. Издания с&nbsp;фотографиями стали хроникой жизни домочадцев и&nbsp;заполнялись согласно правилам.</p>
+			<p>Обложку альбомов изготавливали из&nbsp;мягкой козьей или&nbsp;овечьей кожи всех оттенков красного, из&nbsp;холщовой ткани, бархата и&nbsp;атласа, украшали золотым тиснением и&nbsp;монограммой владельцев. Страницы в&nbsp;издании перекладывали прозрачной, почти невесомой бумагой.</p>
+			<p>Если взглянуть на <strong>фотокниги из&nbsp;коллекции Heritage</strong>, можно увидеть некоторое сходство с&nbsp;дворянскими альбомами.</p>
+			<p>Обложка изданий также выполнена из&nbsp;приятного на&nbsp;ощупь материала благородных оттенков, на&nbsp;ней есть место для&nbsp;сияющей надписи с&nbsp;именем владельцев. Красный цвет уступил место оттенку бургунди, который вместе с&nbsp;тиснением стал элементом упаковки и&nbsp;неотъемлемой частью книг.</p>
+			<p><br></p>
+			<p><img src="https://static0.wow2print.com/storage/1619/content/blog/166795090369e23a92001bc1.43486122.jpeg" style="width: 1113px;" data-filename="_DSC7356.jpg"><br></p>
+			<p><br></p>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">03</span>
+			<h2>Влияние фотографий и&nbsp;архитектуры на&nbsp;коллекцию Heritage</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>В <strong>дизайне фотокниг</strong> мы использовали элементы, присущие традиционному российскому стилю архитектуры – классицизму. Как и&nbsp;знакомые по&nbsp;городским пейзажам здания, наши издания отличает ясность и&nbsp;простота, прямые линии, строгая симметрия и&nbsp;отсутствие вычурного декора.</p>
+			<p>Кое-что позаимствовали в&nbsp;модернизме. Все <strong>издания Heritage имеют прямоугольный формат</strong>, дополнены прямоугольными формами для&nbsp;размещения фото и&nbsp;выполнены в&nbsp;приглушенных оттенках, что воплощает основные принципы стиля. Сочетание двух этих достаточно спокойных направлений помогло <strong>создать гармоничный выразительный дизайн</strong>, который покажется интересным и&nbsp;более взрослому поколению, и&nbsp;их детям, внукам.</p>
+			<p><strong>Оформление страниц</strong> внутри книг вдохновлено первыми фотоснимками. В&nbsp;далеком 19 веке паспарту – рамка из&nbsp;дизайнерского материала на&nbsp;картонной основе – клеилось на&nbsp;фотографии, а&nbsp;сейчас стало частью и&nbsp;современных фотокниг. Оно добавляет винтажной эстетики и&nbsp;объем кадрам, превращая воспоминания в&nbsp;ценные экспонаты в&nbsp;галерее и&nbsp;сохраняя историю предыдущих поколений.</p>
+			<p><br></p>
+			<p><img src="https://static0.wow2print.com/storage/1619/content/blog/155580950769e23a932ad394.51302740.jpeg" style="width: 49%;" data-filename="IMG_7486 copy.jpg">&nbsp; &nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/198157486469e23a936c4e86.44632642.jpeg" data-filename="63ce140a-fe4a-4139-8843-ce17e566048f.jpeg" style="width: 49%;"><br></p>
+			<p><br></p>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">04</span>
+			<h2>В&nbsp;чем уникальность коллекции?</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p><strong>Издания Heritage</strong> – это гармоничный союз прошлого и&nbsp;настоящего, бережное отношение к&nbsp;истории каждой семьи и&nbsp;желание продолжить традиции, сложившиеся годами. Теплая цветовая палитра, качественные материалы и&nbsp;печать фото на&nbsp;страницах позволяют на&nbsp;долгие годы сохранить ваше наследие для&nbsp;следующих поколений.</p>
+			<p><strong>Тиснение золотой фольгой на&nbsp;обложке и&nbsp;упаковке</strong> выполнено в&nbsp;классическом стиле, что придает изданию современный вид с&nbsp;ноткой утонченности. Благодаря этому книга будет выглядеть актуально еще десятки лет. Конструкция фотокниги разработана так, что при&nbsp;небольшом количестве фотографий внутри она предстает увесистым фолиантом, идеальным образцом стильной полиграфии 21 века.</p>
+			<p>Создайте персональное издание на&nbsp;сайте бренда COUTURE BOOK! Оформить и <strong>заказать фотокнигу из&nbsp;коллекции Heritage с&nbsp;индивидуальным наполнением</strong> вы можете онлайн с&nbsp;доставкой по&nbsp;Москве и&nbsp;всей России. Вместе с&nbsp;книгами COUTURE BOOK ваши семейные истории, традиции и&nbsp;воспоминания продолжат существовать, радовать вас и&nbsp;оберегать ваше наследие.</p>
+		</div>
+	</section>
+</div>

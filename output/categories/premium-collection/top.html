@@ -176,7 +176,6 @@
   overflow-wrap:anywhere;
   border:0;background:var(--cb-ui-gray,#d7d9d9);
 }
-.cb-ui-feature-grid :is(.cb-ui-feature-grid__promo--gift,.cb-catalog-promo--gift){background:var(--cb-ui-bronze,#ab9371)}
 .cb-ui-feature-grid .cb-ui-feature-grid__promo--new-year{
   background:#1c3b2a url("https://static0.wow2print.com/storage/1619/content/image/3888415056af6ea949b4942.49804096.jpg") repeat center/163px 163px;
 }
@@ -201,18 +200,19 @@
   text-decoration:none;font:400 11px/1.5 var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif);
   letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow-wrap:normal;
 }
+.cb-ui-feature-grid .cb-catalog-promo{position:relative}
+.cb-ui-feature-grid .cb-catalog-promo>.cb-ui-feature-grid__button[href]{position:static}
+.cb-ui-feature-grid .cb-catalog-promo>.cb-ui-feature-grid__button[href]:not([data-cb-preview-node])::before{content:"";position:absolute;inset:0;z-index:1}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__button::after{content:"";flex:none;width:clamp(10px,8cqi,22px);height:1px;background:currentColor}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo){container-type:inline-size}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__button{font-size:clamp(8px,5cqi,11px);gap:clamp(4px,4cqi,10px)}
 .cb-ui-feature-grid .cb-ui-feature-grid__promo>.cb-ui-feature-grid__button:hover{text-decoration:underline;text-underline-offset:4px}
 .cb-ui-feature-grid .cb-ui-feature-grid__promo>.cb-ui-feature-grid__button:focus-visible{outline:2px solid currentColor;outline-offset:5px}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo--gift,.cb-ui-feature-grid__promo--new-year)>:is(.cb-ui-feature-grid__title,.cb-ui-feature-grid__description){color:#fff}
-.cb-ui-feature-grid .cb-ui-feature-grid__promo--gift>:is(.cb-ui-feature-grid__kicker,.cb-ui-feature-grid__button){color:var(--cb-ui-ink,#231f20)}
 .cb-ui-feature-grid .cb-ui-feature-grid__promo--new-year>:is(.cb-ui-feature-grid__kicker,.cb-ui-feature-grid__button){color:#fff}
 @media(max-width:767px){
   .cb-ui-feature-grid.cb-ui-feature-grid--promotions{grid-template-columns:minmax(0,1fr);gap:24px}
   .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo){min-height:170px;aspect-ratio:auto;padding:20px}
-  .cb-ui-feature-grid .cb-ui-feature-grid__promo-break{display:none}
 }
 
 /* cb-ui-standard-end */
@@ -264,32 +264,43 @@
 }
 
 </style>
-<link rel="stylesheet" data-cb-collection-css="" href="/css/cb-collections.css?v=a693dbc26f3b">  <div class="cb-collection-page cb-collection-cms cb-status" data-cb-collection-id="premium-collection">
-	<section class="cb-collection-hero cb-ui-split cb-ui-split--viewport cb-ui-split--collection" id="cb-hero-main" data-cb-ui-block="split" data-cb-ui-variant="status" style="background:#ab9371"> <picture class="ny-hero-media"> <img src="/assets/collections/premium-hero.jpg" alt="Коллекция Премиум · premium" fetchpriority="high" width="1458" height="1620"> </picture> <div class="cb-collection-hero-copy ny-hero-copy" tabindex="0" role="region" aria-label="О коллекции Премиум">
+<link rel="stylesheet" data-cb-collection-css="" href="/css/cb-collections.css?v=88d162cdde75">
+<div class="cb-collection-page cb-collection-cms cb-status" data-cb-collection-id="premium-collection">
+	<section class="cb-collection-hero cb-ui-split cb-ui-split--viewport cb-ui-split--collection" id="cb-hero-main" data-cb-ui-block="split" data-cb-ui-variant="status" style="background:#ab9371">
+		<picture class="ny-hero-media"><source media="(max-width: 767px)" srcset="https://static0.wow2print.com/storage/1619/content/image/17102770966b2011c0b7cea0.74859382.webp"> <img src="https://static0.wow2print.com/storage/1619/content/image/14927938566b2011c01df218.05728504.webp" alt="Коллекция Премиум · premium" fetchpriority="high" width="1458" height="1620"> </picture>
+		<div class="cb-collection-hero-copy ny-hero-copy" tabindex="0" role="region" aria-label="О коллекции Премиум">
 			<p class="cb-collection-kicker cb-ui-split__description" data-cb-ui-kicker="">Коллекция Премиум · Premium</p>
 			<h1 class="cb-ui-split__title">Концептуальная роскошь<br>для&nbsp;значимых <em>историй</em></h1>
-			<p class="cb-ui-split__description">Для&nbsp;тех, кто ценит уникальное эмоциональное, тактильное и&nbsp;эстетическое впечатление. Издания Premium –– это твердый переплет из&nbsp;ткани, персональное тиснение, дизайнерская бумага и&nbsp;раскрытие разворота на&nbsp;180°. Коллекционный шубер для&nbsp;хранения и&nbsp;эффектной распаковки</p>
+			<p class="cb-ui-split__description">Для&nbsp;тех, кто ценит уникальное эмоциональное, тактильное и&nbsp;эстетическое впечатление. Издания Premium — это твердый переплет из&nbsp;ткани, персональное тиснение, дизайнерская бумага и&nbsp;раскрытие разворота на&nbsp;180°. Коллекционный шубер для&nbsp;хранения и&nbsp;эффектной распаковки</p>
 		</div>
 	</section>
 	<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
 		<p class="cb-collection-kicker" data-cb-ui-kicker="">Личная фотогалерея</p>
 		<h2>Важные кадры в&nbsp;<em>личной</em> фотокниге</h2>
-		<p>Любое важное событие заслуживает своей осязаемой формы. В&nbsp;COUTURE BOOK мы создаем ваши фотокниги как личные артефакты: дизайнерская бумага, ручной переплет и&nbsp;бережная помощь с&nbsp;макетом — от&nbsp;первого снимка до&nbsp;финальной упаковки. Подарок и&nbsp;семейный архив, ценность которого со&nbsp;временем только растет </p>
+		<p>Любое важное событие заслуживает своей осязаемой формы. В&nbsp;COUTURE BOOK мы создаем ваши фотокниги как&nbsp;личные артефакты: дизайнерская бумага, ручной переплет и&nbsp;бережная помощь с&nbsp;макетом — от&nbsp;первого снимка до&nbsp;финальной упаковки. Подарок и&nbsp;семейный архив, ценность которого со&nbsp;временем только растет </p>
 	</header>
 	<div class="cb-collection-gallery" data-cb-ui-block="story-gallery" data-cb-ui-variant="status">
-		<figure> <img src="/assets/collections/premium-1.jpg" alt="Семья с&nbsp;фотокнигой" loading="lazy"> <figcaption> Неповторимые ощущения: фотографии на&nbsp;этих страницах обретают голос и&nbsp;становятся вашей личной историей </figcaption>
+		<figure>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/5600636236b2011c12f8e10.16691317.webp" alt="Семья с&nbsp;фотокнигой" loading="lazy">
+			<figcaption> Неповторимые ощущения: фотографии на&nbsp;этих страницах обретают голос и&nbsp;становятся вашей личной историей </figcaption>
 		</figure>
-		<figure> <img src="/assets/collections/premium-2.jpg" alt="Свадебная фотокнига" loading="lazy"> <figcaption> Долговечные моменты: больше чем цифровой файл&nbsp;— это настоящий арт‑объект для&nbsp;вашего семейного наследия </figcaption>
+		<figure>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/2352355906b2011c17cc358.84319945.webp" alt="Свадебная фотокнига" loading="lazy">
+			<figcaption> Долговечные моменты: больше чем цифровой файл&nbsp;— это настоящий арт‑объект для&nbsp;вашего семейного наследия </figcaption>
 		</figure>
-		<figure> <img src="/assets/collections/premium-3.jpg" alt="Мама с&nbsp;ребенком" loading="lazy"> <figcaption> Осязаемые прикосновения: живые письма в&nbsp;будущее, чтобы&nbsp;передать самое ценное детям и&nbsp;внукам </figcaption>
+		<figure>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/502826486b2011c1dc8bb3.68518048.webp" alt="Мама с&nbsp;ребенком" loading="lazy">
+			<figcaption> Осязаемые прикосновения: живые письма в&nbsp;будущее, чтобы&nbsp;передать самое ценное детям и&nbsp;внукам </figcaption>
 		</figure>
-		<figure> <img src="/assets/collections/premium-4.jpg" alt="Девушка с&nbsp;книгой" loading="lazy"> <figcaption>Эстетические впечатления: в&nbsp;особых деталях раскрывается настоящая красота</figcaption>
+		<figure>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/12522713046b2011c2678813.90585312.webp" alt="Девушка с&nbsp;книгой" loading="lazy">
+			<figcaption>Эстетические впечатления: в&nbsp;осязаемой фотокниге раскрывается настоящая красота ваших кадров</figcaption>
 		</figure>
 	</div>
 	<section class="cb-collection-manifesto" data-cb-ui-block="quote" data-cb-ui-variant="status">
 		<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
 			<p class="cb-collection-kicker" data-cb-ui-kicker="">Важно не&nbsp;потерять</p>
-			<h2> <span class="cb-collection-desktop-copy">Большие <em>кадры</em>, напечатанные на&nbsp;текстурной <em>бумаге</em><br>в&nbsp;книге <em>ручного переплета</em>. Ощущение веса, шероховатость страниц и&nbsp;глубина цвета&nbsp;— это невозможно передать через&nbsp;экран. Это <em>истории</em> в&nbsp;ваших руках</span> <span class="cb-collection-mobile-copy">Большие <em>кадры</em>,<br> напечатанные<br> на&nbsp;текстурной <em>бумаге</em>,<br> в&nbsp;книге <em>ручного переплета</em>.<br> <em>Это истории</em> в&nbsp;ваших руках.</span> </h2>
+			<h2> <span class="cb-collection-desktop-copy">Большие <em>кадры</em>, напечатанные на&nbsp;текстурной <em>бумаге</em><br>в&nbsp;книге <em>ручного переплета</em>. Ощущение веса, фактура страниц и&nbsp;глубина цвета&nbsp;— это осязаемая <em>история</em> в&nbsp;ваших руках</span> <span class="cb-collection-mobile-copy">Большие <em>кадры</em>,<br> напечатанные<br> на&nbsp;текстурной <em>бумаге</em>,<br> в&nbsp;книге <em>ручного переплета</em>.<br> <em>Это истории</em> в&nbsp;ваших руках.</span> </h2>
 		</header>
 	</section>
 	<header class="cb-collection-heading" data-cb-catalog-heading="" data-cb-ui-block="heading" data-cb-ui-variant="status">
@@ -297,7 +308,8 @@
 		<h2>Выберите <em>дизайн</em> вашей фотокниги</h2>
 	</header>
 </div>
-<div id="cb-collection-catalog" data-cb-native-catalog="" data-cb-ui-block="catalog-controls" data-cb-category-id="premium-collection"><template data-controls=""><div class="cb-native-catalog__toolbar cb-catalog-ready" data-products="books"><div class="cb-catalog-controls">
+<div id="cb-collection-catalog" data-cb-native-catalog="" data-cb-ui-block="catalog-controls" data-cb-category-id="premium-collection">
+	<template data-controls=""><div class="cb-native-catalog__toolbar cb-catalog-ready" data-products="books"><div class="cb-catalog-controls">
 		<div class="cb-catalog-mobile-actions"></div>
 		<div class="cb-catalog-toolbar">
 			<div class="cb-catalog-filter-rows"></div>
@@ -321,25 +333,17 @@
 		<div class="cb-catalog-selection" aria-label="Выбранные параметры"></div>
 		<p class="cb-catalog-count" role="status" aria-live="polite" aria-atomic="true"></p>
 		<p class="cb-catalog-error" role="alert" hidden="">Не&nbsp;удалось обновить каталог. Попробуйте выбрать параметры еще раз.</p>
-	</div></div></template><aside class="cb-catalog-promotions cb-ui-feature-grid cb-ui-feature-grid--promotions cb-ui-feature-grid--promotion-single" aria-label="Дополнительные возможности" data-cb-ui-block="feature-grid" data-cb-ui-variant="promo-new-year">
+	</div></div></template>
+	<aside class="cb-catalog-promotions cb-ui-feature-grid cb-ui-feature-grid--promotions cb-ui-feature-grid--promotion-single" aria-label="Дополнительные возможности" data-cb-ui-block="feature-grid" data-cb-ui-variant="promo-new-year">
 		<article class="cb-catalog-promo cb-catalog-promo--new-year cb-ui-feature-grid__promo cb-ui-feature-grid__promo--new-year" data-catalog-promo="new-year">
 			<p class="cb-ui-feature-grid__kicker" data-cb-ui-kicker="">Подарки</p>
 			<h3 class="cb-ui-feature-grid__title">К&nbsp;Новому <em>году</em></h3>
-			<p class="cb-ui-feature-grid__description">Соберите самые приятные события<br>в&nbsp;новогоднюю фотокнигу</p> <a class="cb-ui-feature-grid__button" href="https://couturebook.ru/happy-new-year">Подробнее</a> </article>
+			<p class="cb-ui-feature-grid__description">Соберите самые приятные события<br>в&nbsp;новогоднюю фотокнигу</p>
+			<a class="cb-ui-feature-grid__button" href="https://couturebook.ru/happy-new-year">Подробнее</a>
+		</article>
 	</aside>
-	<aside class="cb-catalog-promotions cb-ui-feature-grid cb-ui-feature-grid--promotions cb-ui-feature-grid--promotion-single" aria-label="Дополнительные возможности" data-cb-ui-block="feature-grid" data-cb-ui-variant="promo-gift">
-		<article class="cb-catalog-promo cb-catalog-promo--gift cb-ui-feature-grid__promo cb-ui-feature-grid__promo--gift" data-catalog-promo="gift">
-			<p class="cb-ui-feature-grid__kicker" data-cb-ui-kicker="">Подарочный сертификат</p>
-			<h3 class="cb-ui-feature-grid__title">Нет времени,<br class="cb-ui-feature-grid__promo-break"> но&nbsp;нужен <em>подарок?</em></h3>
-			<p class="cb-ui-feature-grid__description">Вручите сертификат сейчас — книгу соберете, когда будет удобно</p> <a class="cb-ui-feature-grid__button" href="https://couturebook.ru/sertificat">Оформить сертификат</a> </article>
-	</aside>
-	<aside class="cb-catalog-promotions cb-ui-feature-grid cb-ui-feature-grid--promotions cb-ui-feature-grid--promotion-single" aria-label="Дополнительные возможности" data-cb-ui-block="feature-grid" data-cb-ui-variant="promo-service">
-		<article class="cb-catalog-promo cb-catalog-promo--service cb-ui-feature-grid__promo cb-ui-feature-grid__promo--service" data-catalog-promo="service">
-			<p class="cb-ui-feature-grid__kicker" data-cb-ui-kicker="">Услуга</p>
-			<h3 class="cb-ui-feature-grid__title">Соберем книгу <em>за&nbsp;вас</em></h3>
-			<p class="cb-ui-feature-grid__description">Пришлите фото — специалист по&nbsp;сборке макета подготовит книгу. От&nbsp;1&nbsp;490&nbsp;₽.</p> <a class="cb-ui-feature-grid__button" href="https://couturebook.ru/fotokniga-za-vas">Подробнее</a> </article>
-	</aside>
-</div> <!--
+</div>
+<!--
 <link href="/css/banners/type-4.css" rel="stylesheet" fetchpriority="high" />
 <div class="content-grid">
 <section class="cb-banner-type-4 full-width-page" data-astro-cid-lu5ixcyb>
@@ -366,14 +370,25 @@
   <div class="widget-container" data-hash="f0fb9a46ada4583875a8e18d6f0d654f">Три шага (v2)</div>
   <div></div>
 </div>
---> <script type="application/json" id="cb-status-product-data">
+-->
+<script type="application/json" id="cb-status-product-data">
 {
   "promoAfter": [
-    0,
-    3,
-    5
+    3
+  ],
+  "recommendedOrder": [
+    "/produkciya/premium-happy-days",
+    "/produkciya/premium-stories-about-us",
+    "/produkciya/premium-simple-stories",
+    "/produkciya/premium-love-in",
+    "/produkciya/premium-our-wedding-biege",
+    "/produkciya/premium-our-wedding-silver",
+    "/produkciya/premium-our-wedding-white"
+  ],
+  "promoOrder": [
+    "new-year"
   ]
 }
 </script>
-<div class="widget-container" data-hash="07df6e7af1f1f60ee5041f8ef141fc0f">Справочник продукции (JSON)</div>
-<script defer="" data-cb-native-catalog-runtime="" src="/js/cb-native-catalog.js?v=165ac00a54f4"></script>
+<div class="widget-container" data-hash="07df6e7af1f1f60ee5041f8ef141fc0f">Общий справочник карточек товаров</div>
+<script async="" data-cb-native-catalog-runtime="" src="/js/cb-native-catalog.js?v=928aaa8acdf7"></script>

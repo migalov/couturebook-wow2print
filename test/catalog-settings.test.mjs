@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateCatalogSettings,catalogProductRank,catalogLayout,catalogSettingsFromLayout} from '../public/catalog-settings.js';
+import {read,previewPage,exportCode} from '../lib/project.mjs';
+import {load} from 'cheerio';
+const ids=['status-collection','heritage-collection','premium-collection','kollekciya-klassika','kollekciya-light','kollekciya-minimalizm'];
+const promos=['new-year','gift','service'];
+test('catalog JSON rejects invalid layouts before applying the draft',()=>{
+ for(const value of [null,[],{products:{}},{recommendedOrder:['https://example.com/a']},{recommendedOrder:['/produkciya/a','/produkciya/a']},{promoOrder:['other']},{promoOrder:['gift'],promoAfter:[0,1]},{promoOrder:['gift','gift','service']},{promoAfter:[0,-2,2]},{promoAfter:[1,2]},{promoAfter:[1,2,2.5]}]) {
+  assert.throws(()=>validateCatalogSettings(value,promos));
+ }
+ assert.deepEqual(validateCatalogSettings({recommendedOrder:['/produkciya/a'],promoOrder:['service','gift','new-year'],promoAfter:[12,0,12]},promos).promoAfter,[12,0,12]);
+});
+for(const id of ids) test(id+' has independent portable JSON using actual CMS paths',async()=>{
+ const html=await read('pages/'+id+'/top.html');
+ const $=load(html),preview=load(await previewPage('categories',id));
+ const settings=validateCatalogSettings(JSON.parse($('#cb-status-product-data').text()),promos);
+ const paths=new Set(preview('.bg-content-site .widget-products .category-title').toArray().map(a=>new URL(preview(a).attr('href'),'https://couturebook.ru').pathname.replace(/\/$/,'')));
+ assert.equal(settings.recommendedOrder.length,paths.size);
+ const configuredPaths=settings.recommendedOrder.map(key=>key.startsWith('/')?key:'/produkciya/'+key);
+ assert.deepEqual(new Set(configuredPaths),paths);
+ const selected=id==='premium-collection'?['new-year']:promos;
+ assert.deepEqual(settings.promoOrder,selected);
+ assert.deepEqual(preview('[data-cb-native-catalog] [data-catalog-promo]').map((_,el)=>el.attribs['data-catalog-promo']).get(),selected);
+ if(id==='premium-collection')assert.deepEqual(settings.promoAfter,[3]);
+ assert.deepEqual(JSON.parse(load(await exportCode(html))('#cb-status-product-data').text()),settings);
+ assert.deepEqual(JSON.parse(load(await read('output/categories/'+id+'/top.html'))('#cb-status-product-data').text()),settings);
+});
+
+const examples=[
+ {path:'/produkciya/cbk-mini-2',title:'Фотокнига Azure'},
+ {path:'/produkciya/cbk-mini-9',title:'Коллекция Almond'},
+ {path:'/produkciya/cbk-mini-20',title:'Фотокнига на Юбилей'},
+ {path:'/produkciya/cbk-mini-21',title:'Azure, большой формат'},
+ {path:'/produkciya/extra',title:'Другая книга'}
+];
+const promoItems=promos.map(id=>({id,title:id}));
+test('keyword groups, exact slugs and legacy paths use the first matching rule and stable CMS order',()=>{
+ const paths=keys=>catalogLayout(examples,{recommendedOrder:keys,promoAfter:[99,99,99]},promoItems).filter(i=>i.type==='product').map(i=>i.path.split('/').pop());
+ assert.deepEqual(paths(['aZuRe','юбилей','Almond']),['cbk-mini-2','cbk-mini-21','cbk-mini-20','cbk-mini-9','extra']);
+ assert.deepEqual(paths(['cbk-mini-9','cbk-mini-2']),['cbk-mini-9','cbk-mini-2','cbk-mini-20','cbk-mini-21','extra']);
+ assert.deepEqual(paths(['/produkciya/cbk-mini-9']),['cbk-mini-9','cbk-mini-2','cbk-mini-20','cbk-mini-21','extra']);
+ assert.equal(catalogProductRank({path:'/produkciya/x',title:'Елка для\u00a0дома'},['ёлка для дома']),0);
+ assert.equal(catalogProductRank(examples[2],['cbk-mini-2']),Infinity);
+ assert.equal(catalogProductRank({path:'/produkciya/z',shortTitle:'Almond'},['almond']),0);
+ assert.doesNotThrow(()=>validateCatalogSettings({recommendedOrder:['Azure','Юбилей','Almond'],promoAfter:[-1,0,9]},promos));
+});
+test('moving mixed cards and promotions round-trips through JSON, including before-first and shared positions',()=>{
+ const settings={recommendedOrder:['Azure','Almond'],promoOrder:['service','gift','new-year'],promoAfter:[-1,0,0]};
+ let list=catalogLayout(examples,settings,promoItems);
+ const key=item=>item.type==='promo'?item.id:item.path;
+ assert.equal(list[0].id,'service');
+ assert.deepEqual(list.slice(2,4).map(key),['gift','new-year']);
+ const last=list.pop();list.splice(0,0,last);
+ const json=validateCatalogSettings(catalogSettingsFromLayout(list,settings),promos);
+ assert.deepEqual(catalogLayout(examples,json,promoItems).map(key),list.map(key));
+});
+test('portable runtime embeds the exact editor matching function',async()=>{
+ assert.ok((await read('public/cb-native-catalog.js')).includes(catalogProductRank.toString()));
+});
+
+test('hidden CMS cards retain their product order without shifting visible promo positions',()=>{
+ const result=catalogSettingsFromLayout([{type:'product',path:'/produkciya/hidden',visible:false},{type:'promo',id:'gift'},{type:'product',path:'/produkciya/shown'},{type:'promo',id:'service'}]);
+ assert.deepEqual(result.recommendedOrder,['hidden','shown']);
+ assert.deepEqual(result.promoAfter,[-1,0]);
+});
+
+test('removed promos stay out of exports and can be restored from the same source',async()=>{
+ const source=await read('pages/premium-collection/top.html');
+ const raw=load(source)('#cb-status-product-data').text();
+ for(const promoOrder of [[],['gift'],['new-year','gift','service']]){
+  const settings=validateCatalogSettings({...JSON.parse(raw),promoOrder,promoAfter:promoOrder.map(()=>3)},promos);
+  const html=source.replace(raw,JSON.stringify(settings));
+  const output=load(await exportCode(html));
+  assert.deepEqual(output('[data-catalog-promo]').map((_,el)=>el.attribs['data-catalog-promo']).get(),promoOrder);
+  assert.deepEqual(catalogLayout(examples,settings,promoItems).filter(item=>item.type==='promo').map(item=>item.id),promoOrder);
+ }
+});

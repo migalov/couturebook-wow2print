@@ -7,6 +7,7 @@
   <p class="admin-sidebar__label">РАБОЧЕЕ ПРОСТРАНСТВО</p>
   <nav aria-label="Разделы редактора">
     <button class="admin-nav" data-section="pages"><span>▧</span> Страницы <b id="count-pages">0</b></button>
+    <button class="admin-nav" data-section="articles"><span>▧</span> Статьи <b id="count-articles">0</b></button>
     <button class="admin-nav" data-section="categories"><span>▤</span> Категории <b id="count-categories">1</b></button>
     <button class="admin-nav" data-section="products"><span>▦</span> Продукты <b id="count-products">13</b></button>
     <button class="admin-nav" data-section="widgets"><span>◇</span> Виджеты <b id="count-widgets">4</b></button>
@@ -16,7 +17,13 @@
   <div class="admin-sidebar__bottom"><span class="admin-dot"></span> Локальный сайт<small>Изменения сохраняются на этом ПК</small></div>
 </aside>
 <main class="admin-main">
-  <header class="admin-topbar"><div><span class="admin-eyebrow">COUTURE BOOK / РЕДАКТОР</span><h1 id="screen-title">Категории</h1></div><a class="admin-button admin-button--light" href="/status-collection" target="_blank" rel="noopener">Открыть локальный сайт ↗</a></header>
+  <header class="admin-topbar">
+    <div><span class="admin-eyebrow">COUTURE BOOK / РЕДАКТОР</span><h1 id="screen-title">Категории</h1></div>
+    <div class="admin-topbar__actions">
+      <button type="button" class="admin-button admin-button--light" id="restart-project">↻ Перезапустить проект</button>
+      <a class="admin-button admin-button--light" href="/status-collection" target="_blank" rel="noopener">Открыть локальный сайт ↗</a>
+    </div>
+  </header>
   <section id="list-screen" class="admin-list-screen"><div class="admin-intro"><div><p class="admin-eyebrow">ВАШ КОНТЕНТ</p><h2 id="list-title">Страницы категорий</h2><p id="list-description">Контент над каталогом и под ним. Каталог сохраняет разметку CMS.</p></div><span class="admin-tag">На этом компьютере</span></div><div id="resource-list" class="admin-resource-list"></div></section>
   <section id="editor-screen" class="admin-editor" hidden>
     <div class="admin-editor__bar"><button class="admin-back" id="back">← К списку</button><span id="resource-name"></span><span class="admin-save-status" id="save-status">Сохранено</span><button class="admin-button admin-button--light" id="add-ui-block">Добавить блок</button><label class="admin-code-toggle" id="export-ui-option" hidden><input type="checkbox" id="export-ui-styles" checked> Включить стили UI-блоков в&nbsp;HTML</label><button class="admin-button admin-button--light" id="copy">Копировать код</button><button class="admin-button" id="save">Сохранить</button></div>

@@ -163,7 +163,8 @@
     "shell": "pages/pravo-na-pereplet-pochemu-foto-s-telefona-dostoyny-fotoknigi-premium/shell.html",
     "remoteImages": true,
     "createdAt": "2026-12-11T11:21:52.967Z",
-    "source": "https://couturebook.ru/blog/pravo-na-pereplet-pochemu-foto-s-telefona-dostoyny-fotoknigi-premium"
+    "source": "https://couturebook.ru/blog/pravo-na-pereplet-pochemu-foto-s-telefona-dostoyny-fotoknigi-premium",
+    "image": "https://static0.wow2print.com/storage/1619/content/blog/15342672316b040e198cf5f4.38115307.jpg"
   },
   {
     "id": "4-kanona-pozicionirovaniya-tisneniya-dlya-avtorskoy-fotoknigi",
@@ -175,7 +176,9 @@
     ],
     "shell": "pages/4-kanona-pozicionirovaniya-tisneniya-dlya-avtorskoy-fotoknigi/shell.html",
     "remoteImages": true,
-    "createdAt": "2026-12-11T11:27:52.812Z"
+    "createdAt": "2026-12-11T11:27:52.812Z",
+    "source": "https://couturebook.ru/blog/4-kanona-pozicionirovaniya-tisneniya-dlya-avtorskoy-fotoknigi",
+    "image": "https://static0.wow2print.com/storage/1619/content/blog/9020879296af2bd2acfe2c6.77835886.jpg"
   },
   {
     "id": "storage-photobooks",
@@ -189,5 +192,103 @@
     "shell": "pages/storage-photobooks/shell.html",
     "remoteImages": false,
     "createdAt": "2026-12-11T12:32:54.611Z"
+  },
+  {
+    "id": "fotoknigi-dlya-podarka-k-novomu-godu",
+    "title": "Фотокниги для подарка к Новому Году",
+    "type": "blog",
+    "url": "/blog/fotoknigi-dlya-podarka-k-novomu-godu",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/fotoknigi-dlya-podarka-k-novomu-godu/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-14T08:35:41.519Z",
+    "source": "https://couturebook.ru/blog/fotoknigi-dlya-podarka-k-novomu-godu",
+    "image": "https://static0.wow2print.com/storage/1619/content/blog/10012299206b1d06704dc3d6.65470507.jpg"
+  },
+  {
+    "id": "heritage-kak-starinnoe-nasledie-i-sovremennaya-estetika-perepletayutsya-v-kollekcii-couture-book",
+    "title": "Heritage: как старинное наследие и современная эстетика переплетаются в коллекции COUTURE BOOK",
+    "type": "blog",
+    "url": "/blog/heritage-kak-starinnoe-nasledie-i-sovremennaya-estetika-perepletayutsya-v-kollekcii-couture-book",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/heritage-kak-starinnoe-nasledie-i-sovremennaya-estetika-perepletayutsya-v-kollekcii-couture-book/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-14T08:35:42.325Z",
+    "source": "https://couturebook.ru/blog/heritage-kak-starinnoe-nasledie-i-sovremennaya-estetika-perepletayutsya-v-kollekcii-couture-book",
+    "image": "https://static0.wow2print.com/storage/1619/content/blog/205834975669e23a02c17b92.01953819.jpg"
+  },
+  {
+    "id": "8-marta-ya-podaryu-sebe-sebya",
+    "title": "8 марта. Я подарю себе себя",
+    "type": "blog",
+    "url": "/blog/8-marta-ya-podaryu-sebe-sebya",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/8-marta-ya-podaryu-sebe-sebya/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-14T08:35:42.672Z",
+    "source": "https://couturebook.ru/blog/8-marta-ya-podaryu-sebe-sebya",
+    "image": "https://static0.wow2print.com/storage/1619/content/blog/756425944699eca284753e6.20879537.jpg"
+  },
+  {
+    "id": "manifest-identichnosti-fotokniga-kak-otrazhenie-lichnogo-stilya",
+    "title": "Манифест идентичности: фотокнига как отражение личного стиля",
+    "type": "blog",
+    "url": "/blog/manifest-identichnosti-fotokniga-kak-otrazhenie-lichnogo-stilya",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/manifest-identichnosti-fotokniga-kak-otrazhenie-lichnogo-stilya/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-14T08:35:42.955Z",
+    "source": "https://couturebook.ru/blog/manifest-identichnosti-fotokniga-kak-otrazhenie-lichnogo-stilya",
+    "image": "https://static0.wow2print.com/storage/1619/content/blog/876978567699ec00f7da5d3.25261450.jpg"
+  },
+  {
+    "id": "kollekciya-eco",
+    "title": "Коллекция ECO",
+    "type": "blog",
+    "url": "/blog/kollekciya-eco",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/kollekciya-eco/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-14T08:35:47.177Z",
+    "source": "https://couturebook.ru/blog/kollekciya-eco",
+    "image": "https://static0.wow2print.com/storage/1619/content/blog/7530776506a296f29ac6c79.11913959.jpg"
+  },
+  {
+    "id": "kollekciya-children",
+    "title": "Коллекция Children",
+    "type": "blog",
+    "url": "/blog/kollekciya-children",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/kollekciya-children/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-14T08:35:47.497Z",
+    "source": "https://couturebook.ru/blog/kollekciya-children",
+    "image": "https://static0.wow2print.com/storage/1619/content/blog/16485130816a296ed4acb304.07269206.jpg"
+  },
+  {
+    "id": "kollekciya-colorblock",
+    "title": "Коллекция Colorblock",
+    "type": "blog",
+    "url": "/blog/kollekciya-colorblock",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/kollekciya-colorblock/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-14T08:35:47.830Z",
+    "source": "https://couturebook.ru/blog/kollekciya-colorblock",
+    "image": "https://static0.wow2print.com/storage/1619/content/blog/13434430846a296f7686f0d3.35536063.jpg"
   }
 ]

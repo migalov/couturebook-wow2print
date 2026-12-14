@@ -1,3 +1,4 @@
+import { indentHtml } from '../public/html-indent.js';
 import fs from 'node:fs/promises';
 import {load} from 'cheerio';
 import {createPage} from '../lib/page-creation.mjs';
@@ -39,7 +40,7 @@ if(process.argv.includes('--compose')){
   if(node.type==='text')node.data=node.data.replace(/ё/g,'е').replace(/Ё/g,'Е').replace(/[ \t\r\n]+/g,' ').replace(/(?<![\p{L}])((?:в|во|на|с|со|к|ко|у|о|об|обо|от|до|по|из|за|для|без|при|про|над|под|перед|через|между|и|а|но|или|либо|да|не|ни)) +(?=\S)/giu,'$1\u00a0');
   else if(!['script','style','pre','code','textarea'].includes(node.name)&&!node.attribs?.style?.includes('white-space'))for(const child of node.children||[])normalize(child);
  }
- normalize(article[0]);await fs.writeFile('pages/'+slug+'/content.html',root.html()+'\n');
+ normalize(article[0]);await fs.writeFile('pages/'+slug+'/content.html',indentHtml(root.html())+'\n');
 }
 await fs.mkdir('output/blog-install',{recursive:true});
 await fs.copyFile('public/cb-blog.css','output/blog-install/cb-blog.css');

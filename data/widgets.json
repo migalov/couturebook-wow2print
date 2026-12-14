@@ -61,5 +61,61 @@
     "hash": "45dab27caaf890a50aff3628dda1a911",
     "noDefaultStyle": false,
     "createdAt": "2026-12-12T10:53:10.786Z"
+  },
+  {
+    "id": "local-f066d4ab-deea-4ad6-b009-b10ab2c7657e",
+    "title": "Фотокниги для подарка к Новому Году",
+    "cmsId": "504",
+    "hash": "fb88046d2a3d7883a11dafe8a3b9a5dd",
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-14T09:22:31.414Z",
+    "type": "products",
+    "source": "https://couturebook.ru/blog/fotoknigi-dlya-podarka-k-novomu-godu"
+  },
+  {
+    "id": "local-7ea68296-eacc-4d60-b9fe-49ae2b7a8e4a",
+    "title": "4 канона позиционирования тиснения",
+    "cmsId": "473",
+    "hash": "5ca50d2192c30ffc15e2335b8bf45649",
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-14T10:53:46.268Z",
+    "type": "products",
+    "source": "https://couturebook.ru/blog/4-kanona-pozicionirovaniya-tisneniya-dlya-avtorskoy-fotoknigi"
+  },
+  {
+    "id": "local-heritage-products",
+    "title": "Для комплекта и подарка",
+    "cmsId": "505",
+    "hash": null,
+    "type": "cms-products",
+    "source": "https://couturebook.ru/heritage-test",
+    "noDefaultStyle": true,
+    "createdAt": "2026-12-14T12:21:09.074Z"
+  },
+  {
+    "id": "local-76a8e0f4-5dc6-4617-aa4a-9759124655e0",
+    "title": "test",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-14T12:30:36.391Z"
+  },
+  {
+    "id": "local-c63d43b3-cf1c-438c-a487-6aec34c55af1",
+    "title": "Heritage: Ваш список желаний - Для комплекта и подарка",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": true,
+    "createdAt": "2026-12-14T13:09:33.893Z",
+    "type": "cms-products"
+  },
+  {
+    "id": "local-5714f2ca-e49d-475d-aaa7-14c4b67e5773",
+    "title": "Для комплекта и подарка: Premium",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": true,
+    "createdAt": "2026-12-14T15:45:13.419Z",
+    "type": "cms-products"
   }
 ]

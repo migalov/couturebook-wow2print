@@ -201,6 +201,9 @@
   text-decoration:none;font:400 11px/1.5 var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif);
   letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow-wrap:normal;
 }
+.cb-ui-feature-grid .cb-catalog-promo{position:relative}
+.cb-ui-feature-grid .cb-catalog-promo>.cb-ui-feature-grid__button[href]{position:static}
+.cb-ui-feature-grid .cb-catalog-promo>.cb-ui-feature-grid__button[href]:not([data-cb-preview-node])::before{content:"";position:absolute;inset:0;z-index:1}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__button::after{content:"";flex:none;width:clamp(10px,8cqi,22px);height:1px;background:currentColor}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo){container-type:inline-size}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__button{font-size:clamp(8px,5cqi,11px);gap:clamp(4px,4cqi,10px)}
@@ -264,7 +267,7 @@
 }
 
 </style>
-<link rel="stylesheet" data-cb-collection-css="" href="/css/cb-collections.css?v=a693dbc26f3b">  <div class="cb-collection-page cb-collection-cms cb-status" data-cb-collection-id="kollekciya-light">
+<link rel="stylesheet" data-cb-collection-css="" href="/css/cb-collections.css?v=88d162cdde75">  <div class="cb-collection-page cb-collection-cms cb-status" data-cb-collection-id="kollekciya-light">
 	<section class="cb-collection-hero cb-ui-split cb-ui-split--viewport cb-ui-split--collection" id="cb-hero-main" data-cb-ui-block="split" data-cb-ui-variant="status"> <picture class="ny-hero-media"> <source media="(max-width: 767px)" srcset="https://static0.wow2print.com/storage/1619/content/image/11875349716b1d0e86203837.16796040.webp" width="390" height="433"> <img src="https://static0.wow2print.com/storage/1619/content/image/15856984306b1d0e86965ca9.55553061.webp" alt="Коллекция Легкая · light" fetchpriority="high" width="972" height="1080"> </picture> <div class="cb-collection-hero-copy ny-hero-copy" tabindex="0" role="region" aria-label="О коллекции Легкая">
 			<p class="cb-collection-kicker cb-ui-split__description" data-cb-ui-kicker="">Коллекция Легкая · Light</p>
 			<h1 class="cb-ui-split__title"><em>Легкая и&nbsp;выразительная,</em><br>как сама жизнь</h1>
@@ -373,8 +376,28 @@
     5,
     7,
     11
+  ],
+  "recommendedOrder": [
+    "/produkciya/kshs-honeymoon",
+    "/produkciya/kshs-lifestyle-bg",
+    "/produkciya/kshs-travel",
+    "/produkciya/kshs-woman",
+    "/produkciya/kshs-lf",
+    "/produkciya/kshs-mf",
+    "/produkciya/kshs-lifestyle-red",
+    "/produkciya/kshs-tf",
+    "/produkciya/kshs-lifestyle-dg",
+    "/produkciya/kshs-lifestyle-tp",
+    "/produkciya/kshs-lifestyle-sky",
+    "/produkciya/kshs-wedding",
+    "/produkciya/kshs-hf"
+  ],
+  "promoOrder": [
+    "new-year",
+    "gift",
+    "service"
   ]
 }
 </script>
-<div class="widget-container" data-hash="07df6e7af1f1f60ee5041f8ef141fc0f">Справочник продукции (JSON)</div>
-<script defer="" data-cb-native-catalog-runtime="" src="/js/cb-native-catalog.js?v=165ac00a54f4"></script>
+<div class="widget-container" data-hash="07df6e7af1f1f60ee5041f8ef141fc0f">Общий справочник карточек товаров</div>
+<script async="" data-cb-native-catalog-runtime="" src="/js/cb-native-catalog.js?v=928aaa8acdf7"></script>

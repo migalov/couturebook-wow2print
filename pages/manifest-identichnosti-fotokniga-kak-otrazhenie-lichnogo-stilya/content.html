@@ -1,0 +1,240 @@
+<style>
+/* COUTURE BOOK — CMS blog. Catalog structure and data stay unchanged. */
+body:has(.blog-posts),body:has(article.blog-post){--cb-blog-ink:#26221f;--cb-blog-muted:#716b65;--cb-blog-bronze:#98825f;background:#fff;color:var(--cb-blog-ink)}
+body:has(.blog-posts) .heading-line{background:transparent;margin:64px 0 0;padding:0}
+body:has(.blog-posts) .heading-line h1{font:300 36px/1.25 Font2Light,'TT Livret Display',Georgia,serif;color:var(--cb-blog-ink);margin:0}
+body:has(.blog-posts) .container:has(>.blog-tags){max-width:1640px;padding:0 40px;margin:32px auto 80px!important;display:flex;flex-direction:column}
+body:has(.blog-posts) .blog-tags{order:-1;text-align:center;margin:0 0 36px}
+body:has(.blog-posts) .blog-tags .category-tag{border:0;border-radius:0;background:transparent;color:var(--cb-blog-bronze);font:11px/1.5 FontRegular,Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;padding:12px}
+body:has(.blog-posts) .blog-tags .category-tag.active{background:#f2efea;box-shadow:inset 0 -1px var(--cb-blog-bronze)}
+body:has(.blog-posts) .blog-posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 30px;margin:0!important}
+body:has(.blog-posts) .blog-posts>div{width:auto;max-width:none;padding:0;margin:0!important;min-width:0}
+body:has(.blog-posts) .widget-blog__news_item{border:0!important;border-radius:0!important;height:auto;background:transparent;box-shadow:none}
+body:has(.blog-posts) .blog-post__preview{width:100%;height:auto;aspect-ratio:3/2;background-size:cover;background-position:center;border-radius:0}
+body:has(.blog-posts) .blog-post__content{padding:12px 0 0!important;color:var(--cb-blog-ink)!important}
+body:has(.blog-posts) .blog-post__content_date{font:10px/1.5 FontRegular,Inter,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--cb-blog-muted);margin-bottom:10px!important}
+body:has(.blog-posts) .blog-post__content_title{margin:0 0 12px!important}
+body:has(.blog-posts) .blog-post__content_title a{display:block;font:400 23px/1.22 FontRegular,Inter,Arial,sans-serif;color:var(--cb-blog-ink)!important;text-decoration:none}
+body:has(.blog-posts) .blog-post__content_desc{font:300 14px/1.55 FontLight,Inter,Arial,sans-serif;color:var(--cb-blog-muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-bottom:8px!important}
+body:has(.blog-posts) .blog-post__content_desc :is(p,strong){font:inherit;margin:0;color:inherit}
+body:has(.blog-posts) .widget-blog__news_item_read{font:11px/1.5 FontRegular,Inter,Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--cb-blog-bronze);margin:0!important;padding:8px 0;min-height:32px}
+body:has(.blog-posts) .widget-blog__news_item_read::after{content:' →'}
+body:has(.blog-posts) .blog-post__content_tags:empty{display:none}
+body:has(.blog-posts) .pagination-wrapper{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:48px 0 0}
+body:has(.blog-posts) .pagination{margin:0;padding:0}
+body:has(.blog-posts) .page-link{min-width:44px;min-height:44px;display:grid;place-items:center;border:0;border-radius:0!important;background:transparent;color:var(--cb-blog-ink);font:13px/1.5 FontRegular,Inter,Arial,sans-serif}
+body:has(.blog-posts) .page-item.active .page-link{background:#98825f;color:white}
+body:has(.blog-posts) .page-item.disabled{opacity:.45;pointer-events:none}
+body:has(.blog-posts) :is(a,.category-tag):focus-visible,.cb-blog-article a:focus-visible{outline:2px solid #98825f;outline-offset:4px}
+/* Existing articles receive readable typography without changing their markup. */
+article.blog-post>.container>.row>.content-html-source{font:300 16px/1.7 FontLight,Inter,Arial,sans-serif;color:var(--cb-blog-ink)}
+article.blog-post .content-html-source img{max-width:100%;height:auto}
+article.blog-post:has(.cb-blog-article)>.heading-line,article.blog-post:has(.cb-blog-article)>.container>.row>div:not(.content-html-source){display:none}
+article.blog-post:has(.cb-blog-article)>.container{width:100%;max-width:none;padding:0}
+article.blog-post:has(.cb-blog-article)>.container>.row{margin:0;display:block}
+article.blog-post:has(.cb-blog-article) .content-html-source{width:100%;max-width:none;padding:0}
+.cb-blog-article{font:300 16px/1.7 FontLight,Inter,Arial,sans-serif;color:#26221f}
+.cb-blog-article *{box-sizing:border-box}
+.cb-blog-article p{font:inherit;color:inherit;margin:0 0 20px}
+.cb-blog-article h1,.cb-blog-article h2{color:inherit;font-family:Font2Light,'TT Livret Display',Georgia,serif;font-weight:300;text-transform:none;letter-spacing:normal}
+.cb-blog-article__hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.cb-blog-article__hero>img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.cb-blog-article__hero-copy{display:flex;flex-direction:column;justify-content:center;padding:64px 12%;min-width:0}
+.cb-blog-article__hero h1{font-size:clamp(30px,2.8vw,52px);line-height:1.16;margin:20px 0 28px}
+.cb-blog-article__hero p{color:#716b65;font-size:16px;line-height:1.6}
+.cb-blog-article__label{font:11px/1.5 FontRegular,Inter,Arial,sans-serif;color:#98825f;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:16px}
+.cb-blog-article__label::before{content:'';width:42px;border-top:1px solid #ab9371}
+.cb-blog-article__section{padding:88px max(40px,calc((100vw - 1640px)/2 + 40px));display:grid;grid-template-columns:36% minmax(0,1fr);gap:64px}
+.cb-blog-article__section:nth-of-type(even){background:#f2f2f2}
+.cb-blog-article__section h2{font-size:32px;line-height:1.2;margin:20px 0 0}
+.cb-blog-article__body{min-width:0}
+.cb-blog-article__body img{display:block;max-width:100%;height:auto;float:none!important;margin:24px auto}
+.cb-blog-article__body p:has(>img){display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:16px;font-size:0}
+.cb-blog-article__body p:has(>img)>img{max-width:100%;margin:12px 0;object-fit:contain;flex:0 1 auto}
+.cb-blog-article__products{padding:64px 40px 88px;max-width:1720px;margin:auto}
+.cb-blog-article__products>h2{text-align:center;font-size:32px;margin:0 0 40px}
+.cb-blog-article__products .widget-products__items{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:24px}
+.cb-blog-article__products .widget-products__item{min-width:0;border:0;padding:0;background:transparent}
+.cb-blog-article__products .category-title{font:300 25px/1.2 Font2Light,'TT Livret Display',Georgia,serif}
+.cb-blog-article__products .product-signature{font:13px/1.5 FontLight,Inter,Arial,sans-serif}
+.cb-blog-article__cta{display:grid;grid-template-columns:1fr 1fr;background:#ab9371;color:#fff}
+.cb-blog-article__cta>img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+.cb-blog-article__cta>div{padding:64px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cb-blog-article__cta h2{font-size:32px;margin:0 0 28px;color:inherit}
+.cb-blog-article__cta a{display:inline-flex;align-items:center;justify-content:center;padding:16px 28px;min-height:48px;background:#26221f;color:#fff;font:12px/1.4 FontRegular,Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+@media(hover:hover){body:has(.blog-posts) .blog-post__content_title a:hover{color:#98825f!important}.cb-blog-article__cta a:hover{background:#40372e}}
+@media(max-width:1024px) and (min-width:768px){body:has(.blog-posts) .blog-posts{grid-template-columns:repeat(2,minmax(0,1fr))}.cb-blog-article__hero-copy{padding:32px}.cb-blog-article__section{gap:32px;padding:56px 32px}.cb-blog-article__section h2{font-size:28px}}
+@media(max-width:767px){
+body:has(.blog-posts) .heading-line{margin-top:32px}body:has(.blog-posts) .heading-line h1{font:400 26px/1.25 FontRegular,Inter,Arial,sans-serif}
+body:has(.blog-posts) .container:has(>.blog-tags){padding:0 16px;margin:20px auto 48px!important}
+body:has(.blog-posts) .blog-tags{margin-bottom:24px}body:has(.blog-posts) .blog-posts{grid-template-columns:1fr;gap:28px}
+body:has(.blog-posts) .blog-post__content_title a{font-size:21px}body:has(.blog-posts) .blog-post__content_desc{font-size:14px}
+body:has(.blog-posts) .pagination-wrapper{gap:8px}.cb-blog-article{font-size:15px}
+.cb-blog-article__hero,.cb-blog-article__cta{grid-template-columns:1fr}.cb-blog-article__hero-copy{padding:32px 20px 40px}.cb-blog-article__hero h1{font-size:32px;margin:20px 0}.cb-blog-article__hero p{font-size:15px}
+.cb-blog-article__section{grid-template-columns:1fr;gap:24px;padding:48px 20px}.cb-blog-article__section h2{font-size:26px;margin-top:16px}
+.cb-blog-article__products{padding:48px 16px}.cb-blog-article__products>h2{font-size:26px}.cb-blog-article__products .widget-products__items{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 16px}
+.cb-blog-article__products .category-title{font-size:22px}.cb-blog-article__products .widget-products__button-wrapper a{font-size:12px;padding:12px}
+.cb-blog-article__cta>div{padding:40px 20px}.cb-blog-article__cta h2{font-size:26px}
+}
+
+/* CMS theme uses !important font declarations and dynamic preview heights. */
+body:has(.blog-posts) .blog-posts .blog-post__preview{height:auto!important;min-height:0!important;aspect-ratio:3/2!important;padding:0!important;display:block!important;background-size:cover!important;background-position:center!important}
+body:has(.blog-posts) .blog-post__content_title a{font-family:FontRegular,Inter,Arial,sans-serif!important}
+.cb-blog-article :is(h1,h2){font-family:Font2Light,'TT Livret Display',Georgia,serif!important;font-weight:300!important}
+.cb-blog-article :is(h1,h2) em,.cb-blog-article blockquote{font-family:'TT Livret Display',Georgia,serif!important;font-weight:300;font-style:italic;font-synthesis:none}
+.cb-blog-article blockquote{border-left:1px solid #ab9371;margin:24px 0;padding:0 0 0 24px;font-size:22px;line-height:1.35}
+.cb-blog-article__cta h2{font-family:FontLight,Inter,Arial,sans-serif!important;font-weight:300!important}
+body:has(.blog-posts) .widget-blog__news_item_read{display:block!important;visibility:visible!important}
+body:has(.blog-posts) .blog-post__content_date{color:#716b65!important}
+.cb-blog-article .cb-blog-article__hero>img{height:100%;object-fit:cover}
+@media(max-width:767px){body:has(.blog-posts) .heading-line h1{font-family:FontRegular,Inter,Arial,sans-serif!important}.cb-blog-article .cb-blog-article__hero>img{height:auto}.cb-blog-article__hero h1{font-size:30px}}
+
+body:has(.blog-posts) .widget-blog__news_item_read{opacity:1!important}
+.cb-blog-subscribe{display:none}
+body:has(.blog-posts) .cb-blog-subscribe{display:grid;grid-template-columns:1fr 1fr;background:#ab9371;color:#fff}
+.cb-blog-subscribe>img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+.cb-blog-subscribe>div{padding:64px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cb-blog-subscribe h2{color:#fff;font:400 32px/1.2 FontRegular,Inter,Arial,sans-serif!important;margin:20px 0 24px}
+.cb-blog-subscribe p{font:11px/1.5 FontRegular,Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0}
+.cb-blog-subscribe button{border:0;border-radius:0;background:#26221f;color:#fff;min-height:48px;padding:16px 28px;font:12px/1.4 FontRegular,Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:default}
+.cb-blog-subscribe small{font:13px/1.5 FontLight,Inter,Arial,sans-serif;margin-top:12px;color:#fff}
+@media(max-width:767px){body:has(.blog-posts) .cb-blog-subscribe{grid-template-columns:1fr}.cb-blog-subscribe>div{padding:40px 20px}.cb-blog-subscribe h2{font-size:26px!important}}
+
+.cb-blog-article__gallery{max-width:1640px;padding:48px 40px 0;margin:auto}
+.cb-blog-article__gallery p{display:flex;justify-content:center;gap:16px;font-size:0}
+.cb-blog-article__gallery img{max-width:calc(50% - 8px);height:auto;object-fit:contain}
+@media(max-width:767px){.cb-blog-article__gallery{padding:24px 16px 0}}
+
+</style>
+<div class="cb-blog-article">
+	<header class="cb-blog-article__hero">
+		<img src="https://static0.wow2print.com/storage/1619/content/blog/876978567699ec00f7da5d3.25261450.jpg" alt="Манифест идентичности: фотокнига как отражение личного стиля">
+		<div class="cb-blog-article__hero-copy">
+			<time class="cb-blog-article__label">25 февраля 2026</time>
+			<h1>Манифест идентичности: фотокнига как отражение личного стиля</h1>
+		</div>
+	</header>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">01</span>
+			<h2></h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>В&nbsp;преддверии 8 марта мы привыкли говорить о&nbsp;красоте как о&nbsp;внешнем атрибуте, но&nbsp;для&nbsp;современной женщины она давно стала чем-то более глубоким — ее персональной ДНК. Сегодня стиль — это не&nbsp;следование трендам, а&nbsp;манифест внутренней свободы и&nbsp;право быть разной. Бренд COUTURE BOOK уверен: лучший подарок, который можно сделать себе в&nbsp;эту дату — это признание собственной многогранности. Фотокнига в&nbsp;этом контексте перестает быть просто архивом снимков. Она превращается в&nbsp;тактильный артефакт, где каждый разворот — это глава личной истории, рассказанная на&nbsp;языке эстетики и&nbsp;качества.</p>
+			<p><br></p>
+			<p></p>
+			<p style="text-align: center; "><img src="https://static0.wow2print.com/storage/1619/content/blog/171750891699ebf7fc89de8.05752339.jpeg" style="width: 49%;" data-filename="_DSC7045.jpg">&nbsp; &nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/131963005699ebfc60486d8.23354541.jpeg" style="width: 49%;" data-filename="_DSC6933.jpg"><br></p>
+			<h3><br></h3>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">02</span>
+			<h2>Женщина как объект формы: эпоха ограничений</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>Исторически женщина в&nbsp;моде была заложницей строгих регламентов. Это была эпоха искусной формы, где каждый элемент гардероба — от&nbsp;жесткого корсета до&nbsp;выверенной длины юбки — служил не&nbsp;самовыражению, а&nbsp;ограничению. Правила диктовали все: как красиво держать осанку, как правильно двигаться и&nbsp;как соответствовать общепринятому стандарту.</p>
+			<p>Такая эстетика была безупречной, но&nbsp;совершенно несвободной. В&nbsp;ней отсутствовал собственный голос и&nbsp;право на&nbsp;выбор. Образ создавался как внешний объект, который нужно было выгодно показать, лишая личность возможности для&nbsp;подлинного проявления. Женская внешность долгое время оставалась лишь визуальным отражением чужих ожиданий, а&nbsp;не&nbsp;результатом внутреннего решения.</p>
+			<p><br></p>
+			<p style="text-align: center; "><img src="https://static0.wow2print.com/storage/1619/content/blog/618780984699ec24b343219.47891784.jpeg" style="width: 49%;" data-filename="IMG_4729.JPG">&nbsp; &nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/1202407297699ec24b7f58f9.48779443.jpeg" style="width: 49%;" data-filename="IMG_4725.JPG"><br></p>
+			<h3><br></h3>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">03</span>
+			<h2>Путь к&nbsp;свободе: когда одежда стала личным выбором</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>XX век стал временем перемен. Иконы стиля и&nbsp;легендарные дома, такие как Chanel, совершили невозможное: они заменили внешнюю скованность на&nbsp;функциональность. Появление брюк в&nbsp;женском гардеробе и&nbsp;торжество минимализма стали обликом нового времени. Это был не&nbsp;просто отказ от&nbsp;корсета, а&nbsp;обретение свободы движения.</p>
+			<p>С&nbsp;этого момента одежда перестала диктовать условия. Она начала служить личности, превратившись из&nbsp;декоративного элемента в&nbsp;эффективный инструмент для&nbsp;жизни. Мода стала живым языком проявления, способом открыто заявить о&nbsp;себе и&nbsp;своем месте в&nbsp;мире. Это было первое, по-настоящему важное разрешение не&nbsp;соответствовать навязанным стандартам, а&nbsp;транслировать свою собственную историю.</p>
+			<p><br></p>
+			<p style="text-align: center; "><img src="https://static0.wow2print.com/storage/1619/content/blog/1849232402699ec2dbb57a23.77199928.jpeg" style="width: 49%;" data-filename="IMG_2590.JPG">&nbsp; &nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/1493434738699ec2dc22e786.06186103.jpeg" style="width: 49%;" data-filename="IMG_7678 2.JPG"><br></p>
+			<h3><br></h3>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">04</span>
+			<h2>Образ эпохи vs реальная женщина</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>Каждая эпоха настойчиво создает свой «идеальный образ»: то это подчеркнуто женственный и&nbsp;хрупкий силуэт, то строгий, почти мужской стиль или&nbsp;трансляция образа «идеально успешной» леди. Однако любая попытка загнать личность в&nbsp;рамки одного шаблона неизбежно лишает ее подлинной глубины.</p>
+			<p>Реальные женщины всегда многограннее любого навязанного идеала. В&nbsp;рамках одной истории могут одновременно уживаться десятки разных состояний: от&nbsp;тихой нежности до&nbsp;решительности и&nbsp;бунтарства. Собственная уникальность заключается именно в&nbsp;этой многогранности, которую невозможно полностью уместить в&nbsp;чужую визуальную концепцию или&nbsp;чью-то идею о&nbsp;том, как выглядеть красиво.</p>
+			<p><br></p>
+			<p style="text-align: center; "><img src="https://static0.wow2print.com/storage/1619/content/blog/29412617699ec44542fa82.51498253.jpeg" style="width: 49%;" data-filename="IMG_8458.JPG">&nbsp; &nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/165606004699ec4459b3617.51390559.jpeg" style="width: 49%;" data-filename="IMG_8453.JPG"><br></p>
+			<h3><br></h3>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">05</span>
+			<h2>Сегодня: право быть разной</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>Современная мода окончательно перестала быть сводом строгих правил и&nbsp;превратилась в&nbsp;пространство для&nbsp;персонального высказывания. Мы живем в&nbsp;прекрасное время, когда выбор стиля продиктован не&nbsp;глянцевыми журналами, а&nbsp;внутренним состоянием. Современная женщина больше не&nbsp;стремится выглядеть «красиво» для&nbsp;кого-то другого — она выбирает то, что созвучно ее личности здесь и&nbsp;сейчас.</p>
+			<p>Сегодня это право быть разной проявляется в&nbsp;деталях:</p>
+			<ul>
+				<li><strong>Эклектика без&nbsp;границ</strong>: мы смело сочетаем летящее шелковое платье с&nbsp;грубыми «армейскими» ботинками или&nbsp;дополняем строгий вечерний костюм лаконичными кедами. Это союз хрупкости и&nbsp;силы, в&nbsp;котором личность всегда важнее дресс-кода.</li>
+				<li><strong>Жизнь вне правил</strong>: мы больше не&nbsp;ждем особого случая, чтобы надеть любимый жемчуг — теперь его можно носить с&nbsp;простым худи. Мы выбираем светлые пальто в&nbsp;дождливом ноябре и&nbsp;носим мерцающие пайетки на&nbsp;работу, просто потому что сегодня так чувствуем.</li>
+				<li><strong>Искреннее принятие</strong>: мы разрешаем себе стареть красиво, превращая седину в&nbsp;стильный акцент, а&nbsp;мимические морщинки — в&nbsp;отражение прожитых счастливых моментов. Мы все чаще выбираем комфортную обувь на&nbsp;плоском ходу вместо высоких каблуков даже для&nbsp;торжественных событий, потому что уверенность и&nbsp;внутренняя гармония важнее внешней картинки.</li>
+			</ul>
+			<p>Мода сегодня — это не&nbsp;погоня за&nbsp;трендами, а&nbsp;вопрос идентичности. Это собственное разрешение на&nbsp;проявление себя. Женщина больше не&nbsp;надевает то, что кажется эстетичным окружающим. Она выбирает то, что является продолжением ее самой, ее личной ДНК.</p>
+			<p><br></p>
+			<p style="text-align: center; "><img src="https://static0.wow2print.com/storage/1619/content/blog/163968887699ec4b4caba38.58904944.jpeg" style="width: 49%;" data-filename="IMG_8447.JPG">&nbsp; &nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/2043801731699ec4b5197d00.55147139.jpeg" data-filename="IMG_8452.JPG" style="width: 49%;"><br></p>
+			<h3><br></h3>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">06</span>
+			<h2>Личный стиль: больше, чем гардероб</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>Важно понимать: стиль — это не&nbsp;про&nbsp;количество вещей в&nbsp;шкафу и&nbsp;не&nbsp;про&nbsp;списки трендов сезона. Это визуальный язык, на&nbsp;котором вы разговариваете с&nbsp;миром, не&nbsp;произнося ни&nbsp;слова. Если мода предлагает общие правила, то стиль — это всегда собственный выбор и&nbsp;личная философия.</p>
+			<p>Он никогда не&nbsp;бывает застывшим, потому что сама личность находится в&nbsp;постоянном движении. Ваш личный стиль эволюционирует вместе с&nbsp;вами, становясь живым отражением каждого нового этапа и&nbsp;внутреннего состояния:</p>
+			<ul>
+				<li><strong>Смена ролей</strong>. Вчерашний строгий минимализм, транслирующий карьерные амбиции, сегодня может смениться мягкими, обволакивающими фактурами в&nbsp;период долгожданного материнства или&nbsp;поиска тишины.</li>
+				<li><strong>Возраст как свобода</strong>. С&nbsp;годами в&nbsp;стиле появляется все меньше оглядки на&nbsp;чужие советы и&nbsp;все больше искреннего проявления себя. Внешность становится честным продолжением накопленного опыта и&nbsp;мудрости.</li>
+				<li><strong>Внутренняя трансформация</strong>. Резкий переход от&nbsp;привычного оверсайза к&nbsp;подчеркнутым силуэтам или&nbsp;от&nbsp;монохрома к&nbsp;сложным принтам часто становится сигналом, что внутри созрела новая идея. Это визуальная фиксация момента, когда вы решили начать все с&nbsp;чистого листа.</li>
+				<li><strong>Творческий поиск</strong>. Иногда стиль — это просто игра и&nbsp;любопытство. Когда разрешаем себе быть не&nbsp;«правильными», а&nbsp;спонтанными: надеваем винтажное украшение с&nbsp;современной базовой футболкой или&nbsp;используем мужской пиджак как защитную оболочку для&nbsp;своей хрупкости.</li>
+				<li><strong>События и&nbsp;настроения</strong>. Мы выбираем разные образы, чтобы прожить определенные моменты — от&nbsp;тихой грусти в&nbsp;уютном кашемире до&nbsp;победной уверенности в&nbsp;идеально скроенном жакете.</li>
+			</ul>
+			<p>По&nbsp;сути, стиль — это отражение личной истории. Это не&nbsp;просто «красиво» подобранная одежда, это способ зафиксировать то, кем вы являетесь в&nbsp;данный момент, и&nbsp;позволить себе быть собой в&nbsp;любой ситуации.</p>
+			<p><br></p>
+			<p style="text-align: center; "><img src="https://static0.wow2print.com/storage/1619/content/blog/1769353361699ec66ccc27e7.54987298.jpeg" data-filename="_DSC4043.jpg" style="width: 49%;">&nbsp; &nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/328224209699ec66d187134.33992164.jpeg" style="width: 49%;" data-filename="_DSC4055.jpg"><br></p>
+			<h3><br></h3>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">07</span>
+			<h2>Фотокнига как визуальный дневник: манифест вашей идентичности</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>В&nbsp;системе ценностей <strong>COUTURE BOOK фотокнига</strong> — это не&nbsp;только воспоминание, застывшее во&nbsp;времени. Это <strong>визуальный дневник</strong> и&nbsp;манифест личного стиля, настоящий артефакт идентичности. Это способ без&nbsp;лишних слов заявить: «Вот такая я сегодня. И&nbsp;я имею право быть любой».</p>
+			<p>Такой фотоальбом становится пространством для&nbsp;честного диалога с&nbsp;собой. Здесь каждый персональный кадр — не&nbsp;просто удачная фотография, а&nbsp;важный этап пути, зафиксированный на&nbsp;бумаге. Но&nbsp;самое главное — эту историю можно и&nbsp;нужно ощущать физически.</p>
+			<ul>
+				<li><strong>Тактильность и&nbsp;форма</strong>. Когда вы берете в&nbsp;руки книгу, вы соприкасаетесь со&nbsp;своей красотой не&nbsp;через&nbsp;холодный экран смартфона, а&nbsp;через&nbsp;благородный материал обложки и&nbsp;плотность дизайнерских страниц.</li>
+				<li><strong>Премиальный уровень печати</strong>. Собственная типография COUTURE BOOK обеспечивает высокую четкость и&nbsp;правильную цветопередачу на&nbsp;каждом развороте. Такое оформление придает изданию визуальную глубину и&nbsp;подчеркивает качество выбранных материалов, превращая книгу в&nbsp;статусный объект.</li>
+			</ul>
+			<p><strong>Проекту COUTURE BOOK</strong> важно, чтобы этот подарочный формат стал чем-то большим, чем просто предметом интерьера. Это инвестиция в&nbsp;любовь к&nbsp;себе и&nbsp;история, которую передадите следующим поколениям своей семьи.</p>
+			<p><br></p>
+			<p><img src="https://static0.wow2print.com/storage/1619/content/blog/1942693873699ec5c2261003.41911509.jpeg" data-filename="_DSC4129.jpg" style="width: 1113px; float: none;"></p>
+			<p><br></p>
+			<p style="text-align: center; "><img src="https://static0.wow2print.com/storage/1619/content/blog/287954814699ec5c259dbf0.74479467.jpeg" style="width: 49%;" data-filename="_DSC4179.jpg">&nbsp; &nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/483789163699ec5c28ff305.74314303.jpeg" data-filename="_DSC4202.jpg" style="width: 49%;"><br></p>
+			<h3><br></h3>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">08</span>
+			<h2>Свобода быть собой</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>Свобода быть женщиной сегодня — это прежде всего разрешение быть собой, позволять себе меняться и&nbsp;наслаждаться каждым новым состоянием. В&nbsp;этом и&nbsp;заключается главная особенность персонального стиля: он всегда оригинальный и&nbsp;глубоко личный. Фотокнига становится тем самым пространством, где эта история обретает форму, превращаясь в <strong>важный семейный архив</strong>.</p>
+			<p><strong>Оформите заказ</strong> на&nbsp;сайте сегодня, чтобы ваша личная история обрела безупречную форму, и&nbsp;позвольте себе просто наслаждаться моментами своего пути, заново проживая их на&nbsp;страницах собственной книги. Лично выбрать фактуру переплетов и&nbsp;увидеть <strong>готовые образцы</strong> можно в&nbsp;нашем шоуруме в&nbsp;Москве (ул. Зорге, д. 15), а&nbsp;мы организуем бережную доставку по&nbsp;всей России.</p>
+			<p></p>
+		</div>
+	</section>
+</div>

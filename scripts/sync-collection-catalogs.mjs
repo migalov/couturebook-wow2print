@@ -3,19 +3,22 @@ import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {load} from 'cheerio';
 import postcss from 'postcss';
-import {read,saveResource,exportCode} from '../lib/project.mjs';
+import {read,saveResource,exportCode,writeCategoryExport} from '../lib/project.mjs';
+import {catalogProductRank} from '../public/catalog-settings.js';
 import {indentHtml} from '../public/html-indent.js';
 
 const ids = ['status-collection','heritage-collection','premium-collection','kollekciya-klassika',
   'kollekciya-light','kollekciya-minimalizm','photocards'];
-const [books, runtime, catalogCss, collectionCss, productWidget] = await Promise.all([
+const [books, runtimeSource, catalogCss, collectionCss, productWidget] = await Promise.all([
   'pages/fotoknigi/top.html','public/cb-native-catalog.js',
   'public/cb-native-catalog.css','public/cb-status.css','widgets/local-product-card-data/source.html'
 ].map(file => read(file)));
+const rankStart = runtimeSource.indexOf('/* catalog-product-rank:start */');
+const rankEnd = runtimeSource.indexOf('/* catalog-product-rank:end */');
+if (rankStart < 0 || rankEnd < rankStart) throw Error('Missing portable catalog matcher markers');
+const runtime = runtimeSource.slice(0,rankStart)+'/* catalog-product-rank:start */\n  '+catalogProductRank.toString()+'\n  '+runtimeSource.slice(rankEnd);
+if (runtime !== runtimeSource) await fs.writeFile('public/cb-native-catalog.js',runtime);
 const reference = load(books,{},false);
-async function exportCategorySlot(source) {
-  return indentHtml(await exportCode(source));
-}
 await fs.mkdir('output/categories/widgets',{recursive:true});
 await fs.writeFile('output/categories/widgets/product-card-data.html',await exportCode(productWidget));
 const communityOut = 'output/categories/widgets/community';
@@ -82,10 +85,19 @@ const bookStyleUrl = await sharedAsset('css/cb-photobooks-catalog.css',bookCss);
 reference('style[data-catalog-styles]').first().before('<link rel="stylesheet" data-catalog-styles>');
 reference('style[data-catalog-styles]').remove();
 reference('link[data-catalog-styles]').attr('href',bookStyleUrl);
+const bookJs = await sharedAsset('js/cb-photobooks-catalog.js',await read('public/cb-photobooks-catalog.js'));
+reference('link[data-cb-books-preload]').remove();
+reference('link[data-catalog-styles]').first().after(`<link rel="preload" as="script" data-cb-books-preload href="${bookJs}">`);
+const bottomBooks = await read('pages/fotoknigi/bottom.html');
+const bookFoot = load(bottomBooks,{},false);
+const bookScript = bookFoot('.cb-catalog-promotions').next('script[src]');
+if (bookScript.length !== 1) throw Error('Missing photobook catalog script');
+bookScript.attr('src',bookJs);
 const bookTop = reference.html();
 const savedBookTop = bookTop === books ? books : await saveResource('categories','fotoknigi','top',bookTop);
-await fs.mkdir('output/categories/fotoknigi',{recursive:true});
-await fs.writeFile('output/categories/fotoknigi/top.html',await exportCategorySlot(savedBookTop));
+await writeCategoryExport('fotoknigi','top',savedBookTop);
+const savedBookBottom = bookFoot.html() === bottomBooks ? bottomBooks : await saveResource('categories','fotoknigi','bottom',bookFoot.html());
+await writeCategoryExport('fotoknigi','bottom',savedBookBottom);
 const photoCss = `/* Photocards has its own CMS card presentation in the bottom slot. */
 .cb-collection-page[data-collection="photocards"] .cb-collection-hero.cb-ui-split--collection[data-cb-ui-variant] { background:var(--cb-collection-gold); color:#fff }
 .cb-collection-page[data-collection="photocards"] .cb-collection-hero-copy > :is(p,ul,li),
@@ -133,14 +145,12 @@ for (const id of ids) {
   }
   // Existing Photocards uses its own native price and heading styles.
   if (photo) $.root().append('<style data-cb-catalog-design>'+controlsCss+'\n'+catalogCss.split('/* Both grids')[0]+photoCss+'</style>');
-  $.root().append(`<script defer data-cb-native-catalog-runtime src="${sharedJs}"></script>`);
+  $.root().append(`<script ${photo ? "defer" : "async"} data-cb-native-catalog-runtime src="${sharedJs}"></script>`);
   const slots = {top:$.html(),bottom:foot.html()};
-  const out = 'output/categories/'+id;
-  await fs.mkdir(out,{recursive:true});
   for (const [slot,source] of Object.entries(slots)) {
     const old = slot === 'top' ? top : bottom;
     const saved = source === old ? old : await saveResource('categories',id,slot,source);
-    await fs.writeFile(out+'/'+slot+'.html',await exportCategorySlot(saved));
+    await writeCategoryExport(id,slot,saved);
   }
   console.log(id,slots.top.length,slots.bottom.length);
 }

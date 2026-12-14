@@ -16,6 +16,21 @@
     const href = card.querySelector('.category-title')?.getAttribute('href');
     try { return href ? new URL(href, document.baseURI).pathname.replace(/\/$/, '') : ''; } catch { return ''; }
   };
+  /* catalog-product-rank:start */
+  function catalogProductRank(product, order = []) {
+  const normalize = value => String(value || '').normalize('NFC').replace(/ё/gi, 'е').replace(/\s+/g, ' ').trim().toLocaleLowerCase('ru');
+  const path = normalize(product.path).replace(/\/$/, '');
+  const slug = path.split('/').pop();
+  const titles = [product.title, product.shortTitle].map(normalize);
+  const index = order.findIndex(value => {
+    const key = normalize(value);
+    if (!key) return false;
+    if (key.startsWith('/')) return key === path;
+    return key === slug || titles.some(title => title.includes(key));
+  });
+  return index < 0 ? Infinity : index;
+}
+  /* catalog-product-rank:end */
   const formattedPrices = new WeakMap();
   const priceFor = card => {
     const price = card.querySelector('.price');
@@ -403,6 +418,14 @@
     const template = install.querySelector('template[data-controls]');
     const heading = document.querySelector('[data-cb-catalog-heading]');
     const promotions = [...install.querySelectorAll('aside:has([data-catalog-promo])')];
+    function orderPromotions() {
+      if (!Array.isArray(settings.promoOrder)) return;
+      const rank = promo => {
+        const index = settings.promoOrder.indexOf(promo.querySelector('[data-catalog-promo]').dataset.catalogPromo);
+        return index < 0 ? Infinity : index;
+      };
+      promotions.sort((a,b) => rank(a) - rank(b));
+    }
     const original = new WeakMap();
     let sequence = 0, pending = false;
     let catalog, widget, filters, toolbar, sort, ui, controller, filterNodes = [];
@@ -419,6 +442,7 @@
       const target = area?.querySelector('.widget-products');
       if (!target) return;
       observer.disconnect();
+      orderPromotions();
       const native = area.querySelector('.tags-block');
       const current = [...(native?.querySelectorAll('input[data-tag],.block-title,[data-toggle="collapse"]') || [])];
       if (target !== widget || native !== filters || !toolbar?.isConnected ||
@@ -442,10 +466,9 @@
       const grid = widget.querySelector('.widget-products__items');
       const cards = [...(grid?.querySelectorAll(':scope > .category-block') || [])];
       const meta = card => products[pathFor(card)] || {};
-      const rank = card => {
-        const index = settings.recommendedOrder?.indexOf(pathFor(card));
-        return index >= 0 ? index : Infinity;
-      };
+      const rank = card => catalogProductRank({path:pathFor(card),
+        title:card.querySelector('.category-title')?.textContent,
+        shortTitle:meta(card).shortTitle}, settings.recommendedOrder);
       const isNew = card => Number(/новинка/i.test(card.querySelector('.product-tags')?.textContent || ''));
       const compare = (a,b) => {
         const mode = sort.value;
@@ -466,6 +489,7 @@
         grid.querySelectorAll('aside:has([data-catalog-promo])').forEach(el => { if (!promotions.includes(el)) el.remove(); });
         for (const card of cards) {
           if (!original.has(card)) original.set(card, sequence++);
+          card.dataset.cbCatalogIndex = original.get(card);
           if (!photo) {
             present(card, products);
             displayWholePrice(card);
@@ -475,15 +499,20 @@
         if (photo) ordered.forEach((card,i) => { card.style.order = i; });
         else if (ordered.some((card,i) => card !== cards[i])) ordered.forEach(card => grid.append(card));
         const visible = ordered.filter(card => !card.hidden && getComputedStyle(card).display !== 'none');
-        let previousPromo;
+        const lastAtAnchor = new Map();
         const showPromotions = visible.length && !ui.active() && sort.value === 'recommended';
         promotions.forEach((promo,i) => {
           const position = (settings.promoAfter || [5,7,11])[i];
           const anchor = visible[Math.min(position, visible.length - 1)];
-          if (anchor && showPromotions) {
-            const after = previousPromo?.anchor === anchor ? previousPromo.promo : anchor;
+          if (showPromotions && position === -1) {
+            const previous = lastAtAnchor.get(null);
+            if (previous) { if (previous.nextElementSibling !== promo) previous.after(promo); }
+            else if (grid.firstElementChild !== promo) grid.prepend(promo);
+            lastAtAnchor.set(null,promo);
+          } else if (anchor && showPromotions) {
+            const after = lastAtAnchor.get(anchor) || anchor;
             if (after.nextElementSibling !== promo) after.after(promo);
-            previousPromo = {anchor, promo};
+            lastAtAnchor.set(anchor, promo);
           } else promo.remove();
         });
         ui.update(visible.length);
@@ -493,6 +522,11 @@
       observer.observe(catalog, {subtree:true, childList:true, characterData:true, attributes:true,
         attributeFilter:['class','style','hidden','src','href','checked','aria-busy','data-tag']});
     }
+    // The local editor can apply a new layout without rebuilding or serializing CMS cards.
+    if (window.parent !== window) install.addEventListener('cb:catalog-layout', event => {
+      for (const key of ['recommendedOrder','promoOrder','promoAfter']) settings[key] = event.detail[key];
+      refresh();
+    });
     install.dataset.ready = 'true';
     refresh();
     // A CMS update can replace the whole widget, or even the outer category row.
@@ -513,6 +547,18 @@
       decorate();
     }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, {once:true});
+  // An async script can arrive before the CMS grid. The wishlist follows the complete grid.
+  if (document.readyState === 'loading' && !document.querySelector('.cb-status-related')) {
+    const start = () => {
+      waiting.disconnect();
+      document.removeEventListener('DOMContentLoaded', start);
+      boot();
+    };
+    const waiting = new MutationObserver(() => {
+      if (document.querySelector('.cb-status-related')) start();
+    });
+    waiting.observe(document.body, {childList:true, subtree:true});
+    document.addEventListener('DOMContentLoaded', start, {once:true});
+  }
   else boot();
 })();

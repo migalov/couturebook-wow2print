@@ -201,6 +201,9 @@
   text-decoration:none;font:400 11px/1.5 var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif);
   letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow-wrap:normal;
 }
+.cb-ui-feature-grid .cb-catalog-promo{position:relative}
+.cb-ui-feature-grid .cb-catalog-promo>.cb-ui-feature-grid__button[href]{position:static}
+.cb-ui-feature-grid .cb-catalog-promo>.cb-ui-feature-grid__button[href]:not([data-cb-preview-node])::before{content:"";position:absolute;inset:0;z-index:1}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__button::after{content:"";flex:none;width:clamp(10px,8cqi,22px);height:1px;background:currentColor}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo){container-type:inline-size}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__button{font-size:clamp(8px,5cqi,11px);gap:clamp(4px,4cqi,10px)}
@@ -264,7 +267,7 @@
 }
 
 </style>
-<link rel="stylesheet" data-cb-collection-css="" href="/css/cb-collections.css?v=a693dbc26f3b">   <div class="cb-collection-page cb-collection-cms cb-status" data-cb-collection-id="status-collection">
+<link rel="stylesheet" data-cb-collection-css="" href="/css/cb-collections.css?v=88d162cdde75">   <div class="cb-collection-page cb-collection-cms cb-status" data-cb-collection-id="status-collection">
 	<section class="cb-collection-hero cb-ui-split cb-ui-split--viewport cb-ui-split--collection" id="cb-hero-main" data-cb-ui-block="split" data-cb-ui-variant="status"> <picture class="ny-hero-media"> <source media="(max-width: 767px)" srcset="https://static0.wow2print.com/storage/1619/content/image/250898276b12c8c703a9f6.49827723.webp" width="780" height="926"> <img src="https://static0.wow2print.com/storage/1619/content/image/8000025226b1d0e81180272.26207623.webp" alt="Фотокнига Статус в&nbsp;обложке из&nbsp;экокожи" fetchpriority="high" width="1458" height="1620"> </picture> <div class="cb-collection-hero-copy ny-hero-copy" tabindex="0" role="region" aria-label="О&nbsp;коллекции Статус">
 			<p class="cb-collection-kicker cb-ui-split__description" data-cb-ui-kicker="">Коллекция Статус · Status</p>
 			<h1 class="cb-ui-split__title">Соберите <em>главные<br>истории</em> жизни<br>в&nbsp;престижной книге</h1>
@@ -369,23 +372,32 @@
 </div>
 --> <script type="application/json" id="cb-status-product-data">
 {
-  "promoAfter": [5, 6, 12],
+  "promoAfter": [
+    5,
+    6,
+    12
+  ],
   "recommendedOrder": [
-    "/produkciya/status-tisnenie-2",
-    "/produkciya/status-tisnenie-3",
-    "/produkciya/status-tisnenie-5",
-    "/produkciya/status-tisnenie-1",
-    "/produkciya/status-tisnenie-6",
-    "/produkciya/status-tisnenie-7",
-    "/produkciya/status-combi-01",
-    "/produkciya/status-combi-02",
-    "/produkciya/status-combi-06",
-    "/produkciya/status-combi-03",
-    "/produkciya/status-combi-04",
-    "/produkciya/status-combi-05",
-    "/produkciya/status-tisnenie-4"
+    "status-tisnenie-2",
+    "status-tisnenie-3",
+    "status-tisnenie-5",
+    "status-tisnenie-1",
+    "status-tisnenie-6",
+    "status-tisnenie-7",
+    "status-combi-02",
+    "status-combi-03",
+    "status-combi-04",
+    "status-combi-05",
+    "status-combi-06",
+    "status-combi-01",
+    "status-tisnenie-4"
+  ],
+  "promoOrder": [
+    "new-year",
+    "gift",
+    "service"
   ]
 }
 </script>
-<div class="widget-container" data-hash="07df6e7af1f1f60ee5041f8ef141fc0f">Справочник продукции (JSON)</div>
-<script defer="" data-cb-native-catalog-runtime="" src="/js/cb-native-catalog.js?v=165ac00a54f4"></script>
+<div class="widget-container" data-hash="07df6e7af1f1f60ee5041f8ef141fc0f">Общий справочник карточек товаров</div>
+<script async="" data-cb-native-catalog-runtime="" src="/js/cb-native-catalog.js?v=928aaa8acdf7"></script>

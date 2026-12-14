@@ -35,7 +35,7 @@ article.blog-post:has(.cb-blog-article) .content-html-source{width:100%;max-widt
 .cb-blog-article{font:300 16px/1.7 FontLight,Inter,Arial,sans-serif;color:#26221f}
 .cb-blog-article *{box-sizing:border-box}
 .cb-blog-article p{font:inherit;color:inherit;margin:0 0 20px}
-.cb-blog-article h1,.cb-blog-article h2{color:inherit;font-family:FontRegular,Inter,Arial,sans-serif;font-weight:400;text-transform:none;letter-spacing:normal}
+.cb-blog-article h1,.cb-blog-article h2{color:inherit;font-family:Font2Light,'TT Livret Display',Georgia,serif;font-weight:300;text-transform:none;letter-spacing:normal}
 .cb-blog-article__hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
 .cb-blog-article__hero>img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
 .cb-blog-article__hero-copy{display:flex;flex-direction:column;justify-content:center;padding:64px 12%;min-width:0}
@@ -78,7 +78,11 @@ body:has(.blog-posts) .pagination-wrapper{gap:8px}.cb-blog-article{font-size:15p
 
 /* CMS theme uses !important font declarations and dynamic preview heights. */
 body:has(.blog-posts) .blog-posts .blog-post__preview{height:auto!important;min-height:0!important;aspect-ratio:3/2!important;padding:0!important;display:block!important;background-size:cover!important;background-position:center!important}
-body:has(.blog-posts) .blog-post__content_title a,.cb-blog-article :is(h1,h2){font-family:FontRegular,Inter,Arial,sans-serif!important}
+body:has(.blog-posts) .blog-post__content_title a{font-family:FontRegular,Inter,Arial,sans-serif!important}
+.cb-blog-article :is(h1,h2){font-family:Font2Light,'TT Livret Display',Georgia,serif!important;font-weight:300!important}
+.cb-blog-article :is(h1,h2) em,.cb-blog-article blockquote{font-family:'TT Livret Display',Georgia,serif!important;font-weight:300;font-style:italic;font-synthesis:none}
+.cb-blog-article blockquote{border-left:1px solid #ab9371;margin:24px 0;padding:0 0 0 24px;font-size:22px;line-height:1.35}
+.cb-blog-article__cta h2{font-family:FontLight,Inter,Arial,sans-serif!important;font-weight:300!important}
 body:has(.blog-posts) .widget-blog__news_item_read{display:block!important;visibility:visible!important}
 body:has(.blog-posts) .blog-post__content_date{color:#716b65!important}
 .cb-blog-article .cb-blog-article__hero>img{height:100%;object-fit:cover}

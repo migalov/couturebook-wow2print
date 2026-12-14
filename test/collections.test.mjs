@@ -26,6 +26,15 @@ for (const [id,count] of categories) {
     assert.equal(head(productWidget).length,1);
     assert.equal(JSON.parse(head('#cb-status-product-data,#cb-collection-catalog-settings').text()).products,undefined);
     const portableTop = load(await read(`output/categories/${id}/top.html`));
+    const images = doc => doc('img,source').toArray().map(node =>
+      ['src','srcset','data-src','data-srcset'].map(attr => node.attribs[attr]));
+    assert.deepEqual(images(portableTop), images(head));
+    if (id !== 'photocards') {
+      for (const page of [head, portableTop]) {
+        assert.equal(page('.cb-catalog-promo > a.cb-ui-feature-grid__button[href]').length,id==='premium-collection'?1:3);
+        assert.match(page('style[data-cb-ui-export]').text(),/\.cb-catalog-promo>\.cb-ui-feature-grid__button\[href\].*::before\{[^}]*position:absolute;inset:0/);
+      }
+    }
     assert.equal(portableTop('#cb-card-products,[data-local-widget]').length,0);
     assert.equal(portableTop(productWidget).length,1);
     assert.doesNotMatch(exp,/\/api\/category-catalog|local-preview\.js/);
@@ -68,3 +77,19 @@ for (const [id,count] of categories) {
     });
   });
 }
+
+test('photobooks preload and execute the same version after CMS products and promos', async () => {
+  const page = load(await previewPage('categories','fotoknigi'));
+  const src = page('link[data-cb-books-preload][as=script]').attr('href');
+  assert.match(src, /^\/js\/cb-photobooks-catalog\.js\?v=[a-f0-9]{12}$/);
+  const script = page('.cb-catalog-promotions').next('script[src]');
+  assert.equal(script.attr('src'), src);
+  assert.equal(script.is('[async],[defer]'), false);
+  assert.ok(page('.bg-content-site .widget-products,script[src="'+src+'"]').last().is('script'));
+  const path = src.split('?')[0];
+  assert.equal(await read('output/categories'+path), await read('public/cb-photobooks-catalog.js'));
+  const head = load(await read('output/categories/fotoknigi/top.html'));
+  const foot = load(await read('output/categories/fotoknigi/bottom.html'));
+  assert.equal(head('link[data-cb-books-preload]').attr('href'),src);
+  assert.equal(foot('.cb-catalog-promotions').next('script').attr('src'),src);
+});

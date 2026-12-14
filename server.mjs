@@ -1,16 +1,27 @@
 import http from 'node:http';
+import {recommendationCatalog,recommendationSource,selectionHtml} from './lib/recommendations.mjs';
 import { liveReload, injectLiveReload } from './lib/live-reload.mjs';
 import { categoryCatalog } from './lib/category-catalog.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { transform } from 'esbuild';
-import { ROOT, json, list, getResource, saveResource, createWidget, exportCode, previewPage, rewriteAssets, widgetUses } from './lib/project.mjs';
+import { ROOT, json, list, getResource, saveResource, writeCategoryExport, createWidget, widgetInsertion, widgetTitle, renameWidget, exportCode, previewPage, rewriteAssets, widgetUses } from './lib/project.mjs';
 import { extractWidgetSection } from './lib/widget-extraction.mjs';
 import { uiBlocks, uiBlock, uiKitPage, uiBlockPage } from './lib/ui-blocks.mjs';
 import { createPage } from './lib/page-creation.mjs';
 
 const port = Number(process.env.PORT || 3000);
+const instance = randomUUID();
+const restartSignal = path.join(ROOT, 'tmp', 'restart-' + port + '.json');
+const canRestart = process.env.WATCH_REPORT_DEPENDENCIES === '1' && process.connected;
+if (canRestart) {
+  // Register a per-port signal with node --watch without touching project sources.
+  await fs.mkdir(path.dirname(restartSignal), { recursive: true });
+  await fs.writeFile(restartSignal, '{}');
+  await import(pathToFileURL(restartSignal).href, { with: { type: 'json' } });
+}
 const reload = liveReload(ROOT);
 const mime = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2','.ttf':'font/ttf','.otf':'font/otf','.ico':'image/x-icon' };
 const send = (res,status,body,type='application/json; charset=utf-8', { autoReload = true } = {}) => { if(autoReload && type.startsWith('text/html') && body.length) body=injectLiveReload(body.toString()); res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}); res.end(typeof body === 'object' && !Buffer.isBuffer(body) ? JSON.stringify(body) : body); };
@@ -36,8 +47,13 @@ export const server = http.createServer(async (req,res) => {
     const host = req.headers.host;
     if (![ `127.0.0.1:${port}`, `localhost:${port}` ].includes(host)) return send(res,403,{error:'Localhost only'});
     const url = new URL(req.url,`http://${host}`);
-    if(url.pathname==='/api/live-reload' && req.method==='GET') return send(res,200,{revision:reload.revision()});
+    if(url.pathname==='/api/live-reload' && req.method==='GET') return send(res,200,{revision:reload.revision(),instance});
     if (!['GET','HEAD'].includes(req.method) && req.headers.origin !== `http://${host}`) return send(res,403,{error:'Invalid origin'});
+    if (url.pathname === '/api/restart' && req.method === 'POST') {
+      if (!canRestart) return send(res,409,{error:'Запустите проект через start.cmd.'});
+      await fs.writeFile(restartSignal, JSON.stringify({instance}));
+      return send(res,202,{instance});
+    }
     const catalogRequest=url.pathname.match(/^\/api\/category-catalog\/([a-z0-9-]+)$/);
     if(catalogRequest && req.method==='GET')return send(res,200,await categoryCatalog(catalogRequest[1],url.searchParams.get('tags')||''));
     if (url.pathname === '/api/health') return send(res,200,{ok:true});
@@ -64,11 +80,19 @@ export const server = http.createServer(async (req,res) => {
     }
     if(url.pathname==='/api/pages'&&req.method==='POST')return send(res,201,{page:await createPage(await body(req))});
     if(url.pathname==='/api/categories'&&req.method==='POST')return send(res,201,{page:await createPage({...await body(req),type:'category'})});
+    if(url.pathname==='/api/recommendations'){
+      if(req.method==='GET'){
+        const catalog=await recommendationCatalog(url.searchParams.get('id'));
+        return send(res,200,[...catalog.values()].map(({path,name,image,imported,category})=>({path,name,image,imported,category})));
+      }
+      if(req.method==='POST') return send(res,200,{html:await selectionHtml(await body(req))});
+    }
     if(url.pathname==='/api/widgets'&&req.method==='POST'){
       const data=await body(req);
-      const content=data.marker ? extractWidgetSection(data.content,data.marker) : (data.content || '<section class="cb-custom-widget"><p>Новый виджет</p></section>');
-      const widget=await createWidget(data.title,content);
-      return send(res,201,{widget,insertion:`<div class="widget-container" data-local-widget="${widget.id}"></div>`});
+      const recommendations=data.type==='cms-products';
+      const content=recommendations ? await recommendationSource(data) : data.marker ? extractWidgetSection(data.content,data.marker) : (data.content || '<section class="cb-custom-widget"><p>Новый виджет</p></section>');
+      const widget=await createWidget(data.title,content,{recommendations});
+      return send(res,201,{widget,insertion:widgetInsertion(widget)});
     }
     const draft=url.pathname.match(/^\/preview\/([a-f0-9-]+)$/);
     if(draft && req.method === 'GET'){
@@ -95,7 +119,18 @@ export const server = http.createServer(async (req,res) => {
       const [,action,kind,id,slot] = resource;
       if (action === 'resource' && req.method === 'GET') return send(res,200,await getResource(kind,id));
       if (action === 'resource' && req.method === 'PUT') {
-        const data = await body(req); const content=await saveResource(kind,id,data.slot,data.content);
+        const data = await body(req);
+        if(kind==='widgets' && data.slot==='source' && data.title!==undefined){
+          const title=widgetTitle(data.title);
+          const content=data.content===undefined ? undefined : await saveResource(kind,id,data.slot,data.content);
+          await renameWidget(id,title);
+          return send(res,200,{saved:true,content,title});
+        }
+        const content=await saveResource(kind,id,data.slot,data.content);
+        if(kind==='categories'){
+          try { await writeCategoryExport(id,data.slot,content); }
+          catch(error) { throw new Error('Область сохранена, но файл экспорта не обновлен. ' + error.message); }
+        }
         return send(res,200,{saved:true,content});
       }
       if (action === 'export' && req.method === 'GET') {
