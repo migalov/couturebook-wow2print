@@ -171,7 +171,7 @@ test('standalone widgets and interactive drafts preserve isolation and do not ch
       const draft=await fetch(`${base}/api/preview/widgets/${id}`,{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},body:JSON.stringify({slot:'source',content:'<div class="widget-container" data-cb-preview-node="n1" data-local-widget="imported-435"></div>',editor})});
       const {url}=await draft.json(),rendered=await fetch(base+url),html=await rendered.text();
       assert.equal(load(html)('script[src="/editor-preview.js"]').length,editor?1:0);
-      assert.match(rendered.headers.get('content-security-policy'),/connect-src 'none'/);
+      assert.match(rendered.headers.get('content-security-policy'),/connect-src http:\/\/127\.0\.0\.1:3108\/api\/live-reload http:\/\/localhost:3108\/api\/live-reload;/);
       assert.ok(load(html)('[data-cb-preview-node="n1"][data-cb-preview-linked]').length);
     }
     assert.equal((await getResource('widgets',id)).content.source,resource.content.source);
@@ -255,7 +255,7 @@ test('preview keeps catalog, resolves assets locally and disables remote integra
   const $ = load(html);
   assert.equal($('.content-html-source').length,2);
   assert.equal($('.bg-content-site .category-block').length,13);
-  assert.equal($('script[src^="http"],img[src^="http"],link[rel="stylesheet"][href^="http"]').length,0);
+  assert.equal($('script[src^="http"],link[rel="stylesheet"][href^="http"]').length,0);
   assert.equal($('script[data-b24-form],iframe').length,0);
   assert.equal($('.cb-local-form').length,1);
   assert.ok($('h1').text().includes('Соберите'));
@@ -335,8 +335,8 @@ test('export restores asset URLs; preview overrides do not overwrite source',asy
 
 test('UI library serves portable snippets and standalone previews for every variant',async()=>{
   const blocks = await uiBlocks();
-  assert.equal(blocks.filter(b=>!b.imported).length,14);
-  assert.equal(blocks.filter(b=>!b.imported).reduce((n,b)=>n+[...b.variants,...(b.legacyVariants||[])].filter(v=>!v.imported).length,0),20);
+  assert.equal(blocks.filter(b=>!b.imported).length,15);
+  assert.equal(blocks.filter(b=>!b.imported).reduce((n,b)=>n+[...b.variants,...(b.legacyVariants||[])].filter(v=>!v.imported).length,0),22);
   for(const block of blocks) for(const variant of block.variants){
     const snippet = await uiBlock(block.id,variant.id);
     const $ = load(snippet.code,{},false);
@@ -378,7 +378,7 @@ test('UI snippet renders inside real category shell without overwriting content 
   assert.equal($('.cb-ui-quote--gray').length,1);
   assert.equal($('.bg-content-site .category-block').length,13);
   assert.equal(await read('pages/status-collection/bottom.html'),original);
-  assert.equal($('img[src^="http"]').length,0);
+  assert.equal($('.bg-content-site img[src^="http"]').length,0); // Related CMS widgets may retain remote photographs.
 });
 
 test('draft preview allows component scripts in its own sandboxed document and stays off disk',async()=>{
@@ -391,7 +391,7 @@ test('draft preview allows component scripts in its own sandboxed document and s
   const rendered=await fetch(base+draft.url);
   assert.equal(rendered.status,200);
   assert.match(rendered.headers.get('content-security-policy'),/script-src 'self' 'unsafe-inline'/);
-  assert.match(rendered.headers.get('content-security-policy'),/connect-src 'none'/);
+  assert.match(rendered.headers.get('content-security-policy'),/connect-src http:\/\/127\.0\.0\.1:3108\/api\/live-reload http:\/\/localhost:3108\/api\/live-reload;/);
   assert.match(await rendered.text(),/data-cb-ui-script="quantity"/);
   assert.equal(await read('products/status-combi-03/top.html'),original);
 });
@@ -468,6 +468,16 @@ test('local pages and UI previews use one shared component stylesheet and the fi
   }
 });
 
+test('community headings use the Light file and fluid sizing in both layouts and exports',async()=>{
+  const {portableUiContent}=await import('../lib/ui-css.mjs');
+  const cards=await Promise.all(['happy-new-year-13','photocards-15'].map(id=>uiBlock('community',id)));
+  const exported=await portableUiContent(cards.map(c=>c.localCode).join(''));
+  for(const css of [...cards.map(c=>c.css),exported]){
+    assert.equal(css.match(/@font-face\{font-family:FontLight;[^}]*Inter-Light\.ttf[^}]*font-weight:300/g)?.length,1);
+    assert.match(css,/\.ny-community-card,\.cb-community__card\) h2\{[^}]*font-size:clamp\(24px, 1\.5vw, 30px\)!important/);
+  }
+});
+
 test('export restores only needed CSS once for repeated blocks and preserves individual editor rules',async()=>{
   const block=await uiBlock('steps','three',{appearance:{'number:0':{color:'red'}}});
   const content=block.localCode+block.code+'<style data-cb-editor-style="custom">[data-cb-style-scope="custom"]{color:green}</style>';
@@ -480,6 +490,24 @@ test('export restores only needed CSS once for repeated blocks and preserves ind
   assert.equal($('style[data-cb-editor-style="custom"]').length,1);
   assert.equal(($('style[data-cb-ui-export]').text().match(/cb-ui-steps-standard/g)||[]).length,1);
   assert.doesNotMatch(html,/ui-components\.css|cb-ui-quantity/);
+  const bare=await fetch(base+'/api/export-code',{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},body:JSON.stringify({content,includeUiStyles:false})});
+  assert.equal(bare.status,200);
+  const fragment=load(await bare.text(),{},false);
+  assert.equal(fragment('style').length,1);
+  assert.equal(fragment('style[data-cb-editor-style="custom"]').text(),'[data-cb-style-scope="custom"]{color:green}');
+  assert.equal(fragment('.cb-ui-steps__number.cb-ui-text--red').length,2);
+});
+
+test('storage landing exports used variants and palette without unrelated component designs',async()=>{
+  const {exportCode}=await import('../lib/project.mjs');
+  const html=await exportCode(await read('pages/storage-photobooks/content.html'));
+  const css=load(html,{},false)('style[data-cb-ui-export]').text();
+  assert.match(css,/data-cb-ui-variant="happy-new-year-01"/);
+  assert.match(css,/data-cb-ui-variant="happy-new-year-13"/);
+  assert.match(css,/cb-ui-feature-grid--columns/);
+  assert.match(css,/cb-ui-story-gallery--portraits/);
+  assert.match(css,/cb-ui-text--bronze/);
+  assert.doesNotMatch(css,/data-cb-ui-variant="(?:home|photocards)-|cb-ui-bg--tartan|cb-ui-feature-grid--promotions/);
 });
 
 test('appearance helpers migrate legacy classes and preserve element choices on section background changes',()=>{
@@ -517,7 +545,7 @@ test('five imported pages have editable slots, live routes, remote images and pr
   for(const id of ['happy-new-year','home','fotokniga-za-vas','fotoknigi','photocards']){
     const page=project.pages.find(p=>p.id===id);
     assert.ok(page);assert.equal(page.remoteImages,true);
-    const kind=page.type==='landing'?'pages':'categories';
+    const kind=page.type==='category'?'categories':'pages';
     const resource=await getResource(kind,id);
     assert.deepEqual(resource.slots,page.type==='landing'?['content']:['top','bottom']);
     const response=await fetch(base+page.url);assert.equal(response.status,200);
@@ -552,9 +580,29 @@ test('import pattern report covers all five sources and references generated UI 
   assert.ok(dependencies.dependencies.every(url=>! /\.(avif|gif|jpe?g|png|svg|webp)(?:[?#]|$)/i.test(url)));
 });
 
+test('announcements keep independent text styling and optional headings in export',async()=>{
+  const {portableUiContent}=await import('../lib/ui-css.mjs');
+  assert.equal(load((await uiBlock('announcement','link')).html)('h2,a').length,0);
+  for(const background of ['light','green']){
+    const block=await uiBlock('announcement','default',{background,appearance:{'title:0':{color:'bronze',style:'italic'}}});
+    const $=load(await portableUiContent(block.localCode),{},false);
+    assert.equal($(`.cb-ui-bg--${background} h2.cb-ui-text--bronze.cb-ui-announcement__title--type-italic`).length,1);
+    assert.equal($('a').length,0);
+    assert.match($('style').text(),/cb-ui-announcement__text/);
+  }
+});
+
 test('compact UI library keeps old variants available and uses the Typographic System scale',async()=>{
   const blocks=await uiBlocks();
-  assert.equal(blocks.reduce((n,b)=>n+b.variants.length,0),37);
+  assert.equal(blocks.reduce((n,b)=>n+b.variants.length,0),43);
+  for(const id of ['promo-gift','promo-new-year','promo-service']){
+    await assert.rejects(uiBlock('feature-grid',id),/Unknown UI block variant/);
+  }
+  for(const [id,variant] of [['feature-grid','columns'],['story-gallery','portraits']]){
+    assert.ok(blocks.find(b=>b.id===id).variants.some(v=>v.id===variant));
+    const snippet=await uiBlock(id,variant);
+    assert.ok(snippet.css.includes('.cb-ui-'+id+'--'+variant));
+  }
   for(const id of ['heading','hero','quote','events'])assert.equal(blocks.find(b=>b.id===id).variants.length,1);
   const legacy=await uiBlock('heading','bronze');assert.match(legacy.html,/cb-ui-heading--bronze/);
   for(const block of blocks){
@@ -564,9 +612,68 @@ test('compact UI library keeps old variants available and uses the Typographic S
   }
 });
 
+test('homepage slider keeps both banner layouts, source content and portable controls',async()=>{
+  const {exportCode}=await import('../lib/project.mjs');
+  const block=await uiBlock('banner-slider','home-01');
+  const snapshot=html=>{
+    const $=load(html);
+    return $('.home-hero__slide').toArray().map(n=>[
+      $(n).text().replace(/\s+/g,' ').trim(),
+      ...$(n).find('a,img,source').toArray().map(el=>
+        ['href','src','srcset','data-home-hero-src','data-home-hero-srcset','alt'].map(k=>$(el).attr(k)))
+    ]);
+  };
+  assert.deepEqual(snapshot(block.html),snapshot(await read('imports/home/original-content.html')));
+  const $=load(await exportCode(block.localCode));
+  assert.equal($('[data-cb-slide-layout="split"].cb-ui-split--viewport').length,4);
+  assert.equal($('[data-cb-slide-layout="overlay"].cb-ui-split--overlay').length,5);
+  assert.equal($('.home-hero__slide.is-current').length,1);
+  assert.equal($('.home-hero__slide[inert]').length,8);
+  assert.match($('style').text(),/\.cb-ui-split--overlay \.cb-ui-split__photo/);
+  assert.match($('script[data-cb-ui-script="banner-slider"]').text(),/cb:show-slide/);
+});
+
+test('standalone photo banner uses the homepage campaign without slider initialization',async()=>{
+  const home=load((await uiBlock('banner-slider','home-01')).html);
+  const campaign=home('.home-hero__campaign--heritage');
+  const banner=await uiBlock('split','home-overlay');
+  const $=load(banner.code);
+  assert.equal($('.cb-ui-split__cover').attr('href'),campaign.attr('href'));
+  assert.equal($('picture img').attr('src'),campaign.find('img').attr('data-home-hero-src'));
+  assert.equal($('picture source').attr('srcset'),campaign.find('source').attr('data-home-hero-srcset'));
+  assert.equal($('[inert], [data-home-hero-src]').length,0);
+});
+
+test('mobile copy preserves rich desktop content, escapes text and travels with the export',async()=>{
+  const {exportCode}=await import('../lib/project.mjs');
+  for(const [id,variant] of [['split','happy-new-year-01'],['hero','gray'],['steps','three']]){
+    const plain=await uiBlock(id,variant);
+    const block=await uiBlock(id,variant,{appearance:{'title:0':{mobileText:'Книга для семьи <img src=x>',color:'red'}}});
+    const selector='.cb-ui-'+id+'__title';
+    const original=load(plain.html)(selector).first().html();
+    for(const html of [block.code,await exportCode(block.localCode)]){
+      const $=load(html),title=$(selector).first();
+      assert.equal(title.children('.cb-ui-copy--main').html(),original);
+      assert.equal(title.children('.cb-ui-copy--mobile').text(),'Книга для семьи <img src=x>');
+      assert.equal(title.find('img').length,0);
+      assert.ok(title.hasClass('cb-ui-text--red'));
+      assert.match($('style').text(),/max-width:767px[^}]*cb-ui-copy--main/);
+    }
+    assert.doesNotMatch(plain.html,/cb-ui-copy--/);
+  }
+});
+
 test('steps expose actual Font2Light numbers and independent colors across every saved page and export',async()=>{
   const blocks=await uiBlocks(),steps=blocks.find(b=>b.id==='steps');
-  assert.deepEqual(steps.variants.map(v=>v.id),['three','four']);
+  assert.deepEqual(steps.variants.map(v=>v.id),['three','three-links','four']);
+  const linked=await uiBlock('steps','three-links',{background:'green',appearance:{
+    'title:0':{hidden:false},'item:0':{fill:'black'},'number:0':{color:'white'},'item-link:1':{hidden:true}
+  }});
+  const cards=load(linked.localCode);
+  assert.equal(cards('.cb-ui-steps.cb-ui-bg--green .cb-ui-steps__item.cb-ui-bg--black .cb-ui-steps__number.cb-ui-text--white').length,1);
+  assert.equal(cards('.cb-ui-steps__title[hidden]').length,0);
+  assert.equal(cards('.cb-ui-steps__kicker[hidden]').length,1);
+  assert.equal(cards('.cb-ui-steps__item-link:not([hidden])').length,2);
   for(const variant of [...steps.variants,...steps.legacyVariants]){
     const snippet=await uiBlock('steps',variant.id,{background:'white',appearance:{'number:0':{color:'red'},'item-title:0':{color:'green'},'item-text:0':{color:'bronze'}}});
     const $=load(snippet.code,{},false);
@@ -578,10 +685,78 @@ test('steps expose actual Font2Light numbers and independent colors across every
   }
   const project=await list();
   for(const page of project.pages){
-    const resource=await getResource(page.type==='landing'?'pages':'categories',page.id);
+    const resource=await getResource(page.type==='category'?'categories':'pages',page.id);
     for(const html of Object.values(resource.content)){
       const $=load(html,{},false);
       $('.cb-ui-steps__list > li').each((i,n)=>assert.equal($(n).children('.cb-ui-steps__number').length,1));
     }
+  }
+});
+
+test('category pages and editor drafts can request only their own catalog from the preview server', async () => {
+  const id = 'kollekciya-light';
+  const draft = await fetch(base+'/api/preview/categories/'+id, {
+    method:'POST', headers:{Origin:base,'Content-Type':'application/json'},
+    body:JSON.stringify({slot:'bottom',content:'<p>Preview</p>',editor:true})
+  });
+  const {url} = await draft.json();
+  for (const route of ['/'+id,url]) {
+    const response = await fetch(base+route);
+    const policy = response.headers.get('content-security-policy');
+    const sources = policy.match(/connect-src ([^;]+)/)[1].split(' ');
+    assert.deepEqual(sources.filter(x=>!x.endsWith('/api/live-reload')),[base+'/api/category-catalog/'+id]);
+    await response.text();
+  }
+});
+
+test('Status filtered preview reads actual CMS HTML and keeps a raw local snapshot',async()=>{
+  const {categoryCatalog}=await import('../lib/category-catalog.mjs');
+  const snapshot=path.join(ROOT,'data/catalog-snapshots/status-collection/latest.html');
+  const previous=await fs.readFile(snapshot).catch(()=>null);
+  let requested;
+  const fixture='<html><body><div class="bg-content-site"><div class="widget-products"><div class="widget-products__items"><article class="category-block"><a class="category-title" href="/produkciya/cms-item">CMS item</a><span class="price">12345</span></article></div><script>window.cmsScript=true</script></div></div></body></html>';
+  const stub=mock.method(globalThis,'fetch',async url=>{requested=url;return new Response(fixture,{headers:{'Content-Type':'text/html'}});});
+  try{
+    const result=await categoryCatalog('status-collection','layflat;novinka');
+    assert.equal(new URL(requested).searchParams.get('tags'),'layflat;novinka');
+    assert.equal(new URL(requested).hostname,'couturebook.ru');
+    assert.match(result.html,/12345/);assert.doesNotMatch(result.html,/<script/);
+    assert.equal(await fs.readFile(snapshot,'utf8'),fixture);
+    await assert.rejects(categoryCatalog('status-collection','../../evil'),/Некорректные/);
+  }finally{stub.mock.restore();if(previous)await fs.writeFile(snapshot,previous);else await fs.rm(snapshot,{force:true});}
+});
+
+test('Status export contains native adapter and scoped styles without local preview API',async()=>{
+  const {exportCode}=await import('../lib/project.mjs');
+  const top=await exportCode(await read('pages/status-collection/top.html'));
+  assert.match(top,/data-cb-native-catalog-runtime/);
+  assert.match(await read('public/js/cb-native-catalog.js'),/MutationObserver/);
+  assert.doesNotMatch(top,/\/api\/category-catalog|\/local-preview\.js|\/ui-components\.css/);
+  const $=load(top);assert.equal($('.category-block').length,0);
+  assert.ok($('[data-cb-ui-block]').length>=5);
+  assert.equal($('script#cb-status-product-data').attr('type'),'application/json');
+});
+
+test('blog import preserves article shell and exports only editable content',async()=>{
+  const {blogParts}=await import('../lib/page-creation.mjs');
+  const {exportCode}=await import('../lib/project.mjs');
+  const source='<html><head><title>Article</title></head><body><h1>CMS title</h1><article class="content-html-source article-body"><p>Article body</p></article><aside>Related articles</aside></body></html>';
+  assert.throws(()=>blogParts('<html><body>No area</body></html>'));
+  assert.throws(()=>blogParts('<html><body><div class="content-html-source"></div><div class="content-html-source"></div></body></html>'));
+  const original=await read('data/pages.json'),id='test-blog-'+Date.now();let created=false;
+  try{
+    const response=await fetch(base+'/api/pages',{method:'POST',headers:{Origin:base,'Content-Type':'application/json'},body:JSON.stringify({type:'blog',title:'Article',slug:id,content:source})});
+    assert.equal(response.status,201);created=true;
+    const {page}=await response.json();assert.equal(page.url,'/blog/'+id);
+    const resource=await getResource('pages',id);assert.deepEqual(resource.slots,['content']);
+    const exported=await exportCode(resource.content.content);
+    assert.match(exported,/Article body/);assert.doesNotMatch(exported,/CMS title|Related articles|content-html-source/);
+    const preview=load(await (await fetch(base+page.url)).text());
+    assert.equal(preview('.content-html-source.article-body p').text(),'Article body');
+    assert.equal(preview('aside').text(),'Related articles');
+    assert.equal(preview('h1').text(),'CMS title');
+    assert.equal(await read(`pages/${id}/import-source.html`),source);
+  }finally{
+    if(created){await fs.writeFile(path.join(ROOT,'data/pages.json'),original);await fs.rm(path.join(ROOT,'pages',id),{recursive:true});}
   }
 });

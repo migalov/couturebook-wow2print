@@ -1,3 +1,4 @@
+import { largeButtonCss, panelButtonCss } from '../lib/ui-buttons.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { load } from 'cheerio';
@@ -11,7 +12,7 @@ async function block(id,title,className,description,variants,css,script='') {
   if (id === 'events') css += '\n.cb-ui-events{container-type:inline-size;container-name:cb-ui-events}.cb-ui-events .cb-ui-events__name{overflow-wrap:anywhere}@container cb-ui-events (min-width:768px) and (max-width:1100px){.cb-ui-events .cb-ui-events__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@container cb-ui-events (max-width:767px){.cb-ui-events .cb-ui-events__grid{grid-template-columns:1fr;gap:16px}.cb-ui-events .cb-ui-events__card{min-height:0;padding:24px 20px}.cb-ui-events .cb-ui-events__summary{min-height:0}.cb-ui-events .cb-ui-events__name{font-size:26px!important}.cb-ui-events .cb-ui-events__title{font-size:26px!important}}';
   if (id === 'products') css += '\n.cb-ui-products{container-type:inline-size;container-name:cb-ui-products}.cb-ui-products[data-cb-ui-ready] .product-min-price-container>:not(.cb-ui-products__price){display:none!important}@container cb-ui-products (max-width:767px){.cb-ui-products .cb-ui-products__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.cb-ui-products .cb-ui-products__name{font-size:17px!important}.cb-ui-products .cb-ui-products__collection{font-size:9px!important}}';
   if (id === 'products') script=script.replace("const title=card.querySelector('.category-title');", "card.querySelectorAll('[id]').forEach(node=>{node.id='cb-ui-product-'+(crypto.randomUUID?.()||Math.random().toString(36).slice(2));});const title=card.querySelector('.category-title');");
-  css += '\n'+appearanceCss(id);
+  css += '\n'+panelButtonCss(className)+appearanceCss(id);
   await fs.writeFile(path.join(dir,'styles.css'),css.trim()+'\n');
   if (script) await fs.writeFile(path.join(dir,'script.js'),script.trim()+'\n');
   for (const variant of variants) {
@@ -51,7 +52,7 @@ await block('heading','Заголовок секции','cb-ui-heading','Сам�
 await block('buttons','Кнопки','cb-ui-buttons','Три оформления и компактный размер. Стили ограничены собственной оберткой.',[
   {id:'default',title:'Бронзовая, темная, контурная',html:`<div class="cb-ui-buttons"><a class="cb-ui-buttons__button cb-ui-buttons__button--bronze" href="https://couturebook.ru/fotoknigi">Собрать фотокнигу</a><a class="cb-ui-buttons__button cb-ui-buttons__button--dark" href="https://couturebook.ru/fotoknigi">Собрать фотокнигу</a><a class="cb-ui-buttons__button cb-ui-buttons__button--outline" href="https://couturebook.ru/fotoknigi">Собрать фотокнигу</a></div>`},
   {id:'compact',title:'Компактные кнопки',html:`<div class="cb-ui-buttons cb-ui-buttons--compact"><button type="button" class="cb-ui-buttons__button cb-ui-buttons__button--bronze">Выбрать книгу</button><button type="button" class="cb-ui-buttons__button cb-ui-buttons__button--dark">Выбрать книгу</button><button type="button" class="cb-ui-buttons__button cb-ui-buttons__button--outline">Выбрать книгу</button></div>`}
-],`${reset('cb-ui-buttons')}.cb-ui-buttons{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:24px;background:#fff}.cb-ui-buttons .cb-ui-buttons__button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:18px 30px;border:1px solid transparent;border-radius:0;text-decoration:none!important;text-align:center;cursor:pointer;font:500 12.5px/1.4 ${mediumFont}!important;letter-spacing:.06em;text-transform:uppercase;transition:opacity .2s,background .2s}.cb-ui-buttons .cb-ui-buttons__button--bronze{color:#fff!important;background:${bronze};border-color:${bronze}}.cb-ui-buttons .cb-ui-buttons__button--dark{color:#fff!important;background:${ink};border-color:${ink}}.cb-ui-buttons .cb-ui-buttons__button--outline{color:${ink}!important;background:transparent;border-color:${ink}}.cb-ui-buttons .cb-ui-buttons__button:hover{opacity:.82}.cb-ui-buttons .cb-ui-buttons__button:disabled{opacity:.45;cursor:default}.cb-ui-buttons--compact .cb-ui-buttons__button{min-height:40px;padding:10px 20px;font-size:11px!important}${focus('cb-ui-buttons')}@media(max-width:480px){.cb-ui-buttons{padding:16px}.cb-ui-buttons .cb-ui-buttons__button{width:100%}}`);
+],`${reset('cb-ui-buttons')}.cb-ui-buttons{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:24px;background:#fff}${largeButtonCss('cb-ui-buttons')}.cb-ui-buttons--compact .cb-ui-buttons__button{min-height:40px;padding:10px 20px;font-size:11px!important}${focus('cb-ui-buttons')}@media(max-width:480px){.cb-ui-buttons{padding:16px}}`);
 
 await block('link','Ссылка со стрелкой','cb-ui-link','Текстовая ссылка с самостоятельными типографикой и состояниями.',[
   {id:'default',title:'Ссылка в каталог',html:'<div class="cb-ui-link"><a class="cb-ui-link__anchor" href="https://couturebook.ru/fotoknigi">Смотреть весь каталог фотокниг <span aria-hidden="true">→</span></a></div>'}
@@ -60,6 +61,28 @@ await block('link','Ссылка со стрелкой','cb-ui-link','Текст
 await block('tag','Тег «Новинка»','cb-ui-tag','Метка поверх изображения, с отступом 16 px на ПК и 12 px на телефоне.',[
   {id:'default',title:'Тег на фоне карточки',html:'<div class="cb-ui-tag"><span class="cb-ui-tag__label">Новинка</span></div>'}
 ],`${reset('cb-ui-tag')}.cb-ui-tag{position:relative;min-height:160px;background:${light}}.cb-ui-tag .cb-ui-tag__label{position:absolute;inset:16px auto auto 16px;color:${gold};font:400 10.5px/1.5 ${bodyFont};letter-spacing:.16em;text-transform:uppercase}@media(max-width:767px){.cb-ui-tag .cb-ui-tag__label{top:12px;left:12px}}`);
+
+await block('announcement','Сезонная нагрузка','cb-ui-announcement','Важное объявление об увеличении сроков производства.',[
+  {id:'default',title:'С заголовком «Заказы к Новому году»',html:await read('ui-blocks/announcement/default.html')},
+  {id:'link',title:'Без заголовка',html:await read('ui-blocks/announcement/link.html')}
+],`${reset('cb-ui-announcement')}
+.cb-ui-announcement{container-type:inline-size;background:${light};color:${ink};font:400 15px/1.55 ${bodyFont};text-align:left;overflow-wrap:anywhere}
+.cb-ui-announcement:is(.cb-ui-bg--red,.cb-ui-bg--green,.cb-ui-bg--black,.cb-ui-bg--tartan){color:#fff}
+.cb-ui-announcement .cb-ui-announcement__inner{display:flex;align-items:center;gap:clamp(24px,3cqw,56px);margin:auto;padding:32px 4%}
+.cb-ui-announcement .cb-ui-announcement__kicker{display:flex;align-items:center;gap:12px;margin:0;color:inherit;font:500 14px/1.5 ${mediumFont};letter-spacing:.14em;text-transform:uppercase}
+.cb-ui-announcement:where(:not([class*="cb-ui-bg--"]),.cb-ui-bg--white,.cb-ui-bg--light,.cb-ui-bg--gray) .cb-ui-announcement__kicker{color:var(--cb-ui-red,#860808)}
+.cb-ui-announcement .cb-ui-announcement__kicker::before{content:"!";display:grid;place-items:center;flex:none;width:26px;height:26px;border:1px solid currentColor;border-radius:50%;font:500 16px/1 ${mediumFont};letter-spacing:0}
+.cb-ui-announcement .cb-ui-announcement__copy{flex:1;min-width:0;padding-left:clamp(24px,3cqw,56px);border-left:1px solid currentColor}
+.cb-ui-announcement .cb-ui-announcement__title{margin:0;color:inherit;font:300 26px/1.25 ${displayFont}}
+.cb-ui-announcement .cb-ui-announcement__text{margin:8px 0 0;color:inherit;font:inherit}
+.cb-ui-announcement .cb-ui-announcement__link{max-width:25%;padding:10px 0;color:inherit;font:500 14px/1.5 ${mediumFont};text-decoration:underline;text-underline-offset:6px}
+.cb-ui-announcement .cb-ui-announcement__link::after{content:"";display:inline-block;width:8px;height:8px;margin:0 3px 1px 12px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg)}
+${focus('cb-ui-announcement')}
+@container (max-width:767px){
+  .cb-ui-announcement .cb-ui-announcement__inner{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 20px}
+  .cb-ui-announcement .cb-ui-announcement__copy{flex:auto;padding:0;border:0;width:100%}
+  .cb-ui-announcement .cb-ui-announcement__link{max-width:100%}
+}`);
 
 await block('note','Информационная плашка','cb-ui-note','Короткое пояснение о материале или параметрах книги.',[
   {id:'default',title:'Светлая плашка',html:'<aside class="cb-ui-note"><p class="cb-ui-note__text">Жемчужный лен. Переплетный материал с перламутровым покрытием и мелкозернистой текстурой льна.</p></aside>'}
@@ -109,6 +132,7 @@ await block('hero','Первый экран · текстовая панель',
 await fs.writeFile(path.join(ROOT,'data/ui-blocks.json'),JSON.stringify(catalog,null,2));
 const fontUrl = name => Object.entries(assets).find(([u])=>u.endsWith('/fonts/'+name))?.[1].local;
 await fs.writeFile(path.join(ROOT,'public/ui-fonts.css'),`
+@font-face{font-family:FontLight;src:url('${fontUrl('Inter-Light.ttf')}') format('truetype');font-weight:300;font-display:swap}
 @font-face{font-family:FontRegular;src:url('${fontUrl('Inter-Regular.ttf')}') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:FontMedium;src:url('${fontUrl('Inter-Medium.ttf')}') format('truetype');font-weight:500;font-display:swap}
 @font-face{font-family:Font2Light;src:url('${fontUrl('TT-Livret-Display-Light.ttf')}') format('truetype');font-weight:300;font-display:swap}

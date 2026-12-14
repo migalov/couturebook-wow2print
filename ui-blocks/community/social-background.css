@@ -1,0 +1,12 @@
+.cb-ui-community:is(.cb-ui-bg--gray,.cb-ui-bg--light) {
+  --cb-community-social-bg: #fff;
+}
+.cb-ui-community.cb-ui-bg--white {
+  --cb-community-social-bg: var(--cb-ui-light, #f2f2f3);
+}
+.cb-ui-community[data-cb-ui-variant] :is(.ny-community-card:not(.ny-community-card--subscribe), .cb-community__card:not(.cb-community__card--subscribe)) {
+  background-color: var(--cb-community-social-bg, var(--cb-ui-light, #f2f2f3));
+}
+.cb-ui-community[data-cb-ui-variant] :is(.ny-community-card:not(.ny-community-card--subscribe), .cb-community__card:not(.cb-community__card--subscribe)) > .cb-ui-community__kicker {
+  color: var(--cb-ui-bronze-dark, #98825f);
+}

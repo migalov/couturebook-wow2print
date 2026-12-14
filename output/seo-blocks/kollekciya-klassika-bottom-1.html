@@ -1,0 +1,146 @@
+<style data-cb-ui-export="">
+
+/* Imported page variants */
+@keyframes cb-sheet-enter{ from { transform: translateY(36px); } to { transform: translateY(0); } }
+
+/* Shared UI-kit typography; layout remains specific to the pattern. */
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__title{font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important;font-weight:300!important}
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__title em{font-family:var(--cb-ui-font-accent,var(--font-unique,"TT Livret Display")),Georgia,serif!important;font-weight:300!important;font-style:italic!important}
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__description{font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif)}
+.cb-ui-editorial.cb-ui-editorial,.cb-ui-editorial.cb-ui-editorial *{box-sizing:border-box}
+.cb-ui-editorial.cb-ui-editorial img{max-width:100%}
+.cb-ui-editorial.cb-ui-editorial [hidden]{display:none!important}
+.cb-ui-editorial.cb-ui-editorial :is(a,button,input,summary):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial h1{line-height:1.2!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:32px!important}.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:36px!important}}
+}
+/* cb-ui-appearance: element choices are independent of panel themes */
+/* cb-ui-palette-v2 */
+
+/* cb-ui-standard-start */
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial h1{line-height:1.2!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:32px!important}.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:36px!important}}
+}
+
+/* cb-ui-standard-end */
+.cb-ui-seo {
+  --cb-seo-fade: linear-gradient(to bottom, #000 29%, transparent);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 2.5vw, 36px);
+}
+
+.cb-ui-seo > .cb-ui-seo__copy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  color: color-mix(in srgb, currentColor 64%, transparent);
+  font: 400 12px/1.4 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);
+  height: auto;
+  overflow: clip;
+}
+
+.cb-ui-seo:not(:has(> .cb-ui-seo__toggle[open], > .cb-ui-seo__copy :focus-visible)) > .cb-ui-seo__copy {
+  height: 88px;
+  -webkit-mask-image: var(--cb-seo-fade);
+  mask-image: var(--cb-seo-fade);
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column :is(p, li) {
+  color: inherit;
+  font: inherit;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column :is(p, ul, ol) {
+  margin-block: 0 20px;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column > :last-child {
+  margin-bottom: 0;
+}
+
+@layer cb-ui-typography {
+  .cb-ui-seo .cb-ui-seo__copy :is(em, i) {
+    font-family: inherit !important;
+    font-style: normal !important;
+    font-weight: inherit !important;
+  }
+
+  .cb-ui-seo .cb-ui-seo__copy > .cb-ui-seo__column.cb-ui-seo__column :is(h2, h3):not([class*="--type-"]) {
+    margin: 0 0 5px;
+    color: inherit;
+    font: 400 14px/1.35 FontRegular, Inter, Arial, sans-serif !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cb-ui-seo > .cb-ui-seo__copy {
+    interpolate-size: allow-keywords;
+    transition: height 320ms ease-in-out;
+  }
+}
+
+.cb-ui-seo > .cb-ui-seo__toggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.cb-ui-seo .cb-ui-seo__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  color: inherit;
+  cursor: pointer;
+  list-style: none;
+  font: 400 12px/1.4 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);
+}
+
+.cb-ui-seo__summary::-webkit-details-marker {
+  display: none;
+}
+
+.cb-ui-seo__summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.cb-ui-seo__toggle[open] .cb-ui-seo__summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.cb-ui-seo__toggle[open] .cb-ui-seo__more,
+.cb-ui-seo__toggle:not([open]) .cb-ui-seo__less {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .cb-ui-seo > .cb-ui-seo__copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+</style>
+<div class="cb-ui-editorial cb-ui-seo" data-cb-ui-block="editorial"> <div class="cb-ui-seo__copy"> <div class="cb-ui-seo__column"> <h2 class="cb-ui-editorial__title">Коллекция Классика | Classic</h2> <p class="cb-ui-editorial__description">В&nbsp;потоке цифровых кадров так хочется сохранить самые ценные мгновения. Бренд COUTURE BOOK создал коллекцию Классика | Classic для&nbsp;тех, кто бережно относится к&nbsp;своим воспоминаниям. Это настоящая классика: лаконичный дизайн и&nbsp;приятные тактильные материалы. Профессиональная печать передает всю глубину оттенков на&nbsp;ваших фото, превращая их в&nbsp;красивую, цельную историю. Наше производство находится в&nbsp;Москве — мы контролируем качество каждого издания и&nbsp;бережно отправляем готовые книги по&nbsp;всей России.</p> <h2 class="cb-ui-editorial__title">Особенность коллекции</h2> <p class="cb-ui-editorial__description">Особенность коллекции в&nbsp;том, что все ее издания с&nbsp;классическим переплетом, сшитым на&nbsp;нитку, в&nbsp;тканевой обложке с&nbsp;тиснением отсылают к&nbsp;временам наших мам, бабушек и&nbsp;сокровищам семейной библиотеки. Книги коллекции напоминают старинные фотоальбомы, но&nbsp;внутри – уже не&nbsp;набор фотоснимков, а&nbsp;целостные фотоистории, дополненные текстами-воспоминаниями и&nbsp;авторской графикой. Главная ценность линейки — качество материалов и&nbsp;эстетика в&nbsp;каждой детали. Издания создаются в&nbsp;надежном твердом переплете КШС (клеевое швейное скрепление). Аккуратный шов крепко удерживает книжный блок, позволяя книге комфортно открываться на&nbsp;полный разворот.</p> <p class="cb-ui-editorial__description">Проект COUTURE BOOK всегда уделяет особое внимание тактильным ощущениям. Каждая обложка выполнена из&nbsp;фактурной ткани. Этот натуральный материал придает альбому теплоту и&nbsp;подчеркивает благородство формы. Внутри — элегантный форзац – контрастный или&nbsp;дополненный графикой, он эстетично подводит к&nbsp;началу фотоистории.</p> <p class="cb-ui-editorial__description">Сами фотографии переносятся на&nbsp;плотные матовые страницы, которые идеально передают глубину цвета. В&nbsp;некоторых форматах – фотокнигах Древо и&nbsp;365 – используется ручная графика: легкие иллюстрации органично дополняют кадры и&nbsp;тексты. Благодаря такому подходу фотоальбом воспринимается как настоящая, живая книга.</p> <h2 class="cb-ui-editorial__title">Издания коллекции Классика | Classic</h2> <p class="cb-ui-editorial__description">Коллекция Классика | Classic создана так, чтобы каждый мог найти идеальное оформление для&nbsp;своих воспоминаний. В&nbsp;линейке представлены несколько выразительных вариантов, каждый со&nbsp;своим характером.</p> <p class="cb-ui-editorial__description">Фотокнига «365» — стильный и&nbsp;современный формат, чтобы сохранить хронику целого года. На&nbsp;обложке выполнено блинтовое тиснение цифр «365» и&nbsp;деликатное тиснение бирюзовой фольгой. Внутри — 120 страниц, где ваши фотографии соседствуют с&nbsp;ручной работой художников. Эта авторская графика и&nbsp;иллюстрация создают ощущение настоящей печатной художественной книги. Издание упаковывается в&nbsp;подарочный шубер из&nbsp;прочного картона, оформленный дизайнерской бумагой в&nbsp;тон форзацу. Его украшает ваша фотография, которая задает настроение истории еще до&nbsp;того, как вы откроете книгу.</p> <p class="cb-ui-editorial__description">Фотокнига «Древо» — издание, которое отсылает к&nbsp;традициям. Это классический семейный фотоальбом на&nbsp;120 страниц. На&nbsp;всю плоскость обложки нанесено масштабное блинтовое (бесцветное) тиснение в&nbsp;виде раскидистого дерева, а&nbsp;название «Сцены из&nbsp;нашей жизни» выделено блестящей медной фольгой. При&nbsp;желании текст можно изменить, выбрав персональное тиснение для&nbsp;вашего экземпляра. Такое художественное решение превращает собранные кадры в&nbsp;настоящую историю вашей семьи, бережно сохраняя память для&nbsp;вас и&nbsp;ваших детей. Альбом комплектуется коллекционным шубером из&nbsp;дизайнерского картона, лицевую сторону которого занимает ваша фотография. Прекрасный подарок для&nbsp;родителей и&nbsp;близких. </p> <p class="cb-ui-editorial__description">Фотокниги Цветная Классика | Classic Color — линейка, где цвет и&nbsp;название сразу задают тон. Это шесть фотокниг в&nbsp;тканевых обложках. Пять из&nbsp;них выполнены в&nbsp;спокойной, нейтральной палитре, а&nbsp;шестая — в&nbsp;ярком красном оттенке — идеально подходит для&nbsp;историй о&nbsp;любви. На&nbsp;обложке располагается тиснение-цитата, отражающая тематику кадров: детство, путешествие, семья или&nbsp;мечты. По&nbsp;желанию готовый дизайн можно дополнить индивидуальной персонализацией — тиснением.</p> <p class="cb-ui-editorial__description">Базовый формат фотокниги из&nbsp;коллекции Классика | Classic — строгая и&nbsp;минималистичная база для&nbsp;ценителей чистых форм. Это издания в&nbsp;надежном переплете КШС с&nbsp;обложками со&nbsp;стандартным тиснением, посвященным любви, семье и&nbsp;важным событиям. Книги со&nbsp;свадебным тиснением оформляются в&nbsp;жемчужный лен, а&nbsp;семейные и&nbsp;детские истории — в&nbsp;приятную фактурную ткань. Сдержанный премиальный стиль, где все внимание сосредоточено исключительно на&nbsp;самих снимках.</p> <p class="cb-ui-editorial__description">Коллекцию Классика | Classic также дополняют фотокниги в&nbsp;обложках из&nbsp;экокожи. Они создаются в&nbsp;классическом переплете КШС и&nbsp;украшены лаконичным тиснением Family, которое представлено в&nbsp;трех цветовых решениях. Это благородный и&nbsp;сдержанный вариант для&nbsp;бережного хранения вашего семейного современного и&nbsp;старинного архива.</p> </div> <div class="cb-ui-seo__column"> <h2 class="cb-ui-editorial__title">Для&nbsp;каких историй создана коллекция Классика | Classic</h2> <p class="cb-ui-editorial__description">Каждое событие требует своего оформления, и&nbsp;в&nbsp;линейке Классика | Classic легко подобрать формат, который точнее всего передает настроение ваших фотографий. Эта линейка разработана так, чтобы подходить под любые тематики фотографий, предлагая множество вариантов цветовых решений и&nbsp;цитат.</p> <p class="cb-ui-editorial__description">Для&nbsp;масштабных историй, объединяющих старые снимки и&nbsp;современные кадры большой семьи подойдет фотокнига «Древо» и&nbsp;издания из&nbsp;экокожи с&nbsp;тиснением Family. Это осмысленный подарок родителям, который помогает сохранить память в&nbsp;надежном и&nbsp;благородном переплете.</p> <p class="cb-ui-editorial__description">Запечатлеть первые годы жизни ребенка помогут базовые тканевые книги серии Classic Color в&nbsp;тканевых обложках нежного фисташкового или&nbsp;теплого терракотового цвета со&nbsp;цитатами-названиями на&nbsp;обложках. Приятные на&nbsp;ощупь материалы гармонично дополняют теплые детские кадры. Для&nbsp;сохранения повседневных сюжетов, встреч с&nbsp;друзьями и&nbsp;главных событий прошедших двенадцати месяцев в&nbsp;одном объемном альбоме логичным выбором станет формат «365».</p> <p class="cb-ui-editorial__description">Свадебные фотосессии и&nbsp;романтические моменты требуют особого подхода. Для&nbsp;таких поводов предусмотрен базовый формат в&nbsp;обложке из&nbsp;жемчужного льна с&nbsp;тематическим тиснением, а&nbsp;для&nbsp;ярких историй о&nbsp;любви — выразительная красная книга из&nbsp;серии Classic Color.</p> <p class="cb-ui-editorial__description">Издания в&nbsp;спокойной, нейтральной палитре станут подходящим обрамлением для&nbsp;снимков из&nbsp;путешествий. Лаконичный дизайн обложки сместит весь фокус на&nbsp;пейзажи и&nbsp;архитектуру, не&nbsp;отвлекая внимание лишними деталями.</p> <p class="cb-ui-editorial__description">Разнообразие коллекции позволяет собрать целую домашнюю библиотеку, где каждый альбом посвящен своему неповторимому этапу жизни. Все издания — универсальная база для&nbsp;любых сюжетов. Классическая эстетика и&nbsp;нейтральные оттенки материалов бережно подстраиваются под настроение кадров, позволяя оформить совершенно разные воспоминания в&nbsp;едином благородном стиле.</p> <h2 class="cb-ui-editorial__title">Как оформить заказ</h2> <p class="cb-ui-editorial__description">Создать свою фотокнигу в&nbsp;COUTURE BOOK очень просто. Весь процесс проходит через&nbsp;наш сайт в&nbsp;понятном онлайн-редакторе. Выбирайте готовый дизайнерский шаблон и&nbsp;загружайте свои фотографии, чтобы оформить собственный архив: искренние эмоции, где смеется ребенок, теплые моменты с&nbsp;близкими или&nbsp;хроника большого путешествия. При&nbsp;желании к&nbsp;снимкам можно добавить текстовое описание. А&nbsp;если у&nbsp;вас нет времени на&nbsp;верстку макета, доступна услуга «Соберем за&nbsp;вас» — наши специалисты профессионально подготовят все развороты.</p> <p class="cb-ui-editorial__description">Чтобы придать изданию персональный характер, обратите внимание на&nbsp;возможности кастомизации. Например, для&nbsp;серии Classic Color можно изготовить индивидуальное клише с&nbsp;изящным фольгированием — нанести важную дату или&nbsp;фразу.</p> <p class="cb-ui-editorial__description">Когда макет готов, итоговая цена автоматически рассчитывается в&nbsp;корзине. Наша типография в&nbsp;Москве приступает к&nbsp;производству. Если фотокнига нужна к&nbsp;важной дате, возможен срочный заказ. Вам останется лишь выбрать удобный способ получения: работает доставка курьерской службой СДЭК до&nbsp;двери или&nbsp;до&nbsp;пункта выдачи, а&nbsp;также доступен самовывоз из&nbsp;шоурума в&nbsp;Москве на&nbsp;ул. Зорге, 15, корп. 1.</p> <p class="cb-ui-editorial__description">Если вы хотите преподнести фотокнигу в&nbsp;подарок, но&nbsp;у&nbsp;вас нет доступа к&nbsp;архиву снимков будущего владельца, отличным решением станет подарочный сертификат. Получатель сам выберет формат, загрузит фотографии и&nbsp;создаст свою уникальную историю, а&nbsp;вам не&nbsp;придется беспокоиться о&nbsp;технических деталях макета.</p> <h2 class="cb-ui-editorial__title">Фотокниги из&nbsp;коллекции Классика | Classic от&nbsp;COUTURE BOOK</h2> <p class="cb-ui-editorial__description">Проект COUTURE BOOK создает фотокниги, которые бережно хранят историю поколений. Выбирая наш бренд, вы доверяете свои снимки команде, которая объединила классические традиции книгопечатания, современный дизайн и&nbsp;внимательную ручную сборку.</p> <p class="cb-ui-editorial__description">В&nbsp;каталоге проекта представлены самые разные форматы. Для&nbsp;альбомов с&nbsp;фотообложками доступна защитная глянцевая или&nbsp;матовая ламинация, для&nbsp;отдельных линеек используются фактурные ткани и&nbsp;переплетные материалы. Строгий контроль на&nbsp;каждом этапе производства позволяет стабильно выпускать по-настоящему качественный продукт сегмента премиум. Каждое собранное вами издание — это оригинальный проект, личная лимитированная серия фотоисторий вашей семьи.</p> <p class="cb-ui-editorial__description">Фотокнига — это возможность зафиксировать моменты, которые со&nbsp;временем становятся только ценнее: искренние улыбки, важные встречи и&nbsp;повседневные радости. Создавая свое издание, вы сохраняете живую историю, к&nbsp;которой всегда можно вернуться, чтобы заново прожить эти события в&nbsp;кругу близких. Выбирайте свои лучшие кадры, загружайте их в&nbsp;редактор и&nbsp;создавайте свою книгу в&nbsp;коллекции Классика | Classic — это простой способ сохранить то, что вам по-настоящему дорого.</p> </div> </div> <details class="cb-ui-seo__toggle"><summary class="cb-ui-seo__summary"><span class="cb-ui-seo__more">Читать далее</span><span class="cb-ui-seo__less">Скрыть</span></summary></details> </div>

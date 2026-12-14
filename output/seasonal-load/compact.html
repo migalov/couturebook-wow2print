@@ -1,0 +1,22 @@
+<style data-cb-ui-export="">
+.cb-ui-announcement,.cb-ui-announcement *,.cb-ui-announcement .cb-ui-announcement__kicker::before{box-sizing:border-box}
+.cb-ui-announcement{container-type:inline-size;background:var(--cb-ui-light, #f2f2f3);color:var(--cb-ui-ink, var(--color-black, #231f20));font:400 15px/1.55 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);text-align:left;overflow-wrap:anywhere}
+.cb-ui-announcement .cb-ui-announcement__inner{display:flex;align-items:center;gap:clamp(24px,3cqw,56px);margin:auto;padding:32px 4%}
+.cb-ui-announcement .cb-ui-announcement__kicker{display:flex;align-items:center;gap:12px;margin:0;color:var(--cb-ui-red,#860808);font:500 12px/1.5 var(--cb-ui-font-medium, FontMedium, Inter, Arial, sans-serif);letter-spacing:.14em;text-transform:uppercase}
+.cb-ui-announcement .cb-ui-announcement__kicker::before{content:"!";display:grid;place-items:center;flex:none;width:26px;height:26px;border:1px solid currentColor;border-radius:50%;font:500 16px/1 var(--cb-ui-font-medium, FontMedium, Inter, Arial, sans-serif);letter-spacing:0}
+.cb-ui-announcement .cb-ui-announcement__copy{flex:1;min-width:0;padding-left:clamp(24px,3cqw,56px);border-left:1px solid currentColor}
+.cb-ui-announcement .cb-ui-announcement__text{margin:8px 0 0;color:inherit;font:inherit}
+@container (max-width:767px){
+  .cb-ui-announcement .cb-ui-announcement__inner{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 20px}
+  .cb-ui-announcement .cb-ui-announcement__copy{flex:auto;padding:0;border:0;width:100%}
+}
+@media (min-width:1025px){.cb-ui-announcement .cb-ui-announcement__kicker{font-size:14px}}
+</style>
+<aside class="cb-ui-announcement" data-cb-ui-block="announcement">
+  <div class="cb-ui-announcement__inner">
+    <p class="cb-ui-announcement__kicker" data-cb-ui-kicker="">Важно</p>
+    <div class="cb-ui-announcement__copy">
+      <p class="cb-ui-announcement__text">Из-за&nbsp;сезонной загрузки сроки производства увеличены — оформляйте заказы заранее. Мы всегда стремимся помочь, но&nbsp;наши возможности не&nbsp;безграничны: если&nbsp;сроки поджимают, напишите нам — проверим загрузку и&nbsp;сориентируем.</p>
+    </div>
+  </div>
+</aside>

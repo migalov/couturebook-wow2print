@@ -1,0 +1,79 @@
+<div class="ny-community ny-wrap" data-cb-community="">
+	<section class="ny-community-card" aria-label="Будьте в&nbsp;курсе трендов и&nbsp;событий">
+		<p class="ny-kicker">Начните сейчас</p>
+		<h2>Будьте в&nbsp;курсе <em>трендов и&nbsp;событий</em></h2>
+		<p>Ждем вас в&nbsp;соцсетях: обзоры фотокниг, свежие коллекции, лучшие предложения от&nbsp;COUTURE BOOK</p>
+		<div class="ny-social"> <a href="https://max.ru/id00131"><img alt="Max" decoding="async" height="24" loading="lazy" src="https://static0.wow2print.com/storage/1619/content/image/18576696536af728866cfcb2.06827421.svg" width="24"></a> <a href="https://vk.com/couturebook"><img alt="ВКонтакте" decoding="async" height="24" loading="lazy" src="https://static0.wow2print.com/storage/1619/content/image/12942391486af72888b92002.62783633.svg" width="24"></a> <a href="https://t.me/couturebooktg"><img alt="Telegram" decoding="async" height="24" loading="lazy" src="https://static0.wow2print.com/storage/1619/content/image/12839267246af72888697e30.16692063.svg" width="24"></a> </div>
+	</section>
+	<section class="ny-community-card ny-community-card--subscribe" aria-label="5% на&nbsp;ваш первый фотопродукт">
+		<p class="ny-kicker">Подписка на&nbsp;рассылку</p>
+		<h2>5% на&nbsp;ваш <em>первый фотопродукт</em></h2>
+		<p>Подпишитесь на&nbsp;полезную рассылку. Начните создавать с&nbsp;привилегиями COUTURE BOOK</p>
+		<form action="https://h.integrations-hub.ru/wh/38/1lfvk4c/5dYMPKMhehSJQ50yJSAvElI7oeDcnM68UyJEpNMFFKA/" data-ny-form="newsletter" method="post">
+			<div class="ny-subscribe-row"> <input aria-label="Электронная почта для&nbsp;подписки" autocomplete="email" class="ny-email" name="email" placeholder="ivanov@example.com" required="" type="email"> <button class="ny-button ny-button--dark" type="submit">Подписаться</button> </div>
+			<p class="ny-form-status hm-form-status" data-ny-status="" role="status">
+			</p>
+			<p class="ny-privacy"> Нажимая на&nbsp;кнопку «Подписаться», вы&nbsp;соглашаетесь с&nbsp;нашей <a href="https://couturebook.ru/agreement">политикой&nbsp;конфиденциальности</a> </p>
+		</form>
+	</section>
+</div>
+<style data-cb-widget-css>
+[data-cb-community].ny-community {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: min(1620px, calc(100% - 64px));
+  margin: 100px auto;
+  text-align: center;
+  font: 400 16px/1.55 FontRegular, Inter, Arial, sans-serif;
+  color: #292724;
+}
+[data-cb-community] .ny-community-card { padding: 60px 35px; background: #f2f2f3; }
+[data-cb-community] .ny-community-card--subscribe { background: #ab9371; color: white; }
+[data-cb-community] .ny-kicker { color: inherit; letter-spacing: .18em; font-size: 12px; text-transform: uppercase; }
+[data-cb-community] .ny-community-card h2 { font: 400 26px/1.3 FontRegular, Inter, Arial, sans-serif !important; color: inherit; margin: 0 0 24px; }
+[data-cb-community] h2 em { font: italic 300 1em/1 "TT Livret Display", Georgia, serif !important; font-synthesis: none; }
+[data-cb-community] .ny-social { display: flex; justify-content: center; gap: 30px; }
+[data-cb-community] .ny-social img { width: 24px; height: 24px; }
+[data-cb-community] .ny-subscribe-row { display: flex; gap: 15px; margin: 30px 0 20px; }
+[data-cb-community] .ny-email { min-width: 0; flex: 1; border: 0; padding: 16px; color: #292724; background: white; }
+[data-cb-community] .ny-button { background: #292724; border: 0; color: white; padding: 16px 24px; }
+[data-cb-community] .ny-button:disabled { opacity: .75; cursor: wait; }
+[data-cb-community] .ny-privacy { font-size: 12px; }
+[data-cb-community] .ny-privacy a { color: inherit; text-decoration: underline; }
+[data-cb-community] .ny-form-status:empty { display: none; }
+@media (max-width: 767px) {
+  [data-cb-community].ny-community { grid-template-columns: 1fr; margin: 48px auto; width: calc(100% - 32px); }
+  [data-cb-community] .ny-community-card { padding: 40px 24px; }
+  [data-cb-community] .ny-subscribe-row { flex-direction: column; }
+}
+</style>
+<script data-cb-widget-js>
+(() => {
+  for (const form of document.querySelectorAll('[data-cb-community] [data-ny-form="newsletter"]')) {
+    if (form.dataset.cbCommunityReady) continue;
+    form.dataset.cbCommunityReady = 'true';
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!form.reportValidity() || form.dataset.pending === 'true') return;
+      const button = form.querySelector('button');
+      const email = form.elements.email;
+      const status = form.querySelector('[role="status"]');
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      form.dataset.pending = 'true'; button.disabled = true; email.readOnly = true; form.setAttribute('aria-busy','true');
+      status.textContent = 'Отправляем заявку на подписку…';
+      try {
+        const response = await fetch(form.action, {method:'POST',body:new FormData(form),signal:controller.signal});
+        if (!response.ok) throw new Error('Request failed');
+        status.textContent = 'Спасибо за подписку! Проверьте почту, чтобы подтвердить подписку.';
+        form.reset();
+      } catch {
+        status.textContent = 'Не удалось отправить заявку. Попробуйте еще раз.';
+      } finally {
+        clearTimeout(timeout); button.disabled = false; email.readOnly = false; form.dataset.pending = 'false'; form.removeAttribute('aria-busy');
+      }
+    });
+  }
+})();
+</script>

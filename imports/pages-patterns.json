@@ -312,7 +312,7 @@
         "pattern": "feature-grid",
         "variant": "fotoknigi-02",
         "title": "Нет времени,но нужен подарок?",
-        "sourceClass": "container cb-catalog-promotions cb-ui-feature-grid"
+        "sourceClass": "container cb-catalog-promotions cb-ui-feature-grid cb-ui-feature-grid--promotions"
       },
       {
         "pattern": "split",

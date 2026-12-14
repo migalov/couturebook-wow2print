@@ -38,5 +38,28 @@
     "noDefaultStyle": true,
     "source": "https://couturebook.ru/test-widget",
     "usedOn": []
+  },
+  {
+    "id": "local-278f976c-e973-4731-b381-8b5ac2a075a4",
+    "title": "tttt",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-10T20:32:54.306Z"
+  },
+  {
+    "id": "local-product-card-data",
+    "title": "Общий справочник карточек товаров",
+    "cmsId": null,
+    "hash": "07df6e7af1f1f60ee5041f8ef141fc0f",
+    "noDefaultStyle": false
+  },
+  {
+    "id": "local-ac6a0bbf-cbfa-403f-a9a6-6d74952b139f",
+    "title": "Сообщество и рассылка [1]",
+    "cmsId": null,
+    "hash": "45dab27caaf890a50aff3628dda1a911",
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-12T10:53:10.786Z"
   }
 ]

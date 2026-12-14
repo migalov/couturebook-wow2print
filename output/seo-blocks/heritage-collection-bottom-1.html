@@ -1,0 +1,146 @@
+<style data-cb-ui-export="">
+
+/* Imported page variants */
+@keyframes cb-sheet-enter{ from { transform: translateY(36px); } to { transform: translateY(0); } }
+
+/* Shared UI-kit typography; layout remains specific to the pattern. */
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__title{font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important;font-weight:300!important}
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__title em{font-family:var(--cb-ui-font-accent,var(--font-unique,"TT Livret Display")),Georgia,serif!important;font-weight:300!important;font-style:italic!important}
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__description{font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif)}
+.cb-ui-editorial.cb-ui-editorial,.cb-ui-editorial.cb-ui-editorial *{box-sizing:border-box}
+.cb-ui-editorial.cb-ui-editorial img{max-width:100%}
+.cb-ui-editorial.cb-ui-editorial [hidden]{display:none!important}
+.cb-ui-editorial.cb-ui-editorial :is(a,button,input,summary):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial h1{line-height:1.2!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:32px!important}.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:36px!important}}
+}
+/* cb-ui-appearance: element choices are independent of panel themes */
+/* cb-ui-palette-v2 */
+
+/* cb-ui-standard-start */
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial h1{line-height:1.2!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:32px!important}.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:36px!important}}
+}
+
+/* cb-ui-standard-end */
+.cb-ui-seo {
+  --cb-seo-fade: linear-gradient(to bottom, #000 29%, transparent);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 2.5vw, 36px);
+}
+
+.cb-ui-seo > .cb-ui-seo__copy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  color: color-mix(in srgb, currentColor 64%, transparent);
+  font: 400 12px/1.4 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);
+  height: auto;
+  overflow: clip;
+}
+
+.cb-ui-seo:not(:has(> .cb-ui-seo__toggle[open], > .cb-ui-seo__copy :focus-visible)) > .cb-ui-seo__copy {
+  height: 88px;
+  -webkit-mask-image: var(--cb-seo-fade);
+  mask-image: var(--cb-seo-fade);
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column :is(p, li) {
+  color: inherit;
+  font: inherit;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column :is(p, ul, ol) {
+  margin-block: 0 20px;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column > :last-child {
+  margin-bottom: 0;
+}
+
+@layer cb-ui-typography {
+  .cb-ui-seo .cb-ui-seo__copy :is(em, i) {
+    font-family: inherit !important;
+    font-style: normal !important;
+    font-weight: inherit !important;
+  }
+
+  .cb-ui-seo .cb-ui-seo__copy > .cb-ui-seo__column.cb-ui-seo__column :is(h2, h3):not([class*="--type-"]) {
+    margin: 0 0 5px;
+    color: inherit;
+    font: 400 14px/1.35 FontRegular, Inter, Arial, sans-serif !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cb-ui-seo > .cb-ui-seo__copy {
+    interpolate-size: allow-keywords;
+    transition: height 320ms ease-in-out;
+  }
+}
+
+.cb-ui-seo > .cb-ui-seo__toggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.cb-ui-seo .cb-ui-seo__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  color: inherit;
+  cursor: pointer;
+  list-style: none;
+  font: 400 12px/1.4 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);
+}
+
+.cb-ui-seo__summary::-webkit-details-marker {
+  display: none;
+}
+
+.cb-ui-seo__summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.cb-ui-seo__toggle[open] .cb-ui-seo__summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.cb-ui-seo__toggle[open] .cb-ui-seo__more,
+.cb-ui-seo__toggle:not([open]) .cb-ui-seo__less {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .cb-ui-seo > .cb-ui-seo__copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+</style>
+<div class="cb-ui-editorial cb-ui-seo" data-cb-ui-block="editorial"> <div class="cb-ui-seo__copy"> <div class="cb-ui-seo__column"> <h2 class="cb-ui-editorial__title">Коллекция Heritage</h2> <p class="cb-ui-editorial__description">Бренд COUTURE BOOK представляет коллекцию Heritage, состоящую из&nbsp;премиальных изданий в&nbsp;ретро-эстетике. Дизайн фотокниг олицетворяет собой бесконечную любовь к&nbsp;винтажу и&nbsp;стремление сохранить наследие, новый взгляд на&nbsp;классику через&nbsp;призму современных трендов мира моды и&nbsp;полиграфии. Благодаря уникальному формату с&nbsp;паспарту и&nbsp;печати на&nbsp;оборудовании последнего поколения книга с&nbsp;фотографиями приобретает изысканный вид и&nbsp;может выступать в&nbsp;качестве стильного подарка.</p> <p class="cb-ui-editorial__description">Оформите роскошное издание на&nbsp;сайте COUTURE BOOK. Срок изготовления заказа – от&nbsp;10 рабочих дней. Для&nbsp;клиентов доступны самовывоз из&nbsp;шоурума в&nbsp;Москве и&nbsp;доставка по&nbsp;России.</p> <h2 class="cb-ui-editorial__title">Особенность коллекции Heritage</h2> <p class="cb-ui-editorial__description">Фотокниги коллекции Heritage имеют необычные страницы. Они отсылают нас к&nbsp;эпохе, когда ценные фотографии обрамляли листом бумаги или&nbsp;картона. В&nbsp;фотоискусство это оформление пришло из&nbsp;живописи: именно так украшали картины в&nbsp;18-19 веках. Это защищало изображения от&nbsp;повреждений и&nbsp;акцентировал внимание на&nbsp;сюжете картины или&nbsp;на&nbsp;самом кадре</p> <p class="cb-ui-editorial__description">Паспарту в&nbsp;премиум-изданиях COUTURE BOOK – это рамка из&nbsp;дизайнерского материала на&nbsp;картонной основе. Его размещают поверх фото, благодаря чему появляется эффект «картины в&nbsp;галерее» и&nbsp;объемная визуальная композиция.</p> <p class="cb-ui-editorial__description">Твердые обложки изданий выполнены в&nbsp;стиле Old Money, отвечающем всем требованиям поклонников «тихой роскоши», а&nbsp;также с&nbsp;учетом актуальной трендовой палитры от&nbsp;института цвета Pantone и&nbsp;коллекций модных брендов. Сдержанная цветовая гамма и&nbsp;формат страниц придает свадебным фотокнигам, семейным альбомам и&nbsp;архивным историям винтажный дорогостоящий вид.</p> <p class="cb-ui-editorial__description">Дизайнерам бренда COUTURE BOOK удалось переосмыслить классику, путем объединения ее отличительных черт и&nbsp;современных модных направлений. Конструкция изделия позволяет разместить в&nbsp;нем небольшое количество самых важных фотографий, при&nbsp;этом книга выглядит внушительно и&nbsp;представляет собой скорее массивный фолиант.</p> <p class="cb-ui-editorial__description">Готовая книга может стать люксовым подарком, стильным элементом в&nbsp;интерьере и&nbsp;артефактом с&nbsp;драгоценными воспоминаниями и&nbsp;впечатлениями.</p> <h2 class="cb-ui-editorial__title">Технические характеристики</h2> <p class="cb-ui-editorial__description">Фотокниги коллекции Heritage доступны в&nbsp;форматах 210х300 мм и&nbsp;250х350 мм. Издания таких размеров с&nbsp;паспарту внутри не&nbsp;только впечатляют внешним видом, но&nbsp;и&nbsp;ощущаются в&nbsp;руках как дорогой фолиант, коллекционный экспонат.</p> <p class="cb-ui-editorial__description">Составные обложки книг имеют 2 типа оформления :</p> <ul> <li>Heritage Color</li> <li>Heritage Nature.</li> </ul> <p class="cb-ui-editorial__description">На&nbsp;обложках изданий Heritage Color предусмотрено поле для&nbsp;фото. Корешок и&nbsp;оборотная сторона книги изготовлены из&nbsp;приятной на&nbsp;ощупь ткани. Их цветовая палитра – классическая, благородная. Бургунди, графит, мокко мусс и&nbsp;серо-зеленый лазурит – эти оттенки многие сезоны не&nbsp;уходят с&nbsp;модных подиумов и&nbsp;гармонично сочетаются между собой.</p> <p class="cb-ui-editorial__description">Фотокниги Heritage Nature выполнены в&nbsp;двух природных оттенках с&nbsp;контрастным корешком. Тактильные тканевые обложки дополнены стандартным тиснением, но&nbsp;по&nbsp;желанию заказчик может добавить и&nbsp;индивидуальное.</p> <p class="cb-ui-editorial__description">Внутри изданий – 20 твердых страниц с&nbsp;паспарту и&nbsp;калька, которая оберегает фотографии от&nbsp;повреждений. Крепление блока позволяет раскрыть книги на&nbsp;180 градусов и&nbsp;просматривать изображения полностью. Для&nbsp;страниц в&nbsp;онлайн-конструкторе можно выбрать шаблоны с&nbsp;одной, двумя или&nbsp;четырьмя фотографиями. </p> </div> <div class="cb-ui-seo__column"> <h2 class="cb-ui-editorial__title">Издания коллекции Heritage как эксклюзивный подарок</h2> <p class="cb-ui-editorial__description">Коллекция Heritage подходит для&nbsp;оформления значимых фотографий в&nbsp;тематике Wedding, Baby, Family, профессиональных фотосессий, оцифрованных архивных кадров. Сдержанная цветовая гамма, аккуратное тиснение, строгие линии и&nbsp;паспарту придают дизайну универсальность. При&nbsp;этом в&nbsp;обложках предусмотрена возможность кастомизации: заказчик может добавить свое изображение на&nbsp;обложку, указать дополнительный текст</p> <p class="cb-ui-editorial__description">Цвета паспарту подобраны в&nbsp;соответствии с&nbsp;дизайном книг и&nbsp;выгодно подчеркивают яркие и&nbsp;черно-белые снимки, изображения в&nbsp;ретро-стиле и&nbsp;с&nbsp;современной обработкой, кадры, созданные в&nbsp;профессиональной студии и&nbsp;на&nbsp;природе.</p> <p class="cb-ui-editorial__description">Готовое издание отправляется к&nbsp;клиенту в&nbsp;коллекционной упаковке и&nbsp;брендированном пакете COUTURE BOOK. Благодаря этому не&nbsp;нужно тратить время на&nbsp;поиск подарочного оформления.</p> <h2 class="cb-ui-editorial__title">Как оформить заказ</h2> <p class="cb-ui-editorial__description">Создайте премиальное издание на&nbsp;сайте COUTURE BOOK. Авторизуйтесь, выберите книгу из&nbsp;коллекции Heritage и&nbsp;укажите необходимые характеристики продукта – формат, цвет и&nbsp;тиснение.</p> <p class="cb-ui-editorial__description">Нажмите «Заказать фотокнигу» для&nbsp;перехода в&nbsp;онлайн-конструктор. Выберите из&nbsp;готовых шаблонов подходящее паспарту и&nbsp;загрузите в&nbsp;него фото. Сохраните макет и&nbsp;нажмите «В корзину».</p> <p class="cb-ui-editorial__description">Введите данные в&nbsp;поле для&nbsp;заказа и&nbsp;укажите способ получения продукта – самовывоз из&nbsp;шоурума в&nbsp;Москве или&nbsp;доставку по&nbsp;России. Внесите оплату и&nbsp;дождитесь готовности изделия.</p> <h2 class="cb-ui-editorial__title">Преимущества COUTURE BOOK</h2> <p class="cb-ui-editorial__description">Бренд COUTURE BOOK имеет собственное производство с&nbsp;современными печатными машинами HP INDIGO 7600, 7900, 12000 и&nbsp;профессиональными полиграфическими материалами, что позволяет изготавливать фотокниги высокого качества по&nbsp;выгодной стоимости.</p> <p class="cb-ui-editorial__description">При&nbsp;печати книг используется технология цифрового офсета, которая обеспечивает высокую цветопередачу и&nbsp;точность изображений, большой тираж готовой продукции в&nbsp;короткие сроки. Благодаря этому виду COUTURE BOOK выполняет заказы от&nbsp;10 рабочих дней.</p> <p class="cb-ui-editorial__description">Создать и&nbsp;заказать роскошное стильное издание можно на&nbsp;сайте COUTURE BOOK: здесь есть варианты фотопродуктов, примеры и&nbsp;шаблоны. Полностью оформить собственную книгу можно за&nbsp;1-2 часа.</p> <p class="cb-ui-editorial__description">На&nbsp;сайте также доступна услуга «Соберем за&nbsp;вас». Дизайнер COUTURE BOOKпо вашему ТЗ создаст макет издания с&nbsp;вашими фотографиями. Перед отправкой заказа в&nbsp;печать вы дважды сможете внести в&nbsp;него изменения. После согласования готовый макет в&nbsp;электронном виде передается клиенту.</p> <p class="cb-ui-editorial__description">Коллекция Heritage бренда COUTURE BOOK вдохновлена концепцией наследия, продолжения традиций и&nbsp;преемственности поколения, где фотографии и&nbsp;их оформление играют роль путеводителя в&nbsp;прошлое. Дизайн изданий – «новая классика», современное исполнение ретро-эстетики, винтаж в&nbsp;совокупности с&nbsp;устоявшимися модными трендам</p> <p class="cb-ui-editorial__description">Заполните книги из&nbsp;коллекции Heritage любимыми фотографиями. Фотокниги с&nbsp;паспарту бережно сохранят не&nbsp;только воспоминания, но&nbsp;и&nbsp;семейные традиции, память о&nbsp;родных, события из&nbsp;жизни семьи и&nbsp;ушедших эпохах. Формат изделий позволяет размещать в&nbsp;них небольшое количество фотоснимков, при&nbsp;этом конструкция выглядит роскошно и&nbsp;броско. Такое издание может храниться в&nbsp;семье как бесценный артефакт, фолиант или&nbsp;стать стильным подарком ценителю качественных фотопродуктов.</p> </div> </div> <details class="cb-ui-seo__toggle"><summary class="cb-ui-seo__summary"><span class="cb-ui-seo__more">Читать далее</span><span class="cb-ui-seo__less">Скрыть</span></summary></details> </div>

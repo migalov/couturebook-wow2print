@@ -1,21 +1,29 @@
 import http from 'node:http';
+import { liveReload, injectLiveReload } from './lib/live-reload.mjs';
+import { categoryCatalog } from './lib/category-catalog.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
+import { transform } from 'esbuild';
 import { ROOT, json, list, getResource, saveResource, createWidget, exportCode, previewPage, rewriteAssets, widgetUses } from './lib/project.mjs';
 import { extractWidgetSection } from './lib/widget-extraction.mjs';
 import { uiBlocks, uiBlock, uiKitPage, uiBlockPage } from './lib/ui-blocks.mjs';
 import { createPage } from './lib/page-creation.mjs';
 
 const port = Number(process.env.PORT || 3000);
+const reload = liveReload(ROOT);
 const mime = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff':'font/woff','.woff2':'font/woff2','.ttf':'font/ttf','.otf':'font/otf','.ico':'image/x-icon' };
-const send = (res,status,body,type='application/json; charset=utf-8') => { res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}); res.end(typeof body === 'object' && !Buffer.isBuffer(body) ? JSON.stringify(body) : body); };
+const send = (res,status,body,type='application/json; charset=utf-8', { autoReload = true } = {}) => { if(autoReload && type.startsWith('text/html') && body.length) body=injectLiveReload(body.toString()); res.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}); res.end(typeof body === 'object' && !Buffer.isBuffer(body) ? JSON.stringify(body) : body); };
 async function body(req) {
   const chunks = []; let size = 0;
   for await (const chunk of req) { size += chunk.length; if (size > 2_100_000) throw new Error('Request too large'); chunks.push(chunk); }
   return JSON.parse(Buffer.concat(chunks).toString());
 }
-const previewCsp = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'";
+const previewCsp = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src http://127.0.0.1:${port}/api/live-reload http://localhost:${port}/api/live-reload; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'`;
+function categoryCsp(id,host) {
+  if (!id || !/^[a-z0-9-]+$/.test(id)) return previewCsp;
+  return previewCsp.replace('; frame-src', ` http://${host}/api/category-catalog/${id}; frame-src`);
+}
 const previews = new Map();
 function uiOptions(url){
   const raw=url.searchParams.get('appearance')||'{}';
@@ -28,7 +36,10 @@ export const server = http.createServer(async (req,res) => {
     const host = req.headers.host;
     if (![ `127.0.0.1:${port}`, `localhost:${port}` ].includes(host)) return send(res,403,{error:'Localhost only'});
     const url = new URL(req.url,`http://${host}`);
+    if(url.pathname==='/api/live-reload' && req.method==='GET') return send(res,200,{revision:reload.revision()});
     if (!['GET','HEAD'].includes(req.method) && req.headers.origin !== `http://${host}`) return send(res,403,{error:'Invalid origin'});
+    const catalogRequest=url.pathname.match(/^\/api\/category-catalog\/([a-z0-9-]+)$/);
+    if(catalogRequest && req.method==='GET')return send(res,200,await categoryCatalog(catalogRequest[1],url.searchParams.get('tags')||''));
     if (url.pathname === '/api/health') return send(res,200,{ok:true});
     if(url.pathname==='/ui-components.css'&&['GET','HEAD'].includes(req.method)){
       const filename=path.join(ROOT,'public','ui-components.css'),stat=await fs.stat(filename);
@@ -39,7 +50,18 @@ export const server = http.createServer(async (req,res) => {
       const bytes=req.method==='HEAD'?'':await fs.readFile(filename);
       res.writeHead(200);return res.end(bytes);
     }
-    if(url.pathname==='/api/export-code'&&req.method==='POST')return send(res,200,await exportCode((await body(req)).content),'text/plain; charset=utf-8');
+    if(url.pathname==='/api/export-code'&&req.method==='POST'){
+      const {content,includeUiStyles}=await body(req);
+      return send(res,200,await exportCode(content,{includeUiStyles}),'text/plain; charset=utf-8');
+    }
+    if(url.pathname==='/api/minify-download'&&req.method==='POST'){
+      const { content, loader } = await body(req);
+      if (typeof content !== 'string' || !['css','js'].includes(loader)) return send(res,400,{error:'Ожидается код CSS или JS'});
+      const { code } = await transform(content,{
+        loader, minifyWhitespace:true, charset:'utf8', legalComments:'inline'
+      });
+      return send(res,200,code,'text/plain; charset=utf-8');
+    }
     if(url.pathname==='/api/pages'&&req.method==='POST')return send(res,201,{page:await createPage(await body(req))});
     if(url.pathname==='/api/categories'&&req.method==='POST')return send(res,201,{page:await createPage({...await body(req),type:'category'})});
     if(url.pathname==='/api/widgets'&&req.method==='POST'){
@@ -52,7 +74,7 @@ export const server = http.createServer(async (req,res) => {
     if(draft && req.method === 'GET'){
       const cached=previews.get(draft[1]);
       if(!cached || Date.now()-cached.createdAt>30*60*1000)return send(res,404,{error:'Preview expired'});
-      res.setHeader('Content-Security-Policy',previewCsp);
+      res.setHeader('Content-Security-Policy',categoryCsp(cached.categoryId,host));
       return send(res,200,cached.html,'text/html; charset=utf-8');
     }
     if (url.pathname === '/api/ui-blocks' && req.method === 'GET') return send(res,200,await uiBlocks());
@@ -60,7 +82,8 @@ export const server = http.createServer(async (req,res) => {
     if (uiApi && req.method === 'GET') return send(res,200,await uiBlock(uiApi[1],uiApi[2],uiOptions(url)));
     const uiPreview = url.pathname.match(/^\/ui-kit\/block\/([a-z0-9-]+)\/([a-z0-9-]+)$/);
     if (url.pathname === '/ui-kit' || uiPreview) {
-      res.setHeader('Content-Security-Policy',previewCsp.replace("connect-src 'none'","connect-src 'self'"));
+      const uiCsp=previewCsp.replace(/connect-src [^;]+/,"connect-src 'self'");
+      res.setHeader('Content-Security-Policy',uiPreview?uiCsp:uiCsp.replace("frame-src 'none'","frame-src 'self'"));
       return send(res,200,uiPreview ? await uiBlockPage(uiPreview[1],uiPreview[2],uiOptions(url)) : await uiKitPage(),'text/html; charset=utf-8');
     }
     if (url.pathname === '/api/project') {
@@ -88,16 +111,21 @@ export const server = http.createServer(async (req,res) => {
         let html = await previewPage(kind === 'layout' ? 'categories' : kind,kind === 'layout' ? 'status-collection' : id,override);
         if(data.editor===true)html=html.replace('</body>','<script src="/editor-preview.js"></script></body>');
         const token=randomUUID();
-        previews.set(token,{html,createdAt:Date.now()});
+        previews.set(token,{html,createdAt:Date.now(),categoryId:kind==='categories'?id:kind==='layout'?'status-collection':null});
         while(previews.size>20)previews.delete(previews.keys().next().value);
         return send(res,200,{url:`/preview/${token}`});
       }
       return send(res,405,{error:'Method not allowed'});
     }
+    if(url.pathname==='/blog'){
+      if(url.search){res.writeHead(302,{Location:'https://couturebook.ru/blog'+url.search});return res.end();}
+      res.setHeader('Content-Security-Policy',previewCsp);
+      return send(res,200,await previewPage('blog-catalog','blog'),'text/html; charset=utf-8');
+    }
     const page=(await json('data/pages.json')).find(p=>(p.url||'/'+p.id)===url.pathname);
     if(page){
-      res.setHeader('Content-Security-Policy',previewCsp);
-      return send(res,200,await previewPage(page.type==='landing'?'pages':'categories',page.id),'text/html; charset=utf-8');
+      res.setHeader('Content-Security-Policy',categoryCsp(page.type==='category'?page.id:null,host));
+      return send(res,200,await previewPage(page.type==='category'?'categories':'pages',page.id),'text/html; charset=utf-8');
     }
     if (url.pathname === '/status-collection' || url.pathname.startsWith('/produkciya/') || url.pathname.startsWith('/widget/')) {
       const [kind,id] = url.pathname === '/status-collection' ? ['categories','status-collection'] : url.pathname.startsWith('/widget/') ? ['widgets',url.pathname.split('/').pop()] : ['products',url.pathname.split('/').pop()];
@@ -110,10 +138,11 @@ export const server = http.createServer(async (req,res) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return send(res,405,{error:'Method not allowed'});
     const bytes = await fs.readFile(filename);
     res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; frame-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'");
-    return send(res,200,req.method === 'HEAD' ? '' : bytes,mime[path.extname(filename)] || 'application/octet-stream');
+    return send(res,200,req.method === 'HEAD' ? '' : bytes,mime[path.extname(filename)] || 'application/octet-stream', { autoReload: filename !== path.join(publicRoot, 'index.html') });
   } catch (error) {
     send(res,error.code === 'ENOENT' ? 404 : 400,{error:error.code === 'ENOENT' ? 'Not found' : error.message});
   }
 });
+server.on('close', () => reload.close());
 
 server.listen(port,'127.0.0.1',() => console.log(`COUTURE BOOK: http://127.0.0.1:${port}/admin`));

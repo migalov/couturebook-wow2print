@@ -5,6 +5,7 @@
 		}
 		.cb-ny {
 			--ny-paper: #f1f1f1;
+			--cb-community-social-bg: #fff;
 			--ny-white: #fff;
 			--ny-ink: #252321;
 			--ny-muted: #62605d;
@@ -1632,12 +1633,12 @@
 		}
 	</style>
 	<div class="cb-ny" role="region" aria-label="Новогодние фотокниги Couture Book">
-		<section class="ny-hero cb-ui-split" aria-labelledby="ny-hero-title" data-cb-ui-block="split" data-cb-ui-variant="happy-new-year-01">
+		<section class="ny-hero cb-ui-split cb-ui-split--viewport" aria-labelledby="ny-hero-title" data-cb-ui-block="split" data-cb-ui-variant="happy-new-year-01">
 			<picture class="ny-hero-media cb-ui-split__ny-hero-media">
 				<source media="(max-width: 767px)" srcset="https://static0.wow2print.com/storage/1619/content/image/15118091976afad4eabf7ca6.36059506.jpg" width="390" height="420" class="cb-ui-split__source">
 				<img src="https://static0.wow2print.com/storage/1619/content/image/8373387046af6ea862ae783.83962963.jpg" alt="Раскрытая фотокнига на&nbsp;кресле рядом с&nbsp;новогодней елкой" width="972" height="1080" fetchpriority="high" class="cb-ui-split__img">
 			</picture>
-			<div class="ny-hero-copy ny-plaid cb-ui-split__ny-hero-copy">
+			<div class="ny-hero-copy cb-ui-split__ny-hero-copy">
 				<div class="cb-ui-split__div">
 					<p class="ny-kicker cb-ui-split__ny-kicker cb-ui-split__kicker cb-ui-split__description" data-cb-ui-kicker="">Идеи фотокниг для&nbsp;подарка к&nbsp;Новому году</p>
 					<h1 id="ny-hero-title" class="cb-ui-split__h1 cb-ui-split__title">
@@ -1648,8 +1649,8 @@
 						напечатанными
 					</p>
 					<div class="ny-actions cb-ui-split__ny-actions">
-						<a class="ny-button ny-button--green cb-ui-split__ny-button cb-ui-split__button" href="#ny-catalog">Создать фотокнигу</a>
-						<a class="ny-button cb-ui-split__ny-button cb-ui-split__button" href="#ny-service">Соберем за&nbsp;вас</a>
+						<a class="cb-ui-split__ny-button cb-ui-split__button cb-ui-buttons__button cb-ui-buttons__button--dark" href="#ny-catalog">Создать фотокнигу</a>
+						<a class="cb-ui-split__ny-button cb-ui-split__button cb-ui-buttons__button cb-ui-buttons__button--bronze" href="#ny-service">Соберем за&nbsp;вас</a>
 					</div>
 				</div>
 			</div>
@@ -1771,7 +1772,7 @@
 				<button type="button" aria-label="Фотокнига в подарочной коробке" class="cb-ui-story-gallery__button"></button>
 			</div>
 		</section>
-		<section aria-labelledby="ny-steps-title" class="cb-ui-steps" data-cb-ui-block="steps" data-cb-ui-variant="happy-new-year-05" style=";;;--cb-ui-step-columns:3">
+		<section aria-labelledby="ny-steps-title" class="cb-ui-steps cb-ui-steps--cards cb-ui-steps--light" data-cb-ui-block="steps" data-cb-ui-variant="happy-new-year-05" style=";;;--cb-ui-step-columns:3">
 			<div class="ny-plaid ny-band cb-ui-steps__ny-plaid cb-ui-quote" data-cb-ui-block="quote" data-cb-ui-variant="happy-new-year-06">
 				<div class="ny-head cb-ui-steps__ny-head cb-ui-quote__ny-head">
 					<p class="ny-kicker cb-ui-steps__ny-kicker cb-ui-steps__kicker cb-ui-steps__description cb-ui-quote__ny-kicker cb-ui-quote__kicker cb-ui-quote__description" data-cb-ui-kicker="">
@@ -3501,7 +3502,7 @@
 				</h2>
 			    <p class="cb-ui-split__p cb-ui-split__description">Подарите любимым сертификат на&nbsp;фотокнигу. Владелец самостоятельно выберет фотографии и&nbsp;оформление для&nbsp;ценных воспоминаний  –  в&nbsp;книге ручной работы, которая станет частью интерьера</p>
 
-				<a class="ny-button cb-ui-split__ny-button cb-ui-split__button" href="/sertificat">Подарить сертификат</a>
+				<a class="cb-ui-split__ny-button cb-ui-split__button cb-ui-buttons__button cb-ui-buttons__button--bronze" href="/sertificat">Подарить сертификат</a>
 			</div>
 		</section>
 		<section class="ny-section ny-gift-section cb-ui-gift-grid" aria-labelledby="ny-gift-title" data-cb-ui-block="gift-grid" data-cb-ui-variant="happy-new-year-12">
@@ -3558,7 +3559,7 @@
 		</section>
 		<div class="ny-community ny-wrap cb-ui-community" data-cb-ui-block="community" data-cb-ui-variant="happy-new-year-13">
 			<section class="ny-community-card cb-ui-community__ny-community-card" aria-labelledby="ny-social-title">
-				<p class="ny-kicker cb-ui-community__ny-kicker cb-ui-community__kicker cb-ui-community__description" data-cb-ui-kicker="">Начните сейчас</p>
+				<p class="ny-kicker cb-ui-community__ny-kicker cb-ui-community__kicker cb-ui-community__description cb-ui-text--red" data-cb-ui-kicker="">Начните сейчас</p>
 				<h2 id="ny-social-title" class="cb-ui-community__h2 cb-ui-community__title">Будьте в&nbsp;курсе трендов и&nbsp;событий</h2>
 				<p class="cb-ui-community__p cb-ui-community__description"> Ждем вас в&nbsp;соцсетях: обзоры фотокниг, свежие коллекции, лучшие предложения от&nbsp;COUTURE BOOK. </p>
 				<div class="ny-social cb-ui-community__ny-social">
@@ -3856,9 +3857,9 @@
 		})();
 	</script>
 	<div class="ny-seo cb-ui-editorial" data-cb-ui-block="editorial" data-cb-ui-variant="happy-new-year-15">
-		<div class="cb-seo cb-ui-editorial__cb-seo">
-			<div class="cb-seo-wrap cb-ui-editorial__cb-seo-wrap" id="ny-seo-content">
-				<div class="cb-seo-column cb-ui-editorial__cb-seo-column">
+		<div class="cb-ui-editorial__cb-seo cb-ui-editorial cb-ui-seo" data-cb-ui-block="editorial">
+			<div class="cb-ui-seo__copy">
+				<div class="cb-ui-seo__column">
       <h2 class="cb-ui-editorial__h2 cb-ui-editorial__title">Новогодние подарки, которые сохраняют воспоминания</h2>
       <p class="cb-ui-editorial__p cb-ui-editorial__description">Новый год — время подарков, в которых особенно ценятся индивидуальность, красота и внимание к деталям. Новогодняя фотокнига COUTURE BOOK сохранит атмосферу праздничной съемки, семейные портреты и дорогие воспоминания. Дизайнерские материалы, премиальное оформление и профессиональная печать придают каждому изданию особую эстетику. Такой подарок станет достойным дополнением личной библиотеки или архива.</p>
 
@@ -3874,7 +3875,7 @@
       <p class="cb-ui-editorial__p cb-ui-editorial__description">Завершающий штрих к праздничному подарку — авторские открытки COUTURE BOOK: «Берегиня», «Алконост» и «Фараонка». Сказочные образы, художественная графика и сияющее 3D-тиснение фольгой создают атмосферу предновогоднего волшебства. Личная надпись с искренними пожеланиями превращает открытку в знак внимания. Такие изделия уместны и для корпоративных поздравлений — как изящное дополнение к подаркам деловым партнерам и коллегам.</p>
     </div>
 
-    <div class="cb-seo-column cb-ui-editorial__cb-seo-column">
+    <div class="cb-ui-seo__column">
       <h2 class="cb-ui-editorial__h2 cb-ui-editorial__title">Подарочный сертификат — возможность выбрать свою фотокнигу</h2>
       <p class="cb-ui-editorial__p cb-ui-editorial__description">Для тех, кто ценит индивидуальность и безупречное исполнение, подарочный сертификат COUTURE BOOK станет элегантным новогодним сюрпризом. Его обладатель самостоятельно определит формат и оформление будущего издания: от лаконичного фотожурнала до премиальной книги Heritage, которая со временем может стать семейной реликвией. Сертификат действует целый год — достаточно времени, чтобы отобрать лучшие снимки, обратиться к семейному архиву или подготовить новую фотосессию.</p>
       <p class="cb-ui-editorial__p cb-ui-editorial__description">Заказать сертификат можно в электронном виде или в печатном исполнении с конвертом из дизайнерской бумаги. Такой знак внимания уместен для частного поздравления, а также в качестве статусного корпоративного подарка партнерам и руководителям компаний. Продуманный дизайн и свобода выбора делают его особенно ценным для людей, которых трудно удивить.</p>
@@ -3889,29 +3890,10 @@
       <p class="cb-ui-editorial__p cb-ui-editorial__description">Новый год — прекрасный повод окружить себя красотой и подарить близким нечто по-настоящему личное. Представить лучшие события уходящего года на страницах VIP-издания, вновь пережить радость путешествий, встреч и семейных торжеств. И спустя много лет открыть ту же книгу, ощутить знакомую фактуру обложки, перелистать страницы и вспомнить, каким счастливым и насыщенным был этот год. Именно такие подарки со временем обретают особую ценность.</p>
     </div>
 			</div>
-			<button class="cb-seo-buttton-spoiler cb-ui-editorial__cb-seo-buttton-spoiler" type="button" aria-controls="ny-seo-content" aria-expanded="false">
-				<span class="cb-ui-editorial__span">Читать далее</span> <span class="cb-ui-editorial__span">Скрыть</span>
-				<span class="cb-icon cb-icon-arrow cb-ui-editorial__cb-icon" aria-hidden="true"></span>
-			</button>
+			<details class="cb-ui-seo__toggle"><summary class="cb-ui-seo__summary"><span class="cb-ui-seo__more">Читать далее</span><span class="cb-ui-seo__less">Скрыть</span></summary></details>
 		</div>
 	</div>
-	<script>
-		(() => {
-			const seo = document.getElementById("ny-seo-content").parentElement;
-			const toggle = seo.querySelector(".cb-seo-buttton-spoiler");
-
-			toggle.addEventListener(
-				"click",
-				(event) => {
-					// The original page script can also bind to this site's SEO button class.
-					event.stopImmediatePropagation();
-					const expanded = seo.classList.toggle("cb-seo---show");
-					toggle.setAttribute("aria-expanded", String(expanded));
-				},
-				{ capture: true }
-			);
-		})();
-	</script>    
+	    
 
 
 

@@ -9,3 +9,7 @@ node_modules/
 *.log
 data/history/
 
+# Temporary checks, browser profiles, and local CMS simulations
+/tmp/
+/output/*-remote-simulation/
+

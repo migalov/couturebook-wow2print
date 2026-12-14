@@ -1,0 +1,19 @@
+.cb-ui-story-gallery.cb-ui-story-gallery--portraits {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:24px;
+  width:calc(100% - 48px);
+  max-width:1620px;
+  margin:clamp(56px,8vw,150px) auto 0;
+  padding:0;
+}
+.cb-ui-story-gallery--portraits .cb-ui-story-gallery__img {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:387/498;
+  object-fit:cover;
+}
+@media(max-width:767px){
+  .cb-ui-story-gallery.cb-ui-story-gallery--portraits{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:calc(100% - 32px)}
+}

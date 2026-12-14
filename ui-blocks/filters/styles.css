@@ -30,17 +30,13 @@
 .cb-ui-filters.cb-ui-bg--transparent,.cb-ui-filters .cb-ui-bg--transparent{background:transparent!important}
 .cb-ui-filters.cb-ui-bg--tartan,.cb-ui-filters .cb-ui-bg--tartan{background:#1c3b2a url("https://static0.wow2print.com/storage/1619/content/image/3888415056af6ea949b4942.49804096.jpg") repeat center/326px 326px!important}
 
-
-
-
-
-
 /* cb-ui-standard-start */
 /* cb-ui-typography-standard */
 @layer cb-ui-typography {
 .cb-ui-filters.cb-ui-filters.cb-ui-filters :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
 .cb-ui-filters.cb-ui-filters.cb-ui-filters h1{line-height:1.2!important}
 .cb-ui-filters.cb-ui-filters.cb-ui-filters :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-filters.cb-ui-filters.cb-ui-filters :is(.ny-community-card,.cb-community__card) h2{font-family:FontLight,Inter,Arial,sans-serif!important;font-weight:300!important;font-size:clamp(24px, 1.5vw, 30px)!important}
 .cb-ui-filters.cb-ui-filters.cb-ui-filters [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
 @media(min-width:768px){.cb-ui-filters.cb-ui-filters.cb-ui-filters :is(h1,h2){font-size:28px!important}}
 @media(min-width:1025px){.cb-ui-filters.cb-ui-filters.cb-ui-filters :is(h1,h2){font-size:32px!important}.cb-ui-filters.cb-ui-filters.cb-ui-filters [data-cb-ui-kicker]{font-size:14px!important}}

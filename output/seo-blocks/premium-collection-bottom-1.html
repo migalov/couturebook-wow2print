@@ -1,0 +1,146 @@
+<style data-cb-ui-export="">
+
+/* Imported page variants */
+@keyframes cb-sheet-enter{ from { transform: translateY(36px); } to { transform: translateY(0); } }
+
+/* Shared UI-kit typography; layout remains specific to the pattern. */
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__title{font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important;font-weight:300!important}
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__title em{font-family:var(--cb-ui-font-accent,var(--font-unique,"TT Livret Display")),Georgia,serif!important;font-weight:300!important;font-style:italic!important}
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__description{font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif)}
+.cb-ui-editorial.cb-ui-editorial,.cb-ui-editorial.cb-ui-editorial *{box-sizing:border-box}
+.cb-ui-editorial.cb-ui-editorial img{max-width:100%}
+.cb-ui-editorial.cb-ui-editorial [hidden]{display:none!important}
+.cb-ui-editorial.cb-ui-editorial :is(a,button,input,summary):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial h1{line-height:1.2!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:32px!important}.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:36px!important}}
+}
+/* cb-ui-appearance: element choices are independent of panel themes */
+/* cb-ui-palette-v2 */
+
+/* cb-ui-standard-start */
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial h1{line-height:1.2!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:32px!important}.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:36px!important}}
+}
+
+/* cb-ui-standard-end */
+.cb-ui-seo {
+  --cb-seo-fade: linear-gradient(to bottom, #000 29%, transparent);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 2.5vw, 36px);
+}
+
+.cb-ui-seo > .cb-ui-seo__copy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  color: color-mix(in srgb, currentColor 64%, transparent);
+  font: 400 12px/1.4 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);
+  height: auto;
+  overflow: clip;
+}
+
+.cb-ui-seo:not(:has(> .cb-ui-seo__toggle[open], > .cb-ui-seo__copy :focus-visible)) > .cb-ui-seo__copy {
+  height: 88px;
+  -webkit-mask-image: var(--cb-seo-fade);
+  mask-image: var(--cb-seo-fade);
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column :is(p, li) {
+  color: inherit;
+  font: inherit;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column :is(p, ul, ol) {
+  margin-block: 0 20px;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column > :last-child {
+  margin-bottom: 0;
+}
+
+@layer cb-ui-typography {
+  .cb-ui-seo .cb-ui-seo__copy :is(em, i) {
+    font-family: inherit !important;
+    font-style: normal !important;
+    font-weight: inherit !important;
+  }
+
+  .cb-ui-seo .cb-ui-seo__copy > .cb-ui-seo__column.cb-ui-seo__column :is(h2, h3):not([class*="--type-"]) {
+    margin: 0 0 5px;
+    color: inherit;
+    font: 400 14px/1.35 FontRegular, Inter, Arial, sans-serif !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cb-ui-seo > .cb-ui-seo__copy {
+    interpolate-size: allow-keywords;
+    transition: height 320ms ease-in-out;
+  }
+}
+
+.cb-ui-seo > .cb-ui-seo__toggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.cb-ui-seo .cb-ui-seo__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  color: inherit;
+  cursor: pointer;
+  list-style: none;
+  font: 400 12px/1.4 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);
+}
+
+.cb-ui-seo__summary::-webkit-details-marker {
+  display: none;
+}
+
+.cb-ui-seo__summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.cb-ui-seo__toggle[open] .cb-ui-seo__summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.cb-ui-seo__toggle[open] .cb-ui-seo__more,
+.cb-ui-seo__toggle:not([open]) .cb-ui-seo__less {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .cb-ui-seo > .cb-ui-seo__copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+</style>
+<div class="cb-ui-editorial cb-ui-seo" data-cb-ui-block="editorial"> <div class="cb-ui-seo__copy"> <div class="cb-ui-seo__column"> <h2 class="cb-ui-editorial__title">Коллекция фотокниг Premium</h2> <p class="cb-ui-editorial__description">Бренд COUTURE BOOK представляет коллекцию Premium. Эти премиум издания олицетворяют гармоничный союз элегантной классики и&nbsp;современных технологий печати, создающий новую эстетику в&nbsp;мире фотокниг.</p> <h2 class="cb-ui-editorial__title">Уникальные черты коллекции фотокниг Premium</h2> <p class="cb-ui-editorial__description">В&nbsp;коллекции Premium представлены 8 роскошных изданий с&nbsp;фотоокном и&nbsp;тиснением на&nbsp;твердой обложке. Каждая книга дополнена шубером – футляром из&nbsp;дизайнерской бумаги, в&nbsp;котором клиент получает свою фотолетопись. Шубер дополнен блинтовым тиснением с&nbsp;графикой, повторяющей графику форзаца. Футляр выполняет защитную и&nbsp;декоративную функцию, а&nbsp;также придает фотопродукту утонченность и&nbsp;законченность.</p> <p class="cb-ui-editorial__description">Обложки изданий отражают модные тенденции последних лет: они выполнены в&nbsp;приглушенных природных тонах, черном цвете и&nbsp;в&nbsp;оттенке «Mocha Mousse», который институт Pantone назвал цветом 2025 года. Книги гармонично сочетаются между собой, создавая единую серию фотоисторий, при&nbsp;этом каждая из&nbsp;них самостоятельна и&nbsp;отличается уникальным оформлением, отражающим стиль «тихой роскоши».</p> <p class="cb-ui-editorial__description">Помимо этих различий, стоит отметить и&nbsp;особенности цветовой палитры каждой книги в&nbsp;коллекции. Так как в&nbsp;дизайне применяются материалы разных цветов, оттенок тиснения и&nbsp;форзаца подобран с&nbsp;учетом гармоничности сочетаний. Тематике изделий соответствует определенный паттерн – бесшовный узор на&nbsp;форзаце, выполненный фольгой того же цвета, что и&nbsp;на&nbsp;обложке.&nbsp;</p> <p class="cb-ui-editorial__description">У&nbsp;книг коллекции Premium также есть уникальный переплет: их страницы раскрываются на&nbsp;абсолютно ровные 180 градусов, а&nbsp;блок имеет открытый срез, декоративно оформленный дизайнерской бумагой. Форзац изделия украшен тиснением в&nbsp;виде паттерна — бесшовного повторяющегося рисунка.</p> <h2 class="cb-ui-editorial__title">Тематики фотокниг коллекции Premium</h2> <p class="cb-ui-editorial__description">В&nbsp;коллекции Premium 2 вида изданий, воплощающих популярные тематики фотографий и&nbsp;воспоминаний.</p> <p class="cb-ui-editorial__description">Фотокниги «Stories» – это 4 книги в&nbsp;обложке из&nbsp;тканевого материала. Их названия отражают самые важные моменты жизни: «Stories about us», «Love in...», «Happy days» и&nbsp;«Simple stories». Альбомы станут местом для&nbsp;хранения ваших значимых повседневных историй — о&nbsp;прогулках и&nbsp;путешествиях, свиданиях и&nbsp;встречах, праздниках и&nbsp;знаменательных событиях.</p> <p class="cb-ui-editorial__description">Для&nbsp;спокойных размеренных фотоисторий мы подобрали «природную» палитру, включающую оттенко азуро, графит, верде и&nbsp;мокко. Шубер из&nbsp;дизайнерской бумаги, который идет в&nbsp;комплекте, внешне повторяет оформление обложки, а&nbsp;его внутренняя часть выполнена в&nbsp;черном цвете. Шубер украшен блинтовым тиснением, соответствующим тиснению на&nbsp;форзаце и&nbsp;подчеркивающим премиальный статус и&nbsp;дизайн книги.</p> <p class="cb-ui-editorial__description">Фотокниги «Wedding» – это изящные издания на&nbsp;свадебную тематику. Их обложки изготовлены из&nbsp;материала «Жемчужный лен» и&nbsp;имеют разные цвета — «Графит», «Флюорит», «Лунный камень» и&nbsp;«Гематит». Каждая книга дополнена тиснением в&nbsp;тон оттенка обложки и&nbsp;представляет собой современную эстетику свадебных фотоальбомов, строгую, продуманную и&nbsp;стильную.</p> <p class="cb-ui-editorial__description">Шубер для&nbsp;таких книг подобран неклассический: снаружи он выполнен из&nbsp;металлизированной бумаги, а&nbsp;внутри имеет глубокий черный цвет. Такой контраст дает необычное сочетание, подходящее для&nbsp;свадебных фотоисторий, фото помолвки и&nbsp;венчания. Шубер оформлен блинтовым тиснением, повторяющим узор на&nbsp;форзаце, что создает единый лаконичный стиль.</p> </div> <div class="cb-ui-seo__column"> <h2 class="cb-ui-editorial__title">Технические характеристики</h2> <p class="cb-ui-editorial__description">Фотокниги коллекции Premium представлены в&nbsp;двух форматах: 225х225 мм и&nbsp;225х300 мм. Это не&nbsp;pocket-версия фотоальбомов, а&nbsp;роскошные издания с&nbsp;плотными, но&nbsp;гибкими страницами, которые станут украшением интерьера и&nbsp;прекрасным подарком близкому человеку.</p> <p class="cb-ui-editorial__description">На&nbsp;обложках книг предусмотрено окно для&nbsp;фотографии – ее можно разместить в&nbsp;онлайн-редакторе. В&nbsp;дополнение к&nbsp;основному тиснению на&nbsp;обложке вы можете добавить персональное, отражающее тематику наполнения.</p> <p class="cb-ui-editorial__description">Внутри изданий – блок на&nbsp;80 страниц, изготовленных из&nbsp;бумаги плотностью 260 г/м2 натурального белого цвета. На&nbsp;них найдется место трогательным цветным фотоисториям, черно-белым кадрам профессиональной фотосессии, череде фото ярких семейных праздников и&nbsp;самым значимым в&nbsp;жизни моментам.</p> <h2 class="cb-ui-editorial__title">Как оформить заказ</h2> <p class="cb-ui-editorial__description">Создайте премиальное издание на&nbsp;сайте COUTURE BOOK на&nbsp;компьютере или&nbsp;смартфоне. Пройдите регистрацию, выберите книгу из&nbsp;коллекции Premium в&nbsp;зависимости от&nbsp;желаемого дизайна и&nbsp;необходимых характеристик – формата, материала обложки, тиснения.&nbsp;</p> <p class="cb-ui-editorial__description">Для&nbsp;заполнения макета изображениями нажмите «Заказать фотокнигу». На&nbsp;экране появится онлайн-конструктор. Загрузите фото, выберите готовые шаблоны и&nbsp;наполните их снимками. Сохраните проект и&nbsp;перейдите «В корзину».</p> <p class="cb-ui-editorial__description">Введите данные в&nbsp;поле заказа и&nbsp;укажите способ получения продукта. Для&nbsp;клиентов бренда COUTURE BOOK доступен самовывоз из&nbsp;шоурума в&nbsp;Москве и&nbsp;доставка по&nbsp;России. Оплатите книгу и&nbsp;ждите сообщения о&nbsp;ее готовности.</p> <h2 class="cb-ui-editorial__title">Преимущества COUTURE BOOK</h2> <p class="cb-ui-editorial__description">Бренд COUTURE BOOK изготавливает фотокниги на&nbsp;собственном производстве с&nbsp;современными печатными машинами HP INDIGO 7600, 7900, 12000, используя безопасные и&nbsp;экологические полиграфические материалы. Благодаря этому книги имеют отличное качество и&nbsp;долгие сроки хранения.</p> <p class="cb-ui-editorial__description">Изготовление книг происходит с&nbsp;применением цифровой офсетной печати. Этот метод обеспечивает качественную цветопередачу и&nbsp;точность фотографий, а&nbsp;также выполнение заказов от&nbsp;10 рабочих дней.</p> <p class="cb-ui-editorial__description">В&nbsp;каталоге COUTURE BOOK вы найдете книги, отвечающие индивидуальным требованиям. Помимо коллекции Premium, здесь есть фотопродукты разных тематик, варианты с&nbsp;современным и&nbsp;классическим дизайном, в&nbsp;стиле последних трендов и&nbsp;с&nbsp;элементами винтажной эстетики. Для&nbsp;удобства на&nbsp;сайте размещены подразделы с&nbsp;примерами использования фотокниг в&nbsp;зависимости от&nbsp;профессии или&nbsp;статуса клиента, событий и&nbsp;функции издания.</p> <p class="cb-ui-editorial__description">Оформить премиальное издание можно онлайн на&nbsp;сайте COUTURE BOOK. Благодаря готовым шаблонам создание книги занимает 1-2 часа. Получить готовый заказ можно в&nbsp;срок от&nbsp;10 рабочих дней в&nbsp;Москве в&nbsp;шоуруме бренда или&nbsp;в&nbsp;своем городе через&nbsp;доставку.&nbsp;</p> <p class="cb-ui-editorial__description">На&nbsp;сайте COUTURE BOOK клиентам доступна услуга «Соберем за&nbsp;вас». Оставьте заявку с&nbsp;фотографиями и&nbsp;подробным ТЗ, и&nbsp;дизайнер бренда выполнит макет вашей идеальной книги. После внесения правок и&nbsp;согласования работы он передаст вам проект в&nbsp;электронном виде. Далее готовый результат вы можете сразу отправить в&nbsp;печать на&nbsp;нашем сайте.</p> <p class="cb-ui-editorial__description">Коллекция фотокниг Premium – это возможность создать что-то по-настоящему роскошное, элегантное и&nbsp;ценное для&nbsp;себя и&nbsp;своих близких. Это книги, которые выглядят, как дорогие изделия ручной работы, но&nbsp;изготавливаются намного быстрее. Их хочется дарить, хранить, передавать следующим поколениям и&nbsp;бесконечное количество раз пересматривать, вновь и&nbsp;вновь погружаясь в&nbsp;счастливые воспоминания.</p> </div> </div> <details class="cb-ui-seo__toggle"><summary class="cb-ui-seo__summary"><span class="cb-ui-seo__more">Читать далее</span><span class="cb-ui-seo__less">Скрыть</span></summary></details> </div>

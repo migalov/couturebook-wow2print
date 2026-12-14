@@ -365,6 +365,7 @@
 .cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
 .cb-ui-editorial.cb-ui-editorial.cb-ui-editorial h1{line-height:1.2!important}
 .cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(.ny-community-card,.cb-community__card) h2{font-family:FontLight,Inter,Arial,sans-serif!important;font-weight:300!important;font-size:clamp(24px, 1.5vw, 30px)!important}
 .cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
 @media(min-width:768px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:28px!important}}
 @media(min-width:1025px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:32px!important}.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:14px!important}}
@@ -439,13 +440,13 @@
 .cb-ui-editorial .cb-ui-editorial__button.cb-ui-bg--green{border-color:var(--cb-ui-green, #1c3b2a)!important}
 .cb-ui-editorial .cb-ui-editorial__button.cb-ui-bg--transparent{border-color:currentColor!important}
 
-
 /* cb-ui-standard-start */
 /* cb-ui-typography-standard */
 @layer cb-ui-typography {
 .cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
 .cb-ui-editorial.cb-ui-editorial.cb-ui-editorial h1{line-height:1.2!important}
 .cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(.ny-community-card,.cb-community__card) h2{font-family:FontLight,Inter,Arial,sans-serif!important;font-weight:300!important;font-size:clamp(24px, 1.5vw, 30px)!important}
 .cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
 @media(min-width:768px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:28px!important}}
 @media(min-width:1025px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:32px!important}.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:14px!important}}

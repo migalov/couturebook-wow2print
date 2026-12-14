@@ -1,0 +1,41 @@
+<style data-cb-ui-export="">
+.cb-ui-announcement,.cb-ui-announcement *,.cb-ui-announcement *::before,.cb-ui-announcement *::after{box-sizing:border-box}
+.cb-ui-announcement{container-type:inline-size;background:var(--cb-ui-light, #f2f2f3);color:var(--cb-ui-ink, var(--color-black, #231f20));font:400 15px/1.55 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);text-align:left;overflow-wrap:anywhere}
+.cb-ui-announcement .cb-ui-announcement__inner{display:flex;align-items:center;gap:clamp(24px,3cqw,56px);margin:auto;padding:32px 4%}
+.cb-ui-announcement .cb-ui-announcement__kicker{display:flex;align-items:center;gap:12px;margin:0;color:inherit;font:500 14px/1.5 var(--cb-ui-font-medium, FontMedium, Inter, Arial, sans-serif);letter-spacing:.14em;text-transform:uppercase}
+.cb-ui-announcement:where(:not([class*="cb-ui-bg--"]),.cb-ui-bg--white,.cb-ui-bg--light,.cb-ui-bg--gray) .cb-ui-announcement__kicker{color:var(--cb-ui-red,#860808)}
+.cb-ui-announcement .cb-ui-announcement__kicker::before{content:"!";display:grid;place-items:center;flex:none;width:26px;height:26px;border:1px solid currentColor;border-radius:50%;font:500 16px/1 var(--cb-ui-font-medium, FontMedium, Inter, Arial, sans-serif);letter-spacing:0}
+.cb-ui-announcement .cb-ui-announcement__copy{flex:1;min-width:0;padding-left:clamp(24px,3cqw,56px);border-left:1px solid currentColor}
+.cb-ui-announcement .cb-ui-announcement__title{margin:0;color:inherit;font:300 26px/1.25 var(--cb-ui-font-display, Font2Light, "TT Livret Display", Georgia, serif)}
+.cb-ui-announcement .cb-ui-announcement__text{margin:8px 0 0;color:inherit;font:inherit}
+.cb-ui-announcement :is(a,button,input):focus-visible{outline:2px solid currentColor;outline-offset:5px}
+@container (max-width:767px){
+  .cb-ui-announcement .cb-ui-announcement__inner{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 20px}
+  .cb-ui-announcement .cb-ui-announcement__copy{flex:auto;padding:0;border:0;width:100%}
+}
+/* cb-ui-appearance: element choices are independent of panel themes */
+/* cb-ui-palette-v2 */
+
+/* cb-ui-standard-start */
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-announcement.cb-ui-announcement.cb-ui-announcement :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-announcement.cb-ui-announcement.cb-ui-announcement h1{line-height:1.2!important}
+.cb-ui-announcement.cb-ui-announcement.cb-ui-announcement :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-announcement.cb-ui-announcement.cb-ui-announcement [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-announcement.cb-ui-announcement.cb-ui-announcement :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-announcement.cb-ui-announcement.cb-ui-announcement :is(h1,h2){font-size:32px!important}.cb-ui-announcement.cb-ui-announcement.cb-ui-announcement [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-announcement.cb-ui-announcement.cb-ui-announcement :is(h1,h2){font-size:36px!important}}
+}
+
+/* cb-ui-standard-end */
+</style>
+<aside class="cb-ui-announcement" data-cb-ui-block="announcement">
+  <div class="cb-ui-announcement__inner">
+    <p class="cb-ui-announcement__kicker" data-cb-ui-kicker="">Важно</p>
+    <div class="cb-ui-announcement__copy">
+      <h2 class="cb-ui-announcement__title">Заказы к&nbsp;Новому году</h2>
+      <p class="cb-ui-announcement__text">Из-за&nbsp;сезонной загрузки сроки производства увеличены — оформляйте заказы заранее. Мы всегда стремимся помочь, но&nbsp;наши возможности не&nbsp;безграничны: если&nbsp;сроки поджимают, напишите нам — проверим загрузку и&nbsp;сориентируем.</p>
+    </div>
+  </div>
+</aside>

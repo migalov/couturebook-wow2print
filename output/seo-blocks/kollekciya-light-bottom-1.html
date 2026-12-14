@@ -1,0 +1,146 @@
+<style data-cb-ui-export="">
+
+/* Imported page variants */
+@keyframes cb-sheet-enter{ from { transform: translateY(36px); } to { transform: translateY(0); } }
+
+/* Shared UI-kit typography; layout remains specific to the pattern. */
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__title{font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important;font-weight:300!important}
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__title em{font-family:var(--cb-ui-font-accent,var(--font-unique,"TT Livret Display")),Georgia,serif!important;font-weight:300!important;font-style:italic!important}
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__description{font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif)}
+.cb-ui-editorial.cb-ui-editorial,.cb-ui-editorial.cb-ui-editorial *{box-sizing:border-box}
+.cb-ui-editorial.cb-ui-editorial img{max-width:100%}
+.cb-ui-editorial.cb-ui-editorial [hidden]{display:none!important}
+.cb-ui-editorial.cb-ui-editorial :is(a,button,input,summary):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial h1{line-height:1.2!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:32px!important}.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:36px!important}}
+}
+/* cb-ui-appearance: element choices are independent of panel themes */
+/* cb-ui-palette-v2 */
+
+/* cb-ui-standard-start */
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial h1{line-height:1.2!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:32px!important}.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:36px!important}}
+}
+
+/* cb-ui-standard-end */
+.cb-ui-seo {
+  --cb-seo-fade: linear-gradient(to bottom, #000 29%, transparent);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 2.5vw, 36px);
+}
+
+.cb-ui-seo > .cb-ui-seo__copy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  color: color-mix(in srgb, currentColor 64%, transparent);
+  font: 400 12px/1.4 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);
+  height: auto;
+  overflow: clip;
+}
+
+.cb-ui-seo:not(:has(> .cb-ui-seo__toggle[open], > .cb-ui-seo__copy :focus-visible)) > .cb-ui-seo__copy {
+  height: 88px;
+  -webkit-mask-image: var(--cb-seo-fade);
+  mask-image: var(--cb-seo-fade);
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column :is(p, li) {
+  color: inherit;
+  font: inherit;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column :is(p, ul, ol) {
+  margin-block: 0 20px;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column > :last-child {
+  margin-bottom: 0;
+}
+
+@layer cb-ui-typography {
+  .cb-ui-seo .cb-ui-seo__copy :is(em, i) {
+    font-family: inherit !important;
+    font-style: normal !important;
+    font-weight: inherit !important;
+  }
+
+  .cb-ui-seo .cb-ui-seo__copy > .cb-ui-seo__column.cb-ui-seo__column :is(h2, h3):not([class*="--type-"]) {
+    margin: 0 0 5px;
+    color: inherit;
+    font: 400 14px/1.35 FontRegular, Inter, Arial, sans-serif !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cb-ui-seo > .cb-ui-seo__copy {
+    interpolate-size: allow-keywords;
+    transition: height 320ms ease-in-out;
+  }
+}
+
+.cb-ui-seo > .cb-ui-seo__toggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.cb-ui-seo .cb-ui-seo__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  color: inherit;
+  cursor: pointer;
+  list-style: none;
+  font: 400 12px/1.4 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);
+}
+
+.cb-ui-seo__summary::-webkit-details-marker {
+  display: none;
+}
+
+.cb-ui-seo__summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.cb-ui-seo__toggle[open] .cb-ui-seo__summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.cb-ui-seo__toggle[open] .cb-ui-seo__more,
+.cb-ui-seo__toggle:not([open]) .cb-ui-seo__less {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .cb-ui-seo > .cb-ui-seo__copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+</style>
+<div class="cb-ui-editorial cb-ui-seo" data-cb-ui-block="editorial"> <div class="cb-ui-seo__copy"> <div class="cb-ui-seo__column"> <h2 class="cb-ui-editorial__title">Журнал </h2> <p class="cb-ui-editorial__description">Проект COUTURE BOOK предлагает услуги печати журналов на&nbsp;заказ. На&nbsp;сайте вы можете оформить персональный журнал с&nbsp;фото и&nbsp;получить его в&nbsp;срок от&nbsp;5 рабочих дней с&nbsp;доставкой по&nbsp;России.</p> <p class="cb-ui-editorial__description">Коллекция Light 一 журналы, в&nbsp;которых найдется место для&nbsp;повседневных фотоисторий, тематических фотосессий и&nbsp;торжественных кадров. Дизайнеры COUTURE BOOK разработали оформление, вдохновляясь европейской эстетикой, премиальными фотокнигами и&nbsp;глянцем. Благодаря этому, а&nbsp;также качественным материалам и&nbsp;современным технологиям коллекция получилась выразительной и&nbsp;соответствующей духу нашего времени.</p> <h2 class="cb-ui-editorial__title">Журналы коллекции</h2> <p class="cb-ui-editorial__description">На&nbsp;сайте COUTURE BOOK в&nbsp;коллекции Light доступны 3 вида изданий 一 лаконичный «Lifestyle», броский и&nbsp;глянцевый «Gloss», компактный «Zinbook». Они отличаются не&nbsp;только дизайном и&nbsp;форматами, но&nbsp;и&nbsp;объемом: для&nbsp;удобства клиента мы создали фотожурналы с&nbsp;блоком на&nbsp;64, 48 и&nbsp;28 страниц.</p> <p class="cb-ui-editorial__description">В&nbsp;каждой серии 一 4 варианта обложки в&nbsp;едином стиле. Преимущество такого оформления в&nbsp;том, что вы можете позже заказать другое издание из&nbsp;серии, которое будет сочетаться с&nbsp;первым и&nbsp;продолжать уже начатую вами историю.</p> <h2 class="cb-ui-editorial__title">Журналы Lifestyle</h2> <p class="cb-ui-editorial__description">Название говорит само за&nbsp;себя: эти издания предназначены для&nbsp;историй в&nbsp;формате лайфстайл, рассказов о&nbsp;важных событиях и&nbsp;моментов семейных фотосессий. Дизайн сочетает в&nbsp;себе обложку в&nbsp;стиле европейского минимализма, благородные оттенки палитры и&nbsp;утонченное тиснение фольгой, что несомненно оценят ценители и&nbsp;классического, и&nbsp;современного стиля.</p> <p class="cb-ui-editorial__description">Размер изданий lifestyle 一 220х280 мм, поэтому они подходят для&nbsp;снимков, сделанных на&nbsp;смартфон, и&nbsp;для&nbsp;кадров, созданных на&nbsp;профессиональную камеру. Благодаря использованию матовой дизайнерской бумаги плотностью 170 г/м² распечатанные изображения приобретают чуть шероховатую структуру, которая придает приятных тактильных ощущений фотосникам. На&nbsp;64 страницах можно разместить от&nbsp;60 до&nbsp;120 цветных и&nbsp;черно-белых фотографий с&nbsp;воспоминаниями, а&nbsp;в&nbsp;окно на&nbsp;обложке 一 портрет главного героя, что добавит еще больше индивидуальности альбому.</p> <h2 class="cb-ui-editorial__title">Модный Gloss</h2> <p class="cb-ui-editorial__description">Закажите персональное издание 220х280 мм в&nbsp;стиле VOGUE на&nbsp;сайте COUTURE BOOK. Глянцевая обложка с&nbsp;надписью, 48 страниц и&nbsp;лучшие фотографии в&nbsp;прекрасном качестве一 то, что необходимо любительницам Pinterest и&nbsp;модных журналов.</p> <p class="cb-ui-editorial__description">Создайте роскошный альбом Gloss в&nbsp;тематиках Woman, Wedding, Honeymoon и&nbsp;Travel, подготовленных специально для&nbsp;портретной и&nbsp;свадебной фотосессии, фотоснимков медового месяца и&nbsp;насыщенного событиями путешествия. Для&nbsp;создания блока издания используется матовая дизайнерская бумага плотностью 170 г/м², которая продолжает эстетику глянца, люксовых брендов и&nbsp;подходит для&nbsp;цветных и&nbsp;черно-белых снимков.</p> </div> <div class="cb-ui-seo__column"> <h2 class="cb-ui-editorial__title">Zinbook</h2> <p class="cb-ui-editorial__description">Начать свой путь в&nbsp;мире фотокниг можно с&nbsp;компактного зинбука 155х220 мм. Такой мини-альбом подойдет для&nbsp;личных фотографий, ярких праздничных моментов и&nbsp;важных событий, а&nbsp;также в&nbsp;качестве подарка близким.</p> <p class="cb-ui-editorial__description">Для&nbsp;наполнения можно выбрать тематическую обложку с&nbsp;надписью «Happy», «Moments», «Travel», «Life». Они выполнены из&nbsp;мелованной бумаги с&nbsp;матовой ламинацией, что добавляет приятных тактильных ощущений альбому. Каждой тематике соответствует определенный цвет 一 красный, бежевый, оливковый и&nbsp;серый.</p> <p class="cb-ui-editorial__description">На&nbsp;28 страницах зинбука можно разместить 25-40 кадров, дополнить их заметками, датами и&nbsp;текстом. В&nbsp;компактном формате вашим памятным историям, эмоциям и&nbsp;воспоминаниям тоже найдется достойное место.</p> <h2 class="cb-ui-editorial__title">Преимущества коллекции</h2> <ul> <li>Журналы с&nbsp;мягким переплетом сохранят ваши позитивные моменты и&nbsp;кадры с&nbsp;профессиональных фотосессий в&nbsp;уникальном формате, которым можно дополнительно украсить личное и&nbsp;рабочее пространство.</li> <li>Блок, сшитый на&nbsp;нитку, добавляет долговечности изделиям, поэтому вы можете смело демонстрировать альбомы друзьям и&nbsp;не&nbsp;волноваться о&nbsp;целостности страниц.</li> <li>Благодаря качественным материалам, дизайнерской бумаге и&nbsp;печати на&nbsp;современном оборудовании вы получите эффектное издание с&nbsp;четкой цветопередачей.</li> <li>Журналы можно заказать на&nbsp;сайте с&nbsp;помощью онлайн-редактора. В&nbsp;нем размещена инструкция и&nbsp;готовые шаблоны, которые упростят процесс создания альбома.</li> <li>При&nbsp;оформлении издания вы можете проявить свою фантазию и&nbsp;художественный вкус, воплотить собственные дизайнерские идеи и&nbsp;повторить приемы из&nbsp;глянца.</li> </ul> <p class="cb-ui-editorial__description">Остались вопросы?</p> <p class="cb-ui-editorial__description">Свяжитесь с&nbsp;менеджером COUTURE BOOK по&nbsp;телефону +7 495 215 0418 или&nbsp;электронной почте support@couturebook.ru. Он проконсультирует вас о&nbsp;продукции, поможет выбрать издание и&nbsp;подскажет решение возникшей проблемы.</p> </div> </div> <details class="cb-ui-seo__toggle"><summary class="cb-ui-seo__summary"><span class="cb-ui-seo__more">Читать далее</span><span class="cb-ui-seo__less">Скрыть</span></summary></details> </div>

@@ -6,6 +6,7 @@ const definitions = {
   link:['cb-ui-link',[['anchor','Ссылка']]],
   tag:['cb-ui-tag',[['label','Надпись']]],
   note:['cb-ui-note',[['text','Текст']]],
+  announcement:['cb-ui-announcement',[['kicker','Метка'],['title','Заголовок','display'],['text','Текст'],['link','Ссылка']]],
   collection:['cb-ui-collection',[['title','Название коллекции','display'],['description','Описание'],['price','Цена','display']]],
   events:['cb-ui-events',[['kicker','Надзаголовок'],['title','Заголовок','display'],['description','Описание'],['name','Название карточки','display'],['summary','Описание карточки']]],
   quote:['cb-ui-quote',[['kicker','Надзаголовок'],['text','Текст цитаты','display']]],
@@ -14,7 +15,7 @@ const definitions = {
 for(const id of ['split','feature-grid','story-gallery','steps','product-selection','service-price','service-table','request','community','faq','reviews','editorial','banner-slider','catalog-controls','gift-grid']){
   definitions[id]=['cb-ui-'+id,[['kicker','Надзаголовок'],['title','Заголовок','display'],['description','Текст'],['item-title','Заголовок карточки','display'],['button','Кнопка','body',true]]];
 }
-definitions.steps=['cb-ui-steps',[['kicker','Надзаголовок'],['title','Заголовок секции','display'],['number','Число шага','number'],['item-title','Заголовок шага','display'],['item-text','Текст шага'],['item-link','Ссылка шага']]];
+definitions.steps=['cb-ui-steps',[['kicker','Надзаголовок'],['title','Заголовок секции','display'],['number','Число шага','number'],['item-title','Заголовок шага'],['item-text','Текст шага'],['item-link','Ссылка шага'],['item','Карточка шага']]];
 export const textureUrl='https://static0.wow2print.com/storage/1619/content/image/3888415056af6ea949b4942.49804096.jpg';
 export const palette=[
   {id:'black',title:'Черный',hex:'#231F20',css:'var(--cb-ui-ink, var(--color-black, #231f20))'},

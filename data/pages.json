@@ -95,5 +95,99 @@
     "remoteImages": true,
     "createdAt": "2026-12-10T15:45:36.268Z",
     "source": "https://couturebook.ru/heritage-collection"
+  },
+  {
+    "id": "kollekciya-klassika",
+    "title": "Коллекция Классика Classis",
+    "type": "category",
+    "url": "/kollekciya-klassika",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "shell": "pages/kollekciya-klassika/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-11T08:40:44.490Z",
+    "source": "https://couturebook.ru/kollekciya-klassika"
+  },
+  {
+    "id": "kollekciya-light",
+    "title": "Коллекция Легкая Light",
+    "type": "category",
+    "url": "/kollekciya-light",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "shell": "pages/kollekciya-light/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-11T08:42:11.636Z",
+    "source": "https://couturebook.ru/kollekciya-light"
+  },
+  {
+    "id": "premium-collection",
+    "title": "Коллекция Премиум Premium",
+    "type": "category",
+    "url": "/premium-collection",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "shell": "pages/premium-collection/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-11T08:43:03.608Z",
+    "source": "https://couturebook.ru/premium-collection"
+  },
+  {
+    "id": "kollekciya-minimalizm",
+    "title": "Коллекция Минимализм | Minimalism",
+    "type": "category",
+    "url": "/kollekciya-minimalizm",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "shell": "pages/kollekciya-minimalizm/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-11T08:43:26.160Z",
+    "source": "https://couturebook.ru/kollekciya-minimalizm"
+  },
+  {
+    "id": "pravo-na-pereplet-pochemu-foto-s-telefona-dostoyny-fotoknigi-premium",
+    "title": "Право на переплет: почему фото с телефона достойны фотокниги Premium",
+    "type": "blog",
+    "url": "/blog/pravo-na-pereplet-pochemu-foto-s-telefona-dostoyny-fotoknigi-premium",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/pravo-na-pereplet-pochemu-foto-s-telefona-dostoyny-fotoknigi-premium/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-11T11:21:52.967Z",
+    "source": "https://couturebook.ru/blog/pravo-na-pereplet-pochemu-foto-s-telefona-dostoyny-fotoknigi-premium"
+  },
+  {
+    "id": "4-kanona-pozicionirovaniya-tisneniya-dlya-avtorskoy-fotoknigi",
+    "title": "4 канона позиционирования тиснения для авторской фотокниги",
+    "type": "blog",
+    "url": "/blog/4-kanona-pozicionirovaniya-tisneniya-dlya-avtorskoy-fotoknigi",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/4-kanona-pozicionirovaniya-tisneniya-dlya-avtorskoy-fotoknigi/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-11T11:27:52.812Z"
+  },
+  {
+    "id": "storage-photobooks",
+    "title": "Как бережно хранить фотокниги с вашими историями",
+    "type": "landing",
+    "display": "full",
+    "url": "/storage-photobooks",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/storage-photobooks/shell.html",
+    "remoteImages": false,
+    "createdAt": "2026-12-11T12:32:54.611Z"
   }
 ]

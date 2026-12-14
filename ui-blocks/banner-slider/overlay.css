@@ -1,0 +1,3 @@
+.cb-ui-banner-slider .cb-ui-split--overlay .cb-ui-split__message,
+.cb-ui-banner-slider .cb-ui-split--overlay .cb-ui-split__message > :is(h2,p):not([class*="cb-ui-text--"]):not([class*="--text-"]){color:#fff!important}
+.cb-ui-banner-slider .cb-ui-split--overlay .cb-ui-split__message em:not([class*="cb-ui-text--"]){color:inherit!important}

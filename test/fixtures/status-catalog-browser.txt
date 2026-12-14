@@ -1,0 +1,46 @@
+window.addEventListener('load', async () => {
+  const result = document.getElementById('check-result');
+  const checks = [];
+  function check(value, name) {
+    if (!value) throw Error(name);
+    checks.push(name);
+  }
+  const tick = () => new Promise(resolve => setTimeout(resolve, 120));
+  try {
+    const catalog = document.querySelector('.bg-content-site');
+    const grid = catalog.querySelector('.widget-products__items');
+    const card = grid.querySelector('.category-block').cloneNode(true);
+    card.querySelector('.category-title').href = '/produkciya/future-cms-item';
+    card.querySelector('.category-title').textContent = 'Новый товар CMS';
+    card.querySelector('.price').innerHTML = '12 345.00&nbsp;<span class="currency-icon-type-2"></span>';
+    grid.append(card);
+    await tick();
+    check(getComputedStyle(card).display !== 'none', 'Новый товар виден');
+    check(!card.querySelector('.cb-native-catalog__presentation'), 'Нет выдуманных полей');
+    check(getComputedStyle(grid).display === 'grid', 'Новый товар в сетке');
+    check(card.querySelector('.price').textContent.trim() === '12 345' && card.querySelector('.currency-icon-type-2'), 'Цена без копеек, значок валюты сохранен');
+    card.querySelector('.price').textContent = '15 900 ₽';
+    await tick();
+    check(card.querySelector('.price').textContent === '15 900 ₽', 'Обновление цены сохранено');
+    card.style.display = 'none';
+    await tick();
+    check(getComputedStyle(card).display === 'none', 'Скрытие товара CMS сохранено');
+    card.style.display = '';
+    await tick();
+    const replacement = grid.cloneNode(true);
+    grid.replaceWith(replacement);
+    await tick();
+    check(catalog.querySelector('[data-cb-catalog-heading]'), 'Заголовок после AJAX');
+    check(catalog.querySelectorAll('[data-catalog-promo]').length === 3, 'Промо без дублей');
+    const group = catalog.querySelector('.tag-block').cloneNode(true);
+    group.querySelector('.block-title').textContent = 'Дополнительная группа';
+    group.querySelectorAll('input').forEach((input,i) => input.dataset.tag = 'test-option-' + i);
+    catalog.querySelector('.tags-block').append(group);
+    await tick();
+    check(catalog.querySelector('[data-proxy-tag="test-option-0"],.cb-parameter-list [data-filter-tag="test-option-0"]'), 'Новый фильтр оформлен');
+    check(document.querySelectorAll('.cb-native-catalog__toolbar').length === 1, 'Сортировка без дублей');
+    const related = document.querySelector('.cb-status-related');
+    check(related.querySelectorAll('.cb-book-name').length === 4 && !related.querySelector('.cb-catalog-controls'), 'Четыре рекомендации без фильтров');
+    result.textContent = 'PASS ' + checks.join(' · ');
+  } catch (e) { result.textContent = 'FAIL ' + e.message; }
+});

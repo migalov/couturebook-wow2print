@@ -4,6 +4,11 @@
 <meta property="og:type" content="profile" />
 <meta property="og:url" content="https://couturebook.ru/" />
 <style>
+body .container,
+html body:has([data-cb-native-catalog]) .bg-content-site > .container {
+  max-width: 1620px;
+}
+
 @font-face {
   font-family: "Inter";
   src: url(/fonts/Inter-Light.ttf) format("truetype");
@@ -292,3 +297,5 @@ scroll-margin-top: var(--header-height);
 <link href="/css/couturebook-mobile-chat.css?v=2" rel="stylesheet" />
 <link href="/css/couturebook-cookie.css?v=1" rel="stylesheet" /> 
 
+
+<link rel="stylesheet" href="/cb-blog.css?v=1" data-cb-blog-styles>

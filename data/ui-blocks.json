@@ -219,6 +219,55 @@
     "legacyVariants": []
   },
   {
+    "id": "announcement",
+    "title": "Сезонная нагрузка",
+    "className": "cb-ui-announcement",
+    "description": "Важное объявление об увеличении сроков производства.",
+    "appearance": [
+      {
+        "key": "kicker",
+        "title": "Метка",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-announcement__kicker"
+      },
+      {
+        "key": "title",
+        "title": "Заголовок",
+        "font": "display",
+        "button": false,
+        "className": "cb-ui-announcement__title"
+      },
+      {
+        "key": "text",
+        "title": "Текст",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-announcement__text"
+      },
+      {
+        "key": "link",
+        "title": "Ссылка",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-announcement__link"
+      }
+    ],
+    "variants": [
+      {
+        "id": "default",
+        "title": "С заголовком «Заказы к Новому году»",
+        "layout": "default"
+      },
+      {
+        "id": "link",
+        "title": "Без заголовка",
+        "layout": "link"
+      }
+    ],
+    "legacyVariants": []
+  },
+  {
     "id": "note",
     "title": "Информационная плашка",
     "className": "cb-ui-note",
@@ -558,6 +607,12 @@
         "layout": "hero"
       },
       {
+        "id": "home-overlay",
+        "imported": true,
+        "title": "На весь экран · текст поверх фото",
+        "layout": "overlay"
+      },
+      {
         "id": "happy-new-year-11",
         "title": "Некоторые моменты переживут тренды, и смену гаджетов · /happy-new-year",
         "imported": true,
@@ -669,6 +724,11 @@
         "title": "Нет времени,но нужен подарок? · /fotoknigi",
         "imported": true,
         "layout": "promotions"
+      },
+      {
+        "id": "columns",
+        "title": "Четыре текстовые колонки",
+        "layout": "columns"
       }
     ],
     "imported": true,
@@ -744,6 +804,11 @@
         "title": "Коллекции от COUTURE BOOK · /",
         "imported": true,
         "layout": "grid"
+      },
+      {
+        "id": "portraits",
+        "title": "Четыре вертикальных фото",
+        "layout": "portraits"
       }
     ],
     "imported": true,
@@ -758,7 +823,7 @@
   {
     "id": "steps",
     "title": "Шаги заказа",
-    "description": "Единый блок на три или четыре шага. Числа Font2Light; цвет каждого числа, заголовка и текста задается отдельно.",
+    "description": "Три или четыре шага. Фон карточек и цвет чисел Font2Light задаются отдельно. Заголовки, описания и ссылки можно скрыть.",
     "className": "cb-ui-steps",
     "appearance": [
       {
@@ -785,7 +850,7 @@
       {
         "key": "item-title",
         "title": "Заголовок шага",
-        "font": "display",
+        "font": "body",
         "button": false,
         "className": "cb-ui-steps__item-title"
       },
@@ -802,6 +867,13 @@
         "font": "body",
         "button": false,
         "className": "cb-ui-steps__item-link"
+      },
+      {
+        "key": "item",
+        "title": "Карточка шага",
+        "font": "body",
+        "button": false,
+        "className": "cb-ui-steps__item"
       }
     ],
     "variants": [
@@ -809,6 +881,11 @@
         "id": "three",
         "title": "Три шага",
         "layout": "three"
+      },
+      {
+        "id": "three-links",
+        "title": "Три шага со ссылками",
+        "layout": "three-links"
       },
       {
         "id": "four",

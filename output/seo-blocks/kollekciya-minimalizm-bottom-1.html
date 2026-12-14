@@ -1,0 +1,146 @@
+<style data-cb-ui-export="">
+
+/* Imported page variants */
+@keyframes cb-sheet-enter{ from { transform: translateY(36px); } to { transform: translateY(0); } }
+
+/* Shared UI-kit typography; layout remains specific to the pattern. */
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__title{font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important;font-weight:300!important}
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__title em{font-family:var(--cb-ui-font-accent,var(--font-unique,"TT Livret Display")),Georgia,serif!important;font-weight:300!important;font-style:italic!important}
+.cb-ui-editorial.cb-ui-editorial .cb-ui-editorial__description{font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif)}
+.cb-ui-editorial.cb-ui-editorial,.cb-ui-editorial.cb-ui-editorial *{box-sizing:border-box}
+.cb-ui-editorial.cb-ui-editorial img{max-width:100%}
+.cb-ui-editorial.cb-ui-editorial [hidden]{display:none!important}
+.cb-ui-editorial.cb-ui-editorial :is(a,button,input,summary):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial h1{line-height:1.2!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:32px!important}.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:36px!important}}
+}
+/* cb-ui-appearance: element choices are independent of panel themes */
+/* cb-ui-palette-v2 */
+
+/* cb-ui-standard-start */
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial h1{line-height:1.2!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:32px!important}.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:36px!important}}
+}
+
+/* cb-ui-standard-end */
+.cb-ui-seo {
+  --cb-seo-fade: linear-gradient(to bottom, #000 29%, transparent);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 2.5vw, 36px);
+}
+
+.cb-ui-seo > .cb-ui-seo__copy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  color: color-mix(in srgb, currentColor 64%, transparent);
+  font: 400 12px/1.4 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);
+  height: auto;
+  overflow: clip;
+}
+
+.cb-ui-seo:not(:has(> .cb-ui-seo__toggle[open], > .cb-ui-seo__copy :focus-visible)) > .cb-ui-seo__copy {
+  height: 88px;
+  -webkit-mask-image: var(--cb-seo-fade);
+  mask-image: var(--cb-seo-fade);
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column :is(p, li) {
+  color: inherit;
+  font: inherit;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column :is(p, ul, ol) {
+  margin-block: 0 20px;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column > :last-child {
+  margin-bottom: 0;
+}
+
+@layer cb-ui-typography {
+  .cb-ui-seo .cb-ui-seo__copy :is(em, i) {
+    font-family: inherit !important;
+    font-style: normal !important;
+    font-weight: inherit !important;
+  }
+
+  .cb-ui-seo .cb-ui-seo__copy > .cb-ui-seo__column.cb-ui-seo__column :is(h2, h3):not([class*="--type-"]) {
+    margin: 0 0 5px;
+    color: inherit;
+    font: 400 14px/1.35 FontRegular, Inter, Arial, sans-serif !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cb-ui-seo > .cb-ui-seo__copy {
+    interpolate-size: allow-keywords;
+    transition: height 320ms ease-in-out;
+  }
+}
+
+.cb-ui-seo > .cb-ui-seo__toggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.cb-ui-seo .cb-ui-seo__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  color: inherit;
+  cursor: pointer;
+  list-style: none;
+  font: 400 12px/1.4 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);
+}
+
+.cb-ui-seo__summary::-webkit-details-marker {
+  display: none;
+}
+
+.cb-ui-seo__summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.cb-ui-seo__toggle[open] .cb-ui-seo__summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.cb-ui-seo__toggle[open] .cb-ui-seo__more,
+.cb-ui-seo__toggle:not([open]) .cb-ui-seo__less {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .cb-ui-seo > .cb-ui-seo__copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+</style>
+<div class="cb-ui-editorial cb-ui-seo" data-cb-ui-block="editorial"> <div class="cb-ui-seo__copy"> <div class="cb-ui-seo__column"> <h2 class="cb-ui-editorial__title">Коллекция Minimalism</h2> <p class="cb-ui-editorial__description"> Коллекция <strong>«Минимализм»</strong> от&nbsp;COUTURE BOOK — это фотокниги, в&nbsp;которых эстетика современного искусства соединяется с&nbsp;премиальными материалами и&nbsp;высоким качеством печати. Здесь минимализм выступает как язык дизайна: он не&nbsp;отвлекает от&nbsp;главного и&nbsp;позволяет фотографии звучать сильнее. Лаконичная композиция, чистые линии и&nbsp;продуманная типографика создают ощущение пространства вокруг изображения — той визуальной тишины, в&nbsp;которой история раскрывается особенно ясно. </p> <p class="cb-ui-editorial__description"> Такой фотоальбом не&nbsp;стремится впечатлять сложностью. Его выразительность — в&nbsp;точности, лаконичности, сдержанности. Один выразительный снимок на&nbsp;обложке, шрифтовой акцент, спокойная цветовая палитра обложки — этих элементов достаточно, чтобы книга выглядела современно, актуально, элегантно. Именно поэтому направление минимализма остается актуальным трендом в&nbsp;дизайнерских изданиях и&nbsp;художественных фотоальбомах. </p> <h2 class="cb-ui-editorial__title">Когда дизайн проявляет фотографии ярче</h2> <p class="cb-ui-editorial__description"> Философия минимализма строится на&nbsp;простом принципе: убрать лишнее, чтобы проявить главное. В&nbsp;оформлении фотообложки используются лаконичные формы, современная типографика и&nbsp;выверенное расположение элементов. Белое поле рядом с&nbsp;фотографией создает ощущение легкости, а&nbsp;изображение навылет усиливает эффект присутствия и&nbsp;погружения. В&nbsp;таком визуальном решении портрет воспринимается более глубоким и&nbsp;наполненным смыслами, семейный кадр – теплом, а&nbsp;момент из&nbsp;путешествия становится почти осязаемым. Минималистичный дизайн не&nbsp;спорит с&nbsp;фотографией, а&nbsp;поддерживает ее. Поэтому такой стиль часто выбирают для&nbsp;историй, где важны атмосфера и&nbsp;эмоции: для&nbsp;семейного фотоальбома, личных портретов, воспоминаний о&nbsp;прогулке по&nbsp;любимому городу или&nbsp;рассказов о&nbsp;путешествиях. </p> <h2 class="cb-ui-editorial__title">Дизайн, вдохновленный искусством</h2> <p class="cb-ui-editorial__description"> Концепция коллекции построена на&nbsp;принципах художественного минимализма — направления, где ценится чистота формы, баланс и&nbsp;выразительность простых элементов. В&nbsp;оформлении используются лаконичные композиционные решения: </p> <ul> <li>центральное расположение названия</li> <li>фотография с&nbsp;большим белым полем вокруг</li> <li>изображение навылет</li> <li>спокойная цветовая палитра</li> <li>акцентная типографика</li> </ul> <p class="cb-ui-editorial__description"> Такая структура помогает взгляду сразу увидеть главное. Страницы выглядят как развороты дизайнерского арт-альбома или&nbsp;авторской фотокниги, без&nbsp;лишних деталей. Форзацы – белый, серый, бежевый, черный – поддерживают эстетику стиля. Минимум декоративных элементов позволяет фотографии оставаться центром внимания и&nbsp;делает издание визуально легким. </p> </div> <div class="cb-ui-seo__column"> <h2 class="cb-ui-editorial__title">Варианты оформления</h2> <p class="cb-ui-editorial__description"> На&nbsp;сайте представлено несколько дизайнерских решений оформления обложки фотокниг коллекции, каждое из&nbsp;которых по-своему раскрывает особенности минимализма. </p> <p class="cb-ui-editorial__description"> <strong>Фотокнига Точка притяжения</strong> в&nbsp;обложке с&nbsp;центральным расположением названия. Взгляд сразу устремляется в&nbsp;центр, а&nbsp;фотография становится главным героем. Такой формат подходит для&nbsp;самых разных историй: семейных снимков, портретных серий, воспоминаний о&nbsp;детстве или&nbsp;рассказа о&nbsp;подруге. </p> <p class="cb-ui-editorial__description"> <strong>Фотокнига Здесь и&nbsp;Сейчас</strong> — атмосферный вариант с&nbsp;пастельной цветовой палитрой. На&nbsp;обложке размещается фотография и&nbsp;личная подпись-название. Особенно эффектно в&nbsp;таком оформлении смотрятся книги о&nbsp;путешествиях, прогулках, летних фотосетах и&nbsp;живых мгновениях повседневности. </p> <p class="cb-ui-editorial__description"> <strong>Фотообложка с&nbsp;тиснением</strong> — благородный дизайнерский вариант, в&nbsp;котором название выполнено золотой или&nbsp;серебряной фольгой. Лаконичность формы здесь сочетается с&nbsp;роскошью и&nbsp;тактильностью материала, создавая ощущение настоящего коллекционного издания. На&nbsp;любую обложку можно добавить личную подпись к&nbsp;основному тиснению, дату, название проекта или&nbsp;короткую цитату. Шрифт подбирается из&nbsp;дизайнерской палитры и&nbsp;становится аккуратным акцентом, поддерживающим композицию. </p> <p class="cb-ui-editorial__description"> Есть и&nbsp;другие фотокниги коллекции, которые подойдут для&nbsp;историй семьи, фотосессий, свадебного торжества или&nbsp;камерной фотосъемки вашей пары. </p> <h2 class="cb-ui-editorial__title">Материалы и&nbsp;качество изготовления</h2> <p class="cb-ui-editorial__description"> Каждый фотоальбом создается как артефакт с&nbsp;личной историей, к&nbsp;которому хочется возвращаться. Твердый переплет придает книге архитектурную форму и&nbsp;надежность. Матовая обложка приятно ощущается в&nbsp;руках, а&nbsp;страницы блока выполнены из&nbsp;дизайнерской бумаги — плотной, тактильной, точно передающей цвет и&nbsp;глубину изображения. Качество печати позволяет фотографиям выглядеть выразительно независимо от&nbsp;того, сняты они на&nbsp;профессиональную камеру или&nbsp;на&nbsp;телефон. Цветовой баланс сохраняет естественные оттенки и&nbsp;детали кадра. </p> <p class="cb-ui-editorial__description"> Минимализм всегда в&nbsp;тренде. Это одно из&nbsp;самых привлекательных направлений для&nbsp;оформления личной истории. Оно поможет реализовать любую задумку, но&nbsp;сделает это аккуратно, ненавязчиво. Проект COUTURE BOOK поможет создать эксклюзивную фотокнигу в&nbsp;стиле минимализм, рассказать о&nbsp;событии или&nbsp;разместить фотоснимки в&nbsp;историю изящно, стильно и&nbsp;внятно. Выбирайте подходящий для&nbsp;себя тип обложки и&nbsp;наслаждайтесь полученным результатом уже через&nbsp;несколько дней. Для&nbsp;этого достаточно оформить заказ на&nbsp;сайте, а&nbsp;дальше, изготовлением займется COUTURE BOOK. </p> </div> </div> <details class="cb-ui-seo__toggle"><summary class="cb-ui-seo__summary"><span class="cb-ui-seo__more">Читать далее</span><span class="cb-ui-seo__less">Скрыть</span></summary></details> </div>
