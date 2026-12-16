@@ -290,5 +290,125 @@
     "createdAt": "2026-12-14T08:35:47.830Z",
     "source": "https://couturebook.ru/blog/kollekciya-colorblock",
     "image": "https://static0.wow2print.com/storage/1619/content/blog/13434430846a296f7686f0d3.35536063.jpg"
+  },
+  {
+    "id": "arhiv",
+    "title": "Идеи · Архив",
+    "type": "category",
+    "url": "/arhiv",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "shell": "pages/arhiv/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-15T14:41:34.248Z",
+    "source": "https://couturebook.ru/arhiv",
+    "image": "/assets/ideas/arhiv-0.jpg"
+  },
+  {
+    "id": "pregnancy",
+    "title": "Идеи · Беременность",
+    "type": "category",
+    "url": "/pregnancy",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "shell": "pages/pregnancy/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-15T14:41:34.395Z",
+    "source": "https://couturebook.ru/pregnancy",
+    "image": "/assets/ideas/pregnancy-0.jpg"
+  },
+  {
+    "id": "kids",
+    "title": "Идеи · Детство",
+    "type": "category",
+    "url": "/kids",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "shell": "pages/kids/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-15T14:41:34.540Z",
+    "source": "https://couturebook.ru/kids",
+    "image": "/assets/ideas/kids-0.jpg"
+  },
+  {
+    "id": "forher",
+    "title": "Идеи · Для нее",
+    "type": "category",
+    "url": "/forher",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "shell": "pages/forher/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-15T14:41:34.610Z",
+    "source": "https://couturebook.ru/forher",
+    "image": "/assets/ideas/forher-0.jpg"
+  },
+  {
+    "id": "love",
+    "title": "Идеи · Про любовь",
+    "type": "category",
+    "url": "/love",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "shell": "pages/love/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-15T14:41:34.723Z",
+    "source": "https://couturebook.ru/love",
+    "image": "/assets/ideas/love-0.jpg"
+  },
+  {
+    "id": "travel",
+    "title": "Идеи · Путешествия",
+    "type": "category",
+    "url": "/travel",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "shell": "pages/travel/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-15T14:41:34.850Z",
+    "source": "https://couturebook.ru/travel",
+    "image": "/assets/ideas/travel-0.jpg"
+  },
+  {
+    "id": "svadba",
+    "title": "Идеи · Свадьба",
+    "type": "category",
+    "url": "/svadba",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "shell": "pages/svadba/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-15T14:41:35.046Z",
+    "source": "https://couturebook.ru/svadba",
+    "image": "/assets/ideas/svadba-0.jpg"
+  },
+  {
+    "id": "family",
+    "title": "Идеи · Семья",
+    "type": "category",
+    "url": "/family",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "shell": "pages/family/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-15T14:41:35.171Z",
+    "source": "https://couturebook.ru/family",
+    "image": "/assets/ideas/family-0.jpg"
   }
 ]

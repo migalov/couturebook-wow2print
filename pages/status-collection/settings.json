@@ -23,21 +23,6 @@
     }
   },
   "collectionLabel": "Статус · Status",
-  "recommendedOrder": [
-    "/produkciya/status-tisnenie-2",
-    "/produkciya/status-tisnenie-3",
-    "/produkciya/status-tisnenie-5",
-    "/produkciya/status-tisnenie-1",
-    "/produkciya/status-tisnenie-6",
-    "/produkciya/status-tisnenie-7",
-    "/produkciya/status-combi-01",
-    "/produkciya/status-combi-02",
-    "/produkciya/status-combi-06",
-    "/produkciya/status-combi-03",
-    "/produkciya/status-combi-04",
-    "/produkciya/status-combi-05",
-    "/produkciya/status-tisnenie-4"
-  ],
   "products": {
     "/produkciya/status-combi-03": {
       "collection": "status-status",

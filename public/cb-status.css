@@ -121,3 +121,13 @@ body:has([data-cb-native-catalog]) [data-cb-catalog-heading] p:last-child { colo
 @media(max-width:767px) {
   .cb-status { --cb-collection-gutter:16px }
 }
+
+.cb-status .cb-status-steps { margin-top:56px }
+.cb-status .cb-status-related > .cb-collection-heading { padding-bottom:40px }
+.cb-status .cb-status-related > .cb-collection-heading > h2 { margin-bottom:0 }
+@media (max-width:767px) {
+  .cb-status .cb-status-steps { margin-top:28px }
+  .cb-status .cb-status-related > .cb-collection-heading { padding-bottom:24px }
+}
+
+.cb-collection-page .cb-collection-heading > p + p:not(.cb-collection-kicker) { margin-top:12px }

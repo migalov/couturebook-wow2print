@@ -49,7 +49,7 @@ article.blog-post:has(.cb-blog-article) .content-html-source{width:100%;max-widt
 .cb-blog-article__section h2{font-size:32px;line-height:1.2;margin:20px 0 0}
 .cb-blog-article__body{min-width:0}
 .cb-blog-article__body img{display:block;max-width:100%;height:auto;float:none!important;margin:24px auto}
-.cb-blog-article__body p:has(>img){display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:16px;font-size:0}
+.cb-blog-article__body p:has(>img){display:flex;align-items:flex-start;justify-content:center;font-size:0}
 .cb-blog-article__body p:has(>img)>img{max-width:100%;margin:12px 0;object-fit:contain;flex:0 1 auto}
 .cb-blog-article__products{padding:64px 40px 88px;max-width:1720px;margin:auto}
 .cb-blog-article__products>h2{text-align:center;font-size:32px;margin:0 0 40px}
@@ -81,8 +81,9 @@ body:has(.blog-posts) .pagination-wrapper{gap:8px}.cb-blog-article{font-size:15p
 body:has(.blog-posts) .blog-posts .blog-post__preview{height:auto!important;min-height:0!important;aspect-ratio:3/2!important;padding:0!important;display:block!important;background-size:cover!important;background-position:center!important}
 body:has(.blog-posts) .blog-post__content_title a{font-family:FontRegular,Inter,Arial,sans-serif!important}
 .cb-blog-article :is(h1,h2){font-family:Font2Light,'TT Livret Display',Georgia,serif!important;font-weight:300!important}
-.cb-blog-article :is(h1,h2) em,.cb-blog-article blockquote{font-family:'TT Livret Display',Georgia,serif!important;font-weight:300;font-style:italic;font-synthesis:none}
-.cb-blog-article blockquote{border-left:1px solid #ab9371;margin:24px 0;padding:0 0 0 24px;font-size:22px;line-height:1.35}
+.cb-blog-article :is(h1,h2) em{font-family:'TT Livret Display',Georgia,serif!important;font-weight:300;font-style:italic;font-synthesis:none}
+.cb-blog-article blockquote{border-left:3px solid #ab9371;margin:24px 0;padding:0 0 0 24px;font:400 24px/1.25 FontRegular,Inter,Arial,sans-serif;letter-spacing:normal;color:#231f20;overflow-wrap:anywhere}
+@media(max-width:767px){.cb-blog-article blockquote{font-size:20px;padding-left:16px;border-left-width:2px}}
 .cb-blog-article__cta h2{font-family:FontLight,Inter,Arial,sans-serif!important;font-weight:300!important}
 body:has(.blog-posts) .widget-blog__news_item_read{display:block!important;visibility:visible!important}
 body:has(.blog-posts) .blog-post__content_date{color:#716b65!important}
@@ -101,10 +102,102 @@ body:has(.blog-posts) .cb-blog-subscribe{display:grid;grid-template-columns:1fr 
 @media(max-width:767px){body:has(.blog-posts) .cb-blog-subscribe{grid-template-columns:1fr}.cb-blog-subscribe>div{padding:40px 20px}.cb-blog-subscribe h2{font-size:26px!important}}
 
 .cb-blog-article__gallery{max-width:1640px;padding:48px 40px 0;margin:auto}
-.cb-blog-article__gallery p{display:flex;justify-content:center;gap:16px;font-size:0}
-.cb-blog-article__gallery img{max-width:calc(50% - 8px);height:auto;object-fit:contain}
+.cb-blog-article__gallery p{display:flex;justify-content:center;align-items:flex-start;font-size:0}
+.cb-blog-article__gallery img{height:auto;object-fit:contain}
+.cb-blog-article :is(.cb-blog-article__body,.cb-blog-article__gallery) p:has(>img ~ img)>img{min-width:0;flex:1 1 auto}
+.cb-blog-article :is(.cb-blog-article__body,.cb-blog-article__gallery) p>img ~ img{margin-left:clamp(8px,1.5vw,16px)}
+.cb-blog-article p:has(>img)>br{display:none}
 @media(max-width:767px){.cb-blog-article__gallery{padding:24px 16px 0}}
 
 </style>
 
-<div class="cb-blog-article"><header class="cb-blog-article__hero"><img src="https://static0.wow2print.com/storage/1619/content/blog/10012299206b1d06704dc3d6.65470507.jpg" alt="Фотокниги для подарка к Новому Году"><div class="cb-blog-article__hero-copy"><time class="cb-blog-article__label">12 декабря 2026</time><h1>Фотокниги для&nbsp;подарка к&nbsp;Новому Году</h1></div></header><section class="cb-blog-article__section"><div><span class="cb-blog-article__label">01</span><h2>Новогодние подарки, которые сохраняют воспоминания</h2></div><div class="cb-blog-article__body"><p><br></p><p><img src="https://static0.wow2print.com/storage/1619/content/blog/19821451216b1d076c976cb7.92761492.jpeg" style="width: 100%;"><br></p><p><br></p><p>Новый год — время подарков, в&nbsp;которых особенно ценятся индивидуальность, красота и&nbsp;внимание к&nbsp;деталям. <strong>Новогодняя фотокнига</strong> COUTURE BOOK сохранит атмосферу праздничной съемки, семейные портреты и&nbsp;дорогие воспоминания. Дизайнерские материалы, <strong>премиальное оформление и&nbsp;профессиональная печать</strong> придают каждому изданию особую эстетику. Такой подарок станет достойным дополнением личной библиотеки или&nbsp;архива.</p></div></section><section class="cb-blog-article__section"><div><span class="cb-blog-article__label">02</span><h2>Фотокнига с&nbsp;историей вашего года</h2></div><div class="cb-blog-article__body"><p>Уикенд в&nbsp;Петербурге, зимний отдых на&nbsp;Красной Поляне, семейные торжества, красивые вечера в&nbsp;кругу друзей — за&nbsp;год накапливается немало фотографий, к&nbsp;которым хочется возвращаться. В&nbsp;преддверии Нового года самые ценные кадры заслуживают оригинального оформления. <strong>Премиальная фотокнига</strong> станет подарком себе или&nbsp;близким, сохранит яркие впечатления и&nbsp;еще много лет будет рассказывать историю целого года — со&nbsp;всеми его важными событиями, семейными радостями и&nbsp;личными достижениями.</p><p><br></p><p><img src="https://static0.wow2print.com/storage/1619/content/blog/17055739296b1d076d0c1fa4.36521776.jpeg" style="width: 49%;">&nbsp;&nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/10172015086b1d076d83bcf5.71702603.jpeg" style="width: 49%;"><br></p><p><br></p><p>Отдельного внимания заслуживают профессиональные фотосессии. Новогодняя съемка в&nbsp;вечерних образах, элегантные портреты или&nbsp;праздничная семейная история прекрасно впишутся в <strong>фотокнигу с&nbsp;мягкой обложкой Lifestyle Red</strong>. Она оформлена в&nbsp;эстетике европейского модного журнала: выразительная красная обложка из&nbsp;дизайнерской бумаги, тиснение серебристой фольгой и&nbsp;фотоокно для&nbsp;главного кадра. На&nbsp;64 матовых страницах найдется место как крупным портретам, так и&nbsp;серии атмосферных снимков. Дополнить оформление помогут подписи к&nbsp;фотографиям и&nbsp;названия отдельных историй — как в&nbsp;настоящем глянцевом издании.</p><p>Для&nbsp;фото из&nbsp;зимних путешествий подойдет <strong>фотоальбом Happy Days из&nbsp;коллекции Premium</strong>. Ее твердую тканевую обложку в&nbsp;оттенке «Эвкалипт» украсит фотоокно с&nbsp;самым значимым кадром уходящего года и&nbsp;тиснение серебряной фольгой. Благодаря раскрытию на&nbsp;180° выразительно будут смотреться панорамы заснеженных гор, рождественские огни городов и&nbsp;атмосферные портреты из&nbsp;путешествий.</p><p><br></p><p><img src="https://static0.wow2print.com/storage/1619/content/blog/7698141136b1d076df3db95.02328420.jpeg" style="width: 54%;" alt="" width="" height="" title="" class="" role="">&nbsp;&nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/373458206b1d076ebb3a82.24326178.jpeg" style="width: 45%;" alt="" width="" height="" title="" class="" role=""><br></p><p><br></p><p>А&nbsp;снимки семейных торжеств, светских вечеров и&nbsp;встреч с&nbsp;близкими красиво разместятся в <strong>фотокниге с&nbsp;твердыми страницами</strong> — составная с&nbsp;клапаном. Ее обложка из&nbsp;двух частей дополнена изящной репсовой лентой, которая придает изданию праздничное очарование. Такой подарок приятно обнаружить под&nbsp;новогодней елкой, а&nbsp;затем хранить в&nbsp;личной библиотеке.</p></div></section><section class="cb-blog-article__section"><div><span class="cb-blog-article__label">03</span><h2>Фотокарточки и&nbsp;открытки для&nbsp;новогодних поздравлений</h2></div><div class="cb-blog-article__body"><p>Особое очарование праздничным подаркам придают личные детали. Для&nbsp;родителей прекрасной идеей станет небольшая галерея семейных портретов, детских снимков и&nbsp;фотографий нескольких поколений. Собрать такую коллекцию поможет <strong>комплект фотокарточек с&nbsp;паспарту</strong>. Десять твердых карточек в&nbsp;обрамлении из&nbsp;дизайнерской бумаги напоминают миниатюрные произведения фотоискусства. Четыре оттенка паспарту на&nbsp;выбор, элегантная черная упаковка и&nbsp;полупрозрачная калька завершают <strong>подарочное оформление</strong>.</p><p>Для&nbsp;друзей подойдет <strong>комплект фотокарточек без&nbsp;паспарту</strong>. Двенадцать любимых кадров из&nbsp;совместных путешествий, красивых вечеров и&nbsp;памятных встреч составят персональную подборку. Такой оригинальный фотоподарок станет приятным сюрпризом под&nbsp;новогодней елкой. А&nbsp;отдельный портрет на&nbsp;изящной подставке дополнит интерьер гостиной или&nbsp;рабочего кабинета.</p><p>Завершающий штрих к&nbsp;праздничному подарку — авторские открытки COUTURE BOOK: «Берегиня», «Алконост» и&nbsp;«Фараонка». Сказочные образы, художественная графика и&nbsp;сияющее 3D-тиснение фольгой создают атмосферу предновогоднего волшебства. Личная надпись с&nbsp;искренними пожеланиями превращает открытку в&nbsp;знак внимания. Такие изделия уместны и&nbsp;для&nbsp;корпоративных поздравлений — как изящное дополнение к&nbsp;подаркам деловым партнерам и&nbsp;коллегам.</p></div></section><section class="cb-blog-article__section"><div><span class="cb-blog-article__label">04</span><h2>Подарочный сертификат — возможность выбрать свою фотокнигу</h2></div><div class="cb-blog-article__body"><p>Для&nbsp;тех, кто ценит индивидуальность и&nbsp;безупречное исполнение, <strong>подарочный сертификат</strong> COUTURE BOOK станет элегантным новогодним сюрпризом. Его обладатель самостоятельно определит формат и&nbsp;оформление будущего издания: от <strong>лаконичного фотожурнала до&nbsp;премиальной книги Heritage</strong>, которая со&nbsp;временем может стать семейной реликвией. Сертификат действует целый год — достаточно времени, чтобы отобрать лучшие снимки, обратиться к&nbsp;семейному архиву или&nbsp;подготовить новую фотосессию.</p><p><strong>Заказать сертификат</strong> можно в&nbsp;электронном виде или&nbsp;в&nbsp;печатном исполнении с&nbsp;конвертом из&nbsp;дизайнерской бумаги. Такой знак внимания уместен для&nbsp;частного поздравления, а&nbsp;также в&nbsp;качестве статусного корпоративного подарка партнерам и&nbsp;руководителям компаний. Продуманный дизайн и&nbsp;свобода выбора делают его особенно ценным для&nbsp;людей, которых трудно удивить.</p></div></section><section class="cb-blog-article__section"><div><span class="cb-blog-article__label">05</span><h2>Как создать новогоднюю фотокнигу</h2></div><div class="cb-blog-article__body"><p><strong><br></strong></p><p><img src="https://static0.wow2print.com/storage/1619/content/blog/7608869856b1d076f319ea2.29176285.jpeg" style="width: 100%;"><strong><br></strong></p><p><strong><br></strong></p><p><strong>Создание фотокниги</strong> начинается с&nbsp;выбора понравившегося шаблона и&nbsp;отбора фотографий. В&nbsp;онлайн-редакторе COUTURE BOOK фотографии размещают на&nbsp;разворотах, дополняют подписями и&nbsp;при&nbsp;необходимости корректируют композицию. После завершения работы над&nbsp;макетом остается оформить заказ и&nbsp;отправить книгу в&nbsp;печать.</p><p>Создание издания также можно доверить сотрудникам COUTURE BOOK в&nbsp;рамках услуги «Соберем за&nbsp;вас». Для&nbsp;этого достаточно оставить заявку, передать фотографии и&nbsp;пожелания к&nbsp;оформлению. Специалист подготовит макет, согласует детали и&nbsp;поможет воплотить задуманную концепцию.</p><p><strong>Изготовление фотокниги</strong> занимает до&nbsp;10 рабочих дней в&nbsp;зависимости от&nbsp;модели. Если заказ нужен срочно, ускоренное производство согласовывается с&nbsp;менеджером за&nbsp;дополнительную плату. Готовое издание доставят в&nbsp;пункт выдачи по&nbsp;России. В&nbsp;Москве фотокнигу также можно забрать самостоятельно из&nbsp;шоурума COUTURE BOOK на&nbsp;улице Зорге, 15, корпус 1.</p></div></section><section class="cb-blog-article__section"><div><span class="cb-blog-article__label">06</span><h2>Новогодние фотокниги от&nbsp;сервиса COUTURE BOOK</h2></div><div class="cb-blog-article__body"><p>С&nbsp;2015 года COUTURE BOOK создает <strong>фотокниги премиум класса</strong>. За&nbsp;каждым изданием стоит работа команды дизайнеров и&nbsp;мастеров переплетного дела. В&nbsp;собственном производстве сочетаются традиции книгопечатания, современные технологии, ручная работа и&nbsp;тщательно подобранные материалы. От&nbsp;тематических альбомов до&nbsp;роскошных семейных фолиантов и&nbsp;индивидуальных проектов высокого уровня — каждая книга отражает характер своей истории и&nbsp;вкус владельца.</p><p><br></p><p><img src="https://static0.wow2print.com/storage/1619/content/blog/21314906786b1d076f8ea412.84014558.jpeg" style="width: 49%;">&nbsp;&nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/123644996b1d076fd22de9.84880681.jpeg" style="width: 49%;"><br></p><p><br></p><p>Новый год — прекрасный повод окружить себя красотой и&nbsp;подарить близким нечто по-настоящему личное. Представить лучшие события уходящего года на&nbsp;страницах <strong>VIP-издания</strong>, вновь пережить радость путешествий, встреч и&nbsp;семейных торжеств. И&nbsp;спустя много лет открыть ту же книгу, ощутить знакомую фактуру обложки, перелистать страницы и&nbsp;вспомнить, каким счастливым и&nbsp;насыщенным был этот год. Именно такие подарки со&nbsp;временем обретают особую ценность.</p></div></section><section class="cb-blog-article__products"><div class="widget-container" data-hash="fb88046d2a3d7883a11dafe8a3b9a5dd">Фотокниги для&nbsp;подарка к&nbsp;Новому Году</div></section></div>
+<div class="cb-blog-article">
+	<header class="cb-blog-article__hero">
+		<img src="https://static0.wow2print.com/storage/1619/content/blog/10012299206b1d06704dc3d6.65470507.jpg" alt="Фотокниги для подарка к Новому Году">
+		<div class="cb-blog-article__hero-copy">
+			<time class="cb-blog-article__label">12 декабря 2026</time>
+			<h1>Фотокниги для&nbsp;подарка к&nbsp;Новому Году</h1>
+		</div>
+	</header>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">01</span>
+			<h2>Новогодние подарки, которые сохраняют воспоминания</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p><br></p>
+			<p><img src="https://static0.wow2print.com/storage/1619/content/blog/19821451216b1d076c976cb7.92761492.jpeg" style="width: 100%;"><br></p>
+			<p><br></p>
+			<p>Новый год — время подарков, в&nbsp;которых особенно ценятся индивидуальность, красота и&nbsp;внимание к&nbsp;деталям. <strong>Новогодняя фотокнига</strong> COUTURE BOOK сохранит атмосферу праздничной съемки, семейные портреты и&nbsp;дорогие воспоминания. Дизайнерские материалы, <strong>премиальное оформление и&nbsp;профессиональная печать</strong> придают каждому изданию особую эстетику. Такой подарок станет достойным дополнением личной библиотеки или&nbsp;архива.</p>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">02</span>
+			<h2>Фотокнига с&nbsp;историей вашего года</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>Уикенд в&nbsp;Петербурге, зимний отдых на&nbsp;Красной Поляне, семейные торжества, красивые вечера в&nbsp;кругу друзей — за&nbsp;год накапливается немало фотографий, к&nbsp;которым хочется возвращаться. В&nbsp;преддверии Нового года самые ценные кадры заслуживают оригинального оформления. <strong>Премиальная фотокнига</strong> станет подарком себе или&nbsp;близким, сохранит яркие впечатления и&nbsp;еще много лет будет рассказывать историю целого года — со&nbsp;всеми его важными событиями, семейными радостями и&nbsp;личными достижениями.</p>
+			<p><br></p>
+			<p><img src="https://static0.wow2print.com/storage/1619/content/blog/17055739296b1d076d0c1fa4.36521776.jpeg" style="width: 49%;">&nbsp;&nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/10172015086b1d076d83bcf5.71702603.jpeg" style="width: 49%;"><br></p>
+			<p><br></p>
+			<p>Отдельного внимания заслуживают профессиональные фотосессии. Новогодняя съемка в&nbsp;вечерних образах, элегантные портреты или&nbsp;праздничная семейная история прекрасно впишутся в <strong>фотокнигу с&nbsp;мягкой обложкой Lifestyle Red</strong>. Она оформлена в&nbsp;эстетике европейского модного журнала: выразительная красная обложка из&nbsp;дизайнерской бумаги, тиснение серебристой фольгой и&nbsp;фотоокно для&nbsp;главного кадра. На&nbsp;64 матовых страницах найдется место как крупным портретам, так и&nbsp;серии атмосферных снимков. Дополнить оформление помогут подписи к&nbsp;фотографиям и&nbsp;названия отдельных историй — как в&nbsp;настоящем глянцевом издании.</p>
+			<p>Для&nbsp;фото из&nbsp;зимних путешествий подойдет <strong>фотоальбом Happy Days из&nbsp;коллекции Premium</strong>. Ее твердую тканевую обложку в&nbsp;оттенке «Эвкалипт» украсит фотоокно с&nbsp;самым значимым кадром уходящего года и&nbsp;тиснение серебряной фольгой. Благодаря раскрытию на&nbsp;180° выразительно будут смотреться панорамы заснеженных гор, рождественские огни городов и&nbsp;атмосферные портреты из&nbsp;путешествий.</p>
+			<p><br></p>
+			<p><img src="https://static0.wow2print.com/storage/1619/content/blog/7698141136b1d076df3db95.02328420.jpeg" style="width: 54%;" alt="" width="" height="" title="" class="" role="">&nbsp;&nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/373458206b1d076ebb3a82.24326178.jpeg" style="width: 45%;" alt="" width="" height="" title="" class="" role=""><br></p>
+			<p><br></p>
+			<p>А&nbsp;снимки семейных торжеств, светских вечеров и&nbsp;встреч с&nbsp;близкими красиво разместятся в <strong>фотокниге с&nbsp;твердыми страницами</strong> — составная с&nbsp;клапаном. Ее обложка из&nbsp;двух частей дополнена изящной репсовой лентой, которая придает изданию праздничное очарование. Такой подарок приятно обнаружить под&nbsp;новогодней елкой, а&nbsp;затем хранить в&nbsp;личной библиотеке.</p>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">03</span>
+			<h2>Фотокарточки и&nbsp;открытки для&nbsp;новогодних поздравлений</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>Особое очарование праздничным подаркам придают личные детали. Для&nbsp;родителей прекрасной идеей станет небольшая галерея семейных портретов, детских снимков и&nbsp;фотографий нескольких поколений. Собрать такую коллекцию поможет <strong>комплект фотокарточек с&nbsp;паспарту</strong>. Десять твердых карточек в&nbsp;обрамлении из&nbsp;дизайнерской бумаги напоминают миниатюрные произведения фотоискусства. Четыре оттенка паспарту на&nbsp;выбор, элегантная черная упаковка и&nbsp;полупрозрачная калька завершают <strong>подарочное оформление</strong>.</p>
+			<p>Для&nbsp;друзей подойдет <strong>комплект фотокарточек без&nbsp;паспарту</strong>. Двенадцать любимых кадров из&nbsp;совместных путешествий, красивых вечеров и&nbsp;памятных встреч составят персональную подборку. Такой оригинальный фотоподарок станет приятным сюрпризом под&nbsp;новогодней елкой. А&nbsp;отдельный портрет на&nbsp;изящной подставке дополнит интерьер гостиной или&nbsp;рабочего кабинета.</p>
+			<p>Завершающий штрих к&nbsp;праздничному подарку — авторские открытки COUTURE BOOK: «Берегиня», «Алконост» и&nbsp;«Фараонка». Сказочные образы, художественная графика и&nbsp;сияющее 3D-тиснение фольгой создают атмосферу предновогоднего волшебства. Личная надпись с&nbsp;искренними пожеланиями превращает открытку в&nbsp;знак внимания. Такие изделия уместны и&nbsp;для&nbsp;корпоративных поздравлений — как изящное дополнение к&nbsp;подаркам деловым партнерам и&nbsp;коллегам.</p>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">04</span>
+			<h2>Подарочный сертификат — возможность выбрать свою фотокнигу</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>Для&nbsp;тех, кто ценит индивидуальность и&nbsp;безупречное исполнение, <strong>подарочный сертификат</strong> COUTURE BOOK станет элегантным новогодним сюрпризом. Его обладатель самостоятельно определит формат и&nbsp;оформление будущего издания: от <strong>лаконичного фотожурнала до&nbsp;премиальной книги Heritage</strong>, которая со&nbsp;временем может стать семейной реликвией. Сертификат действует целый год — достаточно времени, чтобы отобрать лучшие снимки, обратиться к&nbsp;семейному архиву или&nbsp;подготовить новую фотосессию.</p>
+			<p><strong>Заказать сертификат</strong> можно в&nbsp;электронном виде или&nbsp;в&nbsp;печатном исполнении с&nbsp;конвертом из&nbsp;дизайнерской бумаги. Такой знак внимания уместен для&nbsp;частного поздравления, а&nbsp;также в&nbsp;качестве статусного корпоративного подарка партнерам и&nbsp;руководителям компаний. Продуманный дизайн и&nbsp;свобода выбора делают его особенно ценным для&nbsp;людей, которых трудно удивить.</p>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">05</span>
+			<h2>Как создать новогоднюю фотокнигу</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p><strong><br></strong></p>
+			<p><img src="https://static0.wow2print.com/storage/1619/content/blog/7608869856b1d076f319ea2.29176285.jpeg" style="width: 100%;"><strong><br></strong></p>
+			<p><strong><br></strong></p>
+			<p><strong>Создание фотокниги</strong> начинается с&nbsp;выбора понравившегося шаблона и&nbsp;отбора фотографий. В&nbsp;онлайн-редакторе COUTURE BOOK фотографии размещают на&nbsp;разворотах, дополняют подписями и&nbsp;при&nbsp;необходимости корректируют композицию. После завершения работы над&nbsp;макетом остается оформить заказ и&nbsp;отправить книгу в&nbsp;печать.</p>
+			<p>Создание издания также можно доверить сотрудникам COUTURE BOOK в&nbsp;рамках услуги «Соберем за&nbsp;вас». Для&nbsp;этого достаточно оставить заявку, передать фотографии и&nbsp;пожелания к&nbsp;оформлению. Специалист подготовит макет, согласует детали и&nbsp;поможет воплотить задуманную концепцию.</p>
+			<p><strong>Изготовление фотокниги</strong> занимает до&nbsp;10 рабочих дней в&nbsp;зависимости от&nbsp;модели. Если заказ нужен срочно, ускоренное производство согласовывается с&nbsp;менеджером за&nbsp;дополнительную плату. Готовое издание доставят в&nbsp;пункт выдачи по&nbsp;России. В&nbsp;Москве фотокнигу также можно забрать самостоятельно из&nbsp;шоурума COUTURE BOOK на&nbsp;улице Зорге, 15, корпус 1.</p>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">06</span>
+			<h2>Новогодние фотокниги от&nbsp;сервиса COUTURE BOOK</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>С&nbsp;2015 года COUTURE BOOK создает <strong>фотокниги премиум класса</strong>. За&nbsp;каждым изданием стоит работа команды дизайнеров и&nbsp;мастеров переплетного дела. В&nbsp;собственном производстве сочетаются традиции книгопечатания, современные технологии, ручная работа и&nbsp;тщательно подобранные материалы. От&nbsp;тематических альбомов до&nbsp;роскошных семейных фолиантов и&nbsp;индивидуальных проектов высокого уровня — каждая книга отражает характер своей истории и&nbsp;вкус владельца.</p>
+			<p><br></p>
+			<p><img src="https://static0.wow2print.com/storage/1619/content/blog/21314906786b1d076f8ea412.84014558.jpeg" style="width: 49%;">&nbsp;&nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/123644996b1d076fd22de9.84880681.jpeg" style="width: 49%;"><br></p>
+			<p><br></p>
+			<p>Новый год — прекрасный повод окружить себя красотой и&nbsp;подарить близким нечто по-настоящему личное. Представить лучшие события уходящего года на&nbsp;страницах <strong>VIP-издания</strong>, вновь пережить радость путешествий, встреч и&nbsp;семейных торжеств. И&nbsp;спустя много лет открыть ту же книгу, ощутить знакомую фактуру обложки, перелистать страницы и&nbsp;вспомнить, каким счастливым и&nbsp;насыщенным был этот год. Именно такие подарки со&nbsp;временем обретают особую ценность.</p>
+		</div>
+	</section>
+	<section class="cb-blog-article__products">
+		<div class="widget-container" data-hash="fb88046d2a3d7883a11dafe8a3b9a5dd">Фотокниги для подарка к Новому Году</div>
+	</section>
+</div>

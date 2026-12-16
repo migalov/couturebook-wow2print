@@ -1,6 +1,115 @@
+<style data-cb-ui-export="">
 
-                <!-- BEGIN HEAD CATALOG -->
-<link rel="stylesheet" data-catalog-styles="" href="/css/cb-photobooks-catalog.css?v=f81e694b6320"><link rel="preload" as="script" data-cb-books-preload="" href="/js/cb-photobooks-catalog.js?v=51e61e8ad272">
+/* Imported page variants */
+.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"]{min-width:0;font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif)}
+.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"]{
+    --color-gray-3: #d7d8d9}
+.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"] p>a{
+    font-size: inherit;
+  }
+.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"]{
+    --color-white: #fff;
+    --color-black: #231F20;
+    --color-brown: #ab9371;
+    --color-gray-4: #F2F3F3;
+    --color-gray-5: #848381;
+    --global-gap: clamp(1rem, 0.8494rem + 0.6426vw, 1.5rem);
+
+    --header-height: 81px}
+@media (min-width: 768px){.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"]{
+    --header-height: 170px}
+}
+@media (min-width: 992px){.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"]{
+    --header-height: 176px}
+}
+.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"] a,.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"] a::after{
+    transition: var(--transition-default);
+  }
+.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"] :is(section, div, ul)[id]{
+  	scroll-margin-top: var(--header-height, 176px);
+  }
+.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"]{
+            --company-color1: #413F57;
+            --link-color: #002A56}
+.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"]{
+            font-size: 16px;
+            color: #1A202C;
+            font-family: FontRegular !important}
+.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"] h2{
+            font-size: 26px;
+            font-family: Font2Light !important; font-weight: 300 !important;            line-height: 1.25;
+            ;
+        }
+@media (min-width: 768px){.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"] h2{
+                font-size: 28px;
+            }
+}
+@media (min-width: 1025px){.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"] h2{
+                font-size: 32px;
+            }
+}
+@media (min-width: 1440px){.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"] h2{
+                font-size: 36px;
+            }
+}
+.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"] a{
+            font-size: 16px;
+            color: #002A56;
+            font-family: FontRegular !important;            ;
+        }
+.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"] a:hover{
+            color: #002A56;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"] .container{
+    max-width: 1405px;
+    width: 100%;
+}
+@keyframes cb-sheet-enter{ from { transform: translateY(36px); } to { transform: translateY(0); } }
+.cb-ui-catalog-controls[data-cb-ui-variant="fotoknigi-01"] a:hover{
+    text-decoration: inherit;
+}
+
+/* Shared UI-kit typography; layout remains specific to the pattern. */
+.cb-ui-catalog-controls.cb-ui-catalog-controls .cb-ui-catalog-controls__title{font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important;font-weight:300!important}
+.cb-ui-catalog-controls.cb-ui-catalog-controls .cb-ui-catalog-controls__title em{font-family:var(--cb-ui-font-accent,var(--font-unique,"TT Livret Display")),Georgia,serif!important;font-weight:300!important;font-style:italic!important}
+.cb-ui-catalog-controls.cb-ui-catalog-controls .cb-ui-catalog-controls__description{font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif)}
+.cb-ui-catalog-controls.cb-ui-catalog-controls,.cb-ui-catalog-controls.cb-ui-catalog-controls *{box-sizing:border-box}
+.cb-ui-catalog-controls.cb-ui-catalog-controls img{max-width:100%}
+.cb-ui-catalog-controls.cb-ui-catalog-controls [hidden]{display:none!important}
+.cb-ui-catalog-controls.cb-ui-catalog-controls :is(a,button,input,summary):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls h1{line-height:1.2!important}
+.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls :is(h1,h2){font-size:32px!important}.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls :is(h1,h2){font-size:36px!important}}
+}
+/* cb-ui-appearance: element choices are independent of panel themes */
+/* cb-ui-palette-v2 */
+
+/* cb-ui-standard-start */
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls h1{line-height:1.2!important}
+.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls :is(h1,h2){font-size:32px!important}.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-catalog-controls.cb-ui-catalog-controls.cb-ui-catalog-controls :is(h1,h2){font-size:36px!important}}
+}
+
+/* cb-ui-standard-end */
+
+</style>
+<!-- BEGIN HEAD CATALOG -->
+<link rel="stylesheet" data-catalog-styles="" href="/css/cb-photobooks-catalog.css?v=f81e694b6320">
+<link rel="preload" as="script" data-cb-books-preload="" href="/js/cb-photobooks-catalog.js?v=d75861ab17d3">
 <!--<style data-catalog-styles="">
 /* PDF catalog design: styles the original developer DOM, without cloned cards. */
 .page-full-container:has(.cb-fotoknigi) { max-width: none; width: 100%; padding: 0; }
@@ -294,25 +403,20 @@ body.cb-catalog-sheet-open { overflow: hidden; }
 	<section class="container cb-catalog-intro cb-ui-catalog-controls__container" aria-labelledby="cb-catalog-title" hidden="">
 		<p class="cb-catalog-eyebrow cb-ui-catalog-controls__cb-catalog-eyebrow cb-ui-catalog-controls__kicker cb-ui-catalog-controls__description" data-cb-ui-kicker="">Каталог Couture Book</p>
 		<div class="cb-catalog-heading cb-ui-catalog-controls__cb-catalog-heading">
-			<div data-catalog-native-heading="" class="cb-ui-catalog-controls__div">
-			</div>
+			<div data-catalog-native-heading="" class="cb-ui-catalog-controls__div"></div>
 			<p class="cb-catalog-mobile-copy cb-ui-catalog-controls__cb-catalog-mobile-copy cb-ui-catalog-controls__description">Коллекционные издания для&nbsp;ваших историй&nbsp;— от&nbsp;легких журнальных изданий до&nbsp;солидных фолиантов с&nbsp;паспарту. Создать премиальную книгу проще, чем кажется: выберите коллекцию, отправьте архив фото нам, и&nbsp;наши специалисты <a href="https://clck.ru/3XM6PQ" class="cb-ui-catalog-controls__a">соберут макет за&nbsp;вас</a>. А&nbsp;если&nbsp;захочется творчества&nbsp;— расставьте любимые кадры по&nbsp;шаблонам в&nbsp;онлайн‑редакторе самостоятельно</p>
 		</div>
-		<p class="cb-catalog-mobile-stats cb-ui-catalog-controls__cb-catalog-mobile-stats cb-ui-catalog-controls__description" aria-label="О&nbsp;каталоге">
-		</p>
+		<p class="cb-catalog-mobile-stats cb-ui-catalog-controls__cb-catalog-mobile-stats cb-ui-catalog-controls__description" aria-label="О&nbsp;каталоге"></p>
 		<div class="cb-collections-heading cb-ui-catalog-controls__cb-collections-heading">
 			<h2 class="cb-ui-catalog-controls__h2 cb-ui-catalog-controls__title">Коллекции</h2>
 			<span aria-hidden="true" class="cb-ui-catalog-controls__span">свайп<span class="cb-swipe-arrow cb-ui-catalog-controls__cb-swipe-arrow"></span></span>
 		</div>
-		<div class="cb-collection-list cb-ui-catalog-controls__cb-collection-list" role="group" aria-label="Коллекции фотокниг">
-		</div>
+		<div class="cb-collection-list cb-ui-catalog-controls__cb-collection-list" role="group" aria-label="Коллекции фотокниг"></div>
 	</section>
 	<div class="container cb-catalog-controls cb-ui-catalog-controls__container" hidden="">
-		<div class="cb-catalog-mobile-actions cb-ui-catalog-controls__cb-catalog-mobile-actions">
-		</div>
+		<div class="cb-catalog-mobile-actions cb-ui-catalog-controls__cb-catalog-mobile-actions"></div>
 		<div class="cb-catalog-toolbar cb-ui-catalog-controls__cb-catalog-toolbar">
-			<div class="cb-catalog-filter-rows cb-ui-catalog-controls__cb-catalog-filter-rows">
-			</div>
+			<div class="cb-catalog-filter-rows cb-ui-catalog-controls__cb-catalog-filter-rows"></div>
 			<label class="cb-catalog-sort cb-ui-catalog-controls__cb-catalog-sort">Сортировка:
 				<select aria-label="Сортировка книг" class="cb-ui-catalog-controls__select">
 					<option value="recommended" class="cb-ui-catalog-controls__option">рекомендуемые</option>
@@ -329,13 +433,10 @@ body.cb-catalog-sheet-open { overflow: hidden; }
 	<div class="container cb-catalog-meta cb-ui-catalog-controls__container" hidden="">
 		<div class="cb-catalog-parameters cb-ui-catalog-controls__cb-catalog-parameters">
 			<span class="cb-catalog-eyebrow cb-ui-catalog-controls__cb-catalog-eyebrow cb-ui-catalog-controls__kicker" data-cb-ui-kicker="">Параметры</span>
-			<div class="cb-parameter-list cb-ui-catalog-controls__cb-parameter-list">
-			</div>
+			<div class="cb-parameter-list cb-ui-catalog-controls__cb-parameter-list"></div>
 		</div>
-		<div class="cb-catalog-selection cb-ui-catalog-controls__cb-catalog-selection" aria-label="Выбранные параметры">
-		</div>
-		<p class="cb-catalog-count cb-ui-catalog-controls__cb-catalog-count cb-ui-catalog-controls__description" role="status" aria-live="polite" aria-atomic="true">
-		</p>
+		<div class="cb-catalog-selection cb-ui-catalog-controls__cb-catalog-selection" aria-label="Выбранные параметры"></div>
+		<p class="cb-catalog-count cb-ui-catalog-controls__cb-catalog-count cb-ui-catalog-controls__description" role="status" aria-live="polite" aria-atomic="true"></p>
 		<p class="cb-catalog-error cb-ui-catalog-controls__cb-catalog-error cb-ui-catalog-controls__description" role="alert" hidden="">Не&nbsp;удалось обновить каталог. Попробуйте выбрать параметры еще раз.</p>
 	</div>
 </div>
@@ -444,5 +545,4 @@ body.cb-catalog-sheet-open { overflow: hidden; }
 }
 </script>
 <div class="widget-container" data-hash="07df6e7af1f1f60ee5041f8ef141fc0f">Общий справочник карточек товаров</div>
-<!-- END HEAD CATALOG -->            
-
+<!-- END HEAD CATALOG -->

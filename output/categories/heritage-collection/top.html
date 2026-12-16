@@ -177,9 +177,6 @@
   border:0;background:var(--cb-ui-gray,#d7d9d9);
 }
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo--gift,.cb-catalog-promo--gift){background:var(--cb-ui-bronze,#ab9371)}
-.cb-ui-feature-grid .cb-ui-feature-grid__promo--new-year{
-  background:#1c3b2a url("https://static0.wow2print.com/storage/1619/content/image/3888415056af6ea949b4942.49804096.jpg") repeat center/163px 163px;
-}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__kicker{
   display:block;margin:0 0 12px;padding:0;color:var(--cb-ui-bronze-dark,#98825f);
   font:400 10px/1.5 var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif);letter-spacing:.18em;text-transform:uppercase;
@@ -211,7 +208,6 @@
 .cb-ui-feature-grid .cb-ui-feature-grid__promo>.cb-ui-feature-grid__button:focus-visible{outline:2px solid currentColor;outline-offset:5px}
 .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo--gift,.cb-ui-feature-grid__promo--new-year)>:is(.cb-ui-feature-grid__title,.cb-ui-feature-grid__description){color:#fff}
 .cb-ui-feature-grid .cb-ui-feature-grid__promo--gift>:is(.cb-ui-feature-grid__kicker,.cb-ui-feature-grid__button){color:var(--cb-ui-ink,#231f20)}
-.cb-ui-feature-grid .cb-ui-feature-grid__promo--new-year>:is(.cb-ui-feature-grid__kicker,.cb-ui-feature-grid__button){color:#fff}
 @media(max-width:767px){
   .cb-ui-feature-grid.cb-ui-feature-grid--promotions{grid-template-columns:minmax(0,1fr);gap:24px}
   .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo){min-height:170px;aspect-ratio:auto;padding:20px}
@@ -267,8 +263,11 @@
 }
 
 </style>
-<link rel="stylesheet" data-cb-collection-css="" href="/css/cb-collections.css?v=88d162cdde75">  <div class="cb-collection-page cb-collection-cms cb-status" data-cb-collection-id="heritage-collection">
-	<section class="cb-collection-hero cb-ui-split cb-ui-split--viewport cb-ui-split--collection" id="cb-hero-main" data-cb-ui-block="split" data-cb-ui-variant="status" style="background:#ab9371"> <picture class="ny-hero-media"> <source media="(max-width: 767px)" srcset="https://static0.wow2print.com/storage/1619/content/image/14349080446b1d0e8488f5b9.10508641.webp" width="390" height="433"> <img src="https://static0.wow2print.com/storage/1619/content/image/11818589676b1d0e84ce8e29.21707454.webp" alt="Коллекция Наследие · heritage" fetchpriority="high" width="972" height="1080"> </picture> <div class="cb-collection-hero-copy ny-hero-copy" tabindex="0" role="region" aria-label="О коллекции Наследие">
+<link rel="stylesheet" data-cb-collection-css="" href="/css/cb-collections.css?v=3995acdf338e">
+<div class="cb-collection-page cb-collection-cms cb-status" data-cb-collection-id="heritage-collection">
+	<section class="cb-collection-hero cb-ui-split cb-ui-split--viewport cb-ui-split--collection" id="cb-hero-main" data-cb-ui-block="split" data-cb-ui-variant="status" style="background:#ab9371">
+		<picture class="ny-hero-media"> <source media="(max-width: 767px)" srcset="https://static0.wow2print.com/storage/1619/content/image/14349080446b1d0e8488f5b9.10508641.webp" width="390" height="433"> <img src="https://static0.wow2print.com/storage/1619/content/image/11818589676b1d0e84ce8e29.21707454.webp" alt="Коллекция Наследие · heritage" fetchpriority="high" width="972" height="1080"> </picture>
+		<div class="cb-collection-hero-copy ny-hero-copy" tabindex="0" role="region" aria-label="О коллекции Наследие">
 			<p class="cb-collection-kicker cb-ui-split__description" data-cb-ui-kicker="">Коллекция Наследие · Heritage</p>
 			<h1 class="cb-ui-split__title" data-cb-original-max-width="[&quot;&quot;,&quot;&quot;]" data-cb-max-width="417px" style="max-width: min(100%, 417px) !important;">Фолиант для&nbsp;самых<br><em>ценных кадров</em> и<br>семейного наследия</h1>
 			<p class="cb-ui-split__description">Всего 22 фотографии в&nbsp;паспарту выглядят эффектно как&nbsp;экспозиция в&nbsp;музее и&nbsp;превращают семейный архив в&nbsp;статусный подарок. Люксовые переплетные материалы и&nbsp;натуральные ткани, дизайнерские бумаги и&nbsp;ручной твердый переплет создают ощущение времени и&nbsp;подлинной ценности. Для&nbsp;свадебных, семейных, портретных фотосессий</p>
@@ -280,13 +279,21 @@
 		<p>Мы верим, что наследие — это не&nbsp;то, что хранят в&nbsp;архивах. Это то, что передают из&nbsp;рук в&nbsp;руки. Каждая фотокнига Heritage бережно собирает самые дорогие мгновения и&nbsp;превращает их в&nbsp;артефакт для&nbsp;будущих поколений </p>
 	</header>
 	<div class="cb-collection-gallery" data-cb-ui-block="story-gallery" data-cb-ui-variant="status">
-		<figure> <img src="https://static0.wow2print.com/storage/1619/content/image/17162575916b1d0e7fd07dc6.83993712.webp" alt="Семья с&nbsp;фотокнигой" loading="lazy"> <figcaption> Неповторимые ощущения: фотографии на&nbsp;этих страницах обретают голос и&nbsp;становятся вашей личной историей </figcaption>
+		<figure>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/17162575916b1d0e7fd07dc6.83993712.webp" alt="Семья с&nbsp;фотокнигой" loading="lazy">
+			<figcaption> Неповторимые ощущения: фотографии на&nbsp;этих страницах обретают голос и&nbsp;становятся вашей личной историей </figcaption>
 		</figure>
-		<figure> <img src="https://static0.wow2print.com/storage/1619/content/image/4549127676b1d0e7da57638.54514915.webp" alt="Свадебная фотокнига" loading="lazy"> <figcaption> Долговечные моменты: больше чем цифровой файл&nbsp;— это настоящий арт‑объект для&nbsp;вашего семейного наследия </figcaption>
+		<figure>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/4549127676b1d0e7da57638.54514915.webp" alt="Свадебная фотокнига" loading="lazy">
+			<figcaption> Долговечные моменты: больше чем цифровой файл&nbsp;— это настоящий арт‑объект для&nbsp;вашего семейного наследия </figcaption>
 		</figure>
-		<figure> <img src="https://static0.wow2print.com/storage/1619/content/image/8987249236b1d0e7710b219.53594932.webp" alt="Мама с&nbsp;ребенком" loading="lazy"> <figcaption> Осязаемые прикосновения: живые письма в&nbsp;будущее, чтобы&nbsp;передать самое ценное детям и&nbsp;внукам </figcaption>
+		<figure>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/8987249236b1d0e7710b219.53594932.webp" alt="Мама с&nbsp;ребенком" loading="lazy">
+			<figcaption> Осязаемые прикосновения: живые письма в&nbsp;будущее, чтобы&nbsp;передать самое ценное детям и&nbsp;внукам </figcaption>
 		</figure>
-		<figure> <img src="https://static0.wow2print.com/storage/1619/content/image/12748310376b1d0e77a887e6.11850149.webp" alt="Девушка с&nbsp;книгой" loading="lazy"> <figcaption>Эстетические впечатления: в&nbsp;особых деталях раскрывается настоящая красота</figcaption>
+		<figure>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/12748310376b1d0e77a887e6.11850149.webp" alt="Девушка с&nbsp;книгой" loading="lazy">
+			<figcaption>Эстетические впечатления: в&nbsp;особых деталях раскрывается настоящая красота</figcaption>
 		</figure>
 	</div>
 	<section class="cb-collection-manifesto" data-cb-ui-block="quote" data-cb-ui-variant="status">
@@ -300,7 +307,8 @@
 		<h2>Выберите <em>дизайн</em> вашей фотокниги</h2>
 	</header>
 </div>
-<div id="cb-collection-catalog" data-cb-native-catalog="" data-cb-ui-block="catalog-controls" data-cb-category-id="heritage-collection"><template data-controls=""><div class="cb-native-catalog__toolbar cb-catalog-ready" data-products="books"><div class="cb-catalog-controls">
+<div id="cb-collection-catalog" data-cb-native-catalog="" data-cb-ui-block="catalog-controls" data-cb-category-id="heritage-collection">
+	<template data-controls=""><div class="cb-native-catalog__toolbar cb-catalog-ready" data-products="books"><div class="cb-catalog-controls">
 		<div class="cb-catalog-mobile-actions"></div>
 		<div class="cb-catalog-toolbar">
 			<div class="cb-catalog-filter-rows"></div>
@@ -324,25 +332,25 @@
 		<div class="cb-catalog-selection" aria-label="Выбранные параметры"></div>
 		<p class="cb-catalog-count" role="status" aria-live="polite" aria-atomic="true"></p>
 		<p class="cb-catalog-error" role="alert" hidden="">Не&nbsp;удалось обновить каталог. Попробуйте выбрать параметры еще раз.</p>
-	</div></div></template><aside class="cb-catalog-promotions cb-ui-feature-grid cb-ui-feature-grid--promotions cb-ui-feature-grid--promotion-single" aria-label="Дополнительные возможности" data-cb-ui-block="feature-grid" data-cb-ui-variant="promo-new-year">
-		<article class="cb-catalog-promo cb-catalog-promo--new-year cb-ui-feature-grid__promo cb-ui-feature-grid__promo--new-year" data-catalog-promo="new-year">
-			<p class="cb-ui-feature-grid__kicker" data-cb-ui-kicker="">Подарки</p>
-			<h3 class="cb-ui-feature-grid__title">К&nbsp;Новому <em>году</em></h3>
-			<p class="cb-ui-feature-grid__description">Соберите самые приятные события<br>в&nbsp;новогоднюю фотокнигу</p> <a class="cb-ui-feature-grid__button" href="https://couturebook.ru/happy-new-year">Подробнее</a> </article>
-	</aside>
+	</div></div></template>
 	<aside class="cb-catalog-promotions cb-ui-feature-grid cb-ui-feature-grid--promotions cb-ui-feature-grid--promotion-single" aria-label="Дополнительные возможности" data-cb-ui-block="feature-grid" data-cb-ui-variant="promo-gift">
 		<article class="cb-catalog-promo cb-catalog-promo--gift cb-ui-feature-grid__promo cb-ui-feature-grid__promo--gift" data-catalog-promo="gift">
 			<p class="cb-ui-feature-grid__kicker" data-cb-ui-kicker="">Подарочный сертификат</p>
 			<h3 class="cb-ui-feature-grid__title">Нет времени,<br class="cb-ui-feature-grid__promo-break"> но&nbsp;нужен <em>подарок?</em></h3>
-			<p class="cb-ui-feature-grid__description">Вручите сертификат сейчас — книгу соберете, когда будет удобно</p> <a class="cb-ui-feature-grid__button" href="https://couturebook.ru/sertificat">Оформить сертификат</a> </article>
+			<p class="cb-ui-feature-grid__description">Вручите сертификат сейчас — книгу соберете, когда будет удобно</p>
+			<a class="cb-ui-feature-grid__button" href="https://couturebook.ru/sertificat">Оформить сертификат</a>
+		</article>
 	</aside>
 	<aside class="cb-catalog-promotions cb-ui-feature-grid cb-ui-feature-grid--promotions cb-ui-feature-grid--promotion-single" aria-label="Дополнительные возможности" data-cb-ui-block="feature-grid" data-cb-ui-variant="promo-service">
 		<article class="cb-catalog-promo cb-catalog-promo--service cb-ui-feature-grid__promo cb-ui-feature-grid__promo--service" data-catalog-promo="service">
 			<p class="cb-ui-feature-grid__kicker" data-cb-ui-kicker="">Услуга</p>
 			<h3 class="cb-ui-feature-grid__title">Соберем книгу <em>за&nbsp;вас</em></h3>
-			<p class="cb-ui-feature-grid__description">Пришлите фото — специалист по&nbsp;сборке макета подготовит книгу. От&nbsp;1&nbsp;490&nbsp;₽.</p> <a class="cb-ui-feature-grid__button" href="https://couturebook.ru/fotokniga-za-vas">Подробнее</a> </article>
+			<p class="cb-ui-feature-grid__description">Пришлите фото — специалист по&nbsp;сборке макета подготовит книгу. От&nbsp;1&nbsp;490&nbsp;₽.</p>
+			<a class="cb-ui-feature-grid__button" href="https://couturebook.ru/fotokniga-za-vas">Подробнее</a>
+		</article>
 	</aside>
-</div> <!--
+</div>
+<!--
 <link href="/css/banners/type-4.css" rel="stylesheet" fetchpriority="high" />
 <div class="content-grid">
 <section class="cb-banner-type-4 full-width-page" data-astro-cid-lu5ixcyb>
@@ -369,26 +377,18 @@
   <div class="widget-container" data-hash="f0fb9a46ada4583875a8e18d6f0d654f">Три шага (v2)</div>
   <div></div>
 </div>
---> <script type="application/json" id="cb-status-product-data">
+-->
+<script type="application/json" id="cb-status-product-data">
 {
   "promoAfter": [
     2,
-    3,
-    4
-  ],
-  "recommendedOrder": [
-    "/produkciya/heritage-1",
-    "/produkciya/heritage-5",
-    "/produkciya/heritage-4",
-    "/produkciya/heritage-3",
-    "/produkciya/heritage-2"
+    2
   ],
   "promoOrder": [
-    "new-year",
     "gift",
     "service"
   ]
 }
 </script>
 <div class="widget-container" data-hash="07df6e7af1f1f60ee5041f8ef141fc0f">Общий справочник карточек товаров</div>
-<script async="" data-cb-native-catalog-runtime="" src="/js/cb-native-catalog.js?v=928aaa8acdf7"></script>
+<script async="" data-cb-native-catalog-runtime="" src="/js/cb-native-catalog.js?v=19b23523e446"></script>

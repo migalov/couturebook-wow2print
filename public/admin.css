@@ -43,7 +43,7 @@
 
 .admin-catalog-dialog{width:min(920px,94vw)}
 #catalog-promo-add{display:flex;flex-wrap:wrap;gap:8px}
-.admin-catalog-order li.is-promo{flex-wrap:wrap}
+.admin-catalog-order li{flex-wrap:wrap}
 .admin-catalog-order li.is-promo .admin-catalog-order__name{min-width:120px}
 .admin-catalog-order{list-style:none;padding:0;display:grid;gap:8px;margin:18px 0}
 .admin-catalog-order li{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:4px;background:#fff;cursor:grab}
@@ -92,3 +92,43 @@
 #blocks [data-drop=before]::after{top:-5px}
 #blocks [data-drop=after]::after{bottom:-5px}
 #block-properties .admin-block-actions button:disabled{opacity:.45;cursor:default}
+
+/* Section controls */
+#block-properties > .admin-block-actions:has(#move-up) {
+  border-top: 1px solid #d5dad6;
+  margin-top: 16px;
+  padding-top: 14px;
+}
+#block-properties :is(#move-up,#move-down,#duplicate-block,#delete-block,#save-block-widget,#edit-linked-widget):not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 9px 6px;
+  border: 1px solid #abb8b1;
+  border-radius: 6px;
+  background: #f5f8f6;
+  color: #203d32;
+  font: 600 12px/1.35 Inter,Arial,sans-serif;
+  white-space: normal;
+  text-align: center;
+  box-shadow: 0 1px 2px #12281c12;
+}
+#block-properties > :is(#duplicate-block,#delete-block,#save-block-widget,#edit-linked-widget) {margin-top: 8px}
+#block-properties :is(#move-up,#move-down,#duplicate-block,#save-block-widget,#edit-linked-widget):enabled:hover {
+  background: #e2ece6;
+  border-color: #577966;
+}
+#block-properties #delete-block:not([hidden]) {
+  background: #fff3f2;
+  color: #a12621;
+  border-color: #dc9894;
+}
+#block-properties #delete-block:enabled:hover {background:#ffe0de;border-color:#bf4540}
+#block-properties button:focus-visible {outline: 2px solid #29674e;outline-offset: 2px}
+#block-properties :is(#duplicate-block,#delete-block) svg {flex:none}
+
+.admin-tool-rail #view-page{grid-column:1/-1;text-align:center;justify-content:center;text-decoration:none}

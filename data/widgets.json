@@ -104,18 +104,79 @@
     "id": "local-c63d43b3-cf1c-438c-a487-6aec34c55af1",
     "title": "Heritage: Ваш список желаний - Для комплекта и подарка",
     "cmsId": null,
-    "hash": null,
+    "hash": "72c59c1798a1ebdf698048889af129f7",
     "noDefaultStyle": true,
     "createdAt": "2026-12-14T13:09:33.893Z",
-    "type": "cms-products"
+    "type": "cms-products",
+    "cmsLabel": "Для комплекта и подарка: Heritage"
   },
   {
     "id": "local-5714f2ca-e49d-475d-aaa7-14c4b67e5773",
     "title": "Для комплекта и подарка: Premium",
     "cmsId": null,
-    "hash": null,
+    "hash": "12dbb2f3421730a44a8dfa13d6260127",
     "noDefaultStyle": true,
     "createdAt": "2026-12-14T15:45:13.419Z",
-    "type": "cms-products"
+    "type": "cms-products",
+    "cmsLabel": "Для комплекта и подарка: Premium"
+  },
+  {
+    "id": "local-22c0c4fc-1f88-42d9-937d-43612ad82ebe",
+    "title": "Создавайте с нами - Три шага до готовой фотокниги (Баннер + 3 блока)",
+    "cmsId": null,
+    "hash": "68e9782848e688af97c78f6437b3e653",
+    "cmsLabel": "Создавайте с нами - Три шага до готовой фотокниги",
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-15T08:43:38.342Z"
+  },
+  {
+    "id": "local-related-status-collection",
+    "title": "Для комплекта и подарка: Status",
+    "cmsId": null,
+    "type": "cms-products",
+    "noDefaultStyle": true,
+    "createdAt": "2026-12-15T10:17:11.837Z",
+    "hash": "fa6f1b03a655e8c10ee966318439c2cc",
+    "cmsLabel": "Для комплекта и подарка: Status"
+  },
+  {
+    "id": "local-related-kollekciya-light",
+    "title": "Для комплекта и подарка: Light",
+    "cmsId": null,
+    "type": "cms-products",
+    "noDefaultStyle": true,
+    "createdAt": "2026-12-15T10:17:12.062Z",
+    "hash": "a068083c92da654bf473a3ac40e4c6d2",
+    "cmsLabel": "Для комплекта и подарка: Light"
+  },
+  {
+    "id": "local-related-kollekciya-minimalizm",
+    "title": "Для комплекта и подарка: Minimalism",
+    "cmsId": null,
+    "type": "cms-products",
+    "noDefaultStyle": true,
+    "createdAt": "2026-12-15T10:17:12.138Z",
+    "hash": "8c0b7c8fffb5824cb48f9898345c4cd8",
+    "cmsLabel": "Для комплекта и подарка: Minimalism"
+  },
+  {
+    "id": "local-related-kollekciya-klassika",
+    "title": "Для комплекта и подарка: Classic",
+    "cmsId": null,
+    "type": "cms-products",
+    "noDefaultStyle": true,
+    "createdAt": "2026-12-15T10:17:12.216Z",
+    "hash": "fc06db00a3a57b451822b5878f287929",
+    "cmsLabel": "Для комплекта и подарка: Classic"
+  },
+  {
+    "id": "local-related-photocards",
+    "title": "Для архива и наследия - Соберите личную галерею ваших воспоминаний",
+    "cmsId": null,
+    "type": "cms-products",
+    "noDefaultStyle": true,
+    "createdAt": "2026-12-15T14:00:23.237Z",
+    "hash": "d62b9e4d121a54b3055077dfc4ac2b65",
+    "cmsLabel": "Для архива и наследия - Соберите личную галерею ваших воспоминаний"
   }
 ]

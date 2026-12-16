@@ -78,8 +78,11 @@ async function sharedAsset(path, content) {
   }
   return '/'+path+'?v='+version;
 }
+// The CMS expands the steps widget after the page CSS has been collected.
+const stepsCss = (await read('ui-blocks/steps/styles.css')).trimEnd();
+const photoCss = (await read('public/cb-photocards.css')).trimEnd();
 const sharedCss = await sharedAsset('css/cb-collections.css',
-  legacyCss.toString()+'\n/* Collection page base */\n'+critical+'\n'+collectionCss.trimEnd()+'\n'+catalogDesign);
+  legacyCss.toString()+'\n/* Collection page base */\n'+critical+'\n'+stepsCss+'\n'+collectionCss.trimEnd()+'\n'+catalogDesign+'\n'+photoCss+'\n');
 const sharedJs = await sharedAsset('js/cb-native-catalog.js',runtime);
 const bookStyleUrl = await sharedAsset('css/cb-photobooks-catalog.css',bookCss);
 reference('style[data-catalog-styles]').first().before('<link rel="stylesheet" data-catalog-styles>');
@@ -98,14 +101,6 @@ const savedBookTop = bookTop === books ? books : await saveResource('categories'
 await writeCategoryExport('fotoknigi','top',savedBookTop);
 const savedBookBottom = bookFoot.html() === bottomBooks ? bottomBooks : await saveResource('categories','fotoknigi','bottom',bookFoot.html());
 await writeCategoryExport('fotoknigi','bottom',savedBookBottom);
-const photoCss = `/* Photocards has its own CMS card presentation in the bottom slot. */
-.cb-collection-page[data-collection="photocards"] .cb-collection-hero.cb-ui-split--collection[data-cb-ui-variant] { background:var(--cb-collection-gold); color:#fff }
-.cb-collection-page[data-collection="photocards"] .cb-collection-hero-copy > :is(p,ul,li),
-.cb-collection-page[data-collection="photocards"] .cb-collection-manifesto .cb-collection-kicker { color:white }
-.cb-collection-page[data-collection="photocards"] .cb-collection-hero-copy > h1 { color:#231f20 }
-.cb-native-catalog__toolbar.cb-sort-only { margin-top:0; border-top:none }
-.cb-native-catalog__toolbar.cb-sort-only .cb-catalog-count { margin:0 0 20px }
-`;
 function template(photo) {
   const $ = load(reference('.cb-catalog-controls,.cb-catalog-meta').toString(),{},false);
   $('.cb-catalog-controls,.cb-catalog-meta').removeAttr('hidden').removeClass('container');
@@ -131,7 +126,7 @@ for (const id of ids) {
   install.children('.cb-native-catalog__toolbar,template').remove();
   install.prepend(template(photo));
   $('[data-cb-native-catalog-runtime],[data-cb-catalog-design]').remove();
-  if (!photo) {
+  {
     $('style[data-cb-status-styles],link[data-cb-collection-css],link[href="/css/collection.min.css"]').remove();
     $.root().prepend(`<link rel="stylesheet" data-cb-collection-css href="${sharedCss}">`);
     $('style:not([data-cb-status-styles])').filter((_,n) => $(n).text().startsWith('.cb-status .cb-collection-hero-copy>p:last-child')).remove();
@@ -143,8 +138,6 @@ for (const id of ids) {
     related.find('script,style').remove();
     related.find('.category-block [id]').removeAttr('id');
   }
-  // Existing Photocards uses its own native price and heading styles.
-  if (photo) $.root().append('<style data-cb-catalog-design>'+controlsCss+'\n'+catalogCss.split('/* Both grids')[0]+photoCss+'</style>');
   $.root().append(`<script ${photo ? "defer" : "async"} data-cb-native-catalog-runtime src="${sharedJs}"></script>`);
   const slots = {top:$.html(),bottom:foot.html()};
   for (const [slot,source] of Object.entries(slots)) {

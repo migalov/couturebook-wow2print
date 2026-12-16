@@ -49,7 +49,7 @@ article.blog-post:has(.cb-blog-article) .content-html-source{width:100%;max-widt
 .cb-blog-article__section h2{font-size:32px;line-height:1.2;margin:20px 0 0}
 .cb-blog-article__body{min-width:0}
 .cb-blog-article__body img{display:block;max-width:100%;height:auto;float:none!important;margin:24px auto}
-.cb-blog-article__body p:has(>img){display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:16px;font-size:0}
+.cb-blog-article__body p:has(>img){display:flex;align-items:flex-start;justify-content:center;font-size:0}
 .cb-blog-article__body p:has(>img)>img{max-width:100%;margin:12px 0;object-fit:contain;flex:0 1 auto}
 .cb-blog-article__products{padding:64px 40px 88px;max-width:1720px;margin:auto}
 .cb-blog-article__products>h2{text-align:center;font-size:32px;margin:0 0 40px}
@@ -81,8 +81,9 @@ body:has(.blog-posts) .pagination-wrapper{gap:8px}.cb-blog-article{font-size:15p
 body:has(.blog-posts) .blog-posts .blog-post__preview{height:auto!important;min-height:0!important;aspect-ratio:3/2!important;padding:0!important;display:block!important;background-size:cover!important;background-position:center!important}
 body:has(.blog-posts) .blog-post__content_title a{font-family:FontRegular,Inter,Arial,sans-serif!important}
 .cb-blog-article :is(h1,h2){font-family:Font2Light,'TT Livret Display',Georgia,serif!important;font-weight:300!important}
-.cb-blog-article :is(h1,h2) em,.cb-blog-article blockquote{font-family:'TT Livret Display',Georgia,serif!important;font-weight:300;font-style:italic;font-synthesis:none}
-.cb-blog-article blockquote{border-left:1px solid #ab9371;margin:24px 0;padding:0 0 0 24px;font-size:22px;line-height:1.35}
+.cb-blog-article :is(h1,h2) em{font-family:'TT Livret Display',Georgia,serif!important;font-weight:300;font-style:italic;font-synthesis:none}
+.cb-blog-article blockquote{border-left:3px solid #ab9371;margin:24px 0;padding:0 0 0 24px;font:400 24px/1.25 FontRegular,Inter,Arial,sans-serif;letter-spacing:normal;color:#231f20;overflow-wrap:anywhere}
+@media(max-width:767px){.cb-blog-article blockquote{font-size:20px;padding-left:16px;border-left-width:2px}}
 .cb-blog-article__cta h2{font-family:FontLight,Inter,Arial,sans-serif!important;font-weight:300!important}
 body:has(.blog-posts) .widget-blog__news_item_read{display:block!important;visibility:visible!important}
 body:has(.blog-posts) .blog-post__content_date{color:#716b65!important}
@@ -101,10 +102,74 @@ body:has(.blog-posts) .cb-blog-subscribe{display:grid;grid-template-columns:1fr 
 @media(max-width:767px){body:has(.blog-posts) .cb-blog-subscribe{grid-template-columns:1fr}.cb-blog-subscribe>div{padding:40px 20px}.cb-blog-subscribe h2{font-size:26px!important}}
 
 .cb-blog-article__gallery{max-width:1640px;padding:48px 40px 0;margin:auto}
-.cb-blog-article__gallery p{display:flex;justify-content:center;gap:16px;font-size:0}
-.cb-blog-article__gallery img{max-width:calc(50% - 8px);height:auto;object-fit:contain}
+.cb-blog-article__gallery p{display:flex;justify-content:center;align-items:flex-start;font-size:0}
+.cb-blog-article__gallery img{height:auto;object-fit:contain}
+.cb-blog-article :is(.cb-blog-article__body,.cb-blog-article__gallery) p:has(>img ~ img)>img{min-width:0;flex:1 1 auto}
+.cb-blog-article :is(.cb-blog-article__body,.cb-blog-article__gallery) p>img ~ img{margin-left:clamp(8px,1.5vw,16px)}
+.cb-blog-article p:has(>img)>br{display:none}
 @media(max-width:767px){.cb-blog-article__gallery{padding:24px 16px 0}}
 
 </style>
 
-<div class="cb-blog-article"><header class="cb-blog-article__hero"><img src="https://static0.wow2print.com/storage/1619/content/blog/205834975669e23a02c17b92.01953819.jpg" alt="Heritage: как старинное наследие и современная эстетика переплетаются в коллекции COUTURE BOOK"><div class="cb-blog-article__hero-copy"><time class="cb-blog-article__label">17 апреля 2026</time><h1>Heritage: как старинное наследие и&nbsp;современная эстетика переплетаются в&nbsp;коллекции COUTURE BOOK</h1></div></header><section class="cb-blog-article__section"><div><span class="cb-blog-article__label">01</span><h2></h2></div><div class="cb-blog-article__body"> <p>Как создать <strong>фотокнигу с&nbsp;дизайном</strong> «на&nbsp;века»? Такую, чтобы ее оформление оставалось актуальным сотни лет, пришлось по&nbsp;вкусу и&nbsp;взрослым, и&nbsp;их «знающим жизнь» родным? Креативная команда бренда COUTURE BOOK давно искала формулу для&nbsp;получения «вечно актуального» издания и&nbsp;теперь готова представить вам результат – коллекцию Heritage. В&nbsp;ее основе – винтажная эстетика, пропитанная философией наследия и&nbsp;дополненная современными технологиями.</p> <p>В&nbsp;этой статье вы узнаете, в&nbsp;чем мы черпали вдохновение, и&nbsp;как нам удалось<strong> создать визуально уникальные и&nbsp;культурно насыщенные фотопродукты</strong> для&nbsp;ваших воспоминаний.</p><p><br></p><p><img src="https://static0.wow2print.com/storage/1619/content/blog/93604964569e23a90df0338.74742872.jpeg" style="width: 1113px;" data-filename="_DSC7282.jpg"><br></p><p><br></p> </div></section><section class="cb-blog-article__section"><div><span class="cb-blog-article__label">02</span><h2>Заимствование из&nbsp;истории</h2></div><div class="cb-blog-article__body"> <p><strong>Прототипы фотокниг – альбомы</strong> – перекочевали в&nbsp;быт дворянских семей из&nbsp;литературной среды в&nbsp;19 веке. Издания с&nbsp;фотографиями стали хроникой жизни домочадцев и&nbsp;заполнялись согласно правилам.</p> <p>Обложку альбомов изготавливали из&nbsp;мягкой козьей или&nbsp;овечьей кожи всех оттенков красного, из&nbsp;холщовой ткани, бархата и&nbsp;атласа, украшали золотым тиснением и&nbsp;монограммой владельцев. Страницы в&nbsp;издании перекладывали прозрачной, почти невесомой бумагой.</p> <p>Если взглянуть на <strong>фотокниги из&nbsp;коллекции Heritage</strong>, можно увидеть некоторое сходство с&nbsp;дворянскими альбомами.</p> <p>Обложка изданий также выполнена из&nbsp;приятного на&nbsp;ощупь материала благородных оттенков, на&nbsp;ней есть место для&nbsp;сияющей надписи с&nbsp;именем владельцев. Красный цвет уступил место оттенку бургунди, который вместе с&nbsp;тиснением стал элементом упаковки и&nbsp;неотъемлемой частью книг.</p><p><br></p><p><img src="https://static0.wow2print.com/storage/1619/content/blog/166795090369e23a92001bc1.43486122.jpeg" style="width: 1113px;" data-filename="_DSC7356.jpg"><br></p><p><br></p> </div></section><section class="cb-blog-article__section"><div><span class="cb-blog-article__label">03</span><h2>Влияние фотографий и&nbsp;архитектуры на&nbsp;коллекцию Heritage</h2></div><div class="cb-blog-article__body"> <p>В <strong>дизайне фотокниг</strong> мы использовали элементы, присущие традиционному российскому стилю архитектуры – классицизму. Как и&nbsp;знакомые по&nbsp;городским пейзажам здания, наши издания отличает ясность и&nbsp;простота, прямые линии, строгая симметрия и&nbsp;отсутствие вычурного декора.</p> <p>Кое-что позаимствовали в&nbsp;модернизме. Все <strong>издания Heritage имеют прямоугольный формат</strong>, дополнены прямоугольными формами для&nbsp;размещения фото и&nbsp;выполнены в&nbsp;приглушенных оттенках, что воплощает основные принципы стиля. Сочетание двух этих достаточно спокойных направлений помогло <strong>создать гармоничный выразительный дизайн</strong>, который покажется интересным и&nbsp;более взрослому поколению, и&nbsp;их детям, внукам.</p> <p><strong>Оформление страниц</strong> внутри книг вдохновлено первыми фотоснимками. В&nbsp;далеком 19 веке паспарту – рамка из&nbsp;дизайнерского материала на&nbsp;картонной основе – клеилось на&nbsp;фотографии, а&nbsp;сейчас стало частью и&nbsp;современных фотокниг. Оно добавляет винтажной эстетики и&nbsp;объем кадрам, превращая воспоминания в&nbsp;ценные экспонаты в&nbsp;галерее и&nbsp;сохраняя историю предыдущих поколений.</p><p><br></p><p><img src="https://static0.wow2print.com/storage/1619/content/blog/155580950769e23a932ad394.51302740.jpeg" style="width: 49%;" data-filename="IMG_7486 copy.jpg">&nbsp; &nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/198157486469e23a936c4e86.44632642.jpeg" data-filename="63ce140a-fe4a-4139-8843-ce17e566048f.jpeg" style="width: 49%;"><br></p><p><br></p> </div></section><section class="cb-blog-article__section"><div><span class="cb-blog-article__label">04</span><h2>В&nbsp;чем уникальность коллекции?</h2></div><div class="cb-blog-article__body"> <p><strong>Издания Heritage</strong> – это гармоничный союз прошлого и&nbsp;настоящего, бережное отношение к&nbsp;истории каждой семьи и&nbsp;желание продолжить традиции, сложившиеся годами. Теплая цветовая палитра, качественные материалы и&nbsp;печать фото на&nbsp;страницах позволяют на&nbsp;долгие годы сохранить ваше наследие для&nbsp;следующих поколений.</p> <p><strong>Тиснение золотой фольгой на&nbsp;обложке и&nbsp;упаковке</strong> выполнено в&nbsp;классическом стиле, что придает изданию современный вид с&nbsp;ноткой утонченности. Благодаря этому книга будет выглядеть актуально еще десятки лет. Конструкция фотокниги разработана так, что при&nbsp;небольшом количестве фотографий внутри она предстает увесистым фолиантом, идеальным образцом стильной полиграфии 21 века.</p> <p>Создайте персональное издание на&nbsp;сайте бренда COUTURE BOOK! Оформить и <strong>заказать фотокнигу из&nbsp;коллекции Heritage с&nbsp;индивидуальным наполнением</strong> вы можете онлайн с&nbsp;доставкой по&nbsp;Москве и&nbsp;всей России. Вместе с&nbsp;книгами COUTURE BOOK ваши семейные истории, традиции и&nbsp;воспоминания продолжат существовать, радовать вас и&nbsp;оберегать ваше наследие.</p> </div></section></div>
+<div class="cb-blog-article">
+	<header class="cb-blog-article__hero">
+		<img src="https://static0.wow2print.com/storage/1619/content/blog/205834975669e23a02c17b92.01953819.jpg" alt="Heritage: как старинное наследие и современная эстетика переплетаются в коллекции COUTURE BOOK">
+		<div class="cb-blog-article__hero-copy">
+			<time class="cb-blog-article__label">17 апреля 2026</time>
+			<h1>Heritage: как старинное наследие и&nbsp;современная эстетика переплетаются в&nbsp;коллекции COUTURE BOOK</h1>
+		</div>
+	</header>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">01</span>
+			<h2></h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>Как создать <strong>фотокнигу с&nbsp;дизайном</strong> «на&nbsp;века»? Такую, чтобы ее оформление оставалось актуальным сотни лет, пришлось по&nbsp;вкусу и&nbsp;взрослым, и&nbsp;их «знающим жизнь» родным? Креативная команда бренда COUTURE BOOK давно искала формулу для&nbsp;получения «вечно актуального» издания и&nbsp;теперь готова представить вам результат – коллекцию Heritage. В&nbsp;ее основе – винтажная эстетика, пропитанная философией наследия и&nbsp;дополненная современными технологиями.</p>
+			<p>В&nbsp;этой статье вы узнаете, в&nbsp;чем мы черпали вдохновение, и&nbsp;как нам удалось<strong> создать визуально уникальные и&nbsp;культурно насыщенные фотопродукты</strong> для&nbsp;ваших воспоминаний.</p>
+			<p><br></p>
+			<p><img src="https://static0.wow2print.com/storage/1619/content/blog/93604964569e23a90df0338.74742872.jpeg" style="width: 1113px;" data-filename="_DSC7282.jpg"><br></p>
+			<p><br></p>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">02</span>
+			<h2>Заимствование из&nbsp;истории</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p><strong>Прототипы фотокниг – альбомы</strong> – перекочевали в&nbsp;быт дворянских семей из&nbsp;литературной среды в&nbsp;19 веке. Издания с&nbsp;фотографиями стали хроникой жизни домочадцев и&nbsp;заполнялись согласно правилам.</p>
+			<p>Обложку альбомов изготавливали из&nbsp;мягкой козьей или&nbsp;овечьей кожи всех оттенков красного, из&nbsp;холщовой ткани, бархата и&nbsp;атласа, украшали золотым тиснением и&nbsp;монограммой владельцев. Страницы в&nbsp;издании перекладывали прозрачной, почти невесомой бумагой.</p>
+			<p>Если взглянуть на <strong>фотокниги из&nbsp;коллекции Heritage</strong>, можно увидеть некоторое сходство с&nbsp;дворянскими альбомами.</p>
+			<p>Обложка изданий также выполнена из&nbsp;приятного на&nbsp;ощупь материала благородных оттенков, на&nbsp;ней есть место для&nbsp;сияющей надписи с&nbsp;именем владельцев. Красный цвет уступил место оттенку бургунди, который вместе с&nbsp;тиснением стал элементом упаковки и&nbsp;неотъемлемой частью книг.</p>
+			<p><br></p>
+			<p><img src="https://static0.wow2print.com/storage/1619/content/blog/166795090369e23a92001bc1.43486122.jpeg" style="width: 1113px;" data-filename="_DSC7356.jpg"><br></p>
+			<p><br></p>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">03</span>
+			<h2>Влияние фотографий и&nbsp;архитектуры на&nbsp;коллекцию Heritage</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p>В <strong>дизайне фотокниг</strong> мы использовали элементы, присущие традиционному российскому стилю архитектуры – классицизму. Как и&nbsp;знакомые по&nbsp;городским пейзажам здания, наши издания отличает ясность и&nbsp;простота, прямые линии, строгая симметрия и&nbsp;отсутствие вычурного декора.</p>
+			<p>Кое-что позаимствовали в&nbsp;модернизме. Все <strong>издания Heritage имеют прямоугольный формат</strong>, дополнены прямоугольными формами для&nbsp;размещения фото и&nbsp;выполнены в&nbsp;приглушенных оттенках, что воплощает основные принципы стиля. Сочетание двух этих достаточно спокойных направлений помогло <strong>создать гармоничный выразительный дизайн</strong>, который покажется интересным и&nbsp;более взрослому поколению, и&nbsp;их детям, внукам.</p>
+			<p><strong>Оформление страниц</strong> внутри книг вдохновлено первыми фотоснимками. В&nbsp;далеком 19 веке паспарту – рамка из&nbsp;дизайнерского материала на&nbsp;картонной основе – клеилось на&nbsp;фотографии, а&nbsp;сейчас стало частью и&nbsp;современных фотокниг. Оно добавляет винтажной эстетики и&nbsp;объем кадрам, превращая воспоминания в&nbsp;ценные экспонаты в&nbsp;галерее и&nbsp;сохраняя историю предыдущих поколений.</p>
+			<p><br></p>
+			<p><img src="https://static0.wow2print.com/storage/1619/content/blog/155580950769e23a932ad394.51302740.jpeg" style="width: 49%;" data-filename="IMG_7486 copy.jpg">&nbsp; &nbsp;<img src="https://static0.wow2print.com/storage/1619/content/blog/198157486469e23a936c4e86.44632642.jpeg" data-filename="63ce140a-fe4a-4139-8843-ce17e566048f.jpeg" style="width: 49%;"><br></p>
+			<p><br></p>
+		</div>
+	</section>
+	<section class="cb-blog-article__section">
+		<div>
+			<span class="cb-blog-article__label">04</span>
+			<h2>В&nbsp;чем уникальность коллекции?</h2>
+		</div>
+		<div class="cb-blog-article__body">
+			<p><strong>Издания Heritage</strong> – это гармоничный союз прошлого и&nbsp;настоящего, бережное отношение к&nbsp;истории каждой семьи и&nbsp;желание продолжить традиции, сложившиеся годами. Теплая цветовая палитра, качественные материалы и&nbsp;печать фото на&nbsp;страницах позволяют на&nbsp;долгие годы сохранить ваше наследие для&nbsp;следующих поколений.</p>
+			<p><strong>Тиснение золотой фольгой на&nbsp;обложке и&nbsp;упаковке</strong> выполнено в&nbsp;классическом стиле, что придает изданию современный вид с&nbsp;ноткой утонченности. Благодаря этому книга будет выглядеть актуально еще десятки лет. Конструкция фотокниги разработана так, что при&nbsp;небольшом количестве фотографий внутри она предстает увесистым фолиантом, идеальным образцом стильной полиграфии 21 века.</p>
+			<p>Создайте персональное издание на&nbsp;сайте бренда COUTURE BOOK! Оформить и <strong>заказать фотокнигу из&nbsp;коллекции Heritage с&nbsp;индивидуальным наполнением</strong> вы можете онлайн с&nbsp;доставкой по&nbsp;Москве и&nbsp;всей России. Вместе с&nbsp;книгами COUTURE BOOK ваши семейные истории, традиции и&nbsp;воспоминания продолжат существовать, радовать вас и&nbsp;оберегать ваше наследие.</p>
+		</div>
+	</section>
+</div>

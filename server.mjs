@@ -122,8 +122,10 @@ export const server = http.createServer(async (req,res) => {
         const data = await body(req);
         if(kind==='widgets' && data.slot==='source' && data.title!==undefined){
           const title=widgetTitle(data.title);
-          const content=data.content===undefined ? undefined : await saveResource(kind,id,data.slot,data.content);
-          await renameWidget(id,title);
+          let content;
+          await renameWidget(id,title,data.hash,data.cmsLabel,data.content===undefined ? null : async()=>{
+            content=await saveResource(kind,id,data.slot,data.content);
+          });
           return send(res,200,{saved:true,content,title});
         }
         const content=await saveResource(kind,id,data.slot,data.content);

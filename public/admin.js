@@ -1,7 +1,7 @@
 import {blockBundle,reorderBlocks,enableStructureDrag} from '/block-order.js';
 import {widgetLibrary,widgetReference} from '/widget-library.js';
 import {recommendationEditor} from '/recommendations.js';
-import {validateCatalogSettings,catalogSettingsFromLayout} from '/catalog-settings.js';
+import {validateCatalogSettings,catalogSettingsFromLayout,catalogSelector,catalogOrder,updateCatalogOrder} from '/catalog-settings.js';
 import {createCatalogEditor} from '/catalog-editor.js';
 import {indentHtml} from '/html-indent.js';
 import {createSlideEditor} from '/slide-editor.js';
@@ -30,7 +30,7 @@ $('#code').insertAdjacentHTML('afterend',`<div id="widget-code-fields" hidden>
   <label for="widget-js">JS</label><textarea id="widget-js" spellcheck="false" aria-label="JS виджета"></textarea>
 </div>`);
 $('#download-collection-js').insertAdjacentHTML('afterend','<button type="button" class="admin-button admin-button--light" id="edit-catalog-settings" hidden>Порядок каталога</button>');
-const catalogSelector = 'script#cb-status-product-data';
+
 function catalogDocument() { return new DOMParser().parseFromString('<body>'+areaCode()+'</body>','text/html'); }
 createCatalogEditor({button:$('#edit-catalog-settings'),getSource:areaCode,
   getProducts:()=>new Promise((resolve,reject)=>{
@@ -47,9 +47,8 @@ createCatalogEditor({button:$('#edit-catalog-settings'),getSource:areaCode,
   }),
   apply:async(settings,error)=>{
     if(error){reportError(error);return;}
-    const source=areaCode().replace(/(<script\b[^>]*\bid=["']cb-status-product-data["'][^>]*>)[\s\S]*?(<\/script\s*>)/i,
-      (_,open,close)=>open+'\n'+JSON.stringify(settings,null,2).replaceAll('<','\\u003c')+'\n'+close);
-    setAreaCode(source);setDirty(true);parseBlocks();await refreshPreview();
+    const config=catalogDocument().querySelector(catalogSelector);
+    setAreaCode(updateCatalogOrder(areaCode(),config,settings).html);setDirty(true);parseBlocks();await refreshPreview();
   }
 });
 function cmsProducts() {
@@ -280,9 +279,14 @@ async function showList(next = section, initial = false) {
   $('#resource-list').innerHTML = resourceList().map(item=>{
     const imageUrl = item.image ? project.assets?.[item.image]?.local || item.image : null;
     const detail = ['pages','articles'].includes(section) ? (item.type==='blog'?'Блог · ':'Лендинг · ')+item.url : section === 'categories' ? '2 области · верх и низ каталога' : section === 'products' ? `${item.collectionLabel} · ${item.price}` : section === 'widgets' ? `${item.type==='cms-products'?'Рекомендованная продукция · ':''}${item.noDefaultStyle ? 'Со сбросом стилей' : 'Стандартные стили'} · ${item.usedOn.length} использований` : 'Общая область всех страниц';
-    const href = ['pages','articles','categories'].includes(section) ? item.url||'/'+item.id : section === 'products' ? item.url : section === 'widgets' ? `/widget/${item.id}` : '/status-collection';
+    const href = localViewUrl(item);
     return `<article class="admin-card"><div class="admin-card__image">${imageUrl ? `<img src="${esc(imageUrl)}" alt="${esc(item.shortTitle || item.title)}" loading="lazy">` : `<span class="admin-card__letter">${section === 'categories' ? 'Status' : section === 'widgets' ? '◇' : 'CB'}</span>`}</div><div class="admin-card__body"><p class="admin-eyebrow">${esc(section === 'products' ? 'ПРОДУКТ' : labels[section].toUpperCase())}</p><h3>${esc(item.shortTitle || item.title)}</h3><div class="admin-card__description">${esc(detail)}</div><div class="admin-card__footer"><a class="admin-button admin-button--light" href="${esc(adminUrl(section, item.id))}" data-edit="${esc(item.id)}">Редактировать</a><a href="${esc(href)}" target="_blank" rel="noopener">Посмотреть ↗</a></div></div></article>`;
   }).join('');
+}
+function localViewUrl(item) {
+  if(section==='widgets')return '/widget/'+item.id;
+  if(section==='layout')return '/status-collection';
+  return item.url || '/'+item.id;
 }
 async function openResource(id, requestedSlot) {
   if(resource&&!canLeave())return;
@@ -291,11 +295,30 @@ async function openResource(id, requestedSlot) {
   $('#list-screen').hidden = true; $('#editor-screen').hidden = false;
   fitPreview();
   $('#resource-name').textContent = resource.title;
+  const entries=section==='products' ? project.products : project.pages;
+  $('#view-page').href=localViewUrl(entries.find(item=>item.id===id) || resource);
   if(section==='widgets'){
     $('#resource-name').innerHTML='<label class="admin-label">Название виджета<input id="widget-title" maxlength="150" required autocomplete="off"></label>';
     $('#widget-title').value=resource.title;
+    const current=project.widgets.find(w=>w.id===id);
+    if(id.startsWith('local-')){
+      $('#resource-name').insertAdjacentHTML('beforeend','<label class="admin-label">Хэш CMS<input id="widget-hash" placeholder="Хэш или код вставки" autocomplete="off" pattern="[a-fA-F0-9]{32}" title="32 символа от 0 до 9 и от a до f"></label>');
+      const field=$('#widget-hash');
+      field.value=current.hash||'';
+      field.oninput=()=>{
+        const template=document.createElement('template');
+        template.innerHTML=field.value.trim();
+        const node=template.content.firstChild;
+        delete field.dataset.label;
+        if(template.content.childNodes.length===1 && node?.matches?.('div.widget-container[data-hash]')){
+          field.value=node.dataset.hash.trim()||'—';
+          field.dataset.label=node.textContent.trim().replace(/[ \t\n]+/g,' ');
+        }else field.value=field.value.trim();
+        $('#widget-title').oninput();
+      };
+    }
     $('#widget-title').oninput=()=>{
-      setDirty(contentDirty || $('#widget-title').value!==resource.title,true);
+      setDirty(contentDirty || widgetHashChanged() || $('#widget-title').value!==resource.title,true);
       updateWidgetInsertion();
     };
   }
@@ -315,7 +338,7 @@ async function openResource(id, requestedSlot) {
   if (section === 'widgets') {
     const widget = project.widgets.find(w=>w.id === id);
     const insertion=widgetReference(document,widget).outerHTML;
-    $('#widget-info').innerHTML = `<p>CMS ID: ${esc(widget.cmsId || 'неизвестен')}<br>Хэш вставки: ${esc(widget.hash || 'неизвестен')}</p><p>Код вставки</p><code>${esc(insertion)}</code><p>Использования: ${widget.usedOn.length ? widget.usedOn.map(u=>esc(`${u.id} / ${labels[u.slot]}`)).join('<br>') : 'пока нет'}</p>`;
+    $('#widget-info').innerHTML = `<p>CMS ID: ${esc(widget.cmsId || 'неизвестен')}</p><p>Код вставки</p><code>${esc(insertion)}</code><p>Использования: ${widget.usedOn.length ? widget.usedOn.map(u=>esc(`${u.id} / ${labels[u.slot]}`)).join('<br>') : 'пока нет'}</p>`;
     if(cmsProducts()){
       $('#widget-info').insertAdjacentHTML('afterbegin','<p>Рекомендованная продукция</p><p>«Копировать код» собирает готовый блок. В&nbsp;виджете wow2print выберите те&nbsp;же товары и&nbsp;заголовок, включите сброс стилей и&nbsp;отключите встроенные скрипты.</p>'+
         (widget.cmsId?'':'<label class="admin-label">ID виджета wow2print для&nbsp;CSS и&nbsp;JS<input id="rec-cms-id" inputmode="numeric" placeholder="Числовой ID"><small>Без&nbsp;ID файлы подходят для&nbsp;сгенерированного блока.</small></label>'));
@@ -430,7 +453,61 @@ $('#add-gallery-card').onclick=()=>{
   serializeBlocks(selectedBlock, galleryCard.selectedIndex+1);
 };
 $('#add-after-gallery').onclick=()=>openUiLibrary(galleryRoot).catch(reportError);
+const articleTools=document.createElement('div');
+articleTools.hidden=true;
+articleTools.innerHTML=`
+  <label class="admin-label">Вставить после абзаца<select id="article-anchor"></select></label>
+  <label class="admin-label">Что вставить<select id="article-kind">
+    <option value="photo">Фото</option><option value="pair">Два фото рядом</option><option value="quote">Цитата</option>
+  </select></label>
+  <label class="admin-label">Ссылка на фото<input id="article-first" placeholder="https://… или /…"></label>
+  <label class="admin-label" hidden>Второе фото<input id="article-second" placeholder="https://… или /…"></label>
+  <label class="admin-label" hidden>Текст цитаты<textarea id="article-quote" rows="4"></textarea></label>
+  <button type="button" class="admin-button" id="article-add">Вставить</button>`;
+$('#block-properties').prepend(articleTools);
+let articleAnchors=[];
+function selectArticleAnchor(block,node){
+  articleAnchors=section==='articles' ? [...block.querySelectorAll('.cb-blog-article__body p,.cb-blog-article__body blockquote')]
+    .filter(p=>p.textContent.trim() || p.querySelector('img')) : [];
+  articleTools.hidden=!articleAnchors.length;
+  const select=$('#article-anchor');
+  select.replaceChildren(...articleAnchors.map((p,i)=>new Option((i+1)+' · '+(p.textContent.trim().slice(0,55)||'Фото'),i)));
+  select.selectedIndex=Math.max(0,articleAnchors.findIndex(p=>node && p.contains(node)));
+}
+$('#article-kind').onchange=({target:{value}})=>{
+  $('#article-first').parentElement.hidden=value==='quote';
+  $('#article-second').parentElement.hidden=value!=='pair';
+  $('#article-quote').parentElement.hidden=value!=='quote';
+};
+$('#article-add').onclick=()=>{
+  const anchor=articleAnchors[$('#article-anchor').selectedIndex];
+  if(!anchor || !parsed.contains(anchor))return;
+  const kind=$('#article-kind').value;
+  const item=parsed.createElement(kind==='quote'?'blockquote':'p');
+  if(kind==='quote'){
+    const text=$('#article-quote').value.trim();
+    if(!text)return $('#article-quote').focus();
+    item.textContent=text;
+  }else{
+    for(const input of [$('#article-first'),$('#article-second')].slice(0,kind==='pair'?2:1)){
+      const url=input.value.trim();
+      input.setCustomValidity(/^(https?:\/\/|\/)/i.test(url)&&!/[\s\\]/.test(url)&&URL.canParse(url,location.href)?'':'Укажите ссылку https://… или /…');
+      if(!input.reportValidity())return;
+      const img=parsed.createElement('img');
+      img.setAttribute('src',url);
+      img.alt='';
+      img.style.width=kind==='pair'?'50%':'100%';
+      item.append(img);
+    }
+  }
+  const next=$('#article-anchor').selectedIndex+1;
+  anchor.after(item);
+  serializeBlocks();
+  $('#article-anchor').selectedIndex=next;
+  articleTools.querySelectorAll('input,textarea').forEach(input=>input.value='');
+};
 function selectBlock(index,locate=true,node=null) {
+  selectArticleAnchor(blocks[index],node);
   selectedBlock = index;
   $('#move-up').disabled=index===0;
   $('#move-down').disabled=index===blocks.length-1;
@@ -442,7 +519,7 @@ function selectBlock(index,locate=true,node=null) {
   textNodes = [];
   while (walker.nextNode()) {
     const node = walker.currentNode;
-    if (node.textContent.trim() && node.parentElement.closest('h1,h2,h3,h4,p,a,li,.cb-collection-gallery figcaption') && !node.parentElement.closest('script,style,.cb-ui-copy--mobile')) textNodes.push(node);
+    if (node.textContent.trim() && node.parentElement.closest('h1,h2,h3,h4,p,blockquote,a,li,.cb-collection-gallery figcaption') && !node.parentElement.closest('script,style,.cb-ui-copy--mobile')) textNodes.push(node);
   }
   $('#text-target').innerHTML = textNodes.map((e,i)=>`<option value="${i}">${esc(e.parentElement.tagName.toLowerCase()+' · '+e.textContent.trim().slice(0,45))}</option>`).join('');
   $('#block-text').value = textNodes[0]?.textContent.trim() || '';
@@ -589,24 +666,57 @@ function moveBlock(direction) {
   moveAreaBlock(selectedBlock,selectedBlock+direction,direction<0?'before':'after');
 }
 enableStructureDrag($('#blocks'),moveAreaBlock);
+$('#duplicate-block').insertAdjacentHTML('afterend','<button type="button" class="admin-back" id="delete-block">Удалить секцию</button>');
+for(const [id,shape] of [
+  ['duplicate-block','<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/>'],
+  ['delete-block','<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>']
+]){
+  $('#'+id).insertAdjacentHTML('afterbegin',`<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${shape}</svg>`);
+}
+$('#delete-block').addEventListener('click',()=>{
+  const block=blocks[selectedBlock];
+  if(!block)return;
+  const name=linkedWidget(block)?.title || block.querySelector('h1,h2,h3')?.textContent.trim().slice(0,90);
+  const label=name ? '«'+name+'»' : '№'+(selectedBlock+1);
+  if(!confirm('Удалить секцию '+label+' из текущей области? Изменение вступит в силу после сохранения.'))return;
+  const nextIndex=Math.min(selectedBlock,blocks.length-2);
+  blockBundle(block).forEach(node=>node.remove());
+  serializeBlocks(nextIndex);
+});
+function widgetHashChanged(){
+  const field=$('#widget-hash');
+  const current=project.widgets.find(w=>w.id===resource.id);
+  return !!field && (field.value!==(current.hash||'') || !!field.dataset.label);
+}
 function updateWidgetInsertion(){
   const widget=project.widgets.find(w=>w.id===resource.id);
-  $('#widget-info code').textContent=widgetReference(document,{...widget,title:$('#widget-title').value}).outerHTML;
+  const field=$('#widget-hash');
+  const hash=field?.value ?? widget.hash;
+  const cmsLabel=field?.dataset.label || (hash===widget.hash ? widget.cmsLabel : '');
+  $('#widget-info code').textContent=widgetReference(document,{...widget,hash,cmsLabel,title:$('#widget-title').value}).outerHTML;
 }
 async function save() {
   const titleField=section==='widgets' ? $('#widget-title') : null;
   if(titleField && !titleField.reportValidity()) return;
-  const title=titleField && titleField.value!==resource.title ? titleField.value : undefined;
+  const field=$('#widget-hash');
+  if(field && !field.reportValidity()) return;
+  const hash=field && widgetHashChanged() ? field.value : undefined;
+  const title=titleField && (hash!==undefined || titleField.value!==resource.title) ? titleField.value : undefined;
   const content=title!==undefined && !contentDirty ? undefined : widgetCode();
-  const saved=await api(`/api/resource/${section === 'articles' ? 'pages' : section}/${resource.id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({slot,content,title})});
+  const saved=await api(`/api/resource/${section === 'articles' ? 'pages' : section}/${resource.id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({slot,content,title,hash,cmsLabel:field?.dataset.label})});
   if(typeof saved.content==='string'){if(section==='widgets')loadWidgetCode(saved.content);else setAreaCode(saved.content);}
   if(typeof saved.content==='string') resource.content[slot]=saved.content;
   if(saved.title!==undefined){
     resource.title=titleField.value=saved.title;
+    if(field) delete field.dataset.label;
     updateWidgetInsertion();
   }
-  setDirty(false); toast('Изменения сохранены на этом ПК');
+  setDirty(false);
+  toast(section === 'categories'
+    ? `Обновлен output/categories/${resource.id}/${slot}.html. ZIP-архивы остались без изменений.`
+    : 'Изменения сохранены на этом ПК');
   project = await api('/api/project');
+  if(field) updateWidgetInsertion();
 }
 function exportAreaCode() {
   const includeUiStyles = $('#export-ui-option').hidden || $('#export-ui-styles').checked;
@@ -810,9 +920,9 @@ function receiveCatalogReorder(data) {
     if(!Array.isArray(data.layout)||!data.layout.length||data.layout.some(item=>!item||!['product','promo'].includes(item.type)))throw Error('Неверный порядок каталога.');
     const doc=catalogDocument(),config=doc.querySelector(catalogSelector);
     const ids=[...doc.querySelectorAll('[data-cb-native-catalog] [data-catalog-promo]')].map(n=>n.dataset.catalogPromo);
-    const settings=validateCatalogSettings(catalogSettingsFromLayout(data.layout,JSON.parse(config.textContent)),ids);
-    const json=JSON.stringify(settings,null,2).replaceAll('<','\\u003c');
-    setAreaCode(areaCode().replace(/(<script\b[^>]*\bid=["']cb-status-product-data["'][^>]*>)[\s\S]*?(<\/script\s*>)/i,(_,open,close)=>open+'\n'+json+'\n'+close));
+    const order=validateCatalogSettings(catalogSettingsFromLayout(data.layout,catalogOrder(config)),ids);
+    const {html,json,settings}=updateCatalogOrder(areaCode(),config,order);
+    setAreaCode(html);
     // Keep the parsed authoring tree in sync without resetting node ids or reloading the iframe.
     parsed.querySelector(catalogSelector).textContent='\n'+json+'\n';
     setDirty(true);
@@ -967,7 +1077,7 @@ for (const [selector, mimeType] of [['#download-collection-css','text/css'], ['#
 $('#add-ui-block').addEventListener('click',()=>openUiLibrary().catch(reportError));
 let locateInserted=null;
 const openWidgetLibrary=widgetLibrary((widget,where,index)=>{
-  const node=widgetReference(parsed,widget);
+  const node=widgetReference(parsed,widget.id.startsWith('local-') ? {...widget,hash:null} : widget);
   let targetIndex;
   if(where==='related'){
     const block=blocks[index];

@@ -1,8 +1,12 @@
 // The page keeps a reference. Preview and export resolve it through the project.
+export function widgetLabel(text) {
+  return text.replace(/[\u00a0\u202f]|&(?:nbsp|#0*160|#x0*a0);/gi,' ');
+}
+
 export function widgetReference(doc,widget) {
   const node=doc.createElement('div');
   node.className='widget-container';
-  node.textContent=widget.title;
+  node.textContent=widgetLabel(widget.hash && widget.cmsLabel || widget.title);
   if(widget.hash) node.dataset.hash=widget.hash;
   else node.dataset.localWidget=widget.id;
   return node;

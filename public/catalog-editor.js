@@ -1,11 +1,11 @@
-import {validateCatalogSettings,catalogProductRank,catalogLayout,catalogSettingsFromLayout} from './catalog-settings.js';
+import {toggleCatalogProduct,catalogSelector,catalogOrder,validateCatalogSettings,catalogProductRank,catalogLayout,catalogSettingsFromLayout} from './catalog-settings.js';
 
 export function createCatalogEditor({button,getSource,apply,getProducts}) {
   const dialog=document.createElement('dialog');
   dialog.className='admin-create-dialog admin-catalog-dialog';
   dialog.setAttribute('aria-labelledby','catalog-settings-title');
   dialog.innerHTML = `<form id="catalog-settings-form"><h2 id="catalog-settings-title">Порядок каталога</h2>
-    <p>Перетаскивайте карточки и промоблоки, двигайте стрелками или задавайте номер позиции. JSON обновляется автоматически.</p>
+    <p>Перетаскивайте карточки и промоблоки, двигайте стрелками или задавайте номер позиции. Скрытые товары остаются в списке.</p>
     <label class="admin-label">Порядок по названиям или slug<textarea id="catalog-order-keys" rows="3" spellcheck="false" placeholder='["Azure", "Юбилей", "Almond"]'></textarea></label>
     <p class="admin-structure__hint">Без учета регистра. Часть заголовка может выбрать несколько товаров; внутри группы сохраняется порядок CMS. Неуказанные товары идут следом. Ручная перестановка записывает точные slug.</p>
     <button type="button" class="admin-button admin-button--light" data-action="keys">Обновить порядок</button>
@@ -31,10 +31,10 @@ export function createCatalogEditor({button,getSource,apply,getProducts}) {
     const available=promos.filter(p=>!layout.some(item=>item.type==='promo'&&item.id===p.id));
     $('#catalog-promo-add').innerHTML=available.map(p=>`<button type="button" class="admin-button admin-button--light" data-action="add" data-promo="${esc(p.id)}">+ Добавить промоблок «${esc(p.title)}»</button>`).join('');
     $('#catalog-order-list').innerHTML=layout.map((item,index)=>`<li draggable="true" data-index="${index}" class="${item.type==='promo'?'is-promo':''}">
-      <span class="admin-catalog-order__name"><small>${item.type==='promo'?'ПРОМОБЛОК':'ТОВАР'}</small><strong>${esc(item.title)}</strong><small>${esc(item.type==='promo'?item.id:item.path.split('/').pop())}</small></span>
+      <span class="admin-catalog-order__name"><small>${item.type==='promo'?'ПРОМОБЛОК':item.visible?'ТОВАР':'СКРЫТ'}</small><strong>${esc(item.title)}</strong><small>${esc(item.type==='promo'?item.id:item.path.split('/').pop())}</small></span>
       <label>Позиция <input type="number" min="1" max="${layout.length}" value="${index+1}" aria-label="Позиция: ${esc(item.title)}"></label>
       <button type="button" data-action="up" ${index===0?'disabled':''} aria-label="Выше: ${esc(item.title)}">↑</button><button type="button" data-action="down" ${index===layout.length-1?'disabled':''} aria-label="Ниже: ${esc(item.title)}">↓</button>
-      ${item.type==='promo'?`<button type="button" data-action="remove" aria-label="Удалить промоблок «${esc(item.title)}»">Удалить</button>`:''}</li>`).join('');
+      ${item.type==='promo'?`<button type="button" data-action="remove" aria-label="Удалить промоблок «${esc(item.title)}»">Удалить</button>`:`<button type="button" data-action="visibility" aria-label="${item.visible?'Скрыть':'Показать'} «${esc(item.title)}»">${item.visible?'Скрыть':'Показать'}</button>`}</li>`).join('');
   }
   function rebuild(value) { settings=validate(value);layout=catalogLayout(products,settings,promos);render(); }
   function canEdit() {
@@ -68,11 +68,11 @@ export function createCatalogEditor({button,getSource,apply,getProducts}) {
     button.disabled=true;
     try {
       const doc=new DOMParser().parseFromString(getSource(),'text/html');
-      const config=doc.querySelector('#cb-status-product-data');
+      const config=doc.querySelector(catalogSelector);
       promos=[...doc.querySelectorAll('[data-cb-native-catalog] [data-catalog-promo]')].map(n=>({id:n.dataset.catalogPromo,title:n.querySelector('h2,h3')?.textContent.trim()||n.dataset.catalogPromo}));
       products=await getProducts();
       if(!products.length)throw Error('В предпросмотре нет карточек каталога.');
-      rebuild(JSON.parse(config.textContent));
+      rebuild(catalogOrder(config));
       dialog.showModal();
     } catch(err) { apply(null,err); }
     finally {button.disabled=false;}
@@ -81,6 +81,12 @@ export function createCatalogEditor({button,getSource,apply,getProducts}) {
     const action=event.target.closest('button')?.dataset.action;
     const row=event.target.closest('li[data-index]');
     try {
+      if(action==='visibility' && row && canEdit()) {
+        const {path}=layout[Number(row.dataset.index)];
+        rebuild(toggleCatalogProduct(path,products,settings));
+        const index=layout.findIndex(item=>item.path===path);
+        $(`li[data-index="${index}"] [data-action="visibility"]`)?.focus();
+      }
       if(action==='add')changePromo(event.target.closest('button').dataset.promo,false);
       if(action==='remove'&&row)changePromo(layout[Number(row.dataset.index)].id,true);
       if(action==='cancel')dialog.close();
@@ -117,7 +123,7 @@ export function createCatalogEditor({button,getSource,apply,getProducts}) {
       const keysChanged=JSON.stringify(keys)!==JSON.stringify(settings.recommendedOrder||[]);
       if(rawChanged&&keysChanged)throw Error('Изменены и JSON, и список ключей. Сначала обновите список одной из кнопок.');
       const value=validate(keysChanged?{...raw,recommendedOrder:keys}:raw);
-      await apply(value);dialog.close();
+      await apply({...value,hiddenProductUrlFragments:value.hiddenProductUrlFragments??[]});dialog.close();
     }catch(err){error(err);}
   });
   return dialog;

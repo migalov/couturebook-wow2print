@@ -183,10 +183,13 @@
       event.preventDefault();event.stopImmediatePropagation();
       const target=itemFor(event);
       if(!allowed()||!target||target===dragged){clean();return;}
-      const ordered=items(),from=ordered.indexOf(dragged);
+      const before=items();
+      // Photocards sorts the CMS grid with CSS order, leaving DOM order intact.
+      if(document.getElementById('cb-collection-catalog-settings')) before.sort((a,b)=>a.style.order-b.style.order);
+      const ordered=before.slice(),from=ordered.indexOf(dragged);
       ordered.splice(from,1);
       ordered.splice(ordered.indexOf(target)+(dropSide(target,event)==='after'?1:0),0,dragged);
-      const changed=ordered.some((item,index)=>item!==items()[index]);
+      const changed=ordered.some((item,index)=>item!==before[index]);
       clean();if(!changed)return;
       const layout=ordered.map(item=>{
         if(item.matches('aside'))return {type:'promo',id:item.querySelector('[data-catalog-promo]').dataset.catalogPromo};
@@ -202,7 +205,7 @@
       apply(data){
         clearTimeout(timer);pending=false;
         if(data.settings){
-          const config=document.querySelector('#cb-status-product-data');
+          const config=document.querySelector('#cb-status-product-data,#cb-collection-catalog-settings');
           if(config)config.textContent=JSON.stringify(data.settings);
           document.querySelector('[data-cb-native-catalog]')?.dispatchEvent(new CustomEvent('cb:catalog-layout',{detail:data.settings}));
         }
@@ -477,7 +480,9 @@
       const items=[...(area?.querySelectorAll('.widget-products .widget-products__items > .category-block')||[])].map((card,index)=>{
         const title=card.querySelector('.category-title');
         let path;try{path=new URL(title?.getAttribute('href'),document.baseURI).pathname.replace(/\/$/,'');}catch{return null;}
-        return {path,title:title?.textContent.trim()||path,shortTitle:card.querySelector('.cb-book-name')?.textContent.trim(),index:Number(card.dataset.cbCatalogIndex??index)};
+        const original=title?.cloneNode(true);
+        original?.querySelector('.cb-product-title-text')?.remove();
+        return {path,title:original?.textContent.trim()||path,shortTitle:card.querySelector('.cb-book-name,.cb-product-title-text')?.textContent.trim(),index:Number(card.dataset.cbCatalogIndex??index)};
       }).filter(Boolean).sort((a,b)=>a.index-b.index);
       send('catalog-items',{requestId:data.requestId,items});return;
     }

@@ -1,0 +1,138 @@
+.cb-collection-page[data-collection="photocards"] .cb-collection-hero-copy > h1 {
+	max-width: 520px;
+	color: var(--color-black)
+}
+.cb-collection-page[data-collection="photocards"] .cb-collection-hero-copy li + li {
+	margin-top: 5px;
+}
+body:has(.cb-collection-page[data-collection="photocards"]) .bg-content-site > .container {
+	width: min(1620px, calc(100% - 64px));
+	max-width: none;
+	padding: 0;
+}
+body:has(.cb-collection-page[data-collection="photocards"]) .heading-line {
+	display: none;
+}
+:where(#cb-photocards-archive-widget).cb-collection-inline-catalog {
+	width: min(1620px, calc(100% - 64px));
+	margin-inline: auto;
+}
+#cb-photocards-archive-widget > .container,
+#cb-photocards-archive-widget .site-widget-instance > .container-widget {
+	width: 100%;
+	max-width: none;
+	padding: 0;
+}
+:where(#cb-photocards-archive-widget).cb-collection-inline-catalog > .container > .row {
+	margin: 0;
+}
+:where(#cb-photocards-archive-widget).cb-collection-inline-catalog .col-sm-12 {
+	width: 100%;
+	padding: 0;
+}
+.cb-collection-page[data-collection="photocards"] .cb-seo-wrap {
+	max-height: 180px;
+	overflow: hidden;
+}
+.cb-collection-page[data-collection="photocards"] .cb-seo---show .cb-seo-wrap {
+	max-height: none;
+}
+.cb-collection-page[data-collection="photocards"] .cb-seo-buttton-spoiler {
+	display: block;
+	min-height: 44px;
+	margin: 16px auto 0;
+	padding: 8px 16px;
+	border: 0;
+	background: transparent;
+	color: #806946;
+	font: inherit;
+	cursor: pointer;
+}
+.cb-collection-page[data-collection="photocards"] .cb-seo-buttton-spoiler > span:nth-child(2),
+.cb-collection-page[data-collection="photocards"] .cb-seo---show .cb-seo-buttton-spoiler > span:first-child {
+	display: none;
+}
+.cb-collection-page[data-collection="photocards"] .cb-seo---show .cb-seo-buttton-spoiler > span:nth-child(2) {
+	display: inline;
+}
+body:has(.cb-collection-page[data-collection="photocards"]) .widget-products .card-image {
+	position: relative;
+}
+.cb-collection-page[data-collection="photocards"] .cb-collection-hero,
+.cb-collection-page[data-collection="photocards"] .cb-collection-manifesto {
+	text-wrap: pretty;
+}
+@media (max-width: 767px) {
+	/* Longer PDF copy stays legible and can scroll within the first screen. */
+	.cb-collection-page[data-collection="photocards"] .cb-collection-hero-copy > ul {
+		font-size: 13px;
+		line-height: 1.4;
+	}
+	.cb-collection-page[data-collection="photocards"] .cb-collection-hero-copy > p:not(.cb-collection-kicker) {
+		font-size: 13px;
+		line-height: 1.4;
+	}
+	.cb-collection-page[data-collection="photocards"] .cb-collection-hero .cb-collection-hero-copy {
+		padding-bottom: calc(12px + var(--cbh-dock-height, 0px));
+	}
+	body:has(.cb-collection-page[data-collection="photocards"]) .bg-content-site > .container {
+		width: calc(100% - 32px);
+	}
+	:where(#cb-photocards-archive-widget).cb-collection-inline-catalog {
+		width: calc(100% - 32px);
+	}
+}
+@media (max-width: 650px) {
+	.cb-collection-page[data-collection="photocards"] .cb-collection-service {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.cb-collection-page[data-collection="photocards"] .cb-collection-service > div {
+		min-width: 0;
+	}
+	.cb-collection-page[data-collection="photocards"] .cb-collection-service table {
+		table-layout: fixed;
+	}
+	.cb-collection-page[data-collection="photocards"] .cb-collection-service :is(th, td):first-child {
+		width: 44%;
+	}
+	.cb-collection-page[data-collection="photocards"] .cb-collection-service :is(th, td):nth-child(2) {
+		width: 22%;
+	}
+	.cb-collection-page[data-collection="photocards"] .cb-collection-service td:last-child {
+		white-space: nowrap;
+	}
+}
+
+.cb-collection-page[data-collection="photocards"] > .cb-collection-heading[data-cb-ui-variant="photocards-04"] { padding-bottom:40px; }
+.cb-collection-heading[data-cb-ui-variant="photocards-04"] > h2 { margin-bottom:0; }
+#cb-photocards-archive-widget,
+#cb-photocards-archive-widget :is(.site-widget-instance,.container-widget,.widget-products,.widget-products__items) { margin-top:0!important; padding-top:0!important; }
+@media (max-width:767px) {
+  .cb-collection-page[data-collection="photocards"] > .cb-collection-heading[data-cb-ui-variant="photocards-04"] { padding-bottom:24px; }
+}
+#cb-photocards-archive-widget .widget-products__item-image::after { display: none !important; }
+#cb-photocards-archive-widget .category-title { display: block !important; }
+#cb-photocards-archive-widget .product-signature { display: none; }
+#cb-photocards-archive-widget h3 { margin: 0; }
+#cb-photocards-archive-widget h3::after { display: block; margin-top: 6px; color: #848381; font: 400 13px/1.45 Inter, sans-serif; }
+
+#cb-photocards-archive-widget .category-block > div:first-child { display: flex; flex-direction: column; flex: 1; }
+
+body:has(#cb-collection-catalog-settings) .widget-products .category-title:has(> .cb-product-title-text)::after { content: none !important; display: none; }
+body:has(#cb-collection-catalog-settings) .widget-products .category-title > .cb-product-title-text { display: block; color: #231f20; font: 400 clamp(22px, 1.95vw, 26px)/1.13 Font2Light, "TT Livret Display", sans-serif; user-select: text; -webkit-user-select: text; }
+body:has(#cb-collection-catalog-settings) .widget-products .category-title:hover > .cb-product-title-text { color: #8b714e; }
+@media (max-width: 767px) {
+	body:has(#cb-collection-catalog-settings) .widget-products .category-title > .cb-product-title-text { font-size: 22px; }
+}
+@media (max-width: 700px) {
+	body:has(#cb-collection-catalog-settings) .widget-products .category-title > .cb-product-title-text { font-size: 18px; line-height: 1.2; }
+}
+#cb-photocards-archive-widget .widget-products-title{display:none!important}
+
+/* Photocards has its own CMS card presentation in the bottom slot. */
+.cb-collection-page[data-collection="photocards"] .cb-collection-hero.cb-ui-split--collection[data-cb-ui-variant] { background:var(--cb-collection-gold); color:#fff }
+.cb-collection-page[data-collection="photocards"] .cb-collection-hero-copy > :is(p,ul,li),
+.cb-collection-page[data-collection="photocards"] .cb-collection-manifesto .cb-collection-kicker { color:white }
+.cb-collection-page[data-collection="photocards"] .cb-collection-hero-copy > h1 { color:#231f20 }
+:where([data-products="photocards"]).cb-native-catalog__toolbar.cb-sort-only { margin-top:0; border-top:none }
+:where([data-products="photocards"]).cb-native-catalog__toolbar.cb-sort-only .cb-catalog-count { margin:0 0 20px }

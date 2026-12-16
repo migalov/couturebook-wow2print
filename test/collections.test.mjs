@@ -53,6 +53,14 @@ for (const [id,count] of categories) {
     assert.doesNotMatch(exp,/\/css\/collection\.min\.css/);
     assert.match(bottom,/data-b24-form/);
     if (id === 'photocards') {
+      for (const page of [head, portableTop]) {
+        assert.equal(page('style').length,1);
+        assert.equal(page('style[data-cb-ui-export]').length,1);
+        assert.equal(page('link[data-cb-collection-css]').attr('href'),styleLink);
+      }
+      assert.match(styleLink,/^\/css\/cb-collections\.css\?v=[a-f0-9]{12}$/);
+      assert.ok(styles.includes(await read('public/cb-photocards.css')));
+      assert.equal(await read('output/categories/css/cb-collections.css'),styles);
       assert.equal($('.cb-collection-inline-catalog .category-block').length,4);
       assert.equal($('script[data-cb-photocards-catalog]').length,1);
       assert.match($('script[data-cb-photocards-catalog]').text(),/hiddenProductUrlFragments/);

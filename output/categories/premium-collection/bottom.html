@@ -74,72 +74,6 @@
 }
 /* cb-ui-standard-end */
 
-/* cb-ui-appearance: element choices are independent of panel themes */
-/* cb-ui-palette-v2 */
-
-/* cb-ui-standard-start */
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-.cb-ui-steps.cb-ui-steps.cb-ui-steps :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
-.cb-ui-steps.cb-ui-steps.cb-ui-steps h1{line-height:1.2!important}
-.cb-ui-steps.cb-ui-steps.cb-ui-steps :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
-.cb-ui-steps.cb-ui-steps.cb-ui-steps [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
-@media(min-width:768px){.cb-ui-steps.cb-ui-steps.cb-ui-steps :is(h1,h2){font-size:28px!important}}
-@media(min-width:1025px){.cb-ui-steps.cb-ui-steps.cb-ui-steps :is(h1,h2){font-size:32px!important}.cb-ui-steps.cb-ui-steps.cb-ui-steps [data-cb-ui-kicker]{font-size:14px!important}}
-@media(min-width:1440px){.cb-ui-steps.cb-ui-steps.cb-ui-steps :is(h1,h2){font-size:36px!important}}
-}
-/* cb-ui-steps-standard */
-.cb-ui-steps.cb-ui-steps.cb-ui-steps{padding:56px 24px;color:var(--cb-ui-ink,var(--color-black,#231f20))}
-.cb-ui-steps.cb-ui-steps.cb-ui-steps .cb-ui-steps__list{display:grid;grid-template-columns:repeat(var(--cb-ui-step-columns,3),minmax(0,1fr));gap:32px;width:100%;max-width:1320px;margin:40px auto 0;padding:0;list-style:none;overflow:visible;counter-reset:none}
-.cb-ui-steps.cb-ui-steps.cb-ui-steps .cb-ui-steps__item{display:flex;flex-direction:column;align-items:flex-start;min-width:0;width:auto;margin:0;padding:0;list-style:none;text-align:left;background:transparent;border:0}
-.cb-ui-steps.cb-ui-steps.cb-ui-steps .cb-ui-steps__item::before{content:none!important;display:none!important}
-.cb-ui-steps.cb-ui-steps.cb-ui-steps .cb-ui-steps__number{display:block;position:static;width:auto;height:auto;margin:0 0 20px;padding:0;border:0;border-radius:0;background:transparent;font:300 56px/1 Font2Light,"TT Livret Display",Georgia,serif!important;color:var(--cb-ui-bronze-dark,#98825f)}
-.cb-ui-steps.cb-ui-steps.cb-ui-steps .cb-ui-steps__item-title{margin:0 0 16px;font:300 22px/1.33 var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important;color:var(--cb-ui-ink,var(--color-black,#231f20))}
-.cb-ui-steps .cb-ui-steps__item-title :where(a,span):not([class*="cb-ui-text--"]){font:inherit!important;color:inherit!important}
-.cb-ui-steps.cb-ui-steps.cb-ui-steps .cb-ui-steps__item-text{margin:0 0 16px;font:400 16px/1.5 var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif);color:var(--cb-ui-muted,#848381)}
-.cb-ui-steps.cb-ui-steps.cb-ui-steps .cb-ui-steps__item-link{margin-top:auto;color:var(--cb-ui-bronze-dark,#98825f)}
-@media(max-width:1024px){.cb-ui-steps.cb-ui-steps.cb-ui-steps .cb-ui-steps__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:767px){.cb-ui-steps.cb-ui-steps.cb-ui-steps{padding:40px 16px}.cb-ui-steps.cb-ui-steps.cb-ui-steps .cb-ui-steps__list{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:32px}.cb-ui-steps.cb-ui-steps.cb-ui-steps .cb-ui-steps__number{font-size:48px!important;margin-bottom:16px}}
-
-.cb-ui-steps.cb-ui-steps.cb-ui-steps .cb-ui-steps__item-title[class*="--type-italic"],
-.cb-ui-steps.cb-ui-steps.cb-ui-steps .cb-ui-steps__number[class*="--type-italic"]{font-style:italic!important}
-/* Card templates only. Imported page sections retain their original layout. */
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps{
-  padding:96px 24px;background:#fff;--step-paper:var(--cb-ui-light,#f2f2f3);
-  --step-body:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif);
-}
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps--light{padding-block:74px;background:var(--cb-ui-light,#f2f2f3);--step-paper:#fff}
-.cb-ui-steps--cards *{box-sizing:border-box}
-.cb-ui-steps--cards [hidden],.cb-ui-steps--cards .cb-ui-steps__heading:not(:has(> :not([hidden]))){display:none!important}
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps .cb-ui-steps__list{max-width:1620px;margin:0 auto;gap:24px}
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps .cb-ui-steps__item{background:var(--step-paper);padding:36px;overflow-wrap:anywhere}
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps .cb-ui-steps__number{font-size:76px!important;margin-bottom:14px}
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps .cb-ui-steps__item-title{font:400 20px/1.5 var(--step-body)!important;margin:0}
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps .cb-ui-steps__item-text{font:400 18px/26px var(--step-body);margin:0}
-.cb-ui-steps--cards .cb-ui-steps__item-title:not([hidden]) + .cb-ui-steps__item-text{margin-top:38px!important}
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps .cb-ui-steps__list:where(:has(.cb-ui-steps__item-link:not([hidden]))) .cb-ui-steps__item{min-height:390px}
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps .cb-ui-steps__list:where(:has(.cb-ui-steps__item-link:not([hidden]))) .cb-ui-steps__number{margin-bottom:28px;color:var(--cb-ui-bronze,#ab9371)}
-.cb-ui-steps--cards .cb-ui-steps__list:where(:has(.cb-ui-steps__item-link:not([hidden]))) .cb-ui-steps__item-title:not([hidden]) + .cb-ui-steps__item-text{margin-top:8px!important}
-.cb-ui-steps.cb-ui-steps--cards .cb-ui-steps__item-link{border-top:0;width:100%;padding-top:36px;font:500 16px/24px FontMedium,Inter,sans-serif;text-decoration:none}
-.cb-ui-steps--cards .cb-ui-steps__item-link::before{display:block;content:"";height:1px;background:currentColor;width:60%;margin-bottom:20px}
-.cb-ui-steps--cards .cb-ui-steps__item-link:hover{text-decoration:underline}
-@media(min-width:768px) and (max-width:1024px){
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps .cb-ui-steps__list:has(> :last-child:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-}
-@media(max-width:1024px){
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps{padding:48px 16px}
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps .cb-ui-steps__list{gap:16px}
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps .cb-ui-steps__list .cb-ui-steps__item{min-height:0;padding:24px}
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps .cb-ui-steps__list .cb-ui-steps__item .cb-ui-steps__number{font-size:56px!important;margin-bottom:16px}
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps .cb-ui-steps__item-title{font-size:18px!important}
-.cb-ui-steps.cb-ui-steps--cards.cb-ui-steps .cb-ui-steps__item-text{font-size:16px;line-height:1.5}
-.cb-ui-steps--cards .cb-ui-steps__item-title:not([hidden]) + .cb-ui-steps__item-text{margin-top:10px!important}
-.cb-ui-steps.cb-ui-steps--cards .cb-ui-steps__item-link{padding-top:24px}
-.cb-ui-steps--cards .cb-ui-steps__item-link::before{margin-bottom:14px}
-}
-
-/* cb-ui-standard-end */
-
 
 /* Imported page variants */
 
@@ -331,28 +265,15 @@
 
 </style>
 <div class="cb-collection-page cb-collection-cms cb-status" data-cb-collection-id="premium-collection">
-	<section class="cb-status-steps" data-cb-ui-block="steps">
-		<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
-			<p class="cb-collection-kicker">Создавайте с&nbsp;нами</p>
-			<h2>Три шага до&nbsp;готовой фотокниги</h2>
-		</header>
-		<section class="cb-ui-steps cb-ui-steps--cards cb-ui-steps--light" data-cb-ui-block="steps" data-cb-ui-variant="three-links" style="--cb-ui-step-columns:3">
-			<ol class="cb-ui-steps__list">
-				<li class="cb-ui-steps__item"> <span class="cb-ui-steps__number" aria-hidden="true">01</span> <h3 class="cb-ui-steps__item-title">Подготовьте фотографии</h3>
-					<p class="cb-ui-steps__item-text">Начните собирать кадры в&nbsp;отдельные папки&nbsp;— по&nbsp;событиям, путешествиям и&nbsp;семейным встречам. Так выбрать фотографии для&nbsp;книги будет легче</p> <a class="cb-ui-steps__item-link" href="/fotoknigi">→ Идеи для&nbsp;фотокниги</a> </li>
-				<li class="cb-ui-steps__item"> <span class="cb-ui-steps__number" aria-hidden="true">02</span> <h3 class="cb-ui-steps__item-title">Доверьте создание нам</h3>
-					<p class="cb-ui-steps__item-text">Хотите получить готовую фотокнигу без&nbsp;лишних хлопот? Оставьте заявку и&nbsp;отправьте фотографии&nbsp;— мы соберем их в&nbsp;цельное издание</p> <a class="cb-ui-steps__item-link" href="#cb-status-request">→ Оставить заявку</a> </li>
-				<li class="cb-ui-steps__item"> <span class="cb-ui-steps__number" aria-hidden="true">03</span> <h3 class="cb-ui-steps__item-title">Создайте фотокнигу самостоятельно</h3>
-					<p class="cb-ui-steps__item-text">Подарите себе время для&nbsp;любимых фотографий. Выберите оформление и&nbsp;создайте издание в&nbsp;своем стиле. ИИ-помощник сделает процесс легче</p> <a class="cb-ui-steps__item-link" href="#cb-collection-catalog">→ Выбрать фотокнигу</a> </li>
-			</ol>
-		</section>
-	</section>
+	<div class="widget-container" data-hash="68e9782848e688af97c78f6437b3e653">Создавайте с нами - Три шага до готовой фотокниги</div>
 	<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
 		<p class="cb-collection-kicker" data-cb-ui-kicker="">Услуга «Соберем за&nbsp;вас»</p>
 		<h2>Коллекция Premium и&nbsp;<em>услуга</em> специалиста</h2>
 		<p> Все детали уже продуманы&nbsp;— от&nbsp;переплета и&nbsp;формата до&nbsp;материалов, оформления и&nbsp;декора, соединенных в&nbsp;единой эстетике. Выберите близкую вам тему и&nbsp;доверьте сборку макета нам: специалист превратит ваши фотоснимки в&nbsp;гармоничную фотокнигу </p>
 	</header>
-	<section class="cb-collection-service" data-cb-ui-block="service-table" data-cb-ui-variant="status"> <picture> <source media="(max-width: 650px)" srcset="https://static0.wow2print.com/storage/1619/content/image/4918209316b040cd407c759.02214014.jpg" width="390" height="300"> <img src="https://static0.wow2print.com/storage/1619/content/image/7349047196b0456dc673128.95444975.jpg" alt="Создание макета фотокниги в&nbsp;онлайн‑редакторе" loading="lazy" width="1920" height="1720"> </picture> <div>
+	<section class="cb-collection-service" data-cb-ui-block="service-table" data-cb-ui-variant="status">
+		<picture> <source media="(max-width: 650px)" srcset="https://static0.wow2print.com/storage/1619/content/image/4918209316b040cd407c759.02214014.jpg" width="390" height="300"> <img src="https://static0.wow2print.com/storage/1619/content/image/7349047196b0456dc673128.95444975.jpg" alt="Создание макета фотокниги в&nbsp;онлайн‑редакторе" loading="lazy" width="1920" height="1720"> </picture>
+		<div>
 			<table>
 				<thead>
 					<tr>
@@ -407,7 +328,7 @@
 		<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
 			<p class="cb-collection-kicker">Ваш список желаний</p>
 		</header>
-		<div class="widget-container" data-hash="12dbb2f3421730a44a8dfa13d6260127">Для&nbsp;комплекта и&nbsp;подарка: Premium</div>
+		<div class="widget-container" data-hash="12dbb2f3421730a44a8dfa13d6260127">Для комплекта и подарка: Premium</div>
 		<script data-cb-related-products="">// wow2print: the page owns the kicker, the widget supplies the heading and products.
 (() => {
   function mount(section) {
@@ -457,9 +378,13 @@
 })();
 </script>
 	</section>
-	<section class="cb-collection-certificate cb-ui-split" data-cb-ui-block="split" data-cb-ui-variant="status"> <picture> <source media="(max-width: 650px)" srcset="https://static0.wow2print.com/storage/1619/content/image/19655324766b081a16d6c438.98283254.jpg" width="800" height="800"> <img src="https://static0.wow2print.com/storage/1619/content/image/2160261036b081a164f4a37.57870138.jpg" alt="Подарочный сертификат Couture Book" loading="lazy" width="1440" height="960"> </picture> <div>
+	<section class="cb-collection-certificate cb-ui-split" data-cb-ui-block="split" data-cb-ui-variant="status">
+		<picture> <source media="(max-width: 650px)" srcset="https://static0.wow2print.com/storage/1619/content/image/19655324766b081a16d6c438.98283254.jpg" width="800" height="800"> <img src="https://static0.wow2print.com/storage/1619/content/image/2160261036b081a164f4a37.57870138.jpg" alt="Подарочный сертификат Couture Book" loading="lazy" width="1440" height="960"> </picture>
+		<div>
 			<h2 class="cb-ui-split__title">Некоторые <em>впечатления</em> переживут <em>тренды</em><br>и&nbsp;смену гаджетов</h2>
-			<p class="cb-ui-split__description"> Подарите любимым сертификат на&nbsp;фотокнигу. Владелец самостоятельно выберет фотографии и&nbsp;оформление для&nbsp;ценных воспоминаний&nbsp;— в&nbsp;книге ручной работы, которая станет частью интерьера </p> <a class="cb-collection-button cb-ui-split__button cb-ui-buttons__button cb-ui-buttons__button--bronze" href="https://couturebook.ru/produkciya/el-sertificat-cbk">Подарить сертификат</a> </div>
+			<p class="cb-ui-split__description"> Подарите любимым сертификат на&nbsp;фотокнигу. Владелец самостоятельно выберет фотографии и&nbsp;оформление для&nbsp;ценных воспоминаний&nbsp;— в&nbsp;книге ручной работы, которая станет частью интерьера </p>
+			<a class="cb-collection-button cb-ui-split__button cb-ui-buttons__button cb-ui-buttons__button--bronze" href="https://couturebook.ru/produkciya/el-sertificat-cbk">Подарить сертификат</a>
+		</div>
 	</section>
 	<div class="widget-container" data-hash="45dab27caaf890a50aff3628dda1a911">Сообщество и рассылка [1]</div>
 	<div class="cb-ui-editorial cb-ui-seo" data-cb-ui-block="editorial">
@@ -496,8 +421,11 @@
 				<p class="cb-ui-editorial__description">На&nbsp;сайте COUTURE BOOK клиентам доступна услуга «Соберем за&nbsp;вас». Оставьте заявку с&nbsp;фотографиями и&nbsp;подробным ТЗ, и&nbsp;дизайнер бренда выполнит макет вашей идеальной книги. После внесения правок и&nbsp;согласования работы он передаст вам проект в&nbsp;электронном виде. Далее готовый результат вы можете сразу отправить в&nbsp;печать на&nbsp;нашем сайте.</p>
 				<p class="cb-ui-editorial__description">Коллекция фотокниг Premium – это возможность создать что-то по-настоящему роскошное, элегантное и&nbsp;ценное для&nbsp;себя и&nbsp;своих близких. Это книги, которые выглядят, как дорогие изделия ручной работы, но&nbsp;изготавливаются намного быстрее. Их хочется дарить, хранить, передавать следующим поколениям и&nbsp;бесконечное количество раз пересматривать, вновь и&nbsp;вновь погружаясь в&nbsp;счастливые воспоминания.</p>
 			</div>
-		</div> <details class="cb-ui-seo__toggle"><summary class="cb-ui-seo__summary"><span class="cb-ui-seo__more">Читать далее</span><span class="cb-ui-seo__less">Скрыть</span></summary></details> </div>
-</div> <!--
+		</div>
+		<details class="cb-ui-seo__toggle"><summary class="cb-ui-seo__summary"><span class="cb-ui-seo__more">Читать далее</span><span class="cb-ui-seo__less">Скрыть</span></summary></details>
+	</div>
+</div>
+<!--
  <link href="css/catalog-banner.css" rel="stylesheet" />
 <div class="cb-ideas-grid">
   <div class="widget-container" data-hash="84d04b5f9e41e7727ae19b5d15513e97">Услуга «Соберем за вас»</div>

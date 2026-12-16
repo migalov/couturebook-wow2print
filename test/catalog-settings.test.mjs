@@ -76,3 +76,43 @@ test('removed promos stay out of exports and can be restored from the same sourc
   assert.deepEqual(catalogLayout(examples,settings,promoItems).filter(item=>item.type==='promo').map(item=>item.id),promoOrder);
  }
 });
+
+import {catalogOrder,catalogSelector,updateCatalogOrder} from '../public/catalog-settings.js';
+
+test('photocards order edits preserve exclusions, presentation and CMS markup',async()=>{
+ const source=await read('pages/photocards/top.html');
+ const script=load(source)(catalogSelector); const config={id:script.attr("id"),textContent:script.text()};
+ const before=JSON.parse(config.textContent);
+ const order=validateCatalogSettings(catalogOrder(config),[]);
+ assert.equal(order.recommendedOrder.length,12);
+ const reversed={recommendedOrder:order.recommendedOrder.slice().reverse()};
+ const {html}=updateCatalogOrder(source,config,reversed);
+ const saved=JSON.parse(load(html)(catalogSelector).text());
+ assert.deepEqual(saved,{...before,...reversed});
+ assert.equal(html.replaceAll("\r","").replace(load(html)(catalogSelector).text(),''),source.replaceAll("\r","").replace(config.textContent,''));
+});
+import {catalogProductHidden,toggleCatalogProduct} from '../public/catalog-settings.js';
+test('visibility keeps similar slugs separate and counts visible products for promos',()=>{
+ const products=['a','a-2','b'].map(key=>({path:'/produkciya/'+key}));
+ const path=products[0].path;
+ const hidden=toggleCatalogProduct(path,products,{promoAfter:[0]});
+ const layout=catalogLayout(products,hidden,[{id:'gift'}]);
+ assert.deepEqual(layout.map(item=>item.visible),[false,true,undefined,true]);
+ assert.deepEqual(catalogSettingsFromLayout(layout,hidden).promoAfter,[0]);
+ assert.equal(catalogProductHidden(path,toggleCatalogProduct(path,products,hidden)),false);
+ const shown=toggleCatalogProduct(path,products,{hiddenProductUrlFragments:['/PRODUKCIYA/A']});
+ assert.deepEqual(products.map(p=>catalogProductHidden(p.path,shown)),[false,true,false]);
+ assert.throws(()=>validateCatalogSettings({hiddenProductPaths:['']},[]));
+});
+test('photocards can restore one excluded product and export the other exclusions',async()=>{
+ const source=await read('pages/photocards/top.html');
+ const script=load(source)(catalogSelector);
+ const config={id:script.attr('id'),textContent:script.text()};
+ const order=catalogOrder(config);
+ const products=order.recommendedOrder.map(slug=>({path:'/produkciya/'+slug.split('/').pop()}));
+ const excluded=products.filter(p=>catalogProductHidden(p.path,order));
+ assert.equal(excluded.length,4);
+ const next=toggleCatalogProduct(excluded[0].path,products,order);
+ const saved=JSON.parse(load(updateCatalogOrder(source,config,next).html)(catalogSelector).text());
+ assert.deepEqual(excluded.map(p=>catalogProductHidden(p.path,saved)),[false,true,true,true]);
+});

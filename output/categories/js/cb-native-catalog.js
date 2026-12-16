@@ -415,6 +415,9 @@
     const photo = install.dataset.cbCategoryId === 'photocards';
     const settings = JSON.parse(document.getElementById(photo ? 'cb-collection-catalog-settings' : 'cb-status-product-data').textContent);
     const products = window.cbCardProducts || settings.products || {};
+    const visibilityStyle = node('style');
+    visibilityStyle.textContent = '.cb-native-catalog__grid > [data-cb-excluded]{display:none!important}';
+    document.head.append(visibilityStyle);
     const template = install.querySelector('template[data-controls]');
     const heading = document.querySelector('[data-cb-catalog-heading]');
     const promotions = [...install.querySelectorAll('aside:has([data-catalog-promo])')];
@@ -489,6 +492,10 @@
         grid.querySelectorAll('aside:has([data-catalog-promo])').forEach(el => { if (!promotions.includes(el)) el.remove(); });
         for (const card of cards) {
           if (!original.has(card)) original.set(card, sequence++);
+          const path = pathFor(card);
+          const excluded = settings.hiddenProductPaths?.includes(path) ||
+            settings.hiddenProductUrlFragments?.some(key => key.trim() && path.toLowerCase().includes(key.trim().toLowerCase()));
+          card.toggleAttribute('data-cb-excluded', !!excluded);
           card.dataset.cbCatalogIndex = original.get(card);
           if (!photo) {
             present(card, products);
@@ -524,7 +531,7 @@
     }
     // The local editor can apply a new layout without rebuilding or serializing CMS cards.
     if (window.parent !== window) install.addEventListener('cb:catalog-layout', event => {
-      for (const key of ['recommendedOrder','promoOrder','promoAfter']) settings[key] = event.detail[key];
+      for (const key of ['recommendedOrder','promoOrder','promoAfter','hiddenProductPaths','hiddenProductUrlFragments']) settings[key] = event.detail[key];
       refresh();
     });
     install.dataset.ready = 'true';
