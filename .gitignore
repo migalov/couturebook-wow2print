@@ -13,3 +13,4 @@ data/history/
 /tmp/
 /output/*-remote-simulation/
 
+*.pdf
