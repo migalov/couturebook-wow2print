@@ -178,23 +178,6 @@
   }
 }
 
-
-/* Imported page variants */
-
-/* Shared UI-kit typography; layout remains specific to the pattern. */
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-}
-/* cb-ui-appearance: element choices are independent of panel themes */
-/* cb-ui-palette-v2 */
-
-/* cb-ui-standard-start */
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-}
-
-/* cb-ui-standard-end */
-
 /* cb-ui-typography-standard */
 @layer cb-ui-typography {
 .cb-collection-page.cb-collection-page.cb-collection-page :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
@@ -284,32 +267,7 @@
 			<p>Макет фотокниги подготовит специалист, согласует с&nbsp;вами, затем передаст его в&nbsp;ваш личный кабинет.</p>
 		</div>
 	</section>
-	<div class="cb-request" id="cb-status-request" data-cb-ui-block="request" data-cb-ui-variant="status">
-		<section aria-labelledby="zayavka-title" class="request-section request-wrap" id="zayavka">
-			<div class="request-info">
-				<p class="request-kicker" data-cb-ui-kicker="">Заявка на&nbsp;услугу</p>
-				<h2 class="request-display" id="zayavka-title">Заявка на&nbsp;дизайн <em>фотокниги</em></h2>
-				<p> Оставьте заявку в&nbsp;анкете&nbsp;— специалист свяжется с&nbsp;вами, чтобы&nbsp;обсудить сборку макета. Форма предназначена только для&nbsp;заказа услуги «Соберем&nbsp;за&nbsp;вас». Помочь с&nbsp;выбором книги или&nbsp;материалов мы&nbsp;всегда рады по&nbsp;телефону <a href="tel:+74952150418">+7&nbsp;495&nbsp;215‑04‑18</a> и&nbsp;почте <a href="mailto:support@couturebook.ru">support@couturebook.ru</a> </p>
-				<ol class="request-steps request-desktop">
-					<li>Вы заполняете заявку и&nbsp;регистрируетесь на&nbsp;сайте</li>
-					<li>Все детали обсуждаете со&nbsp;специалистом по&nbsp;сборке</li>
-					<li>Утверждаете макет перед&nbsp;печатью</li>
-					<li>Запускаем вашу книгу в&nbsp;печать</li>
-				</ol>
-			</div>
-			<div class="request-bitrix">
-				<script data-b24-form="inline/9/yfk7n7" data-b24-form-telemetry-sign="v1:9:site.8a408268c1acfaab094f95a7a733d61f40b9a9d8d69160e6e42fe5d119d910a7" data-skip-moving="true">
-										(function (w, d, u) {
-											var s = d.createElement("script");
-											s.async = true;
-											s.src = u + "?" + ((Date.now() / 180000) | 0);
-											var h = d.getElementsByTagName("script")[0];
-											h.parentNode.insertBefore(s, h);
-										})(window, document, "https://cdn-ru.bitrix24.ru/b35515002/crm/form/loader_9.js");
-									</script>
-			</div>
-		</section>
-	</div>
+	<div class="widget-container" data-hash="7fb29bf24399db269ebd19c748182792">Заявка на дизайн фотокниги</div>
 	<div class="widget-container" data-hash="f1e2a4f83bb83d8567ad00bc2b7d6acc">Тренды  и смена гаджетов</div>
 	<section class="cb-idea-stories">
 		<h2><em>Истории</em> наших клиентов</h2>
@@ -323,96 +281,9 @@
 	<div class="widget-container" data-hash="45dab27caaf890a50aff3628dda1a911">Сообщество и рассылка [1]</div>
 	<div class="cb-idea-faq">
 		<div>
-			<style>
-.cb-faq {width:min(790px,calc(100% - 40px));margin:48px auto;color:#231f20;overflow-wrap:anywhere;font:400 16px/1.55 FontRegular,Inter,Arial,sans-serif}
-.cb-faq:not(:has(details)),.cb-idea-faq > div:not(:has(details,.widget-container)){display:none}
-.cb-idea-faq {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,3vw,60px);width:min(1640px,90%);margin:clamp(48px,4vw,80px) auto}
-.cb-idea-faq .cb-faq {width:100%;margin:0 auto}
-.cb-faq header {text-align:center;margin:0 0 32px}
-.cb-faq header p {margin:0 0 12px;color:#846e4b;text-transform:uppercase;letter-spacing:.18em;font:inherit;font-size:13px}
-.cb-faq header h2 {margin:0;color:inherit;font:300 clamp(32px,2.7vw,52px)/1.1 Font2Light,"TT Livret Display",serif}
-.cb-faq details {border-top:1px solid #878582}
-.cb-faq details:last-child {border-bottom:1px solid #878582}
-.cb-faq summary {display:flex;justify-content:space-between;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font:inherit;font-size:clamp(17px,1.1vw,20px)}
-.cb-faq summary::-webkit-details-marker {display:none}
-.cb-faq summary::after {content:"+";flex:none;width:32px;text-align:center;color:#846e4b;font:300 24px/1.2 FontLight,Inter,sans-serif}
-.cb-faq details[open] summary::after {content:"−"}
-.cb-faq summary:focus-visible {outline:2px solid #98825f;outline-offset:3px}
-.cb-faq details > div {padding-bottom:22px}
-.cb-faq details :is(p,ul,li,a) {margin:0;color:inherit;font:inherit}
-.cb-faq details strong,.cb-faq details b {font-weight:700}
-.cb-faq details a {text-decoration:underline}
-.cb-faq details ul {list-style:disc;padding-left:22px}
-.cb-faq details div > * + * {margin-top:10px}
-@media(max-width:767px){.cb-idea-faq {grid-template-columns:100%;width:calc(100% - 40px)}.cb-faq header {margin-bottom:20px}}
-</style>
-			<section class="cb-faq">
-				<header>
-					<p>Общие вопросы</p>
-					<h2>Частые вопросы</h2>
-				</header>
-				<details>
-					<summary>Можно ли&nbsp;собрать фотокнигу самостоятельно?</summary>
-					<div>
-						<p>Да. Вы можете создать фотокнигу в&nbsp;онлайн-редакторе: загрузить свои фотографии, выбрать шаблоны и&nbsp;выстроить страницы в&nbsp;нужном порядке.</p>
-					</div>
-				</details>
-				<details>
-					<summary>Что&nbsp;делать, если&nbsp;сложно выбрать фото или&nbsp;оформить книгу самостоятельно?</summary>
-					<div>
-						<p>Мы поможем с&nbsp;услугой «Соберем за&nbsp;вас». Вы просто делитесь материалами — остальное берут на&nbsp;себя специалисты. При&nbsp;этом вы видите макет и&nbsp;можете вносить правки, чтобы&nbsp;книга отражала настроение вашей истории.</p>
-					</div>
-				</details>
-				<details>
-					<summary>Сколько времени занимает создание книги с&nbsp;услугой «Соберем за&nbsp;вас»?</summary>
-					<div>
-						<p>В&nbsp;среднем 2–4 недели — от&nbsp;отбора фотографий до&nbsp;готового макета и&nbsp;печати. Срок зависит от&nbsp;объема книги и&nbsp;скорости согласований.</p>
-					</div>
-				</details>
-				<details>
-					<summary>Можно ли&nbsp;добавить подписи, даты или&nbsp;заметки?</summary>
-					<div>
-						<p>Да. Вы можете добавлять подписи, даты и&nbsp;небольшие заметки — чтобы&nbsp;сохранить не&nbsp;только изображения, но&nbsp;и&nbsp;оформленные в&nbsp;тексты воспоминания.</p>
-					</div>
-				</details>
-				<details>
-					<summary>Фото обработают?</summary>
-					<div>
-						<p>В&nbsp;базовой сборке фотографии не&nbsp;редактируются. Ретушь и&nbsp;цветокоррекцию можно заказать отдельно. В&nbsp;Premium включена ИИ‑обработка до&nbsp;10&nbsp;фото, в&nbsp;Heritage — ручная обработка.</p>
-					</div>
-				</details>
-				<details>
-					<summary>Как&nbsp;происходит доставка?</summary>
-					<div>
-						<p>Готовую фотокнигу бережно помещаем в&nbsp;коллекционную или&nbsp;стандартную упаковку, а&nbsp;затем&nbsp;в&nbsp;транспортную и&nbsp;доставляем курьером или&nbsp;почтой. Вы можете выбрать удобный способ и&nbsp;адрес доставки — в&nbsp;любую точку страны.</p>
-					</div>
-				</details>
-			</section>
+			<div class="widget-container" data-hash="ab42557d46dc5ea8d3dac13b03263702">Общий FAQ</div>
 		</div>
 		<div>
-			<style>
-.cb-faq {width:min(790px,calc(100% - 40px));margin:48px auto;color:#231f20;overflow-wrap:anywhere;font:400 16px/1.55 FontRegular,Inter,Arial,sans-serif}
-.cb-faq:not(:has(details)),.cb-idea-faq > div:not(:has(details,.widget-container)){display:none}
-.cb-idea-faq {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,3vw,60px);width:min(1640px,90%);margin:clamp(48px,4vw,80px) auto}
-.cb-idea-faq .cb-faq {width:100%;margin:0 auto}
-.cb-faq header {text-align:center;margin:0 0 32px}
-.cb-faq header p {margin:0 0 12px;color:#846e4b;text-transform:uppercase;letter-spacing:.18em;font:inherit;font-size:13px}
-.cb-faq header h2 {margin:0;color:inherit;font:300 clamp(32px,2.7vw,52px)/1.1 Font2Light,"TT Livret Display",serif}
-.cb-faq details {border-top:1px solid #878582}
-.cb-faq details:last-child {border-bottom:1px solid #878582}
-.cb-faq summary {display:flex;justify-content:space-between;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font:inherit;font-size:clamp(17px,1.1vw,20px)}
-.cb-faq summary::-webkit-details-marker {display:none}
-.cb-faq summary::after {content:"+";flex:none;width:32px;text-align:center;color:#846e4b;font:300 24px/1.2 FontLight,Inter,sans-serif}
-.cb-faq details[open] summary::after {content:"−"}
-.cb-faq summary:focus-visible {outline:2px solid #98825f;outline-offset:3px}
-.cb-faq details > div {padding-bottom:22px}
-.cb-faq details :is(p,ul,li,a) {margin:0;color:inherit;font:inherit}
-.cb-faq details strong,.cb-faq details b {font-weight:700}
-.cb-faq details a {text-decoration:underline}
-.cb-faq details ul {list-style:disc;padding-left:22px}
-.cb-faq details div > * + * {margin-top:10px}
-@media(max-width:767px){.cb-idea-faq {grid-template-columns:100%;width:calc(100% - 40px)}.cb-faq header {margin-bottom:20px}}
-</style>
 			<section class="cb-faq">
 				<header>
 					<p>Семья</p>
@@ -450,6 +321,39 @@
 					</div>
 				</details>
 			</section>
+			<style data-cb-widget-css="">
+.cb-faq {width:min(790px,calc(100% - 40px));margin:48px auto;color:#231f20;overflow-wrap:anywhere;font:400 14px/1.55 FontRegular,Inter,Arial,sans-serif}
+.cb-faq:not(:has(details)),.cb-idea-faq > div:not(:has(details,.widget-container)){display:none}
+.cb-idea-faq {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,3vw,60px);width:100%;margin:clamp(48px,4vw,80px) auto}
+.cb-status .cb-idea-faq,
+.cb-status .cb-idea-faq + .cb-ui-seo {
+  box-sizing:border-box;
+  width:100%;
+  max-width:var(--cb-collection-container);
+  margin-inline:auto;
+  padding-inline:var(--cb-collection-gutter);
+}
+.cb-idea-faq .container-widget {max-width:none;padding:0}
+.cb-idea-faq .cb-faq {width:100%;margin:0 auto}
+.cb-faq header {text-align:center;margin:0 0 32px}
+.cb-faq header p {display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.25vw,24px);margin:0 0 12px;color:#846e4b;text-transform:uppercase;letter-spacing:.18em;font:inherit;font-size:13px}
+.cb-faq header p::before,.cb-faq header p::after {content:"";width:clamp(20px,2.5vw,48px);height:1px;background:currentColor}
+.cb-faq header h2 {margin:0;color:inherit;font:300 clamp(32px,2.7vw,52px)/1.1 Font2Light,"TT Livret Display",serif}
+.cb-faq details {border-top:1px solid #878582}
+.cb-faq details:last-child {border-bottom:1px solid #878582}
+.cb-faq summary {display:flex;justify-content:space-between;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font:inherit;font-size:clamp(15px,calc(1.1vw - 2px),18px)}
+.cb-faq summary::-webkit-details-marker {display:none}
+.cb-faq summary::after {content:"+";flex:none;width:32px;text-align:center;color:#846e4b;font:300 24px/1.2 FontLight,Inter,sans-serif}
+.cb-faq details[open] summary::after {content:"−"}
+.cb-faq summary:focus-visible {outline:2px solid #98825f;outline-offset:3px}
+.cb-faq details > div {padding-bottom:22px}
+.cb-faq details :is(p,ul,li,a) {margin:0;color:inherit;font:inherit}
+.cb-faq details strong,.cb-faq details b {font-weight:700}
+.cb-faq details a {text-decoration:underline}
+.cb-faq details ul {list-style:disc;padding-left:22px}
+.cb-faq details div > * + * {margin-top:10px}
+@media(max-width:767px){.cb-idea-faq {grid-template-columns:100%}.cb-faq header {margin-bottom:20px}}
+</style>
 		</div>
 	</div>
 	<div class="cb-ui-editorial cb-ui-seo" data-cb-ui-block="editorial">

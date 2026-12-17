@@ -191,9 +191,9 @@
   },
   {
     "id": "local-8bc8b6c3-e38f-410e-819b-a4e8f82cc00b",
-    "title": "Частые вопросы — Идеи для фотокниг",
+    "title": "Общий FAQ",
     "cmsId": null,
-    "hash": null,
+    "hash": "ab42557d46dc5ea8d3dac13b03263702",
     "noDefaultStyle": false,
     "createdAt": "2026-12-16T08:54:38.877Z",
     "type": "faq"
@@ -352,5 +352,23 @@
     "cmsLabel": "Тренды \u2028и смена гаджетов",
     "noDefaultStyle": false,
     "createdAt": "2026-12-17T12:28:34.259Z"
+  },
+  {
+    "id": "local-photobook-request",
+    "title": "Заявка на дизайн фотокниги",
+    "cmsId": null,
+    "hash": "7fb29bf24399db269ebd19c748182792",
+    "cmsLabel": "Заявка на дизайн фотокниги",
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-17T13:56:54.811Z"
+  },
+  {
+    "id": "local-photocards-request",
+    "title": "Заявка на дизайн фотокарточек",
+    "cmsId": null,
+    "hash": "0c059df5b83dd11fe83ea813b4a7cf77",
+    "cmsLabel": "Заявка на дизайн фотокарточек",
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-17T13:56:54.903Z"
   }
 ]

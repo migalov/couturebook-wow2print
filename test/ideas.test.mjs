@@ -35,27 +35,29 @@ test('Idea catalogs share collection controls and keep the story series from eac
   }
 });
 
-test('Idea FAQ widgets expand once between newsletter and SEO in both exports', async () => {
-  const widgets = new Set(), common = new Set();
+test('Idea exports keep the common FAQ reference and expand only the topic FAQ', async () => {
+  const widgets = new Set();
+  const hash = 'ab42557d46dc5ea8d3dac13b03263702';
+  const common = load(await read('output/categories/widgets/common-faq.html'));
+  assert.equal(common('.cb-faq details > summary').length, 6);
+  assert.match(common('style[data-cb-widget-css]').text(), /header p::before,.cb-faq header p::after/);
   for (const id of ['travel','arhiv','kids','family','svadba','pregnancy','love','forher']) {
     const path = id + '/bottom.html';
     const page = load(await read('pages/' + path));
     const widget = page('.cb-ui-seo').prev('.cb-idea-faq');
     assert.equal(widget.prev().attr('data-hash'), '45dab27caaf890a50aff3628dda1a911', id);
-    const refs = widget.find('[data-local-widget]');
-    assert.equal(refs.length, 2, id);
-    common.add(refs.first().attr('data-local-widget'));
-    assert.equal(common.size, 1, id);
-    const topic = refs.last().attr('data-local-widget');
-    assert.ok(!common.has(topic) && !widgets.has(topic), id);
+    assert.equal(widget.find('[data-hash]').attr('data-hash'), hash, id);
+    const topic = widget.find('[data-local-widget]').attr('data-local-widget');
+    assert.ok(topic && !widgets.has(topic), id);
     widgets.add(topic);
     const html = await read('output/categories/' + path);
     assert.equal(html, await read('output/ideas/' + path));
     const faq = load(html)('.cb-idea-faq');
     assert.equal(faq.length, 1, id);
+    assert.equal(faq.find('style[data-cb-widget-css]').length, 1, id);
     assert.equal(faq.find('details[open]').length, 0, id);
-    assert.equal(faq.find('.cb-faq').length, 2, id);
-    assert.equal(faq.find('.cb-faq').first().find('details > summary').length, 6, id);
+    assert.equal(faq.find('.cb-faq').length, 1, id);
+    assert.equal(faq.find('[data-hash="'+hash+'"]').text(), 'Общий FAQ', id);
     assert.equal(faq.find('.cb-faq').last().find('details > summary').length, id === 'forher' ? 13 : 5, id);
     assert.doesNotMatch(faq.text(), /ФФФ|[?]{3}/);
     assert.equal(faq.next().hasClass('cb-ui-seo'), true, id);

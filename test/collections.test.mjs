@@ -54,7 +54,13 @@ for (const [id,count] of categories) {
     const styles = styleLink ? await read('public'+styleLink.split('?')[0]) : head('[data-cb-catalog-design]').text();
     assert.match(styles,/\.cb-native-catalog__toolbar \.cb-sort-panel/);
     assert.doesNotMatch(exp,/\/css\/collection\.min\.css/);
-    assert.match(bottom,/data-b24-form/);
+    const cards = id === 'photocards';
+    const hash = cards ? '0c059df5b83dd11fe83ea813b4a7cf77' : '7fb29bf24399db269ebd19c748182792';
+    assert.equal(load(bottom)(`.widget-container[data-hash="${hash}"]`).length,1);
+    const request = cards ? 'photocards-request' : 'photobook-request';
+    const widget = load(await read(`output/categories/widgets/${request}.html`));
+    assert.equal(widget(`script[data-b24-form^="inline/${cards ? 55 : 9}/"]`).length,1);
+    assert.equal($(`.cb-${request} .request-bitrix .cb-local-form`).length,1);
     if (id === 'photocards') {
       for (const page of [head, portableTop]) {
         assert.equal(page('style').length,1);

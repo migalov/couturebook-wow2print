@@ -85,7 +85,7 @@ function loadWidgetCode(content){
   setAreaCode(doc.head.innerHTML+doc.body.innerHTML);
 }
 function widgetCode(html=areaCode()){
-  if(section!=='widgets'||isFaq())return html;
+  if(section!=='widgets')return html;
   const doc=new DOMParser().parseFromString('<body>'+html+'</body>','text/html');
   if($('#widget-reset-script').checked)doc.querySelectorAll('script').forEach(node=>{
     if(/json/i.test(node.type))return;
@@ -386,7 +386,7 @@ function changeSlot(next,initial = false) {
   $('#edit-recommendations').textContent=isTabbedCatalog()?'Заголовок, вкладки и товары':'Товары и заголовок';
   $('#insert-widget').hidden=structured || (section==='layout' && resource.id==='head');
   $('#code-panel label[for=code]').textContent=section==='widgets'?'HTML':'HTML / CSS / JS выбранной области';
-  if(section==='widgets'){$('#show-code').checked=!structured;loadWidgetCode(resource.content[slot]);$('#code-panel').hidden=structured;}
+  if(section==='widgets'){$('#show-code').checked=!products;loadWidgetCode(resource.content[slot]);$('#code-panel').hidden=products;}
   setDirty(false);
   $('#slot-tabs').querySelectorAll('button').forEach(button=>button.classList.toggle('is-active',button.dataset.slot === slot));
   parseBlocks(); refreshPreview().catch(reportError);

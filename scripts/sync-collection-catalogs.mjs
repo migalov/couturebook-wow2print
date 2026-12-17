@@ -97,7 +97,14 @@ async function sharedAsset(path, content) {
 const stepsCss = (await read('ui-blocks/steps/styles.css')).trimEnd();
 const photoCss = await read('public/cb-photocards.css');
 const ideaCss = (await read('public/css/cb-ideas.css')).trimEnd();
-const certificate = JSON.parse(await read('data/widgets.json')).find(w => w.id === 'local-collection-certificate');
+for (const name of ['photobook-request', 'photocards-request']) {
+  const source = await read(`widgets/local-${name}/source.html`);
+  await fs.writeFile(`output/categories/widgets/${name}.html`, source);
+}
+const widgets = JSON.parse(await read('data/widgets.json'));
+const commonFaq = widgets.find(w => w.hash === 'ab42557d46dc5ea8d3dac13b03263702');
+await fs.copyFile('widgets/'+commonFaq.id+'/source.html','output/categories/widgets/common-faq.html');
+const certificate = widgets.find(w => w.id === 'local-collection-certificate');
 const certificateHtml = await read('widgets/'+certificate.id+'/source.html');
 await fs.writeFile('output/categories/certificate.html',certificateHtml);
 await fs.writeFile('output/categories/certificate-insertion.html',widgetInsertion(certificate)+'\n');
