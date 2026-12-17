@@ -16,13 +16,18 @@ for(const id of ids) test(id+' has independent portable JSON using actual CMS pa
  const $=load(html),preview=load(await previewPage('categories',id));
  const settings=validateCatalogSettings(JSON.parse($('#cb-status-product-data').text()),promos);
  const paths=new Set(preview('.bg-content-site .widget-products .category-title').toArray().map(a=>new URL(preview(a).attr('href'),'https://couturebook.ru').pathname.replace(/\/$/,'')));
- assert.equal(settings.recommendedOrder.length,paths.size);
- const configuredPaths=settings.recommendedOrder.map(key=>key.startsWith('/')?key:'/produkciya/'+key);
- assert.deepEqual(new Set(configuredPaths),paths);
- const selected=id==='premium-collection'?['new-year']:promos;
- assert.deepEqual(settings.promoOrder,selected);
- assert.deepEqual(preview('[data-cb-native-catalog] [data-catalog-promo]').map((_,el)=>el.attribs['data-catalog-promo']).get(),selected);
- if(id==='premium-collection')assert.deepEqual(settings.promoAfter,[3]);
+ assert.ok(paths.size>0);
+ const products=Array.from(paths,path=>({path}));
+ const layout=catalogLayout(products,settings,promoItems);
+ const ordered=layout.filter(item=>item.type==='product').map(item=>item.path);
+ assert.deepEqual(new Set(ordered),paths);
+ if(!settings.recommendedOrder)assert.deepEqual(ordered,[...paths]);
+ const selected=settings.promoOrder??promos;
+ const rendered=preview('[data-cb-native-catalog] [data-catalog-promo]').map((_,el)=>el.attribs['data-catalog-promo']).get();
+ assert.deepEqual(rendered.sort(),[...selected].sort());
+ const positions=settings.promoAfter??[5,7,11];
+ const expected=selected.map((id,i)=>({id,after:Math.min(positions[i],paths.size-1)})).sort((a,b)=>a.after-b.after);
+ assert.deepEqual(layout.filter(item=>item.type==='promo').map(({id,after})=>({id,after})),expected);
  assert.deepEqual(JSON.parse(load(await exportCode(html))('#cb-status-product-data').text()),settings);
  assert.deepEqual(JSON.parse(load(await read('output/categories/'+id+'/top.html'))('#cb-status-product-data').text()),settings);
 });
@@ -70,7 +75,7 @@ test('removed promos stay out of exports and can be restored from the same sourc
  const raw=load(source)('#cb-status-product-data').text();
  for(const promoOrder of [[],['gift'],['new-year','gift','service']]){
   const settings=validateCatalogSettings({...JSON.parse(raw),promoOrder,promoAfter:promoOrder.map(()=>3)},promos);
-  const html=source.replace(raw,JSON.stringify(settings));
+  const {html}=updateCatalogOrder(source,{id:'cb-status-product-data',textContent:raw},settings);
   const output=load(await exportCode(html));
   assert.deepEqual(output('[data-catalog-promo]').map((_,el)=>el.attribs['data-catalog-promo']).get(),promoOrder);
   assert.deepEqual(catalogLayout(examples,settings,promoItems).filter(item=>item.type==='promo').map(item=>item.id),promoOrder);

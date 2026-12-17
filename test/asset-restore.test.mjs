@@ -38,7 +38,7 @@ test('restore rebuilds missing cache, localizes CSS, preserves existing files an
     await restoreAssets(root, { fetchAsset });
     assert.deepEqual(requests, ['https://couturebook.ru/missing.js']);
     assert.deepEqual((await fs.readdir(path.join(root, 'public/assets/mirror'))).sort(), ['aaa.css', 'bbb.woff2', 'ccc.css']);
-  } finally { await fs.rm(root, { recursive: true, force: true }); }
+  } finally { await fs.rm(root, { recursive: true, force: true, maxRetries: 3 }); }
 });
 
 test('restore rejects HTML disguised as an asset and uses working Inter sources', async () => {
@@ -58,5 +58,5 @@ test('restore rejects HTML disguised as an asset and uses working Inter sources'
     assert.equal(result.failures.length, 1);
     assert.ok(requests.includes('https://couturebook.ru/fonts/Inter-Light.ttf'));
     await assert.rejects(fs.access(path.join(root, 'public/assets/mirror/aaa.js')));
-  } finally { await fs.rm(root, { recursive: true, force: true }); }
+  } finally { await fs.rm(root, { recursive: true, force: true, maxRetries: 3 }); }
 });

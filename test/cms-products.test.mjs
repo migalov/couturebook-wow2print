@@ -63,7 +63,7 @@ test('recommendations generate isolated widgets from both original catalogs', as
   assert.equal(headingHtml('  '),'');
 });
 
-test('Heritage uses one widget and keeps the page kicker when exporting a snapshot',async()=>{
+test('Heritage exports one CMS insertion or a snapshot for a widget without a hash',async()=>{
   const html=await read('pages/heritage-collection/bottom.html');
   const source=load(html,{},false);
   const ref=source('.cb-status-related > .widget-container[data-local-widget]');
@@ -71,8 +71,16 @@ test('Heritage uses one widget and keeps the page kicker when exporting a snapsh
   assert.equal(source('.cb-status-related .category-block').length,0);
   const id=ref.attr('data-local-widget');
   assert.equal(source('[data-local-widget="'+id+'"]').length,1);
-  const widget=load(await read('widgets/'+id+'/source.html'));
-  const $=load(await exportCode(html));
+  const live=load(await exportCode(html));
+  const insertion=live('.cb-status-related > .widget-container');
+  assert.equal(insertion.length,1);
+  assert.equal(insertion.attr('data-hash'),ref.attr('data-cb-cms-hash'));
+  assert.equal(live('.cb-status-related script[data-cb-related-products]').length,1);
+  assert.equal(live('.cb-status-related .category-block').length,0);
+  const snapshot=(await json('data/widgets.json')).find(w=>w.cmsId==='505');
+  const widget=load(await read('widgets/'+snapshot.id+'/source.html'));
+  ref.removeAttr('data-cb-cms-hash').attr('data-local-widget',snapshot.id);
+  const $=load(await exportCode(source.html()));
   const section=$('.cb-status-related');
   assert.equal(section.length,1);
   assert.equal(section.find('header .cb-collection-kicker').text(),'Ваш список желаний');
@@ -82,4 +90,16 @@ test('Heritage uses one widget and keeps the page kicker when exporting a snapsh
   assert.deepEqual(urls(section.find('.cb-native-catalog__grid')),urls(widget('.widget-products__items')));
   ref.attr('data-cb-cms-hash','505');
   await assert.rejects(exportCode(source.html()),/хэш/);
+});
+
+test('Catalog scripts include the same standalone CMS date renderer as the product widget', async () => {
+  const block = /\/\* production-dates:start \*\/[\s\S]*?\/\* production-dates:end \*\//g;
+  const widget = await read('widgets/local-product-card-data/source.html');
+  const expected = widget.match(block);
+  assert.equal(expected.length,1);
+  assert.match(expected[0],/product-min-price-container/);
+  assert.doesNotMatch(expected[0],/cbCardProducts|JSON.parse/);
+  for (const file of ['js/cb-native-catalog.js','js/cb-photobooks-catalog.js','widgets/product-card-display.html','widgets/product-card-data.html']) {
+    assert.deepEqual((await read('output/categories/'+file)).replaceAll('\r','').match(block),[expected[0].replaceAll('\r','')],file);
+  }
 });

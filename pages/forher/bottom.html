@@ -395,59 +395,6 @@
 			</div>
 		</div>
 	</div>
-	<script>
-(() => {
- const source = document.querySelector('.cb-idea-tabs')
- const catalog = document.querySelector('.cb-idea-list')
- if (!source) return
- const grid = catalog?.querySelector('.cb-idea-grid')
- const filter = catalog?.querySelector('select')
- const sort = catalog?.querySelector('[data-sort]')
- const groups = [...source.querySelectorAll('.catalog-rows')]
- const links = [...source.querySelectorAll('.catalog-link')]
- const reveal = el => el.querySelectorAll('img[data-src]').forEach(img => {
-   img.src = img.dataset.src
-   img.removeAttribute('data-src')
- })
- links.forEach(link => {
-   filter?.add(new Option(link.textContent.trim(),link.dataset.category))
-   link.href = '#'
-   link.addEventListener('click', event => {
-     event.preventDefault()
-     links.forEach(item => item.classList.toggle('active',item === link))
-     groups.forEach(group => {
-       const active = group.dataset.category === link.dataset.category
-       group.classList.toggle('active',active)
-       if (active) reveal(group)
-     })
-   })
- })
- if (!catalog) return
- const price = item => Number(item.querySelector('.price')?.textContent.replace(/\s/g,'').replace(',','.') || 0)
- function render() {
-   const items = new Map()
-   for (const group of groups) {
-     if (filter.value && filter.value !== group.dataset.category) continue
-     for (const card of group.querySelectorAll('.category-block')) {
-       const url = card.querySelector('a[href]')?.href
-       if (url && !items.has(url)) items.set(url, card.cloneNode(true))
-     }
-   }
-   const cards = [...items.values()]
-   if (sort.value) cards.sort((a,b) => Number(sort.value)*(price(a)-price(b)))
-   cards.forEach(card => card.querySelectorAll('[id]').forEach(n => n.removeAttribute('id')))
-   const promos = catalog?.querySelector('template').content.querySelectorAll('article')
-   grid.replaceChildren()
-   cards.forEach((card,i) => {
-     grid.append(card)
-     if (i===2 || i===5 || i===8) grid.append(promos[(i-2)/3].cloneNode(true))
-   })
-   reveal(grid)
- }
- filter.onchange = sort.onchange = render
- render()
-})()
-</script>
 	<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
 		<p class="cb-collection-kicker" data-cb-ui-kicker="">Услуга «Соберем за&nbsp;вас»</p>
 		<h2>Ваша история в красивой фотокниге и <em>услуга</em> специалиста</h2>
@@ -511,15 +458,25 @@
 			</div>
 		</section>
 	</div>
-	<section class="cb-collection-certificate cb-ui-split" data-cb-ui-block="split" data-cb-ui-variant="status">
-		<picture> <source media="(max-width: 650px)" srcset="https://static0.wow2print.com/storage/1619/content/image/19655324766b081a16d6c438.98283254.jpg" width="800" height="800"> <img src="https://static0.wow2print.com/storage/1619/content/image/2160261036b081a164f4a37.57870138.jpg" alt="Подарочный сертификат Couture Book" loading="lazy" width="1440" height="960"> </picture>
+	<div class="widget-container" data-local-widget="local-collection-certificate">Тренды и смена гаджетов</div>
+	<section class="cb-idea-stories">
+		<h2><em>Истории</em> наших клиентов</h2>
 		<div>
-			<h2 class="cb-ui-split__title">Некоторые <em>впечатления</em> переживут <em>тренды</em><br>и&nbsp;смену гаджетов</h2>
-			<p class="cb-ui-split__description"> Подарите любимым сертификат на&nbsp;фотокнигу. Владелец самостоятельно выберет фотографии и&nbsp;оформление для&nbsp;ценных воспоминаний&nbsp;— в&nbsp;книге ручной работы, которая станет частью интерьера </p>
-			<a class="cb-collection-button cb-ui-split__button cb-ui-buttons__button cb-ui-buttons__button--bronze" href="https://couturebook.ru/produkciya/el-sertificat-cbk">Подарить сертификат</a>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/110988665969f1e7680d93f3.15855149.jpg" alt="" loading="lazy" width="387" height="497">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/208388643069f1e76939efa3.59375233.jpg" alt="" loading="lazy" width="387" height="497">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/174311326969f1e7685bcf00.28415736.jpg" alt="" loading="lazy" width="387" height="497">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/145567987469f1e768c43274.38838801.jpg" alt="" loading="lazy" width="387" height="497">
 		</div>
 	</section>
 	<div class="widget-container" data-hash="45dab27caaf890a50aff3628dda1a911">Сообщество и рассылка [1]</div>
+	<div class="cb-idea-faq">
+		<div>
+			<div class="widget-container" data-local-widget="local-8bc8b6c3-e38f-410e-819b-a4e8f82cc00b">Частые вопросы — Идеи для фотокниг</div>
+		</div>
+		<div>
+			<div class="widget-container" data-local-widget="local-81556023-31e6-4aa2-89b3-01d5b60a979f">Другие вопросы — Для нее</div>
+		</div>
+	</div>
 	<div class="cb-ui-editorial cb-ui-seo" data-cb-ui-block="editorial">
 		<div class="cb-ui-seo__copy">
 			<div class="cb-ui-seo__column">

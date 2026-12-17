@@ -1,0 +1,93 @@
+<style>
+.cb-collection-certificate {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  margin:0 auto;
+  padding:0;
+  background:#f2f2f2;
+  color:#231f20;
+  text-align:center;
+}
+.cb-collection-certificate, .cb-collection-certificate * {box-sizing:border-box}
+.cb-collection-certificate > picture {
+  display:block;
+  position:relative;
+  min-width:0;
+  width:100%;
+  aspect-ratio:3/2;
+  align-self:stretch;
+}
+.cb-collection-certificate > picture > img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.cb-collection-certificate > div {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:24px;
+  min-width:0;
+  padding:70px 24px;
+}
+.cb-collection-certificate > div > :is(h2,p,a) {margin:0 auto!important}
+.cb-collection-certificate > div > h2 {
+  width:100%;
+  max-width:800px;
+  padding:0;
+  font:300 36px/1.25 Font2Light,"TT Livret Display",Georgia,serif;
+}
+.cb-collection-certificate > div > h2 em {
+  font:italic 300 1em/1.25 "TT Livret Display",Georgia,serif;
+}
+.cb-collection-certificate > div > p {
+  width:100%;
+  max-width:620px;
+  padding:0;
+  font:400 16px/1.55 FontRegular,Inter,Arial,sans-serif;
+  color:#6c6964;
+}
+.cb-collection-certificate > div > a.cb-collection-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:56px;
+  max-width:100%;
+  padding:18px 30px;
+  background:#ab9371;
+  border:1px solid #ab9371;
+  color:#fff;
+  text-decoration:none;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  font:500 12.5px/1.4 FontMedium,Inter,Arial,sans-serif;
+  transition:opacity .2s;
+}
+.cb-collection-certificate > div > a.cb-collection-button:hover {opacity:.82}
+@media(min-width:768px) and (max-width:1024px) {
+  .cb-collection-certificate > div > h2 {font-size:28px}
+}
+@media(min-width:1025px) and (max-width:1439px) {
+  .cb-collection-certificate > div > h2 {font-size:32px}
+}
+@media(max-width:767px) {
+  .cb-collection-certificate {grid-template-columns:minmax(0,1fr)}
+  .cb-collection-certificate > div {gap:10px;padding:48px 24px}
+  .cb-collection-certificate > div > h2 {font-size:26px}
+  .cb-collection-certificate > div > a.cb-collection-button {width:100%}
+}
+@media(max-width:650px) {
+  .cb-collection-certificate > picture {aspect-ratio:1}
+}
+</style>
+<section class="cb-collection-certificate cb-ui-split" data-cb-ui-block="split" data-cb-ui-variant="status">
+		<picture> <source media="(max-width: 650px)" srcset="https://static0.wow2print.com/storage/1619/content/image/19655324766b081a16d6c438.98283254.jpg" width="800" height="800"> <img src="https://static0.wow2print.com/storage/1619/content/image/2160261036b081a164f4a37.57870138.jpg" alt="Подарочный сертификат Couture Book" loading="lazy" width="1440" height="960"> </picture>
+		<div>
+			<h2 class="cb-ui-split__title">Некоторые <em>впечатления</em> переживут <em>тренды</em><br>и&nbsp;смену гаджетов</h2>
+			<p class="cb-ui-split__description"> Подарите любимым сертификат на&nbsp;фотокнигу. Владелец самостоятельно выберет фотографии и&nbsp;оформление для&nbsp;ценных воспоминаний&nbsp;— в&nbsp;книге ручной работы, которая станет частью интерьера </p>
+			<a class="cb-collection-button cb-ui-split__button cb-ui-buttons__button cb-ui-buttons__button--bronze" href="https://couturebook.ru/produkciya/el-sertificat-cbk">Подарить сертификат</a>
+		</div>
+	</section>

@@ -493,6 +493,13 @@
   .category-block[data-cb-card-customized] :is(.category-title,.cb-ui-products__heading),
   .category-block[data-cb-card-description] :is(.additional-description,.cb-ui-products__description) { display:none!important }
   .cb-card-override > * { display:block }
+  .category-block .cb-production-date {
+    display:block; margin:4px 0 0; color:#848381; font:400 13px/1.45 Inter,Arial,sans-serif;
+  }
+  .category-block .cb-production-date strong { font-weight:700 }
+  @media(max-width:767px) {
+    .category-block .cb-production-date { font-size:12px }
+  }
 </style>
 <script data-cb-card-products-runtime="">
 (() => {
@@ -515,7 +522,31 @@
     const native = document.querySelector('[data-cb-native-catalog]');
     const specialized = native || document.getElementById('cb-catalog-metadata');
     const cardSelector = '.category-block';
+    function updateProductionDate(card) {
+      const price = card.querySelector('.product-min-price-container');
+      const source = price && [...price.querySelectorAll(':scope > div')]
+        .find(el => /^Изготовим\s*:/i.test(el.textContent.trim()));
+      const date = source?.textContent.replace(/^\s*Изготовим\s*:/i, '').trim().replace(/\s+/g, '\u00a0');
+      let line = card.querySelector('.cb-production-date');
+      if (!date) {
+        line?.remove();
+        return;
+      }
+      if (!line) {
+        line = document.createElement('div');
+        line.className = 'cb-production-date';
+        line.append('Изготовим ', document.createElement('strong'));
+      }
+      if (line.lastChild.textContent !== date) line.lastChild.textContent = date;
+      const description = price.parentElement.querySelector(':scope > .additional-description');
+      if (!description) {
+        if (price.previousElementSibling !== line) price.before(line);
+        return;
+      }
+      if (description.nextElementSibling !== line) description.after(line);
+    }
     function update(card) {
+      updateProductionDate(card);
       const catalog = card.closest('.widget-products');
       if ((specialized && catalog && catalog === document.querySelector('.bg-content-site .widget-products')) ||
           (native && card.closest('.cb-status-related')) ||

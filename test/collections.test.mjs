@@ -24,6 +24,7 @@ for (const [id,count] of categories) {
     assert.equal($('#cb-card-products').length,1);
     const productWidget = '.widget-container[data-hash="07df6e7af1f1f60ee5041f8ef141fc0f"]';
     assert.equal(head(productWidget).length,1);
+    const settings=JSON.parse(load(top)('#cb-status-product-data,#cb-collection-catalog-settings').text());
     assert.equal(JSON.parse(head('#cb-status-product-data,#cb-collection-catalog-settings').text()).products,undefined);
     const portableTop = load(await read(`output/categories/${id}/top.html`));
     const images = doc => doc('img,source').toArray().map(node =>
@@ -31,7 +32,9 @@ for (const [id,count] of categories) {
     assert.deepEqual(images(portableTop), images(head));
     if (id !== 'photocards') {
       for (const page of [head, portableTop]) {
-        assert.equal(page('.cb-catalog-promo > a.cb-ui-feature-grid__button[href]').length,id==='premium-collection'?1:3);
+        const links=page('.cb-catalog-promo > a.cb-ui-feature-grid__button[href]');
+        assert.deepEqual(links.map((_,a)=>page(a).parent().attr('data-catalog-promo')).get().sort(),
+          [...(settings.promoOrder ?? ['new-year','gift','service'])].sort());
         assert.match(page('style[data-cb-ui-export]').text(),/\.cb-catalog-promo>\.cb-ui-feature-grid__button\[href\].*::before\{[^}]*position:absolute;inset:0/);
       }
     }
@@ -100,4 +103,37 @@ test('photobooks preload and execute the same version after CMS products and pro
   const foot = load(await read('output/categories/fotoknigi/bottom.html'));
   assert.equal(head('link[data-cb-books-preload]').attr('href'),src);
   assert.equal(foot('.cb-catalog-promotions').next('script').attr('src'),src);
+});
+
+test('Idea and collection exports leave certificate markup and styles to the CMS widget', async () => {
+  const ref = (await read('output/categories/certificate-insertion.html')).trim();
+  const hash = 'f1e2a4f83bb83d8567ad00bc2b7d6acc';
+  assert.equal(load(ref)('.widget-container').attr('data-hash'), hash);
+  const pages = JSON.parse(await read('data/pages.json'));
+  for (const {id,categoryGroup} of pages) {
+    if (!['ideas','collections'].includes(categoryGroup) && id !== 'photocards') continue;
+    for (const slot of ['top','bottom']) {
+      const file = id + '/' + slot + '.html';
+      const paths = ['output/categories/' + file];
+      if (categoryGroup === 'ideas') paths.push('output/ideas/' + file);
+      else {
+        paths.push('output/pages-ui/' + id + '-' + slot + '.html');
+        if (categoryGroup === 'collections') {
+          paths.push((id === 'status-collection' ? 'output/' : 'output/collections/') + file);
+        }
+      }
+      function check(html, label) {
+        const expected = slot === 'bottom' ? 1 : 0;
+        assert.equal(html.split(hash).length - 1, expected, label);
+        assert.equal(html.split(ref).length - 1, expected, label);
+        assert.doesNotMatch(html, /cb-collection-certificate|local-collection-certificate|2160261036b081a164f4a37/, label);
+      }
+      check(await exportCode(await read('pages/' + file)), file);
+      for (const path of paths) check(await read(path), path);
+    }
+  }
+  for (const path of ['public/ui-components.css','public/css/cb-collections.css',
+    'output/categories/css/cb-collections.css','output/categories/css/cb-collection-status.css']) {
+    assert.doesNotMatch(await read(path), /cb-collection-certificate/, path);
+  }
 });

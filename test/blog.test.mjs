@@ -16,12 +16,15 @@ test('blog catalog retains CMS card markup, data and pagination',async()=>{
 
 test('styled article exports authored area and preserves actual CMS product data',async()=>{
  const id='4-kanona-pozicionirovaniya-tisneniya-dlya-avtorskoy-fotoknigi';
- const source=load(await read('imports/blog/article-source.html'));
+ const source=load(await read('imports/blog/embossing-update/source.html'));
  const exported=load(await exportCode((await getResource('pages',id)).content.content),{},false);
  assert.equal(exported('.cb-blog-article__section').length,7);
  assert.equal(exported('.cb-blog-article__hero h1').length,1);
  assert.equal(exported('article.blog-post,.heading-line,.blog-post__dates').length,0);
- const products=$=>$('.category-block').map((i,n)=>({url:$(n).find('.category-title').attr('href'),price:$(n).find('.price').text().trim()})).get();
- assert.deepEqual(products(exported),products(source));
+ assert.equal(exported('.widget-container[data-hash="5ca50d2192c30ffc15e2335b8bf45649"]').length,1);
+ assert.equal(exported('.category-block').length,0);
+ const products=$=>$('.widget-products-473 .category-block').map((i,n)=>({url:new URL($(n).find('.category-title').attr('href'),'https://couturebook.ru').href,price:$(n).find('.price').text().trim()})).get();
+ assert.equal(products(source).length,4);
+ assert.deepEqual(products(load(await previewPage('pages',id))),products(source));
  assert.equal(exported('.cb-blog-article__cta a').attr('href'),'/individual-noe-ulishe');
 });

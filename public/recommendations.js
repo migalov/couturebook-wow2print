@@ -9,6 +9,20 @@ export function recommendationEditor({api,esc,create,apply}) {
       <input name="heading" maxlength="500" placeholder="Для &lt;em&gt;комплекта&lt;/em&gt; и&amp;nbsp;подарка">
       <small>Допустимы &lt;em&gt;курсив&lt;/em&gt; и&nbsp;&amp;nbsp; для&nbsp;неразрывного пробела.</small>
     </label>
+    <div data-tabs hidden>
+      <div class="admin-block-actions">
+        <select aria-label="Вкладка" name="tab"></select>
+        <button type="button" class="admin-button admin-button--light" aria-label="Предыдущая вкладка" title="Предыдущая вкладка" data-left>←</button>
+        <button type="button" class="admin-button admin-button--light" aria-label="Следующая вкладка" title="Следующая вкладка" data-right>→</button>
+        <button type="button" class="admin-button" data-add>+ Вкладка</button>
+        <button type="button" class="admin-button admin-button--light" data-remove>Удалить вкладку</button>
+      </div>
+      <div class="rec-columns rec-tab-fields">
+        <label class="admin-label">Позиция<select name="tabPosition"></select></label>
+        <label class="admin-label">Название вкладки<input name="tabName" maxlength="100"></label>
+        <label class="admin-label">Ссылка «Посмотреть все» · необязательно<input name="tabUrl" placeholder="/fotoknigi"></label>
+      </div>
+    </div>
     <div class="rec-columns">
       <section><h3>Каталог продукции</h3>
         <label class="admin-label"><select aria-label="Раздел каталога" name="category">
@@ -31,7 +45,41 @@ export function recommendationEditor({api,esc,create,apply}) {
   const form=dialog.querySelector('form'), search=form.querySelector('input[type=search]');
   const choices=form.querySelector('[data-catalog]'), selected=form.querySelector('[data-selection]');
   const submit=form.querySelector('[type=submit]'), error=form.querySelector('[role=alert]');
-  let items=[], paths=[], id, initialSelection;
+  let items=[], paths=[], id, initialSelection, tabs, current;
+  const controls=form.querySelector('[data-tabs]'), fields=form.elements;
+  const newTab=()=>({name:'',url:'',paths:[]});
+  function selectTab(index){
+    current=index;
+    fields.tab.replaceChildren(...tabs.map((tab,i)=>new Option((i+1)+'. '+(tab.name||'Новая вкладка')+' · '+tab.paths.length,i)));
+    fields.tab.selectedIndex=index;
+    fields.tabPosition.replaceChildren(...tabs.map((_,i)=>new Option(String(i+1),i)));
+    fields.tabPosition.selectedIndex=index;
+    fields.tabPosition.disabled=tabs.length===1;
+    fields.tabName.value=tabs[index].name;
+    fields.tabUrl.value=tabs[index].url;
+    paths=tabs[index].paths;
+    controls.querySelector('[data-remove]').disabled=tabs.length===1;
+    controls.querySelector('[data-left]').disabled=index===0;
+    controls.querySelector('[data-right]').disabled=index===tabs.length-1;
+    render();
+  }
+  fields.tab.onchange=()=>selectTab(fields.tab.selectedIndex);
+  fields.tabName.oninput=()=>{tabs[current].name=fields.tabName.value;render();};
+  fields.tabUrl.oninput=()=>{tabs[current].url=fields.tabUrl.value.trim();};
+  controls.querySelector('[data-add]').onclick=()=>{tabs.push(newTab());selectTab(tabs.length-1);fields.tabName.focus();};
+  controls.querySelector('[data-remove]').onclick=()=>{
+    if(tabs.length<2 || (paths.length && !confirm('Удалить вкладку с выбранными товарами?'))) return;
+    tabs.splice(current,1);
+    selectTab(Math.min(current,tabs.length-1));
+  };
+  controls.querySelector('[data-left]').onclick=()=>selectTab(current-1);
+  controls.querySelector('[data-right]').onclick=()=>selectTab(current+1);
+  fields.tabPosition.onchange=()=>{
+    const index=fields.tabPosition.selectedIndex;
+    const [tab]=tabs.splice(current,1);
+    tabs.splice(index,0,tab);
+    selectTab(index);
+  };
   const normalize=s=>s.toLowerCase().replace(/\s+/g,' ').replace(/ё/g,'е');
   const label=item=>`<img loading="lazy" alt="" src="${esc(item.image)}"><span>${esc(item.name)}<small>${esc(item.path)}</small></span>`;
   function render(){
@@ -46,7 +94,8 @@ export function recommendationEditor({api,esc,create,apply}) {
         <button type="button" aria-label="Ниже" data-move="1" ${i===paths.length-1?'disabled':''}>↓</button>
         <button type="button" aria-label="Убрать" data-move="0">×</button></div>`;
     }).join('') || '<p>Добавьте товары из&nbsp;каталога. Порядок можно изменить стрелками.</p>';
-    submit.disabled=!paths.length;
+    if(tabs) fields.tab.options[current].text=(current+1)+'. '+(tabs[current].name||'Новая вкладка')+' · '+paths.length;
+    submit.disabled=tabs?false:!paths.length;
   }
   search.oninput=render;
   form.elements.category.onchange=()=>{choices.scrollTop=0;render();};
@@ -68,12 +117,20 @@ export function recommendationEditor({api,esc,create,apply}) {
   form.querySelector('[data-cancel]').onclick=()=>dialog.close();
   form.onsubmit=async e=>{
     e.preventDefault();
-    if(!paths.length || submit.disabled) return;
+    if(submit.disabled) return;
+    if(tabs){
+      const missing=tabs.findIndex(tab=>!tab.name.trim()||!tab.paths.length);
+      if(missing>=0){
+        selectTab(missing);
+        error.textContent='Укажите название вкладки и выберите хотя бы один товар.';
+        return;
+      }
+    }
     submit.disabled=true;
     try{
-      const data={id,paths,heading:form.elements.heading.value,title:form.elements.title.value,type:'cms-products'};
+      const data={id,heading:fields.heading.value,title:fields.title.value,...(tabs?{tabs,type:'cms-catalog'}:{paths,type:'cms-products'})};
       if(id) {
-        if(JSON.stringify([paths,data.heading])===initialSelection){
+        if(JSON.stringify([tabs||paths,data.heading])===initialSelection){
           await apply(null,data.title);
           dialog.close();
           return;
@@ -85,7 +142,7 @@ export function recommendationEditor({api,esc,create,apply}) {
     }catch(err){error.textContent=err.message;}
     finally{submit.disabled=false;}
   };
-  return async function open(widget,source,title=''){
+  return async function open(widget,source,title='',tabbed=false){
     id=widget?.id;
     form.reset();
     error.textContent='';
@@ -94,10 +151,23 @@ export function recommendationEditor({api,esc,create,apply}) {
     submit.textContent=id?'Применить':'Создать и открыть';
     items=await api('/api/recommendations'+(id?'?id='+encodeURIComponent(id):''));
     const root=new DOMParser().parseFromString(source||'','text/html');
-    form.elements.heading.value=root.querySelector('.widget-products-title')?.innerHTML||'';
-    paths=[...root.querySelectorAll('.widget-products__item-image > a')].map(a=>a.getAttribute('href'));
-    initialSelection=JSON.stringify([paths,form.elements.heading.value]);
-    render();
+    controls.hidden=!tabbed;
+    dialog.querySelector('h2').textContent=tabbed?'Каталог товаров':'Рекомендованная продукция';
+    fields.heading.value=root.querySelector(tabbed?'.gallery-widget-title':'.widget-products-title')?.innerHTML||'';
+    tabs=null;
+    if(tabbed){
+      tabs=[...root.querySelectorAll('.catalog-link')].map(tab=>{
+        const panel=[...root.querySelectorAll('.catalog-rows')].find(row=>row.dataset.category===tab.dataset.category);
+        return {name:tab.textContent.trim(),url:panel.querySelector('.catalog_product_show_all_products a')?.getAttribute('href')||'',
+          paths:[...panel.querySelectorAll('a.category-title')].map(a=>a.getAttribute('href'))};
+      });
+      if(!tabs.length) tabs.push(newTab());
+      selectTab(0);
+    } else {
+      paths=[...root.querySelectorAll('.widget-products__item-image > a')].map(a=>a.getAttribute('href'));
+    }
+    initialSelection=JSON.stringify([tabs||paths,fields.heading.value]);
+    if(!tabs) render();
     dialog.showModal();
   };
 }

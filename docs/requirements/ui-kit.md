@@ -1,5 +1,15 @@
 ## UI-kit
 
+### Сертификат на страницах идей и коллекций
+
+На всех страницах идей и коллекций интервалы между заголовком, описанием и кнопкой совпадают с hero идей — 24 px, до 767 px включительно — 10 px. Разметка и стили хранятся в `widgets/local-collection-certificate/source.html`. Виджет использует шрифты сайта без повторного объявления `@font-face`.
+
+### Карточки галереи на страницах идей
+
+Скрипт `node scripts/sync-collection-catalogs.mjs` собирает стили идей и коллекций в один `/css/cb-collections.css` и обновляет версии CSS и JS в областях top. Отдельно подключать `cb-ideas.css` не нужно.
+
+В `public/css/cb-ideas.css` первый `strong` внутри `figcaption` галереи `cb-collection-gallery` задает необязательный заголовок. Шрифт Inter Medium (FontMedium), размер 18–20 px, отступ снизу 6 px.
+
 ### Заголовок каталога коллекции
 
 Заголовок `[data-cb-catalog-heading]` сохраняет акценты `em`/`i` шрифтом TT Livret Display Light Italic 300 после переноса скриптом за пределы `.cb-collection-page`. Правило находится в `public/cb-status.css` и входит в общие стили коллекций и локальный экспорт.

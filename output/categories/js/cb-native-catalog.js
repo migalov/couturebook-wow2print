@@ -1,3 +1,73 @@
+/* production-dates:start */
+(() => {
+  if (window.cbProductionDatesActive) return;
+  window.cbProductionDatesActive = true;
+  const style = document.createElement('style');
+  style.dataset.cbProductionDates = '';
+  style.textContent = `
+  .product-min-price-container > [data-cb-date-source] {display:none!important}
+  .category-block .cb-production-date {
+    display:block; margin:4px 0 0; color:#848381; font:400 13px/1.45 Inter,Arial,sans-serif;
+  }
+  .category-block .cb-production-date strong { font-weight:700 }
+  @media(max-width:767px) {
+    .category-block .cb-production-date { font-size:12px }
+  }
+`;
+  document.head.append(style);
+  const selector = '.category-block';
+  function updateProductionDate(card) {
+    const price = card.querySelector('.product-min-price-container');
+    const source = price && [...price.querySelectorAll(':scope > div, :scope > span:not(.price,.quantity), :scope > p')]
+      .find(el => /^Изготовим\s*:/i.test(el.textContent.trim()));
+    const date = source?.textContent.replace(/^\s*Изготовим\s*:/i, '').trim().replace(/\s+/g, '\u00a0');
+    for (const previous of card.querySelectorAll('[data-cb-date-source]')) {
+      if (previous !== source || !date) previous.removeAttribute('data-cb-date-source');
+    }
+    let line = card.querySelector('.cb-production-date');
+    if (!date) {
+      line?.remove();
+      return;
+    }
+    if (!source.hasAttribute('data-cb-date-source')) source.setAttribute('data-cb-date-source', '');
+    if (!line) {
+      line = document.createElement('div');
+      line.className = 'cb-production-date';
+    }
+    let value = line.querySelector('strong');
+    if (!value) {
+      value = document.createElement('strong');
+      line.replaceChildren('Изготовим ', value);
+    }
+    if (value.textContent !== date) value.textContent = date;
+    const description = price.parentElement.querySelector(':scope > .additional-description');
+    if (!description) {
+      if (price.previousElementSibling !== line) price.before(line);
+      return;
+    }
+    if (description.nextElementSibling !== line) description.after(line);
+  }
+  function start() {
+    document.querySelectorAll(selector).forEach(updateProductionDate);
+    new MutationObserver(records => {
+      const cards = new Set();
+      for (const record of records) {
+        const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        const card = target?.closest(selector);
+        if (card) cards.add(card);
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          if (node.matches(selector)) cards.add(node);
+          else node.querySelectorAll(selector).forEach(item => cards.add(item));
+        }
+      }
+      cards.forEach(updateProductionDate);
+    }).observe(document.body, {subtree:true, childList:true, characterData:true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+  else start();
+})();
+/* production-dates:end */
 /* Enhance only the CMS product area. The wishlist uses the same presentation without controls. */
 (() => {
   const node = (tag, cls, text) => {
@@ -365,7 +435,7 @@
     signal.addEventListener('abort', () => { if (sheet.open) sheet.close(); });
     nativeFilters?.addEventListener('change', sync, {signal});
     let pending;
-    if (window.jQuery && inputs.length) {
+    if (window.jQuery && inputs.length && !nativeFilters.closest('.cb-idea-list')) {
       const $doc = window.jQuery(document);
       $doc.on('ajaxSend.cbCollection', (_, xhr, options) => {
         const url = new URL(options.url, location.href);
@@ -409,12 +479,108 @@
     };
   }
 
+  // Idea pages store overlapping topic selections in the lower editable area.
+  function ideaCatalog(install, buildList) {
+    const source = document.querySelector('.cb-idea-tabs');
+    if (!source) return;
+    const area = document.querySelector('.cb-idea-list') || node('div', 'cb-idea-products cb-idea-list');
+    if (buildList && !area.isConnected) install.after(area);
+    const filters = node('div', 'tags-block');
+    filters.hidden = true;
+    const group = node('div', 'tag-block');
+    group.append(node('span', 'block-title', 'Темы'));
+    filters.append(group);
+    const widget = node('div', 'widget-products');
+    const grid = node('div', 'widget-products__items');
+    widget.append(grid);
+    const topics = new Map();
+    const reveal = root => root.querySelectorAll('img[data-src]').forEach(img => {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
+    const rows = [...source.querySelectorAll('.catalog-rows')];
+    const links = [...source.querySelectorAll('.catalog-link')];
+    for (const link of links) {
+      const input = node('input');
+      input.type = 'checkbox';
+      input.dataset.tag = link.dataset.category;
+      input.setAttribute('aria-label', link.textContent.trim());
+      group.append(input);
+      link.href = '#';
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        links.forEach(item => item.classList.toggle('active', item === link));
+        rows.forEach(row => {
+          const active = row.dataset.category === link.dataset.category;
+          row.classList.toggle('active', active);
+          if (active) reveal(row);
+        });
+      });
+    }
+    source.classList.add('cb-native-catalog');
+    for (const row of rows) {
+      const cards = [...row.querySelectorAll('.category-block')];
+      const list = node('div', 'cb-native-catalog__grid');
+      for (const card of cards) {
+        const path = pathFor(card);
+        if (!path) continue;
+        card.querySelector('.category-block-images')?.classList.add('card-image');
+        present(card, window.cbCardProducts || {});
+        displayWholePrice(card);
+        list.append(card);
+        if (!buildList) continue;
+        if (!topics.has(path)) {
+          topics.set(path, new Set());
+          const copy = card.cloneNode(true);
+          copy.removeAttribute('id');
+          copy.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+          grid.append(copy);
+        }
+        topics.get(path).add(row.dataset.category);
+      }
+      if (list.childElementCount) {
+        const wrapper = row.querySelector('.row, .cb-idea-grid');
+        if (wrapper) wrapper.replaceWith(list);
+        else row.prepend(list);
+      }
+      if (row.classList.contains('active')) reveal(row);
+    }
+    if (!buildList) return;
+    reveal(grid);
+    filters.addEventListener('change', () => {
+      const selected = [...filters.querySelectorAll(':checked')].map(input => input.dataset.tag);
+      for (const card of grid.querySelectorAll('.category-block')) {
+        card.hidden = selected.length > 0 && !selected.some(tag => topics.get(pathFor(card))?.has(tag));
+      }
+    });
+    area.replaceChildren(filters, widget);
+    return area;
+  }
+
+
   function boot() {
     const install = document.querySelector('[data-cb-native-catalog]');
     if (!install || install.dataset.ready) return;
+    const ideas = ideaCatalog(install, install.hasAttribute('data-idea-topics'));
     const photo = install.dataset.cbCategoryId === 'photocards';
     const settings = JSON.parse(document.getElementById(photo ? 'cb-collection-catalog-settings' : 'cb-status-product-data').textContent);
     const products = window.cbCardProducts || settings.products || {};
+    const extraCards = document.querySelector('template[data-cb-extra-products]')?.content.querySelectorAll('.category-block') || [];
+    function syncExtraCards(grid, filtered) {
+      if (!grid || !extraCards.length) return;
+      const paths = new Set([...grid.querySelectorAll(':scope > .category-block:not([data-cb-extra-product])')].map(pathFor));
+      const existing = new Map([...grid.querySelectorAll(':scope > [data-cb-extra-product]')].map(card => [pathFor(card), card]));
+      if (!filtered) for (const source of extraCards) {
+        const path = pathFor(source);
+        if (!path || paths.has(path)) continue;
+        paths.add(path);
+        if (existing.delete(path)) continue;
+        const card = source.cloneNode(true);
+        card.setAttribute('data-cb-extra-product', '');
+        grid.append(card);
+      }
+      for (const card of existing.values()) card.remove();
+    }
     const visibilityStyle = node('style');
     visibilityStyle.textContent = '.cb-native-catalog__grid > [data-cb-excluded]{display:none!important}';
     document.head.append(visibilityStyle);
@@ -441,7 +607,7 @@
       requestAnimationFrame(() => { pending = false; refresh(); });
     }
     function refresh() {
-      const area = document.querySelector('.bg-content-site');
+      const area = ideas || document.querySelector('.bg-content-site');
       const target = area?.querySelector('.widget-products');
       if (!target) return;
       observer.disconnect();
@@ -467,6 +633,7 @@
         if (heading) widget.before(heading);
       }
       const grid = widget.querySelector('.widget-products__items');
+      syncExtraCards(grid, ui.active());
       const cards = [...(grid?.querySelectorAll(':scope > .category-block') || [])];
       const meta = card => products[pathFor(card)] || {};
       const rank = card => catalogProductRank({path:pathFor(card),
@@ -536,12 +703,10 @@
     });
     install.dataset.ready = 'true';
     refresh();
-    // A CMS update can replace the whole widget, or even the outer category row.
-    new MutationObserver(() => {
-      if (!catalog?.isConnected || !widget?.isConnected) schedule();
-    }).observe(document.body, {subtree:true, childList:true});
-    const wishlist = document.querySelector('.cb-status-related');
-    if (wishlist) {
+    let wishlist;
+    function connectWishlist() {
+      wishlist = document.querySelector('.cb-status-related');
+      if (!wishlist) return;
       const decorate = () => {
         changes.disconnect();
         wishlist.querySelectorAll('.category-block').forEach(card => {
@@ -553,16 +718,23 @@
       const changes = new MutationObserver(decorate);
       decorate();
     }
+    connectWishlist();
+    // The wishlist can arrive later. CMS updates can replace the whole catalog.
+    new MutationObserver(() => {
+      if (!wishlist?.isConnected) connectWishlist();
+      if (!catalog?.isConnected || !widget?.isConnected) schedule();
+    }).observe(document.body, {subtree:true, childList:true});
   }
-  // An async script can arrive before the CMS grid. The wishlist follows the complete grid.
-  if (document.readyState === 'loading' && !document.querySelector('.cb-status-related')) {
+  // A following sibling means the parser has closed the CMS area, including all cards.
+  const parsed = () => document.querySelector('.bg-content-site')?.nextElementSibling;
+  if (document.readyState === 'loading' && !parsed()) {
     const start = () => {
       waiting.disconnect();
       document.removeEventListener('DOMContentLoaded', start);
       boot();
     };
     const waiting = new MutationObserver(() => {
-      if (document.querySelector('.cb-status-related')) start();
+      if (parsed()) start();
     });
     waiting.observe(document.body, {childList:true, subtree:true});
     document.addEventListener('DOMContentLoaded', start, {once:true});

@@ -3240,6 +3240,18 @@
     "https://static0.wow2print.com/storage/1619/content/image/11875349716b1d0e86203837.16796040.webp": {
       "local": "/assets/mirror/ae720b08185b94a97e34.webp",
       "bytes": 30386
+    },
+    "https://couturebook.ru/assets/bd5417eb/css/city-confirmation-modal.css?v=5.1.5.83": {
+      "local": "/assets/mirror/f2173b69d8a63ac4d192.css",
+      "bytes": 1557
+    },
+    "https://couturebook.ru/assets/ce9ca653/css/icomoon/icomoon.css?v=5.1.5.83": {
+      "local": "/assets/mirror/c10143f2632aecdd1277.css",
+      "bytes": 27592
+    },
+    "https://couturebook.ru/css/5.1.5.83/aa827ab5e7c1407132c0abea9aacf73c.css": {
+      "local": "/assets/mirror/0da919542205b73f8e6e.css",
+      "bytes": 301051
     }
   },
   "failures": [

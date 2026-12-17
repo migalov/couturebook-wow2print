@@ -3,6 +3,8 @@
     "id": "status-collection",
     "title": "Коллекция Статус · Status",
     "type": "category",
+    "categoryGroup": "collections",
+    "image": "https://static0.wow2print.com/storage/1619/content/image/8000025226b1d0e81180272.26207623.webp",
     "source": "https://couturebook.ru/status-collection",
     "slots": [
       "top",
@@ -86,6 +88,8 @@
     "id": "heritage-collection",
     "title": "Коллекция Heritage Наследие",
     "type": "category",
+    "categoryGroup": "collections",
+    "image": "/assets/collections/heritage-hero.jpg",
     "url": "/heritage-collection",
     "slots": [
       "top",
@@ -100,6 +104,8 @@
     "id": "kollekciya-klassika",
     "title": "Коллекция Классика Classis",
     "type": "category",
+    "categoryGroup": "collections",
+    "image": "/assets/collections/classic-hero.jpg",
     "url": "/kollekciya-klassika",
     "slots": [
       "top",
@@ -114,6 +120,8 @@
     "id": "kollekciya-light",
     "title": "Коллекция Легкая Light",
     "type": "category",
+    "categoryGroup": "collections",
+    "image": "/assets/collections/light-hero.jpg",
     "url": "/kollekciya-light",
     "slots": [
       "top",
@@ -128,6 +136,8 @@
     "id": "premium-collection",
     "title": "Коллекция Премиум Premium",
     "type": "category",
+    "categoryGroup": "collections",
+    "image": "/assets/collections/premium-hero.jpg",
     "url": "/premium-collection",
     "slots": [
       "top",
@@ -142,6 +152,8 @@
     "id": "kollekciya-minimalizm",
     "title": "Коллекция Минимализм | Minimalism",
     "type": "category",
+    "categoryGroup": "collections",
+    "image": "/assets/collections/minimalism-hero.jpg",
     "url": "/kollekciya-minimalizm",
     "slots": [
       "top",
@@ -295,6 +307,7 @@
     "id": "arhiv",
     "title": "Идеи · Архив",
     "type": "category",
+    "categoryGroup": "ideas",
     "url": "/arhiv",
     "slots": [
       "top",
@@ -310,6 +323,7 @@
     "id": "pregnancy",
     "title": "Идеи · Беременность",
     "type": "category",
+    "categoryGroup": "ideas",
     "url": "/pregnancy",
     "slots": [
       "top",
@@ -325,6 +339,7 @@
     "id": "kids",
     "title": "Идеи · Детство",
     "type": "category",
+    "categoryGroup": "ideas",
     "url": "/kids",
     "slots": [
       "top",
@@ -340,6 +355,7 @@
     "id": "forher",
     "title": "Идеи · Для нее",
     "type": "category",
+    "categoryGroup": "ideas",
     "url": "/forher",
     "slots": [
       "top",
@@ -355,6 +371,7 @@
     "id": "love",
     "title": "Идеи · Про любовь",
     "type": "category",
+    "categoryGroup": "ideas",
     "url": "/love",
     "slots": [
       "top",
@@ -370,6 +387,7 @@
     "id": "travel",
     "title": "Идеи · Путешествия",
     "type": "category",
+    "categoryGroup": "ideas",
     "url": "/travel",
     "slots": [
       "top",
@@ -378,13 +396,14 @@
     "shell": "pages/travel/shell.html",
     "remoteImages": true,
     "createdAt": "2026-12-15T14:41:34.850Z",
-    "source": "https://couturebook.ru/travel",
+    "source": "https://couturebook.ru/puteshestviya",
     "image": "/assets/ideas/travel-0.jpg"
   },
   {
     "id": "svadba",
     "title": "Идеи · Свадьба",
     "type": "category",
+    "categoryGroup": "ideas",
     "url": "/svadba",
     "slots": [
       "top",
@@ -400,6 +419,7 @@
     "id": "family",
     "title": "Идеи · Семья",
     "type": "category",
+    "categoryGroup": "ideas",
     "url": "/family",
     "slots": [
       "top",

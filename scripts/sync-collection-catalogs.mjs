@@ -3,7 +3,7 @@ import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {load} from 'cheerio';
 import postcss from 'postcss';
-import {read,saveResource,exportCode,writeCategoryExport} from '../lib/project.mjs';
+import {read,saveResource,exportCode,writeCategoryExport,widgetInsertion} from '../lib/project.mjs';
 import {catalogProductRank} from '../public/catalog-settings.js';
 import {indentHtml} from '../public/html-indent.js';
 
@@ -13,14 +13,25 @@ const [books, runtimeSource, catalogCss, collectionCss, productWidget] = await P
   'pages/fotoknigi/top.html','public/cb-native-catalog.js',
   'public/cb-native-catalog.css','public/cb-status.css','widgets/local-product-card-data/source.html'
 ].map(file => read(file)));
+// Older CMS dictionaries supply the JSON but lack the production date renderer.
+const dateBlock = /\/\* production-dates:start \*\/[\s\S]*?\/\* production-dates:end \*\//;
+const dates = productWidget.match(dateBlock)?.[0];
+if (!dates) throw Error('Missing production date renderer');
+function withDates(source) {
+  return dateBlock.test(source) ? source.replace(dateBlock, () => dates) : dates+'\n'+source;
+}
 const rankStart = runtimeSource.indexOf('/* catalog-product-rank:start */');
 const rankEnd = runtimeSource.indexOf('/* catalog-product-rank:end */');
 if (rankStart < 0 || rankEnd < rankStart) throw Error('Missing portable catalog matcher markers');
-const runtime = runtimeSource.slice(0,rankStart)+'/* catalog-product-rank:start */\n  '+catalogProductRank.toString()+'\n  '+runtimeSource.slice(rankEnd);
+const runtime = withDates(runtimeSource.slice(0,rankStart)+'/* catalog-product-rank:start */\n  '+catalogProductRank.toString()+'\n  '+runtimeSource.slice(rankEnd));
 if (runtime !== runtimeSource) await fs.writeFile('public/cb-native-catalog.js',runtime);
 const reference = load(books,{},false);
 await fs.mkdir('output/categories/widgets',{recursive:true});
-await fs.writeFile('output/categories/widgets/product-card-data.html',await exportCode(productWidget));
+const productExport = await exportCode(productWidget);
+await fs.writeFile('output/categories/widgets/product-card-data.html',productExport);
+const display = load(productExport,{},false)('[data-cb-card-products-style],[data-cb-card-products-runtime]');
+if (display.length !== 2) throw Error('Missing product card display assets');
+await fs.writeFile('output/categories/widgets/product-card-display.html',display.toArray().map(el => load(el,{},false).html()).join('\n')+'\n');
 const communityOut = 'output/categories/widgets/community';
 const community = load(await exportCode(await read(
   'widgets/local-ac6a0bbf-cbfa-403f-a9a6-6d74952b139f/source.html'
@@ -63,9 +74,13 @@ const sectionClasses = new Set(collectionSlots.flatMap(html => {
 legacyCss.walkRules(rule => {
   const selectors = rule.selectors.filter(selector => {
     const section = selector.match(/\.(ny-[\w-]+|cb-collection-service|cb-collection-certificate|cb-request)(?![\w-])/);
-    return !section || sectionClasses.has(section[1]);
+    return !section || (section[1] !== 'cb-collection-certificate' && sectionClasses.has(section[1]));
   });
-  if (selectors.length) rule.selectors = selectors;
+  // A CMS catalog can share the collection grid without using the collection hero.
+  if (selectors.length) rule.selectors = selectors.map(selector => selector.replace(
+    'body:has(.cb-collection-hero) .widget-products .widget-products__items',
+    'body:has(.cb-collection-hero,[data-cb-collection-grid]) .widget-products .widget-products__items'
+  ));
   else rule.remove();
 });
 const critical = (await read('public/cb-collection-base.css')).trimEnd();
@@ -80,15 +95,23 @@ async function sharedAsset(path, content) {
 }
 // The CMS expands the steps widget after the page CSS has been collected.
 const stepsCss = (await read('ui-blocks/steps/styles.css')).trimEnd();
-const photoCss = (await read('public/cb-photocards.css')).trimEnd();
+const photoCss = await read('public/cb-photocards.css');
+const ideaCss = (await read('public/css/cb-ideas.css')).trimEnd();
+const certificate = JSON.parse(await read('data/widgets.json')).find(w => w.id === 'local-collection-certificate');
+const certificateHtml = await read('widgets/'+certificate.id+'/source.html');
+await fs.writeFile('output/categories/certificate.html',certificateHtml);
+await fs.writeFile('output/categories/certificate-insertion.html',widgetInsertion(certificate)+'\n');
 const sharedCss = await sharedAsset('css/cb-collections.css',
-  legacyCss.toString()+'\n/* Collection page base */\n'+critical+'\n'+stepsCss+'\n'+collectionCss.trimEnd()+'\n'+catalogDesign+'\n'+photoCss+'\n');
+  legacyCss.toString()+'\n/* Collection page base */\n'+critical+'\n'+stepsCss+'\n'+collectionCss.trimEnd()+'\n'+catalogDesign+'\n'+photoCss+'\n'+ideaCss+'\n');
 const sharedJs = await sharedAsset('js/cb-native-catalog.js',runtime);
 const bookStyleUrl = await sharedAsset('css/cb-photobooks-catalog.css',bookCss);
 reference('style[data-catalog-styles]').first().before('<link rel="stylesheet" data-catalog-styles>');
 reference('style[data-catalog-styles]').remove();
 reference('link[data-catalog-styles]').attr('href',bookStyleUrl);
-const bookJs = await sharedAsset('js/cb-photobooks-catalog.js',await read('public/cb-photobooks-catalog.js'));
+const bookSource = await read('public/cb-photobooks-catalog.js');
+const bookRuntime = withDates(bookSource);
+if (bookRuntime !== bookSource) await fs.writeFile('public/cb-photobooks-catalog.js',bookRuntime);
+const bookJs = await sharedAsset('js/cb-photobooks-catalog.js',bookRuntime);
 reference('link[data-cb-books-preload]').remove();
 reference('link[data-catalog-styles]').first().after(`<link rel="preload" as="script" data-cb-books-preload href="${bookJs}">`);
 const bottomBooks = await read('pages/fotoknigi/bottom.html');
@@ -146,5 +169,20 @@ for (const id of ids) {
     await writeCategoryExport(id,slot,saved);
   }
   console.log(id,slots.top.length,slots.bottom.length);
+}
+// Ideas keep their authored controls, promotions and deferred initialization.
+for (const {id} of JSON.parse(await read('data/pages.json')).filter(p => p.categoryGroup === 'ideas')) {
+  const top = await read('pages/'+id+'/top.html');
+  if (!top.includes('data-cb-collection-css')) continue;
+  const updated = top.replace(/<link[^>]*href="\/css\/cb-ideas\.css[^"]*"[^>]*>\s*/, '')
+    .replace(/\/css\/cb-collections\.css\?v=[a-f0-9]+/g,sharedCss)
+    .replace(/\/js\/cb-native-catalog\.js\?v=[a-f0-9]+/g,sharedJs);
+  for (const slot of ['top','bottom']) {
+    const content = slot === 'bottom' ? await read('pages/'+id+'/bottom.html')
+      : updated === top ? top : await saveResource('categories',id,'top',updated);
+    await writeCategoryExport(id,slot,content);
+    await fs.mkdir('output/ideas/'+id,{recursive:true});
+    await fs.copyFile('output/categories/'+id+'/'+slot+'.html','output/ideas/'+id+'/'+slot+'.html');
+  }
 }
 await fs.cp('public/assets/collections','output/categories/assets/collections',{recursive:true});

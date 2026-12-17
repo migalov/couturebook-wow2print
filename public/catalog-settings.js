@@ -105,3 +105,11 @@ export function updateCatalogOrder(source, config, order) {
     (_,open,close)=>open+'\n'+json+'\n'+close);
   return {html,json,settings};
 }
+
+// Keep the imported cards outside the CMS grid and the editable order JSON.
+export function updateCatalogProducts(html,extraHtml,version) {
+  html=html.replace(/<template data-cb-extra-products(?:="")?>[\s\S]*?<\/template>\s*/i,'');
+  if(extraHtml)html=html.replace(/<script\b[^>]*\bid=["'](?:cb-status-product-data|cb-collection-catalog-settings)["'][^>]*>/i,
+    tag=>`<template data-cb-extra-products>${extraHtml}</template>\n${tag}`);
+  return html.replace(/(\/js\/cb-native-catalog\.js)\?v=[\w-]+/g,'$1?v='+version);
+}

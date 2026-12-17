@@ -1,0 +1,154 @@
+<style data-cb-card-products-style="">
+  .category-block[data-cb-card-customized] :is(.category-title,.cb-ui-products__heading),
+  .category-block[data-cb-card-description] :is(.additional-description,.cb-ui-products__description) { display:none!important }
+  .cb-card-override > * { display:block }
+</style>
+<script data-cb-card-products-runtime="">
+/* production-dates:start */
+(() => {
+  if (window.cbProductionDatesActive) return;
+  window.cbProductionDatesActive = true;
+  const style = document.createElement('style');
+  style.dataset.cbProductionDates = '';
+  style.textContent = `
+  .product-min-price-container > [data-cb-date-source] {display:none!important}
+  .category-block .cb-production-date {
+    display:block; margin:4px 0 0; color:#848381; font:400 13px/1.45 Inter,Arial,sans-serif;
+  }
+  .category-block .cb-production-date strong { font-weight:700 }
+  @media(max-width:767px) {
+    .category-block .cb-production-date { font-size:12px }
+  }
+`;
+  document.head.append(style);
+  const selector = '.category-block';
+  function updateProductionDate(card) {
+    const price = card.querySelector('.product-min-price-container');
+    const source = price && [...price.querySelectorAll(':scope > div, :scope > span:not(.price,.quantity), :scope > p')]
+      .find(el => /^Изготовим\s*:/i.test(el.textContent.trim()));
+    const date = source?.textContent.replace(/^\s*Изготовим\s*:/i, '').trim().replace(/\s+/g, '\u00a0');
+    for (const previous of card.querySelectorAll('[data-cb-date-source]')) {
+      if (previous !== source || !date) previous.removeAttribute('data-cb-date-source');
+    }
+    let line = card.querySelector('.cb-production-date');
+    if (!date) {
+      line?.remove();
+      return;
+    }
+    if (!source.hasAttribute('data-cb-date-source')) source.setAttribute('data-cb-date-source', '');
+    if (!line) {
+      line = document.createElement('div');
+      line.className = 'cb-production-date';
+    }
+    let value = line.querySelector('strong');
+    if (!value) {
+      value = document.createElement('strong');
+      line.replaceChildren('Изготовим ', value);
+    }
+    if (value.textContent !== date) value.textContent = date;
+    const description = price.parentElement.querySelector(':scope > .additional-description');
+    if (!description) {
+      if (price.previousElementSibling !== line) price.before(line);
+      return;
+    }
+    if (description.nextElementSibling !== line) description.after(line);
+  }
+  function start() {
+    document.querySelectorAll(selector).forEach(updateProductionDate);
+    new MutationObserver(records => {
+      const cards = new Set();
+      for (const record of records) {
+        const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        const card = target?.closest(selector);
+        if (card) cards.add(card);
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          if (node.matches(selector)) cards.add(node);
+          else node.querySelectorAll(selector).forEach(item => cards.add(item));
+        }
+      }
+      cards.forEach(updateProductionDate);
+    }).observe(document.body, {subtree:true, childList:true, characterData:true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+  else start();
+})();
+/* production-dates:end */
+(() => {
+  const data = document.getElementById('cb-card-products');
+  if (!data) return;
+  let products;
+  try { products = JSON.parse(data.textContent); } catch { return; }
+  if (!products || typeof products !== 'object' || Array.isArray(products)) return;
+  window.cbCardProducts = products;
+  function connectPhotobooks() {
+    const metadata = document.getElementById('cb-catalog-metadata');
+    if (!metadata || metadata.dataset.cbProductsConnected) return;
+    const settings = JSON.parse(metadata.textContent);
+    metadata.textContent = JSON.stringify({...settings, products});
+    metadata.dataset.cbProductsConnected = 'true';
+  }
+  connectPhotobooks();
+  function boot() {
+    connectPhotobooks();
+    const native = document.querySelector('[data-cb-native-catalog]');
+    const specialized = native || document.getElementById('cb-catalog-metadata');
+    const cardSelector = '.category-block';
+    function update(card) {
+      const catalog = card.closest('.widget-products');
+      if ((specialized && catalog && catalog === document.querySelector('.bg-content-site .widget-products')) ||
+          (native && card.closest('.cb-status-related')) ||
+          (native?.dataset.cbCategoryId === 'photocards' && card.closest('.widget-products'))) return;
+      const title = card.querySelector('.category-title[href]');
+      const current = card.querySelector('.cb-card-override');
+      let info;
+      if (title) info = products[title.pathname.replace(/\/$/, '')];
+      if (!info || ![info.shortTitle, info.collectionLabel, info.description].some(value => typeof value === 'string' && value)) {
+        current?.remove();
+        card.removeAttribute('data-cb-card-customized');
+        card.removeAttribute('data-cb-card-description');
+        return;
+      }
+      const signature = JSON.stringify([title.getAttribute('href'), title.textContent, info]);
+      if (current?.dataset.source === signature) return;
+      const block = document.createElement('div');
+      block.className = 'cb-card-override';
+      block.dataset.source = signature;
+      if (info.collectionLabel) {
+        const label = document.createElement('span');
+        label.textContent = info.collectionLabel;
+        block.append(label);
+      }
+      const name = document.createElement('a');
+      name.href = title.href;
+      name.textContent = info.shortTitle || title.textContent.trim();
+      block.append(name);
+      if (info.description) {
+        const description = document.createElement('p');
+        description.textContent = info.description;
+        block.append(description);
+      }
+      current ? current.replaceWith(block) : title.after(block);
+      card.setAttribute('data-cb-card-customized', '');
+      card.toggleAttribute('data-cb-card-description', Boolean(info.description));
+    }
+    document.querySelectorAll(cardSelector).forEach(update);
+    new MutationObserver(records => {
+      const cards = new Set();
+      for (const record of records) {
+        const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        const card = target?.closest(cardSelector);
+        if (card) cards.add(card);
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          if (node.matches(cardSelector)) cards.add(node);
+          node.querySelectorAll(cardSelector).forEach(item => cards.add(item));
+        }
+      }
+      cards.forEach(update);
+    }).observe(document.body, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['href']});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, {once:true});
+  else boot();
+})();
+</script>

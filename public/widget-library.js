@@ -53,7 +53,7 @@ export function widgetLibrary(insert){
     const query=normalize(search.value);
     for(const item of items){
       if(replacing && item.type!=='cms-products') continue;
-      const title=item.type==='cms-products'?'Рекомендованная продукция':'Виджет';
+      const title=item.type==='faq'?'FAQ':item.type==='cms-products'?'Рекомендованная продукция':item.type==='cms-catalog'?'Каталог товаров':'Виджет';
       const detail=title+(item.cmsId?' · CMS '+item.cmsId:'')+(item.hash?' · Вставка CMS':' · Локальная вставка');
       if(!normalize(item.title+' '+detail+' '+item.id).includes(query)) continue;
       const button=document.createElement('button');

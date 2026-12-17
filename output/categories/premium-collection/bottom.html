@@ -30,52 +30,6 @@
 
 
 /* Imported page variants */
-@keyframes cb-sheet-enter{ from { transform: translateY(36px); } to { transform: translateY(0); } }
-
-/* Shared UI-kit typography; layout remains specific to the pattern. */
-.cb-ui-split.cb-ui-split .cb-ui-split__title{font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important;font-weight:300!important}
-.cb-ui-split.cb-ui-split .cb-ui-split__title em{font-family:var(--cb-ui-font-accent,var(--font-unique,"TT Livret Display")),Georgia,serif!important;font-weight:300!important;font-style:italic!important}
-.cb-ui-split.cb-ui-split .cb-ui-split__description{font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif)}
-.cb-ui-split.cb-ui-split .cb-ui-split__button{font-family:var(--cb-ui-font-medium,FontMedium,Inter,Arial,sans-serif)!important}
-.cb-ui-split.cb-ui-split,.cb-ui-split.cb-ui-split *{box-sizing:border-box}
-.cb-ui-split.cb-ui-split img{max-width:100%}
-.cb-ui-split.cb-ui-split [hidden]{display:none!important}
-.cb-ui-split.cb-ui-split :is(a,button,input,summary):focus-visible{outline:2px solid currentColor;outline-offset:4px}
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
-.cb-ui-split.cb-ui-split.cb-ui-split h1{line-height:1.2!important}
-.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
-.cb-ui-split.cb-ui-split.cb-ui-split [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
-@media(min-width:768px){.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:28px!important}}
-@media(min-width:1025px){.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:32px!important}.cb-ui-split.cb-ui-split.cb-ui-split [data-cb-ui-kicker]{font-size:14px!important}}
-@media(min-width:1440px){.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:36px!important}}
-}
-.cb-ui-split .cb-ui-buttons__button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:18px 30px;border:1px solid transparent;border-radius:0;text-decoration:none!important;text-align:center;cursor:pointer;font:500 12.5px/1.4 var(--cb-ui-font-medium, FontMedium, Inter, Arial, sans-serif)!important;letter-spacing:.06em;text-transform:uppercase;transition:opacity .2s,background .2s}.cb-ui-split .cb-ui-buttons__button--bronze{color:#fff!important;background:var(--cb-ui-bronze, var(--color-brown, #ab9371));border-color:var(--cb-ui-bronze, var(--color-brown, #ab9371))}.cb-ui-split .cb-ui-buttons__button:hover{opacity:.82}.cb-ui-split .cb-ui-buttons__button:disabled{opacity:.45;cursor:default}@media(max-width:480px){.cb-ui-split .cb-ui-buttons__button{width:100%}}
-/* cb-ui-appearance: element choices are independent of panel themes */
-/* cb-ui-palette-v2 */
-
-/* cb-ui-standard-start */
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
-.cb-ui-split.cb-ui-split.cb-ui-split h1{line-height:1.2!important}
-.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
-.cb-ui-split.cb-ui-split.cb-ui-split [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
-@media(min-width:768px){.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:28px!important}}
-@media(min-width:1025px){.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:32px!important}.cb-ui-split.cb-ui-split.cb-ui-split [data-cb-ui-kicker]{font-size:14px!important}}
-@media(min-width:1440px){.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:36px!important}}
-}
-@media(max-width:767px){
-}
-
-@media(min-width:768px){
-  .container.content-html-source .cb-ideas-grid > .cb-service-team.cb-ui-split{width:100%;margin-inline:0}
-}
-/* cb-ui-standard-end */
-
-
-/* Imported page variants */
 
 /* Shared UI-kit typography; layout remains specific to the pattern. */
 /* cb-ui-typography-standard */
@@ -378,14 +332,7 @@
 })();
 </script>
 	</section>
-	<section class="cb-collection-certificate cb-ui-split" data-cb-ui-block="split" data-cb-ui-variant="status">
-		<picture> <source media="(max-width: 650px)" srcset="https://static0.wow2print.com/storage/1619/content/image/19655324766b081a16d6c438.98283254.jpg" width="800" height="800"> <img src="https://static0.wow2print.com/storage/1619/content/image/2160261036b081a164f4a37.57870138.jpg" alt="Подарочный сертификат Couture Book" loading="lazy" width="1440" height="960"> </picture>
-		<div>
-			<h2 class="cb-ui-split__title">Некоторые <em>впечатления</em> переживут <em>тренды</em><br>и&nbsp;смену гаджетов</h2>
-			<p class="cb-ui-split__description"> Подарите любимым сертификат на&nbsp;фотокнигу. Владелец самостоятельно выберет фотографии и&nbsp;оформление для&nbsp;ценных воспоминаний&nbsp;— в&nbsp;книге ручной работы, которая станет частью интерьера </p>
-			<a class="cb-collection-button cb-ui-split__button cb-ui-buttons__button cb-ui-buttons__button--bronze" href="https://couturebook.ru/produkciya/el-sertificat-cbk">Подарить сертификат</a>
-		</div>
-	</section>
+	<div class="widget-container" data-hash="f1e2a4f83bb83d8567ad00bc2b7d6acc">Тренды  и смена гаджетов</div>
 	<div class="widget-container" data-hash="45dab27caaf890a50aff3628dda1a911">Сообщество и рассылка [1]</div>
 	<div class="cb-ui-editorial cb-ui-seo" data-cb-ui-block="editorial">
 		<div class="cb-ui-seo__copy">

@@ -1,0 +1,31 @@
+<style>
+.cb-faq {width:min(790px,calc(100% - 40px));margin:48px auto;color:#231f20;overflow-wrap:anywhere;font:400 16px/1.55 FontRegular,Inter,Arial,sans-serif}
+.cb-faq:not(:has(details)),.cb-idea-faq > div:not(:has(details,.widget-container)){display:none}
+.cb-idea-faq {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,3vw,60px);width:min(1640px,90%);margin:clamp(48px,4vw,80px) auto}
+.cb-idea-faq .cb-faq {width:100%;margin:0 auto}
+.cb-faq header {text-align:center;margin:0 0 32px}
+.cb-faq header p {margin:0 0 12px;color:#846e4b;text-transform:uppercase;letter-spacing:.18em;font:inherit;font-size:13px}
+.cb-faq header h2 {margin:0;color:inherit;font:300 clamp(32px,2.7vw,52px)/1.1 Font2Light,"TT Livret Display",serif}
+.cb-faq details {border-top:1px solid #878582}
+.cb-faq details:last-child {border-bottom:1px solid #878582}
+.cb-faq summary {display:flex;justify-content:space-between;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font:inherit;font-size:clamp(17px,1.1vw,20px)}
+.cb-faq summary::-webkit-details-marker {display:none}
+.cb-faq summary::after {content:"+";flex:none;width:32px;text-align:center;color:#846e4b;font:300 24px/1.2 FontLight,Inter,sans-serif}
+.cb-faq details[open] summary::after {content:"−"}
+.cb-faq summary:focus-visible {outline:2px solid #98825f;outline-offset:3px}
+.cb-faq details > div {padding-bottom:22px}
+.cb-faq details :is(p,ul,li,a) {margin:0;color:inherit;font:inherit}
+.cb-faq details strong,.cb-faq details b {font-weight:700}
+.cb-faq details a {text-decoration:underline}
+.cb-faq details ul {list-style:disc;padding-left:22px}
+.cb-faq details div > * + * {margin-top:10px}
+@media(max-width:767px){.cb-idea-faq {grid-template-columns:100%;width:calc(100% - 40px)}.cb-faq header {margin-bottom:20px}}
+</style>
+<section class="cb-faq">
+<header><p>Беременность</p><h2>Другие вопросы</h2></header>
+<details><summary>Что включить в фотокнигу ожидания малыша?</summary><div><p>Соберите кадры с фотосессии и фотографии из повседневной жизни. К каждому этапу можно добавить дату и несколько слов о том, как вы ждали малыша.</p></div></details>
+<details><summary>Можно ли использовать фото, снятые на телефон?</summary><div><p>Да, конечно! Современные камеры телефонов отлично подходят для&nbsp;печати. В&nbsp;онлайн-редактор можно загрузить фото в&nbsp;формате JPG и&nbsp;HEIC. Главное помнить, что&nbsp;большинство мессенджеров сжимает изображения и&nbsp;ухудшает качество.</p></div></details>
+<details><summary>Могу ли я разместить на обложке свою надпись или имя?</summary><div><p>Конечно, если&nbsp;это предполагает оформление коллекции: например, это возможно для&nbsp;коллекции Premium, Heritage и&nbsp;других. Это бесплатно в&nbsp;случае фотообложки или&nbsp;за&nbsp;дополнительную оплату в&nbsp;случае персонального или&nbsp;стандартного тиснения. Вы можете написать любое название, имя или&nbsp;пожелание — мы поможем оформить им обложку. </p><p>По&nbsp;всем вопросам обращайтесь к&nbsp;менеджерам по&nbsp;телефону <a href="tel:+74952150418">+7&nbsp;(495)&nbsp;215-04-18</a> или&nbsp;электронной почте <a href="mailto:support@couturebook.ru">support@couturebook.ru</a>.</p></div></details>
+<details><summary>Есть ли у вас подарочная упаковка?</summary><div><p>Любое издание вы получите в&nbsp;упаковке для&nbsp;хранения или&nbsp;коллекционной. Также&nbsp;по&nbsp;вашему заказу изготовим подарочную упаковку.</p></div></details>
+<details><summary>Я успею получить заказ к празднику?</summary><div><p>Да, если&nbsp;оформите заказ заранее. Стандартный срок изготовления фотокниги — 5–8 рабочих дней. Для&nbsp;срочных заказов уточняйте возможность ускоренного производства по&nbsp;телефону <a href="tel:+74952150418">+7&nbsp;(495)&nbsp;215-04-18</a>. Срочность не&nbsp;распространяется на&nbsp;услугу «Соберем за&nbsp;вас».</p></div></details>
+</section>

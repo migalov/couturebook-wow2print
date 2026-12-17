@@ -1,0 +1,32 @@
+.site-widget-instance[data-widget-id="515"] .container-widget {
+  & .gallery-widget-title { text-align:center; margin:0 auto 24px; max-width:960px }
+  & .gallery-widget-title:empty { display:none!important }
+  & .filter-tags {
+    display:flex; flex-wrap:nowrap; justify-content:safe center; gap:8px; margin:0 0 48px; padding:0;
+    overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:thin; list-style:none
+  }
+  & .filter-tag { display:block; flex:none; margin:0; padding:0; background:transparent!important; box-shadow:none }
+  & .catalog-link {
+    display:block; box-sizing:border-box; min-height:32px; padding:6px 18px; cursor:pointer;
+    border:1px solid #d7d8d9; border-radius:0; box-shadow:none; background:#fff!important; color:#231f20;
+    font:400 13px/18px FontRegular,Inter,Arial,sans-serif; letter-spacing:normal;
+    text-transform:none; white-space:nowrap; text-decoration:none
+  }
+  & .catalog-link:hover { border-color:#ab9371 }
+  & .catalog-link.active { background:#ab9371!important; border-color:#ab9371; color:#fff }
+  & .catalog-link:focus-visible { outline:2px solid #231f20; outline-offset:-3px }
+  & .catalog_product_show_all_products { display:none!important }
+  @media(max-width:767px) {
+    & .gallery-widget-title { margin-bottom:16px }
+    & .filter-tags { justify-content:flex-start; margin-bottom:16px }
+  }
+  & .catalog-rows:not(.active) { display:none!important }
+  & .catalog-rows > .row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:40px 24px }
+  & .catalog-rows > .row > div { min-width:0 }
+  & .category-block { height:100% }
+  & .category-block > a + div { display:flex; flex-direction:column; flex:1 }
+  @media(max-width:767px) {
+    & .category-block .cb-book-name { font-size:clamp(16px,4.7vw,20px)!important; overflow-wrap:anywhere }
+    & .catalog-rows > .row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 16px }
+  }
+}

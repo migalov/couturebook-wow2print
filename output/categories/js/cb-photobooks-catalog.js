@@ -1,5 +1,76 @@
+/* production-dates:start */
+(() => {
+  if (window.cbProductionDatesActive) return;
+  window.cbProductionDatesActive = true;
+  const style = document.createElement('style');
+  style.dataset.cbProductionDates = '';
+  style.textContent = `
+  .product-min-price-container > [data-cb-date-source] {display:none!important}
+  .category-block .cb-production-date {
+    display:block; margin:4px 0 0; color:#848381; font:400 13px/1.45 Inter,Arial,sans-serif;
+  }
+  .category-block .cb-production-date strong { font-weight:700 }
+  @media(max-width:767px) {
+    .category-block .cb-production-date { font-size:12px }
+  }
+`;
+  document.head.append(style);
+  const selector = '.category-block';
+  function updateProductionDate(card) {
+    const price = card.querySelector('.product-min-price-container');
+    const source = price && [...price.querySelectorAll(':scope > div, :scope > span:not(.price,.quantity), :scope > p')]
+      .find(el => /^Изготовим\s*:/i.test(el.textContent.trim()));
+    const date = source?.textContent.replace(/^\s*Изготовим\s*:/i, '').trim().replace(/\s+/g, '\u00a0');
+    for (const previous of card.querySelectorAll('[data-cb-date-source]')) {
+      if (previous !== source || !date) previous.removeAttribute('data-cb-date-source');
+    }
+    let line = card.querySelector('.cb-production-date');
+    if (!date) {
+      line?.remove();
+      return;
+    }
+    if (!source.hasAttribute('data-cb-date-source')) source.setAttribute('data-cb-date-source', '');
+    if (!line) {
+      line = document.createElement('div');
+      line.className = 'cb-production-date';
+    }
+    let value = line.querySelector('strong');
+    if (!value) {
+      value = document.createElement('strong');
+      line.replaceChildren('Изготовим ', value);
+    }
+    if (value.textContent !== date) value.textContent = date;
+    const description = price.parentElement.querySelector(':scope > .additional-description');
+    if (!description) {
+      if (price.previousElementSibling !== line) price.before(line);
+      return;
+    }
+    if (description.nextElementSibling !== line) description.after(line);
+  }
+  function start() {
+    document.querySelectorAll(selector).forEach(updateProductionDate);
+    new MutationObserver(records => {
+      const cards = new Set();
+      for (const record of records) {
+        const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        const card = target?.closest(selector);
+        if (card) cards.add(card);
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== 1) continue;
+          if (node.matches(selector)) cards.add(node);
+          else node.querySelectorAll(selector).forEach(item => cards.add(item));
+        }
+      }
+      cards.forEach(updateProductionDate);
+    }).observe(document.body, {subtree:true, childList:true, characterData:true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+  else start();
+})();
+/* production-dates:end */
 // Adapted from the imported fotoknigi widget 496. Run after the CMS grid and promotions.
 (() => {
+  "use strict";
   function mount() {
     const install = document.getElementById("cb-catalog-install");
     const heading = document.querySelector(".main > .heading-line");
@@ -11,10 +82,7 @@
     const host = install.closest(".content-html-source");
     if (host) host.hidden = true;
   }
-  mount();
-})();
-(() => {
-  "use strict";
+
   function init() {
     const intro = document.querySelector(".cb-catalog-intro");
     const catalog = document.querySelector(".bg-content-site .widget-products");
@@ -63,7 +131,6 @@
       return index < 0 ? Infinity : index;
     };
     const priceFor = (card) => Number((card.querySelector(".price")?.textContent || "").replace(/[^\d.,]/g, "").replace(",", "."));
-    const inventory = nativeCards().map((card) => ({ path: pathFor(card), price: priceFor(card) }));
     const mobile = window.matchMedia("(max-width: 700px)");
     let visibleLimit = 12;
     const formatPrice = (price) => new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(price) + " ₽";
@@ -114,21 +181,33 @@
     }
     const collectionTags = collections.map((c) => c.tag);
     const stats = root.querySelector(".cb-catalog-mobile-stats");
+    const bookCount = (count) => count + " " + (count % 10 === 1 && count % 100 !== 11 ? "книга" : [2, 3, 4].includes(count % 10) && ![12, 13, 14].includes(count % 100) ? "книги" : "книг");
+    // Manual starting prices in rubles for the collection buttons.
+    const collectionPrices = {
+      "legkaya-light": 1690,
+      "minimalizm-minimalism": 4990,
+      "klassika-classic": 6990,
+      "premium-premium": 7990,
+      "nasledie-heritage": 24990,
+      "status-status": 7400
+    };
+    const books = Object.values(metadata.products || {}).filter((book) => collectionByTag.has(book.collection));
+    const available = collections.filter((collection) => inputByTag.has(collection.tag));
     if (stats) {
-      stats.append(node("span", "", inventory.length + " книг"), node("span", "", collections.filter((c) => inputByTag.has(c.tag)).length + " коллекций"));
-      const prices = inventory.map((book) => book.price).filter((price) => price > 0);
+      stats.append(node("span", "", bookCount(books.length)), node("span", "", available.length + " коллекций"));
+      const prices = available.map((collection) => collectionPrices[collection.tag]).filter(Number.isFinite);
       if (prices.length) stats.append(node("span", "", "от " + formatPrice(Math.min(...prices))));
     }
-    collections.forEach((collection) => {
-      if (!inputByTag.has(collection.tag)) return;
-      const books = inventory.filter((book) => metadata.products?.[book.path]?.collection === collection.tag);
+    available.forEach((collection) => {
+      const count = books.filter((book) => book.collection === collection.tag).length;
       const card = button("cb-collection", "", () => toggle(collection.tag, collectionTags));
       card.dataset.filterTag = collection.tag;
-      card.append(node("span", "cb-collection__label", "Коллекция · " + books.length + " книг"));
+      card.append(node("span", "cb-collection__label", "Коллекция · " + bookCount(count)));
       const title = node("span", "cb-collection__title", collection.name);
       title.append(document.createElement("br"), document.createTextNode(collection.english));
       card.append(title, node("span", "cb-collection__description", collection.description));
-      if (books.length) card.append(node("span", "cb-collection__price", "от " + formatPrice(Math.min(...books.map((b) => b.price)))));
+      const price = collectionPrices[collection.tag];
+      if (price) card.append(node("span", "cb-collection__price", "от " + formatPrice(price)));
       root.querySelector(".cb-collection-list").append(card);
     });
     const groupResetButtons = [];
@@ -501,7 +580,7 @@
           catalog.append(empty);
         }
       }
-      root.querySelector(".cb-catalog-count").textContent = cards.length + " " + (cards.length % 10 === 1 && cards.length % 100 !== 11 ? "книга" : [2, 3, 4].includes(cards.length % 10) && ![12, 13, 14].includes(cards.length % 100) ? "книги" : "книг");
+      root.querySelector(".cb-catalog-count").textContent = bookCount(cards.length);
       sync();
     }
     let scheduled = false;
@@ -569,5 +648,11 @@
     if ((location.protocol === "file:" || root.dataset.catalogPreview === "snapshot") && new URLSearchParams(location.search).has("tags")) restoreQuery();
     window.addEventListener("popstate", restoreQuery);
   }
-  init();
+  function start() {
+    mount();
+    init();
+  }
+  if (document.readyState === "loading" && !document.querySelector(".cb-catalog-promotions")) {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else start();
 })();

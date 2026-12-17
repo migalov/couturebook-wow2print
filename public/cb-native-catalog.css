@@ -1,5 +1,13 @@
 /* Controls use the photobook catalog rules embedded by sync-collection-catalogs. */
-[data-cb-native-catalog] > aside { display:none }
+/* The exported feature-grid styles also set display, even before insertion. */
+[data-cb-native-catalog] > aside { display:none!important }
+@media (scripting:enabled) {
+  body:has(script[async][data-cb-native-catalog-runtime]) .bg-content-site:not(.cb-native-catalog) {
+    animation:cb-catalog-wait 3s step-end;
+  }
+}
+/* Restore the CMS fallback if the adapter fails to load. */
+@keyframes cb-catalog-wait { from { visibility:hidden } to { visibility:visible } }
 .bg-content-site.cb-native-catalog > .container { width:100%; max-width:1620px; padding-inline:24px }
 .cb-native-catalog > .container > .row { display:flex!important; flex-direction:column!important; margin:0 }
 .cb-native-catalog > .container > .row > [class*=col-] { width:100%!important; max-width:100%!important; flex:0 0 auto!important; min-width:0; padding:0 }

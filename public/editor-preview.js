@@ -31,6 +31,8 @@
     .width output{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding:4px 8px;background:#332b20;color:white;border-radius:4px;font:calc(12px * var(--z))/1.4 Arial,sans-serif;white-space:nowrap}
   </style><div class="outline"></div><div class="tools" role="toolbar" aria-label="Оформление выбранного элемента"><span class="name"></span><button data-action="block">Весь блок</button><button data-action="parent">Родитель</button><button data-action="text">Текст ✎</button><button data-action="widget" hidden>Открыть виджет ↗</button><label class="appearance">Текст <select name="color" aria-label="Цвет текста"></select></label><label class="appearance">Фон <select name="fill" aria-label="Цвет фона"></select></label><select class="appearance" name="style" aria-label="Начертание"><option value="default">Как в шаблоне</option><option value="normal">Прямой</option><option value="italic">Курсив</option></select><div class="text-tools" hidden><button data-action="italic" aria-pressed="false" aria-keyshortcuts="Control+i Meta+i"><i>Курсив</i></button><button data-action="done">Готово</button></div></div>`;
   const outline = shadow.querySelector('.outline'), tools = shadow.querySelector('.tools');
+  tools.querySelector('[data-action=text]').insertAdjacentHTML('afterend',
+    '<button data-action="add-paragraph" hidden>+ Абзац</button><button data-action="copy-element" hidden>Дублировать элемент</button><button data-action="remove-element" hidden>Удалить элемент</button>');
   const widthBox = document.createElement('div');
   widthBox.className = 'width';
   widthBox.hidden = true;
@@ -115,7 +117,7 @@
     style.setAttribute('data-cb-preview-catalog-style','');
     style.textContent='[data-cb-preview-catalog-item]{cursor:grab!important}[data-cb-preview-catalog-item]:active{cursor:grabbing!important}[data-cb-preview-drop="before"]{box-shadow:inset 5px 0 #947e5a!important;outline:2px solid #947e5a!important}[data-cb-preview-drop="after"]{box-shadow:inset -5px 0 #947e5a!important;outline:2px solid #947e5a!important}[data-cb-preview-catalog-hint]{padding:12px 0;font:13px/1.5 Inter,Arial,sans-serif;color:#665439}';
     document.head.append(style);
-    function grid(){return document.querySelector(selector);}
+    function grid(){return document.querySelector('.cb-idea-list .cb-native-catalog__grid')||document.querySelector(selector);}
     function items(){return [...(grid()?.children||[])].filter(n=>n.matches('.category-block,aside:has([data-catalog-promo])'));}
     function allowed(){
       return enabled&&!pending&&!editing&&Boolean(grid())&&
@@ -473,11 +475,11 @@
     if (!initialized || data.session !== session) return;
     if(data.type==='catalog-reorder-result'){catalogDrag.apply(data);return;}
     if(data.type==='catalog-items'){
-      const area=document.querySelector('.bg-content-site');
+      const area=document.querySelector('.cb-idea-list')||document.querySelector('.bg-content-site');
       if(area?.querySelector('.tags-block input[data-tag]:checked')){
         send('catalog-items',{requestId:data.requestId,error:'Сбросьте фильтры каталога перед настройкой порядка.'});return;
       }
-      const items=[...(area?.querySelectorAll('.widget-products .widget-products__items > .category-block')||[])].map((card,index)=>{
+      const items=[...(area?.querySelectorAll('.widget-products .widget-products__items > .category-block:not([data-cb-extra-product])')||[])].map((card,index)=>{
         const title=card.querySelector('.category-title');
         let path;try{path=new URL(title?.getAttribute('href'),document.baseURI).pathname.replace(/\/$/,'');}catch{return null;}
         const original=title?.cloneNode(true);
@@ -495,6 +497,8 @@
       selected = byId(data.id); if (!selected) return;
       tools.querySelector('.name').textContent = data.label;
       tools.querySelector('[data-action=text]').hidden = !editable(selected);
+      for(const action of ['add-paragraph','copy-element','remove-element'])
+        tools.querySelector('[data-action='+action+']').hidden=!data.actions?.includes(action);
       tools.querySelector('[data-action=widget]').hidden = !data.linked;
       tools.querySelectorAll('.appearance').forEach(e => e.hidden = data.linked);
       for (const key of ['color','fill','style']) tools.querySelector(`[name=${key}]`).value = data[key] || 'default';

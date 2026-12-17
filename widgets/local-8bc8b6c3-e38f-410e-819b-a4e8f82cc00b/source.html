@@ -1,0 +1,32 @@
+<style>
+.cb-faq {width:min(790px,calc(100% - 40px));margin:48px auto;color:#231f20;overflow-wrap:anywhere;font:400 16px/1.55 FontRegular,Inter,Arial,sans-serif}
+.cb-faq:not(:has(details)),.cb-idea-faq > div:not(:has(details,.widget-container)){display:none}
+.cb-idea-faq {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,3vw,60px);width:min(1640px,90%);margin:clamp(48px,4vw,80px) auto}
+.cb-idea-faq .cb-faq {width:100%;margin:0 auto}
+.cb-faq header {text-align:center;margin:0 0 32px}
+.cb-faq header p {margin:0 0 12px;color:#846e4b;text-transform:uppercase;letter-spacing:.18em;font:inherit;font-size:13px}
+.cb-faq header h2 {margin:0;color:inherit;font:300 clamp(32px,2.7vw,52px)/1.1 Font2Light,"TT Livret Display",serif}
+.cb-faq details {border-top:1px solid #878582}
+.cb-faq details:last-child {border-bottom:1px solid #878582}
+.cb-faq summary {display:flex;justify-content:space-between;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font:inherit;font-size:clamp(17px,1.1vw,20px)}
+.cb-faq summary::-webkit-details-marker {display:none}
+.cb-faq summary::after {content:"+";flex:none;width:32px;text-align:center;color:#846e4b;font:300 24px/1.2 FontLight,Inter,sans-serif}
+.cb-faq details[open] summary::after {content:"−"}
+.cb-faq summary:focus-visible {outline:2px solid #98825f;outline-offset:3px}
+.cb-faq details > div {padding-bottom:22px}
+.cb-faq details :is(p,ul,li,a) {margin:0;color:inherit;font:inherit}
+.cb-faq details strong,.cb-faq details b {font-weight:700}
+.cb-faq details a {text-decoration:underline}
+.cb-faq details ul {list-style:disc;padding-left:22px}
+.cb-faq details div > * + * {margin-top:10px}
+@media(max-width:767px){.cb-idea-faq {grid-template-columns:100%;width:calc(100% - 40px)}.cb-faq header {margin-bottom:20px}}
+</style>
+<section class="cb-faq">
+<header><p>Общие вопросы</p><h2>Частые вопросы</h2></header>
+<details><summary>Можно ли собрать фотокнигу самостоятельно?</summary><div><p>Да. Вы можете создать фотокнигу в&nbsp;онлайн-редакторе: загрузить свои фотографии, выбрать шаблоны и&nbsp;выстроить страницы в&nbsp;нужном порядке.</p></div></details>
+<details><summary>Что делать, если сложно выбрать фото или оформить книгу самостоятельно?</summary><div><p>Мы поможем с&nbsp;услугой «Соберем за&nbsp;вас». Вы просто делитесь материалами — остальное берут на&nbsp;себя специалисты. При&nbsp;этом вы видите макет и&nbsp;можете вносить правки, чтобы&nbsp;книга отражала настроение вашей истории.</p></div></details>
+<details><summary>Сколько времени занимает создание книги с услугой «Соберем за вас»?</summary><div><p>В&nbsp;среднем 2–4 недели — от&nbsp;отбора фотографий до&nbsp;готового макета и&nbsp;печати. Срок зависит от&nbsp;объема книги и&nbsp;скорости согласований.</p></div></details>
+<details><summary>Можно ли добавить подписи, даты или заметки?</summary><div><p>Да. Вы можете добавлять подписи, даты и&nbsp;небольшие заметки — чтобы&nbsp;сохранить не&nbsp;только изображения, но&nbsp;и&nbsp;оформленные в&nbsp;тексты воспоминания.</p></div></details>
+<details><summary>Фото обработают?</summary><div><p>В&nbsp;базовой сборке фотографии не&nbsp;редактируются. Ретушь и&nbsp;цветокоррекцию можно заказать отдельно. В&nbsp;Premium включена ИИ‑обработка до&nbsp;10&nbsp;фото, в&nbsp;Heritage — ручная обработка.</p></div></details>
+<details><summary>Как происходит доставка?</summary><div><p>Готовую фотокнигу бережно помещаем в&nbsp;коллекционную или&nbsp;стандартную упаковку, а&nbsp;затем&nbsp;в&nbsp;транспортную и&nbsp;доставляем курьером или&nbsp;почтой. Вы можете выбрать удобный способ и&nbsp;адрес доставки — в&nbsp;любую точку страны.</p></div></details>
+</section>

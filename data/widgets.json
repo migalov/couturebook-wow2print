@@ -1,5 +1,15 @@
 [
   {
+    "id": "local-catalog-515",
+    "cmsId": "515",
+    "hash": null,
+    "title": "Каталог товаров — подарки",
+    "type": "cms-catalog",
+    "noDefaultStyle": true,
+    "source": "https://couturebook.ru/test-widget",
+    "usedOn": []
+  },
+  {
     "id": "imported-497",
     "cmsId": "497",
     "hash": null,
@@ -178,5 +188,169 @@
     "createdAt": "2026-12-15T14:00:23.237Z",
     "hash": "d62b9e4d121a54b3055077dfc4ac2b65",
     "cmsLabel": "Для архива и наследия - Соберите личную галерею ваших воспоминаний"
+  },
+  {
+    "id": "local-8bc8b6c3-e38f-410e-819b-a4e8f82cc00b",
+    "title": "Частые вопросы — Идеи для фотокниг",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-16T08:54:38.877Z",
+    "type": "faq"
+  },
+  {
+    "id": "local-81556023-31e6-4aa2-89b3-01d5b60a979f",
+    "title": "Другие вопросы — Для нее",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-16T08:54:39.718Z",
+    "type": "faq"
+  },
+  {
+    "id": "local-catalog-travel",
+    "title": "Каталог Путешествия",
+    "type": "cms-catalog",
+    "cmsId": null,
+    "hash": "255f74a3f0c28eb87cc2b865677554c7",
+    "cmsLabel": "Каталог Путешествия",
+    "noDefaultStyle": true,
+    "source": "https://couturebook.ru/travel",
+    "usedOn": []
+  },
+  {
+    "id": "local-catalog-family",
+    "title": "Каталог Семья",
+    "type": "cms-catalog",
+    "cmsId": null,
+    "hash": "ec9a4dfa1419bfe14a2fabe8d161e0df",
+    "cmsLabel": "Каталог Семья",
+    "noDefaultStyle": true,
+    "source": "https://couturebook.ru/family",
+    "usedOn": []
+  },
+  {
+    "id": "local-catalog-love",
+    "title": "Каталог Про любовь",
+    "type": "cms-catalog",
+    "cmsId": null,
+    "hash": "ae4a6277df88260f2d75c74a393f1935",
+    "cmsLabel": "Каталог Про любовь",
+    "noDefaultStyle": true,
+    "source": "https://couturebook.ru/love",
+    "usedOn": []
+  },
+  {
+    "id": "local-catalog-svadba",
+    "title": "Свадебная коллекция",
+    "type": "cms-catalog",
+    "cmsId": null,
+    "hash": "ca938171af8857ae32a3a0cc6dd37400",
+    "cmsLabel": "Свадебная коллекция",
+    "noDefaultStyle": true,
+    "source": "https://couturebook.ru/svadba",
+    "usedOn": []
+  },
+  {
+    "id": "local-catalog-pregnancy",
+    "title": "Каталог Беременность",
+    "type": "cms-catalog",
+    "cmsId": null,
+    "hash": "722775c77669ff0c1b36041834d017e4",
+    "cmsLabel": "Каталог Беременность",
+    "noDefaultStyle": true,
+    "source": "https://couturebook.ru/pregnancy",
+    "usedOn": []
+  },
+  {
+    "id": "local-catalog-kids",
+    "title": "Каталог Детство",
+    "type": "cms-catalog",
+    "cmsId": null,
+    "hash": "f8d01b7c31fdad0c62e84f07688c1dce",
+    "cmsLabel": "Каталог Детство",
+    "noDefaultStyle": true,
+    "source": "https://couturebook.ru/kids",
+    "usedOn": []
+  },
+  {
+    "id": "local-7b6a6f6f-24b5-45c3-a8b1-78d554eaf2b3",
+    "title": "Другие вопросы — Архив",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-16T15:28:45.576Z",
+    "type": "faq"
+  },
+  {
+    "id": "local-bcc94829-9f22-491f-a2c5-f42abea21a26",
+    "title": "Другие вопросы — Беременность",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-16T15:28:45.582Z",
+    "type": "faq"
+  },
+  {
+    "id": "local-2b29b743-11f5-4a03-8786-21cb50e8f3bb",
+    "title": "Другие вопросы — Детство",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-16T15:28:45.584Z",
+    "type": "faq"
+  },
+  {
+    "id": "local-5eefacb7-e069-4357-829e-ff69d5e22efc",
+    "title": "Другие вопросы — Про любовь",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-16T15:28:45.586Z",
+    "type": "faq"
+  },
+  {
+    "id": "local-f4b3752c-5d8d-4cb3-b1e6-e5a3e471ab17",
+    "title": "Другие вопросы — Путешествия",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-16T15:28:45.589Z",
+    "type": "faq"
+  },
+  {
+    "id": "local-a43bab21-c503-45b7-b5e1-abc7c7480d7d",
+    "title": "Другие вопросы — Свадьба",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-16T15:28:45.591Z",
+    "type": "faq"
+  },
+  {
+    "id": "local-5c33e1d3-f335-4738-a3f0-27f4f5845f75",
+    "title": "Другие вопросы — Семья",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-16T15:28:45.593Z",
+    "type": "faq"
+  },
+  {
+    "id": "local-01449b9d-647f-4ae8-878c-1377c6c499bb",
+    "title": "Услуга \"Соберем за вас\"",
+    "cmsId": null,
+    "hash": "84d04b5f9e41e7727ae19b5d15513e97",
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-17T11:14:52.457Z"
+  },
+  {
+    "id": "local-collection-certificate",
+    "title": "Тренды и смена гаджетов",
+    "cmsId": null,
+    "hash": "f1e2a4f83bb83d8567ad00bc2b7d6acc",
+    "cmsLabel": "Тренды \u2028и смена гаджетов",
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-17T12:28:34.259Z"
   }
 ]

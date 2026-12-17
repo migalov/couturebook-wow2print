@@ -1,5 +1,5 @@
 import http from 'node:http';
-import {recommendationCatalog,recommendationSource,selectionHtml} from './lib/recommendations.mjs';
+import {recommendationCatalog,recommendationSource,selectionHtml,tabbedSelection} from './lib/recommendations.mjs';
 import { liveReload, injectLiveReload } from './lib/live-reload.mjs';
 import { categoryCatalog } from './lib/category-catalog.mjs';
 import fs from 'node:fs/promises';
@@ -85,13 +85,16 @@ export const server = http.createServer(async (req,res) => {
         const catalog=await recommendationCatalog(url.searchParams.get('id'));
         return send(res,200,[...catalog.values()].map(({path,name,image,imported,category})=>({path,name,image,imported,category})));
       }
-      if(req.method==='POST') return send(res,200,{html:await selectionHtml(await body(req))});
+      if(req.method==='POST'){
+        const data=await body(req);
+        return send(res,200,{html:data.type==='cms-catalog'?await tabbedSelection(data):await selectionHtml(data)});
+      }
     }
     if(url.pathname==='/api/widgets'&&req.method==='POST'){
       const data=await body(req);
-      const recommendations=data.type==='cms-products';
+      const recommendations=['cms-products','cms-catalog'].includes(data.type);
       const content=recommendations ? await recommendationSource(data) : data.marker ? extractWidgetSection(data.content,data.marker) : (data.content || '<section class="cb-custom-widget"><p>Новый виджет</p></section>');
-      const widget=await createWidget(data.title,content,{recommendations});
+      const widget=await createWidget(data.title,content,{recommendations,type:data.type});
       return send(res,201,{widget,insertion:widgetInsertion(widget)});
     }
     const draft=url.pathname.match(/^\/preview\/([a-f0-9-]+)$/);

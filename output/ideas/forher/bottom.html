@@ -20,52 +20,6 @@
 
 
 /* Imported page variants */
-@keyframes cb-sheet-enter{ from { transform: translateY(36px); } to { transform: translateY(0); } }
-
-/* Shared UI-kit typography; layout remains specific to the pattern. */
-.cb-ui-split.cb-ui-split .cb-ui-split__title{font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important;font-weight:300!important}
-.cb-ui-split.cb-ui-split .cb-ui-split__title em{font-family:var(--cb-ui-font-accent,var(--font-unique,"TT Livret Display")),Georgia,serif!important;font-weight:300!important;font-style:italic!important}
-.cb-ui-split.cb-ui-split .cb-ui-split__description{font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif)}
-.cb-ui-split.cb-ui-split .cb-ui-split__button{font-family:var(--cb-ui-font-medium,FontMedium,Inter,Arial,sans-serif)!important}
-.cb-ui-split.cb-ui-split,.cb-ui-split.cb-ui-split *{box-sizing:border-box}
-.cb-ui-split.cb-ui-split img{max-width:100%}
-.cb-ui-split.cb-ui-split [hidden]{display:none!important}
-.cb-ui-split.cb-ui-split :is(a,button,input,summary):focus-visible{outline:2px solid currentColor;outline-offset:4px}
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
-.cb-ui-split.cb-ui-split.cb-ui-split h1{line-height:1.2!important}
-.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
-.cb-ui-split.cb-ui-split.cb-ui-split [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
-@media(min-width:768px){.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:28px!important}}
-@media(min-width:1025px){.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:32px!important}.cb-ui-split.cb-ui-split.cb-ui-split [data-cb-ui-kicker]{font-size:14px!important}}
-@media(min-width:1440px){.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:36px!important}}
-}
-.cb-ui-split .cb-ui-buttons__button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:18px 30px;border:1px solid transparent;border-radius:0;text-decoration:none!important;text-align:center;cursor:pointer;font:500 12.5px/1.4 var(--cb-ui-font-medium, FontMedium, Inter, Arial, sans-serif)!important;letter-spacing:.06em;text-transform:uppercase;transition:opacity .2s,background .2s}.cb-ui-split .cb-ui-buttons__button--bronze{color:#fff!important;background:var(--cb-ui-bronze, var(--color-brown, #ab9371));border-color:var(--cb-ui-bronze, var(--color-brown, #ab9371))}.cb-ui-split .cb-ui-buttons__button:hover{opacity:.82}.cb-ui-split .cb-ui-buttons__button:disabled{opacity:.45;cursor:default}@media(max-width:480px){.cb-ui-split .cb-ui-buttons__button{width:100%}}
-/* cb-ui-appearance: element choices are independent of panel themes */
-/* cb-ui-palette-v2 */
-
-/* cb-ui-standard-start */
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
-.cb-ui-split.cb-ui-split.cb-ui-split h1{line-height:1.2!important}
-.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
-.cb-ui-split.cb-ui-split.cb-ui-split [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
-@media(min-width:768px){.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:28px!important}}
-@media(min-width:1025px){.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:32px!important}.cb-ui-split.cb-ui-split.cb-ui-split [data-cb-ui-kicker]{font-size:14px!important}}
-@media(min-width:1440px){.cb-ui-split.cb-ui-split.cb-ui-split :is(h1,h2){font-size:36px!important}}
-}
-@media(max-width:767px){
-}
-
-@media(min-width:768px){
-  .container.content-html-source .cb-ideas-grid > .cb-service-team.cb-ui-split{width:100%;margin-inline:0}
-}
-/* cb-ui-standard-end */
-
-
-/* Imported page variants */
 
 /* Shared UI-kit typography; layout remains specific to the pattern. */
 /* cb-ui-typography-standard */
@@ -651,59 +605,6 @@
 			</div>
 		</div>
 	</div>
-	<script>
-(() => {
- const source = document.querySelector('.cb-idea-tabs')
- const catalog = document.querySelector('.cb-idea-list')
- if (!source) return
- const grid = catalog?.querySelector('.cb-idea-grid')
- const filter = catalog?.querySelector('select')
- const sort = catalog?.querySelector('[data-sort]')
- const groups = [...source.querySelectorAll('.catalog-rows')]
- const links = [...source.querySelectorAll('.catalog-link')]
- const reveal = el => el.querySelectorAll('img[data-src]').forEach(img => {
-   img.src = img.dataset.src
-   img.removeAttribute('data-src')
- })
- links.forEach(link => {
-   filter?.add(new Option(link.textContent.trim(),link.dataset.category))
-   link.href = '#'
-   link.addEventListener('click', event => {
-     event.preventDefault()
-     links.forEach(item => item.classList.toggle('active',item === link))
-     groups.forEach(group => {
-       const active = group.dataset.category === link.dataset.category
-       group.classList.toggle('active',active)
-       if (active) reveal(group)
-     })
-   })
- })
- if (!catalog) return
- const price = item => Number(item.querySelector('.price')?.textContent.replace(/\s/g,'').replace(',','.') || 0)
- function render() {
-   const items = new Map()
-   for (const group of groups) {
-     if (filter.value && filter.value !== group.dataset.category) continue
-     for (const card of group.querySelectorAll('.category-block')) {
-       const url = card.querySelector('a[href]')?.href
-       if (url && !items.has(url)) items.set(url, card.cloneNode(true))
-     }
-   }
-   const cards = [...items.values()]
-   if (sort.value) cards.sort((a,b) => Number(sort.value)*(price(a)-price(b)))
-   cards.forEach(card => card.querySelectorAll('[id]').forEach(n => n.removeAttribute('id')))
-   const promos = catalog?.querySelector('template').content.querySelectorAll('article')
-   grid.replaceChildren()
-   cards.forEach((card,i) => {
-     grid.append(card)
-     if (i===2 || i===5 || i===8) grid.append(promos[(i-2)/3].cloneNode(true))
-   })
-   reveal(grid)
- }
- filter.onchange = sort.onchange = render
- render()
-})()
-</script>
 	<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
 		<p class="cb-collection-kicker" data-cb-ui-kicker="">Услуга «Соберем за&nbsp;вас»</p>
 		<h2>Ваша история в&nbsp;красивой фотокниге и&nbsp;<em>услуга</em> специалиста</h2>
@@ -767,15 +668,202 @@
 			</div>
 		</section>
 	</div>
-	<section class="cb-collection-certificate cb-ui-split" data-cb-ui-block="split" data-cb-ui-variant="status">
-		<picture> <source media="(max-width: 650px)" srcset="https://static0.wow2print.com/storage/1619/content/image/19655324766b081a16d6c438.98283254.jpg" width="800" height="800"> <img src="https://static0.wow2print.com/storage/1619/content/image/2160261036b081a164f4a37.57870138.jpg" alt="Подарочный сертификат Couture Book" loading="lazy" width="1440" height="960"> </picture>
+	<div class="widget-container" data-hash="f1e2a4f83bb83d8567ad00bc2b7d6acc">Тренды  и смена гаджетов</div>
+	<section class="cb-idea-stories">
+		<h2><em>Истории</em> наших клиентов</h2>
 		<div>
-			<h2 class="cb-ui-split__title">Некоторые <em>впечатления</em> переживут <em>тренды</em><br>и&nbsp;смену гаджетов</h2>
-			<p class="cb-ui-split__description"> Подарите любимым сертификат на&nbsp;фотокнигу. Владелец самостоятельно выберет фотографии и&nbsp;оформление для&nbsp;ценных воспоминаний&nbsp;— в&nbsp;книге ручной работы, которая станет частью интерьера </p>
-			<a class="cb-collection-button cb-ui-split__button cb-ui-buttons__button cb-ui-buttons__button--bronze" href="https://couturebook.ru/produkciya/el-sertificat-cbk">Подарить сертификат</a>
+			<img src="https://static0.wow2print.com/storage/1619/content/image/110988665969f1e7680d93f3.15855149.jpg" alt="" loading="lazy" width="387" height="497">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/208388643069f1e76939efa3.59375233.jpg" alt="" loading="lazy" width="387" height="497">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/174311326969f1e7685bcf00.28415736.jpg" alt="" loading="lazy" width="387" height="497">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/145567987469f1e768c43274.38838801.jpg" alt="" loading="lazy" width="387" height="497">
 		</div>
 	</section>
 	<div class="widget-container" data-hash="45dab27caaf890a50aff3628dda1a911">Сообщество и рассылка [1]</div>
+	<div class="cb-idea-faq">
+		<div>
+			<style>
+.cb-faq {width:min(790px,calc(100% - 40px));margin:48px auto;color:#231f20;overflow-wrap:anywhere;font:400 16px/1.55 FontRegular,Inter,Arial,sans-serif}
+.cb-faq:not(:has(details)),.cb-idea-faq > div:not(:has(details,.widget-container)){display:none}
+.cb-idea-faq {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,3vw,60px);width:min(1640px,90%);margin:clamp(48px,4vw,80px) auto}
+.cb-idea-faq .cb-faq {width:100%;margin:0 auto}
+.cb-faq header {text-align:center;margin:0 0 32px}
+.cb-faq header p {margin:0 0 12px;color:#846e4b;text-transform:uppercase;letter-spacing:.18em;font:inherit;font-size:13px}
+.cb-faq header h2 {margin:0;color:inherit;font:300 clamp(32px,2.7vw,52px)/1.1 Font2Light,"TT Livret Display",serif}
+.cb-faq details {border-top:1px solid #878582}
+.cb-faq details:last-child {border-bottom:1px solid #878582}
+.cb-faq summary {display:flex;justify-content:space-between;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font:inherit;font-size:clamp(17px,1.1vw,20px)}
+.cb-faq summary::-webkit-details-marker {display:none}
+.cb-faq summary::after {content:"+";flex:none;width:32px;text-align:center;color:#846e4b;font:300 24px/1.2 FontLight,Inter,sans-serif}
+.cb-faq details[open] summary::after {content:"−"}
+.cb-faq summary:focus-visible {outline:2px solid #98825f;outline-offset:3px}
+.cb-faq details > div {padding-bottom:22px}
+.cb-faq details :is(p,ul,li,a) {margin:0;color:inherit;font:inherit}
+.cb-faq details strong,.cb-faq details b {font-weight:700}
+.cb-faq details a {text-decoration:underline}
+.cb-faq details ul {list-style:disc;padding-left:22px}
+.cb-faq details div > * + * {margin-top:10px}
+@media(max-width:767px){.cb-idea-faq {grid-template-columns:100%;width:calc(100% - 40px)}.cb-faq header {margin-bottom:20px}}
+</style>
+			<section class="cb-faq">
+				<header>
+					<p>Общие вопросы</p>
+					<h2>Частые вопросы</h2>
+				</header>
+				<details>
+					<summary>Можно ли&nbsp;собрать фотокнигу самостоятельно?</summary>
+					<div>
+						<p>Да. Вы можете создать фотокнигу в&nbsp;онлайн-редакторе: загрузить свои фотографии, выбрать шаблоны и&nbsp;выстроить страницы в&nbsp;нужном порядке.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Что&nbsp;делать, если&nbsp;сложно выбрать фото или&nbsp;оформить книгу самостоятельно?</summary>
+					<div>
+						<p>Мы поможем с&nbsp;услугой «Соберем за&nbsp;вас». Вы просто делитесь материалами — остальное берут на&nbsp;себя специалисты. При&nbsp;этом вы видите макет и&nbsp;можете вносить правки, чтобы&nbsp;книга отражала настроение вашей истории.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Сколько времени занимает создание книги с&nbsp;услугой «Соберем за&nbsp;вас»?</summary>
+					<div>
+						<p>В&nbsp;среднем 2–4 недели — от&nbsp;отбора фотографий до&nbsp;готового макета и&nbsp;печати. Срок зависит от&nbsp;объема книги и&nbsp;скорости согласований.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Можно ли&nbsp;добавить подписи, даты или&nbsp;заметки?</summary>
+					<div>
+						<p>Да. Вы можете добавлять подписи, даты и&nbsp;небольшие заметки — чтобы&nbsp;сохранить не&nbsp;только изображения, но&nbsp;и&nbsp;оформленные в&nbsp;тексты воспоминания.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Фото обработают?</summary>
+					<div>
+						<p>В&nbsp;базовой сборке фотографии не&nbsp;редактируются. Ретушь и&nbsp;цветокоррекцию можно заказать отдельно. В&nbsp;Premium включена ИИ‑обработка до&nbsp;10&nbsp;фото, в&nbsp;Heritage — ручная обработка.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Как&nbsp;происходит доставка?</summary>
+					<div>
+						<p>Готовую фотокнигу бережно помещаем в&nbsp;коллекционную или&nbsp;стандартную упаковку, а&nbsp;затем&nbsp;в&nbsp;транспортную и&nbsp;доставляем курьером или&nbsp;почтой. Вы можете выбрать удобный способ и&nbsp;адрес доставки — в&nbsp;любую точку страны.</p>
+					</div>
+				</details>
+			</section>
+		</div>
+		<div>
+			<style>
+.cb-faq {width:min(790px,calc(100% - 40px));margin:48px auto;color:#231f20;overflow-wrap:anywhere;font:400 16px/1.55 FontRegular,Inter,Arial,sans-serif}
+.cb-faq:not(:has(details)),.cb-idea-faq > div:not(:has(details,.widget-container)){display:none}
+.cb-idea-faq {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,3vw,60px);width:min(1640px,90%);margin:clamp(48px,4vw,80px) auto}
+.cb-idea-faq .cb-faq {width:100%;margin:0 auto}
+.cb-faq header {text-align:center;margin:0 0 32px}
+.cb-faq header p {margin:0 0 12px;color:#846e4b;text-transform:uppercase;letter-spacing:.18em;font:inherit;font-size:13px}
+.cb-faq header h2 {margin:0;color:inherit;font:300 clamp(32px,2.7vw,52px)/1.1 Font2Light,"TT Livret Display",serif}
+.cb-faq details {border-top:1px solid #878582}
+.cb-faq details:last-child {border-bottom:1px solid #878582}
+.cb-faq summary {display:flex;justify-content:space-between;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font:inherit;font-size:clamp(17px,1.1vw,20px)}
+.cb-faq summary::-webkit-details-marker {display:none}
+.cb-faq summary::after {content:"+";flex:none;width:32px;text-align:center;color:#846e4b;font:300 24px/1.2 FontLight,Inter,sans-serif}
+.cb-faq details[open] summary::after {content:"−"}
+.cb-faq summary:focus-visible {outline:2px solid #98825f;outline-offset:3px}
+.cb-faq details > div {padding-bottom:22px}
+.cb-faq details :is(p,ul,li,a) {margin:0;color:inherit;font:inherit}
+.cb-faq details strong,.cb-faq details b {font-weight:700}
+.cb-faq details a {text-decoration:underline}
+.cb-faq details ul {list-style:disc;padding-left:22px}
+.cb-faq details div > * + * {margin-top:10px}
+@media(max-width:767px){.cb-idea-faq {grid-template-columns:100%;width:calc(100% - 40px)}.cb-faq header {margin-bottom:20px}}
+</style>
+			<section class="cb-faq">
+				<header>
+					<p>Для&nbsp;нее</p>
+					<h2>Другие вопросы</h2>
+				</header>
+				<details>
+					<summary>Какие фотографии выбрать для&nbsp;подарка маме?</summary>
+					<div>
+						<p>Сочетайте ее портреты с&nbsp;семейными снимками. Добавьте короткие подписи о&nbsp;том, за&nbsp;что&nbsp;вам хочется сказать маме спасибо.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Какие фотографии можно использовать для&nbsp;создания фотокниги?</summary>
+					<div>
+						<p>Подойдут любые: с&nbsp;профессионального фотоаппарата, с&nbsp;телефона, отсканированные старые снимки, архивные фото. Главное, чтобы&nbsp;они были четкими и&nbsp;весили не&nbsp;менее 1,5&nbsp;МБ с&nbsp;телефона, не&nbsp;менее 3&nbsp;МБ — с&nbsp;фотокамеры.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Можно ли&nbsp;использовать фото, снятые на&nbsp;телефон?</summary>
+					<div>
+						<p>Да, конечно! Современные камеры телефонов отлично подходят для&nbsp;печати. В&nbsp;онлайн-редактор можно загрузить фото в&nbsp;формате JPG и&nbsp;HEIC. Главное помнить, что&nbsp;большинство мессенджеров сжимает изображения и&nbsp;ухудшает качество.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Я не&nbsp;умею верстать, вы можете сделать книгу за&nbsp;меня?</summary>
+					<div>
+						<p>Да, вы просто присылаете фотографии, наш дизайнер создаст макет по&nbsp;вашим пожеланиям. Подробнее об&nbsp;услуге – <a href="/fotokniga-za-vas">по&nbsp;ссылке</a>. Вы утверждаете готовый макет перед&nbsp;печатью.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Как&nbsp;происходит процесс заказа, если&nbsp;я выбрал услугу «Соберем за&nbsp;вас»?</summary>
+					<div>
+						<p>Если&nbsp;вы воспользовались услугой “Фотокнига за&nbsp;вас”, вам нужно выбрать фотокнигу, оставить заявку на&nbsp;услугу и&nbsp;прислать ссылку на&nbsp;фотоархив. После&nbsp;того, как&nbsp;дизайнер создаст ваш макет, вы получите его на&nbsp;согласование. Внести правки можно дважды. После&nbsp;утверждения мы передаем проект в&nbsp;ваш личный кабинет, вы запускаете его в&nbsp;печать. Оплата происходит в&nbsp;два этапа: сначала за&nbsp;услугу, затем&nbsp;при&nbsp;отправке заказа на&nbsp;печать. Срок создания макета 1–3 дня.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Как&nbsp;происходит процесс заказа, если&nbsp;я хочу создать книгу самостоятельно?</summary>
+					<div>
+						<p>Выбираете фотокнигу на&nbsp;сайте. Загружаете фото в&nbsp;галерею онлайн-редактора. Создаете макет с&nbsp;помощью готовых шаблонов. Проверяете правильность расположения фото (как&nbsp;в&nbsp;редакторе — так будет на&nbsp;печати). Отправляете книгу в&nbsp;печать.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Я успею получить заказ к&nbsp;празднику?</summary>
+					<div>
+						<p>Да, если&nbsp;оформите заказ заранее. Стандартный срок изготовления фотокниги — 5–8 рабочих дней. Для&nbsp;срочных заказов уточняйте возможность ускоренного производства по&nbsp;телефону <a href="tel:+74952150418">+7&nbsp;(495)&nbsp;215-04-18</a>. Срочность не&nbsp;распространяется на&nbsp;услугу «Соберем за&nbsp;вас».</p>
+					</div>
+				</details>
+				<details>
+					<summary>В&nbsp;каких форматах нужны фото?</summary>
+					<div>
+						<p>Мы принимаем JPG, HEIC — для&nbsp;редактора или&nbsp;JPG, PSD, TIFF для&nbsp;услуги «Соберем за&nbsp;вас». Файлы вы можете передать нам, загрузив через&nbsp;облако (Яндекс.Диск, Google Drive) и&nbsp;отправив ссылкой.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Сколько книг можно заказать минимально?</summary>
+					<div>
+						<p>Вы можете заказать как&nbsp;одну фотокнигу, так и&nbsp;несколько. Минимальной суммы заказа нет.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Как&nbsp;я могу оплатить заказ?</summary>
+					<div>
+						<p>Мы принимаем оплату банковской картой на&nbsp;сайте или&nbsp;по&nbsp;ссылке.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Могу ли&nbsp;я разместить на&nbsp;обложке свою надпись или&nbsp;имя?</summary>
+					<div>
+						<p>Конечно, если&nbsp;это предполагает оформление коллекции: например, это возможно для&nbsp;коллекции Premium, Heritage и&nbsp;других. Это бесплатно в&nbsp;случае фотообложки или&nbsp;за&nbsp;дополнительную оплату в&nbsp;случае персонального или&nbsp;стандартного тиснения. Вы можете написать любое название, имя или&nbsp;пожелание — мы поможем оформить им обложку. </p>
+						<p>По&nbsp;всем вопросам обращайтесь к&nbsp;менеджерам по&nbsp;телефону <a href="tel:+74952150418">+7&nbsp;(495)&nbsp;215-04-18</a> или&nbsp;электронной почте <a href="mailto:support@couturebook.ru">support@couturebook.ru</a>.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Как&nbsp;воспроизводятся цвета при&nbsp;печати?</summary>
+					<div>
+						<p>Цветопередача при&nbsp;печати зависит от&nbsp;сочетания нескольких факторов: типа бумаги, технологии печати и&nbsp;подготовки макета. Чтобы&nbsp;результат соответствовал вашим ожиданиям, мы рекомендуем заказать цветопробу — это пробный отпечаток формата A2 или&nbsp;B2 на&nbsp;выбранной бумаге. Цветопроба позволяет:</p>
+						<ul>
+							<li>увидеть, как&nbsp;изображение «поведет себя» на&nbsp;бумаге;</li>
+							<li>скорректировать цветовые нюансы, если&nbsp;потребуется;</li>
+							<li>внести финальные правки в&nbsp;макет перед&nbsp;запуском тиража.</li>
+						</ul>
+						<p>Это надежный способ получить точный и&nbsp;предсказуемый результат при&nbsp;изготовлении тиража.</p>
+					</div>
+				</details>
+				<details>
+					<summary>Есть ли&nbsp;у&nbsp;вас подарочная упаковка?</summary>
+					<div>
+						<p>Любое издание вы получите в&nbsp;упаковке для&nbsp;хранения или&nbsp;коллекционной. Также&nbsp;по&nbsp;вашему заказу изготовим подарочную упаковку.</p>
+					</div>
+				</details>
+			</section>
+		</div>
+	</div>
 	<div class="cb-ui-editorial cb-ui-seo" data-cb-ui-block="editorial">
 		<div class="cb-ui-seo__copy">
 			<div class="cb-ui-seo__column">
