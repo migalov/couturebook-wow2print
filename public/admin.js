@@ -293,22 +293,31 @@ async function showList(next = section, initial = false) {
   $('#list-title').textContent = descriptions[section][0]; $('#list-description').textContent = descriptions[section][1];
   const list = $('#resource-list');
   const items = resourceList();
-  function renderCard(item) {
-    const imageUrl = item.image ? project.assets?.[item.image]?.local || item.image : null;
-    const detail = ['pages','articles'].includes(section) ? (item.type==='blog'?'Блог · ':'Лендинг · ')+item.url : section === 'categories' ? '2 области · верх и низ каталога' : section === 'products' ? `${item.collectionLabel} · ${item.price}` : section === 'widgets' ? `${item.type==='faq'?'FAQ · ':item.type==='cms-products'?'Рекомендованная продукция · ':item.type==='cms-catalog'?'Каталог товаров · ':''}${item.noDefaultStyle ? 'Со сбросом стилей' : 'Стандартные стили'} · ${item.usedOn.length} использований` : 'Общая область всех страниц';
-    const href = localViewUrl(item);
-    return `<article class="admin-card"><div class="admin-card__image">${imageUrl ? `<img src="${esc(imageUrl)}" alt="${esc(item.shortTitle || item.title)}" loading="lazy">` : `<span class="admin-card__letter">${section === 'widgets' ? '◇' : 'CB'}</span>`}</div><div class="admin-card__body"><p class="admin-eyebrow">${esc(section === 'products' ? 'ПРОДУКТ' : labels[section].toUpperCase())}</p><h3>${esc(item.shortTitle || item.title)}</h3><div class="admin-card__description">${esc(detail)}</div><div class="admin-card__footer"><a class="admin-button admin-button--light" href="${esc(adminUrl(section, item.id))}" data-edit="${esc(item.id)}">Редактировать</a><a href="${esc(href)}" target="_blank" rel="noopener">Посмотреть ↗</a></div></div></article>`;
+  const categories = section === 'categories';
+  list.classList.toggle('admin-category-lists', categories);
+  const prefix = /^Идеи\s*·\s*/i;
+  function renderRow(item) {
+    const image = item.image && (project.assets?.[item.image]?.local || item.image);
+    const title = item.shortTitle || item.title;
+    const detail = categories ? item.url : ['pages','articles'].includes(section) ? (item.type==='blog'?'Блог · ':'Лендинг · ')+item.url : section === 'products' ? `${item.collectionLabel} · ${item.price}` : section === 'widgets' ? `${item.type==='faq'?'FAQ · ':item.type==='cms-products'?'Рекомендованная продукция · ':item.type==='cms-catalog'?'Каталог товаров · ':''}${item.noDefaultStyle ? 'Со сбросом стилей' : 'Стандартные стили'} · ${item.usedOn.length} использований` : 'Общая область всех страниц';
+    return `<li class="admin-resource-row">
+      ${image ? `<img src="${esc(image)}" alt="" loading="lazy">` : `<span aria-hidden="true">${section === 'widgets' ? '◇' : 'CB'}</span>`}
+      <div><strong>${esc(categories ? title.replace(prefix, '') : title)}</strong><small>${esc(detail)}</small></div>
+      <div class="admin-card__footer">
+        <a class="admin-button admin-button--light" href="${esc(adminUrl(section, item.id))}" data-edit="${esc(item.id)}">Редактировать</a>
+        <a href="${esc(localViewUrl(item))}" target="_blank" rel="noopener">Посмотреть ↗</a>
+      </div>
+    </li>`;
   }
-  if (section !== 'categories') {
-    list.innerHTML = items.map(renderCard).join('');
+  if (!categories) {
+    list.innerHTML = `<ul>${items.map(renderRow).join('')}</ul>`;
     return;
   }
-  const groups = { collections: 'Коллекции', ideas: 'Идеи', catalog: 'Каталог' };
-  list.innerHTML = Object.entries(groups).map(([key, title]) => {
-    const pages = items.filter(item => (['collections', 'ideas'].includes(item.categoryGroup) ? item.categoryGroup : 'catalog') === key);
-    if (!pages.length) return '';
-    return `<h3 class="admin-category-heading">${title} <span>${pages.length}</span></h3>${pages.map(renderCard).join('')}`;
-  }).join('');
+  const groups = [[], [], []];
+  for (const item of items) groups[item.categoryGroup === 'collections' ? 0 : item.categoryGroup === 'ideas' || (!item.categoryGroup && prefix.test(item.title)) ? 1 : 2].push(item);
+  list.innerHTML = groups.map((group, index) => group.length
+    ? `<section><h3>${['Коллекции', 'Идеи', 'Каталог'][index]}</h3><ul>${group.map(renderRow).join('')}</ul></section>`
+    : '').join('');
 }
 function localViewUrl(item) {
   if(section==='widgets')return '/widget/'+item.id;
@@ -1116,6 +1125,14 @@ window.addEventListener('message',event=>{
     if(['add-paragraph','copy-element','remove-element'].includes(data.type) && data.id===previewSelected)
       changeElement(data.type,previewNodes.get(data.id));
     if(data.type==='text')receiveText(data);
+    if(data.type==='alignment' && ['left','center','right'].includes(data.value)){
+      const node=previewNodes.get(data.id);
+      if(node && parsed.contains(node) && node.matches('h1,h2,h3,h4,h5,h6,p,span,a,li,em,strong,b,i,small,figcaption,blockquote,button,label') &&
+        !node.closest('.widget-container[data-local-widget],.widget-container[data-hash]')){
+        node.style.setProperty('text-align',data.value,'important');
+        syncSourceCode();setDirty(true);
+      }
+    }
     if(data.type==='width')receiveWidth(data);
     if(data.type==='editing'&&!data.active&&previewSelected)previewSelection(previewSelected);
     if(data.type==='appearance')updatePreviewAppearance(data);

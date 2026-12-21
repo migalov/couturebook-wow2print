@@ -36,7 +36,7 @@
 }
 .cb-native-catalog__grid > .cb-ui-feature-grid .cb-catalog-promo {
   box-sizing:border-box; width:100%; max-width:100%;
-  min-width:0; height:auto; min-height:0; aspect-ratio:388/545;
+  min-width:0; height:auto; min-height:0; aspect-ratio:auto; align-self:stretch;
   overflow-wrap:anywhere;
 }
 body .bg-content-site.cb-native-catalog .widget-products .category-block:is([hidden],[style*="display: none"],[style*="display:none"]) { display:none!important }
@@ -79,7 +79,7 @@ body .bg-content-site.cb-native-catalog .widget-products .category-block:is([hid
   .bg-content-site.cb-native-catalog > .container { padding-inline:16px }
   .cb-native-catalog .cb-native-catalog__grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 16px }
   .cb-native-catalog__grid > .cb-ui-feature-grid { grid-column:1/-1 }
-  .cb-native-catalog__grid > .cb-ui-feature-grid .cb-catalog-promo { min-height:180px; aspect-ratio:auto }
+  .cb-native-catalog__grid > .cb-ui-feature-grid .cb-catalog-promo { min-height:180px }
   .cb-native-catalog :is(.cb-book-name,.category-title:not(.cb-native-catalog__original-title)) { font-size:18px!important; line-height:1.2!important }
   .cb-native-catalog .cb-book-collection { font-size:9px; letter-spacing:.08em }
   .cb-native-catalog .category-block :is(.cb-book-description,.additional-description) { font-size:12px!important }

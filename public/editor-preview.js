@@ -102,6 +102,21 @@
   addEventListener('blur', () => endResize());
   const textTools = tools.querySelector('.text-tools'), italicButton = textTools.querySelector('[data-action=italic]');
   italicButton.insertAdjacentHTML('afterend', '<button data-action="nbsp">Неразрывный пробел</button>');
+  italicButton.insertAdjacentHTML('beforebegin', `
+    <button data-action="align" data-align="left">По левому краю</button>
+    <button data-action="align" data-align="center">По центру</button>
+    <button data-action="align" data-align="right">По правому краю</button>`);
+  const alignButtons = textTools.querySelectorAll('[data-align]');
+  function alignmentTarget() {
+    return editing.closest('h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption') ||
+      (editing.matches('.cb-ui-copy--main,.cb-ui-copy--mobile') ? editing.parentElement : editing);
+  }
+  function showAlignment(node) {
+    const {textAlign, direction} = getComputedStyle(node);
+    const current = textAlign === 'start' || textAlign === 'end'
+      ? ((textAlign === 'start') === (direction === 'ltr') ? 'left' : 'right') : textAlign;
+    for (const button of alignButtons) button.setAttribute('aria-pressed', String(button.dataset.align === current));
+  }
   const colors = [['default','Как в шаблоне'],['black','Черный'],['white','Белый'],['bronze','Бронза'],['bronze-fill','Бронза фон'],['gray','Серый'],['light','Светлый'],['red','Красный'],['green','Зеленый']];
   const options = list => list.map(([value, name]) => `<option value="${value}">${name}</option>`).join('');
   shadow.querySelector('[name=color]').innerHTML = options(colors.filter(([id]) => id !== 'bronze-fill'));
@@ -367,6 +382,7 @@
     }
     if (!editable(node) || editing === node) return;
     finish(); editing = node; lastHtml = original = editing.innerHTML;
+    showAlignment(alignmentTarget());
     tools.setAttribute('data-editing',''); textTools.hidden = false;
     editing.setAttribute('contenteditable', 'true'); editing.focus();
     const range = document.createRange(); range.selectNodeContents(editing);
@@ -458,6 +474,13 @@
   tools.addEventListener('click', event => {
     const action = event.target.closest('button')?.dataset.action;
     if (action === 'text') startText();
+    else if (action === 'align' && editing) {
+      const node = alignmentTarget(), value = event.target.closest('button').dataset.align;
+      node.style.setProperty('text-align', value, 'important');
+      showAlignment(node);
+      send('alignment', { id: node.getAttribute(attr), value });
+      position();
+    }
     else if (action === 'italic' || action === 'nbsp') applyTextAction(action);
     else if (action === 'done') finish();
     else if (action === 'parent') { finish(); choose(selected?.parentElement?.closest(`[${attr}]`)); }

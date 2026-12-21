@@ -256,7 +256,13 @@ test('import contains two category slots, 13 products and four distinct widget r
   assert.ok(imported.every(w=>w.hash === null));
   const page = await getResource('categories','status-collection');
   assert.deepEqual(page.slots,['top','bottom']);
-  assert.match(page.content.bottom,/data-b24-form/); // Export retains author integration code.
+  const request = project.widgets.find(widget => widget.id === 'local-photobook-request');
+  assert.ok(request?.hash);
+  const bottom = load(page.content.bottom);
+  assert.equal(bottom(`.widget-container[data-hash="${request.hash}"]`).length, 1);
+  assert.equal(bottom('script[data-b24-form]').length, 0);
+  const widget = load(await read(`widgets/${request.id}/source.html`));
+  assert.equal(widget('script[data-b24-form^="inline/9/"]').length, 1);
 });
 
 test('preview keeps catalog, resolves assets locally and disables remote integrations',async()=>{

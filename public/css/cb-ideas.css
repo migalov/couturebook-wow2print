@@ -24,7 +24,7 @@ body:has(.cb-idea-hero) .cbh-mobile-dock.is-hero-top .cbh-dock-home svg {filter:
  .cb-idea-hero .cb-ui-hero {padding-top:40px}
  .cb-idea-hero .cb-ui-hero__content {gap:10px}
 }
-.cb-idea-hero {display:grid;grid-template-columns:50.625% minmax(0,1fr);min-height:100svh}
+.cb-idea-hero {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:100svh}
 .cb-idea-hero>picture {display:block;position:relative}
 .cb-idea-hero>picture img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:767px){
@@ -40,7 +40,8 @@ body:has(.cb-idea-hero) .cb-status .cb-collection-gallery figcaption > strong:em
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:clamp(28px,3.2vw,62px);
-  width:min(85.5%,1640px);
+  width:calc(100% - 2 * var(--cb-collection-gutter));
+  max-width:calc(var(--cb-collection-container) - 2 * var(--cb-collection-gutter));
   margin:48px auto 0;
   padding-top:clamp(24px,1.55vw,30px);
   border-top:1px solid #231f20;
@@ -59,9 +60,15 @@ body:has(.cb-idea-hero) .cb-status .cb-collection-gallery figcaption > strong:em
   .cb-idea-benefits {grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
 }
 @media(max-width:767px){
-  .cb-idea-benefits {width:calc(100% - 48px);grid-template-columns:1fr;gap:28px;margin-top:32px}
+  .cb-idea-benefits {grid-template-columns:1fr;gap:28px;margin-top:32px}
   .cb-status .cb-idea-benefits h3 {margin-bottom:12px}
 }
+/* wow2print adds its own grid rules after the upper HTML slot. */
+@media(min-width:1101px){
+  .cb-idea-list.cb-native-catalog .widget-products__items.cb-native-catalog__grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* Keep the CMS fallback until the topic grid actually contains products. */
+.content-html-source:has([data-idea-topics][data-ready="true"]):has(.cb-idea-list .cb-native-catalog__grid > .category-block) ~ .bg-content-site {display:none}
 .cb-idea-list .widget-products .category-block[hidden],
 .cb-idea-tabs .catalog-rows:not(.active),
 .cb-idea-tabs .category-block:has(.cb-native-catalog__presentation) .additional-description,

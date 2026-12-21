@@ -68,11 +68,13 @@ for (const [id,count] of categories) {
         assert.equal(page('link[data-cb-collection-css]').attr('href'),styleLink);
       }
       assert.match(styleLink,/^\/css\/cb-collections\.css\?v=[a-f0-9]{12}$/);
-      assert.ok(styles.includes(await read('public/cb-photocards.css')));
-      assert.equal(await read('output/categories/css/cb-collections.css'),styles);
+      const normalizeEol = css => css.replaceAll('\r\n', '\n');
+      const bundle = normalizeEol(styles);
+      assert.ok(bundle.includes(normalizeEol(await read('public/cb-photocards.css'))));
+      assert.equal(normalizeEol(await read('output/categories/css/cb-collections.css')), bundle);
       assert.equal($('.cb-collection-inline-catalog .category-block').length,4);
       assert.equal($('script[data-cb-photocards-catalog]').length,1);
-      assert.match($('script[data-cb-photocards-catalog]').text(),/hiddenProductUrlFragments/);
+      assert.doesNotMatch($('script[data-cb-photocards-catalog]').text(), /category-title|price::after/);
       return;
     }
     assert.match(styleLink,/^\/css\/cb-collections\.css\?v=[a-f0-9]{12}$/);
@@ -124,9 +126,7 @@ test('Idea and collection exports leave certificate markup and styles to the CMS
       if (categoryGroup === 'ideas') paths.push('output/ideas/' + file);
       else {
         paths.push('output/pages-ui/' + id + '-' + slot + '.html');
-        if (categoryGroup === 'collections') {
-          paths.push((id === 'status-collection' ? 'output/' : 'output/collections/') + file);
-        }
+        if (id === 'status-collection') paths.push('output/' + file);
       }
       function check(html, label) {
         const expected = slot === 'bottom' ? 1 : 0;

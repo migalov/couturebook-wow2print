@@ -313,3 +313,19 @@ body.cb-catalog-sheet-open { overflow: hidden; }
 @media (max-width: 767px) {
 	.cb-ideas-grid > .cb-ui-seo[data-cb-ui-variant="fotoknigi-04"] { max-width: calc(100vw - 32px); }
 }
+
+/* Match the collection grid, including its side gutters. */
+.cb-fotoknigi .container-breadcrumb,
+.cb-fotoknigi .bg-content-site > .container,
+.cb-fotoknigi .container.cb-ui-catalog-controls__container {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1620px;
+	margin-inline: auto;
+	padding-inline: 24px;
+}
+@media (max-width: 767px) {
+	.cb-fotoknigi .container-breadcrumb,
+	.cb-fotoknigi .bg-content-site > .container,
+	.cb-fotoknigi .container.cb-ui-catalog-controls__container { padding-inline: 16px; }
+}

@@ -349,7 +349,7 @@
     "title": "Тренды и смена гаджетов",
     "cmsId": null,
     "hash": "f1e2a4f83bb83d8567ad00bc2b7d6acc",
-    "cmsLabel": "Тренды \u2028и смена гаджетов",
+    "cmsLabel": "Тренды  и смена гаджетов",
     "noDefaultStyle": false,
     "createdAt": "2026-12-17T12:28:34.259Z"
   },
@@ -370,5 +370,15 @@
     "cmsLabel": "Заявка на дизайн фотокарточек",
     "noDefaultStyle": false,
     "createdAt": "2026-12-17T13:56:54.903Z"
+  },
+  {
+    "id": "local-catalog-forher",
+    "title": "Каталог Для нее",
+    "type": "cms-catalog",
+    "cmsId": null,
+    "hash": "51021263e22b95bf5ec56dcd9ee66a3d",
+    "cmsLabel": "Каталог Для нее",
+    "noDefaultStyle": true,
+    "usedOn": []
   }
 ]

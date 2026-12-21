@@ -186,3 +186,8 @@ export const server = http.createServer(async (req,res) => {
 server.on('close', () => reload.close());
 
 server.listen(port,'127.0.0.1',() => console.log(`COUTURE BOOK: http://127.0.0.1:${port}/admin`));
+import {syncCollections} from './lib/collection-schema.mjs';
+server.once('listening',async()=>{
+  const stop=await syncCollections(true);
+  server.once('close',stop);
+});

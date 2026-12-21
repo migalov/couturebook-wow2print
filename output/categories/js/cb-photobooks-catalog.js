@@ -6,6 +6,16 @@
   style.dataset.cbProductionDates = '';
   style.textContent = `
   .product-min-price-container > [data-cb-date-source] {display:none!important}
+  .category-block .product-min-price-container > .cb-installments {
+    display:inline-block!important; vertical-align:baseline; margin-left:6px;
+    color:#848381!important; font:400 14px/1.45 Inter,Arial,sans-serif!important;
+    white-space:normal!important;
+  }
+  @media(max-width:767px) {
+    .category-block .product-min-price-container > .cb-installments {
+      display:block!important; margin:2px 0 0; font-size:12px!important;
+    }
+  }
   .category-block .cb-production-date {
     display:block; margin:4px 0 0; color:#848381; font:400 13px/1.45 Inter,Arial,sans-serif;
   }
@@ -16,8 +26,27 @@
 `;
   document.head.append(style);
   const selector = '.category-block';
+  function updateInstallments(container) {
+    const price = container.querySelector('.price');
+    const raw = price?.textContent.replace(/\s/g, '').match(/^([\d]+(?:[.,]\d+)?)/);
+    const amount = raw && Math.round(Number(raw[1].replace(',', '.')) / 4);
+    let label = container.querySelector('.cb-installments');
+    if (!amount) {
+      label?.remove();
+      return;
+    }
+    if (!label) {
+      label = document.createElement('span');
+      label.className = 'cb-installments';
+      price.after(label);
+    }
+    const sum = String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    const text = 'или 4 × ' + sum + ' ₽ с Долями';
+    if (label.textContent !== text) label.textContent = text;
+  }
   function updateProductionDate(card) {
     const price = card.querySelector('.product-min-price-container');
+    if (price) updateInstallments(price);
     const source = price && [...price.querySelectorAll(':scope > div, :scope > span:not(.price,.quantity), :scope > p')]
       .find(el => /^Изготовим\s*:/i.test(el.textContent.trim()));
     const date = source?.textContent.replace(/^\s*Изготовим\s*:/i, '').trim().replace(/\s+/g, '\u00a0');

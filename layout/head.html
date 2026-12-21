@@ -5,9 +5,15 @@
 <meta property="og:type" content="profile" />
 <meta property="og:url" content="https://couturebook.ru/" />
 <style>
-body .container,
-html body:has([data-cb-native-catalog]) .bg-content-site > .container {
+body :is(.container, .cbk-container),
+body .cbk-reviews > div,
+body .cb-ui-product-selection[data-cb-ui-variant="photocards-05"] .container,
+html body .bg-content-site > .container {
   max-width: 1620px;
+}
+
+body .cbk-container {
+  margin-inline: auto;
 }
 
 @font-face {

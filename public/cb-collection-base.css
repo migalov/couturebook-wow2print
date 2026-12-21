@@ -16,3 +16,4 @@ body:has(#cb-collection-catalog-settings) .container.container-breadcrumb{displa
   font-style: italic !important;
   font-synthesis: none;
 }
+@media (min-width:768px){#cb-hero-main.cb-collection-hero.cb-ui-split--collection{grid-template-columns:repeat(2,minmax(0,1fr))}}

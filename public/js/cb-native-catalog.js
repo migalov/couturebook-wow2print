@@ -1,3 +1,64 @@
+// Collection and idea galleries keep their original, editable figures.
+(() => {
+  for (const track of document.querySelectorAll('.cb-status .cb-collection-gallery[data-cb-ui-variant="status"]')) {
+    if (track.closest('.cb-gallery-slider') || track.children.length < 2) continue;
+    const root = document.createElement('section');
+    root.className = 'cb-gallery-slider';
+    root.setAttribute('aria-label', 'Галерея фотографий');
+    root.setAttribute('aria-roledescription', 'карусель');
+    root.innerHTML = `
+      <button type="button" class="cb-gallery-prev" aria-label="Предыдущее фото"></button>
+      <button type="button" class="cb-gallery-next" aria-label="Следующее фото"></button>
+      <div class="cb-gallery-controls">
+        <div class="cb-gallery-pages"></div>
+      </div>`;
+    track.before(root);
+    root.prepend(track);
+    const pages = root.querySelector('.cb-gallery-pages');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let stops = [], current = 0;
+
+    function move(index) {
+      const target = (index + stops.length) % stops.length;
+      track.scrollTo({left: stops[target], behavior: reduced.matches ? 'instant' : 'smooth'});
+    }
+    function update() {
+      const x = track.scrollLeft;
+      current = stops.reduce((best, pos, i) => Math.abs(pos - x) < Math.abs(stops[best] - x) ? i : best, 0);
+      pages.querySelector('[aria-current]')?.removeAttribute('aria-current');
+      pages.children[current]?.setAttribute('aria-current', 'true');
+    }
+    function measure() {
+      const end = track.scrollWidth - track.clientWidth;
+      const start = track.firstElementChild?.offsetLeft ?? 0;
+      stops = [...new Set([...track.children].map(card => Math.min(end, card.offsetLeft - start)))];
+      root.classList.toggle('has-overflow', stops.length > 1);
+      if (pages.children.length !== stops.length) {
+        pages.replaceChildren();
+        stops.forEach((_, i) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.setAttribute('aria-label', 'Страница ' + (i + 1) + ' из ' + stops.length);
+          button.onclick = () => move(i);
+          pages.append(button);
+        });
+      }
+      update();
+    }
+    root.querySelector('.cb-gallery-prev').onclick = () => move(current - 1);
+    root.querySelector('.cb-gallery-next').onclick = () => move(current + 1);
+    root.onkeydown = event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      move(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    };
+    track.addEventListener('scroll', update, {passive:true});
+    new ResizeObserver(measure).observe(track);
+    new MutationObserver(measure).observe(track, {childList:true});
+    measure();
+  }
+})();
+
 /* production-dates:start */
 (() => {
   if (window.cbProductionDatesActive) return;
@@ -6,6 +67,16 @@
   style.dataset.cbProductionDates = '';
   style.textContent = `
   .product-min-price-container > [data-cb-date-source] {display:none!important}
+  .category-block .product-min-price-container > .cb-installments {
+    display:inline-block!important; vertical-align:baseline; margin-left:6px;
+    color:#848381!important; font:400 14px/1.45 Inter,Arial,sans-serif!important;
+    white-space:normal!important;
+  }
+  @media(max-width:767px) {
+    .category-block .product-min-price-container > .cb-installments {
+      display:block!important; margin:2px 0 0; font-size:12px!important;
+    }
+  }
   .category-block .cb-production-date {
     display:block; margin:4px 0 0; color:#848381; font:400 13px/1.45 Inter,Arial,sans-serif;
   }
@@ -16,8 +87,27 @@
 `;
   document.head.append(style);
   const selector = '.category-block';
+  function updateInstallments(container) {
+    const price = container.querySelector('.price');
+    const raw = price?.textContent.replace(/\s/g, '').match(/^([\d]+(?:[.,]\d+)?)/);
+    const amount = raw && Math.round(Number(raw[1].replace(',', '.')) / 4);
+    let label = container.querySelector('.cb-installments');
+    if (!amount) {
+      label?.remove();
+      return;
+    }
+    if (!label) {
+      label = document.createElement('span');
+      label.className = 'cb-installments';
+      price.after(label);
+    }
+    const sum = String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    const text = 'или 4 × ' + sum + ' ₽ с Долями';
+    if (label.textContent !== text) label.textContent = text;
+  }
   function updateProductionDate(card) {
     const price = card.querySelector('.product-min-price-container');
+    if (price) updateInstallments(price);
     const source = price && [...price.querySelectorAll(':scope > div, :scope > span:not(.price,.quantity), :scope > p')]
       .find(el => /^Изготовим\s*:/i.test(el.textContent.trim()));
     const date = source?.textContent.replace(/^\s*Изготовим\s*:/i, '').trim().replace(/\s+/g, '\u00a0');
@@ -123,7 +213,12 @@
   const clean = text => text.replace(/[«»„“”"]/g, '').trim();
   function present(card, products) {
     const title = card.querySelector('.category-title');
-    const info = products[pathFor(card)];
+    const path = pathFor(card);
+    const info = products[path] || (path?.startsWith('/produkciya/') && title ? {
+      shortTitle: title.textContent.trim().replace(/\s+/g, ' '),
+      description: card.closest('.cb-idea-tabs, .cb-idea-list')
+        ? card.querySelector('.additional-description')?.textContent.trim() : ''
+    } : null);
     let presentation = card.querySelector('.cb-native-catalog__presentation');
     if (!title || ![info?.shortTitle, info?.collectionLabel, info?.description].some(value => typeof value === 'string' && value)) {
       presentation?.remove();
@@ -664,10 +759,8 @@
             settings.hiddenProductUrlFragments?.some(key => key.trim() && path.toLowerCase().includes(key.trim().toLowerCase()));
           card.toggleAttribute('data-cb-excluded', !!excluded);
           card.dataset.cbCatalogIndex = original.get(card);
-          if (!photo) {
-            present(card, products);
-            displayWholePrice(card);
-          }
+          present(card, products);
+          displayWholePrice(card);
         }
         const ordered = cards.slice().sort((a,b) => compare(a,b) || original.get(a) - original.get(b));
         if (photo) ordered.forEach((card,i) => { card.style.order = i; });
@@ -705,13 +798,14 @@
     refresh();
     let wishlist;
     function connectWishlist() {
-      wishlist = document.querySelector('.cb-status-related');
+      wishlist = document.querySelector(photo ? '#cb-photocards-archive-widget' : '.cb-status-related');
       if (!wishlist) return;
+      if (photo) wishlist.classList.add('cb-native-catalog');
       const decorate = () => {
         changes.disconnect();
         wishlist.querySelectorAll('.category-block').forEach(card => {
           present(card, products);
-          if (!photo) displayWholePrice(card);
+          displayWholePrice(card);
         });
         changes.observe(wishlist, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['href']});
       };

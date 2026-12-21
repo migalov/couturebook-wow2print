@@ -5,16 +5,12 @@
 .cb-collection-page[data-collection="photocards"] .cb-collection-hero-copy li + li {
 	margin-top: 5px;
 }
-body:has(.cb-collection-page[data-collection="photocards"]) .bg-content-site > .container {
-	width: min(1620px, calc(100% - 64px));
-	max-width: none;
-	padding: 0;
-}
+
 body:has(.cb-collection-page[data-collection="photocards"]) .heading-line {
 	display: none;
 }
-:where(#cb-photocards-archive-widget).cb-collection-inline-catalog {
-	width: min(1620px, calc(100% - 64px));
+#cb-photocards-archive-widget.cb-collection-inline-catalog {
+	width: min(1572px, calc(100% - 48px));
 	margin-inline: auto;
 }
 #cb-photocards-archive-widget > .container,
@@ -75,10 +71,7 @@ body:has(.cb-collection-page[data-collection="photocards"]) .widget-products .ca
 	.cb-collection-page[data-collection="photocards"] .cb-collection-hero .cb-collection-hero-copy {
 		padding-bottom: calc(12px + var(--cbh-dock-height, 0px));
 	}
-	body:has(.cb-collection-page[data-collection="photocards"]) .bg-content-site > .container {
-		width: calc(100% - 32px);
-	}
-	:where(#cb-photocards-archive-widget).cb-collection-inline-catalog {
+	#cb-photocards-archive-widget.cb-collection-inline-catalog {
 		width: calc(100% - 32px);
 	}
 }
@@ -111,28 +104,26 @@ body:has(.cb-collection-page[data-collection="photocards"]) .widget-products .ca
   .cb-collection-page[data-collection="photocards"] > .cb-collection-heading[data-cb-ui-variant="photocards-04"] { padding-bottom:24px; }
 }
 #cb-photocards-archive-widget .widget-products__item-image::after { display: none !important; }
-#cb-photocards-archive-widget .category-title { display: block !important; }
 #cb-photocards-archive-widget .product-signature { display: none; }
 #cb-photocards-archive-widget h3 { margin: 0; }
 #cb-photocards-archive-widget h3::after { display: block; margin-top: 6px; color: #848381; font: 400 13px/1.45 Inter, sans-serif; }
 
 #cb-photocards-archive-widget .category-block > div:first-child { display: flex; flex-direction: column; flex: 1; }
 
-body:has(#cb-collection-catalog-settings) .widget-products .category-title:has(> .cb-product-title-text)::after { content: none !important; display: none; }
-body:has(#cb-collection-catalog-settings) .widget-products .category-title > .cb-product-title-text { display: block; color: #231f20; font: 400 clamp(22px, 1.95vw, 26px)/1.13 Font2Light, "TT Livret Display", sans-serif; user-select: text; -webkit-user-select: text; }
-body:has(#cb-collection-catalog-settings) .widget-products .category-title:hover > .cb-product-title-text { color: #8b714e; }
-@media (max-width: 767px) {
-	body:has(#cb-collection-catalog-settings) .widget-products .category-title > .cb-product-title-text { font-size: 22px; }
-}
-@media (max-width: 700px) {
-	body:has(#cb-collection-catalog-settings) .widget-products .category-title > .cb-product-title-text { font-size: 18px; line-height: 1.2; }
-}
 #cb-photocards-archive-widget .widget-products-title{display:none!important}
 
-/* Photocards has its own CMS card presentation in the bottom slot. */
 .cb-collection-page[data-collection="photocards"] .cb-collection-hero.cb-ui-split--collection[data-cb-ui-variant] { background:var(--cb-collection-gold); color:#fff }
 .cb-collection-page[data-collection="photocards"] .cb-collection-hero-copy > :is(p,ul,li),
 .cb-collection-page[data-collection="photocards"] .cb-collection-manifesto .cb-collection-kicker { color:white }
 .cb-collection-page[data-collection="photocards"] .cb-collection-hero-copy > h1 { color:#231f20 }
 :where([data-products="photocards"]).cb-native-catalog__toolbar.cb-sort-only { margin-top:0; border-top:none }
 :where([data-products="photocards"]).cb-native-catalog__toolbar.cb-sort-only .cb-catalog-count { margin:0 0 20px }
+
+body:has(#cb-collection-catalog-settings) .bg-content-site .cb-native-catalog__grid > .category-block[data-cb-excluded] { display:none!important }
+
+#cb-photocards-archive-widget .category-block .cb-production-date {
+  display:block; margin:4px 0 0; color:#848381; font:400 13px/1.45 Inter,Arial,sans-serif;
+}
+@media (max-width:767px) {
+  #cb-photocards-archive-widget .category-block .cb-production-date { font-size:12px }
+}

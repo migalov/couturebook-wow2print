@@ -1,3 +1,5 @@
+<link rel="stylesheet" href="/css/cb-collections.css?v=0fd083e32f86">
+<link rel="stylesheet" href="/css/cb-landings.css?v=598f11b0d78a">
 <style>
 		/* Home page, based on the supplied desktop and 390 px layouts. */
 		.container-breadcrumb{display:none!important}
@@ -758,7 +760,7 @@
 	</style>
 <style>
 		/* Each adjacent section owns half the shared, fluid content interval. */
-		#home-main{--hm-section-gap:clamp(64px,calc(52px + 3.125vw),96px);--hm-section-inset:calc(var(--hm-section-gap) / 2)}
+		#home-main{--hm-section-gap:var(--landing-space);--hm-section-inset:calc(var(--hm-section-gap) / 2)}
 		#home-main>.hm-section,
 		#home-main .hm-events-module>.ny-events,
 		#home-main .hm-giving-module>.ny-gift-section,
@@ -1206,35 +1208,28 @@ updatePlayback();
 });
 })();
 </script>
-<div class="cb-home" id="home-main">
+<div class="cb-home cb-landing cb-collection-page cb-status" id="home-main">
 	<section class="hm-brand hm-section hm-inner cb-ui-editorial" data-cb-ui-block="editorial" data-cb-ui-variant="home-02">
-		<div class="hm-heading cb-ui-editorial__hm-heading">
-			<p class="hm-kicker cb-ui-editorial__hm-kicker cb-ui-editorial__kicker cb-ui-editorial__description" data-cb-ui-kicker="">Бренд Couture Book</p>
-			<h2 class="cb-ui-editorial__h2 cb-ui-editorial__title">Фотокниги <em class="cb-ui-editorial__em">как&nbsp;искусство</em></h2>
-		</div>
-		<p class="cb-ui-editorial__p cb-ui-editorial__description">
-				Это фотокниги как&nbsp;искусство и&nbsp;семейное наследие. С&nbsp;2015 года мы создаем премиальные издания, в&nbsp;которых ваши
-				истории и&nbsp;воспоминания обретают форму книги. Мы работаем, чтобы&nbsp;вы могли бережно хранить и&nbsp;заново проживать
-				яркие и&nbsp;значимые события вашей жизни. В&nbsp;одном пространстве мы соединили искусство фотографии, дизайн, традиции
-				книгопечатания и&nbsp;современные полиграфические технологии. Каждая фотокнига уникальна, создается вручную. Творите
-				вместе с&nbsp;нами
-			</p>
+		<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+			<p data-cb-ui-kicker="" class="cb-collection-kicker">Бренд Couture Book</p>
+			<h2>Фотокниги <em class="cb-ui-editorial__em">как&nbsp;искусство</em></h2>
+		<p> Это фотокниги как&nbsp;искусство и&nbsp;семейное наследие. С&nbsp;2015 года мы создаем премиальные издания, в&nbsp;которых ваши истории и&nbsp;воспоминания обретают форму книги. Мы работаем, чтобы&nbsp;вы могли бережно хранить и&nbsp;заново проживать яркие и&nbsp;значимые события вашей жизни. В&nbsp;одном пространстве мы соединили искусство фотографии, дизайн, традиции книгопечатания и&nbsp;современные полиграфические технологии. Каждая фотокнига уникальна, создается вручную. Творите вместе с&nbsp;нами </p></header>
 	</section>
-	<section class="hm-section hm-inner cb-ui-product-selection" aria-labelledby="trending-title" data-cb-ui-block="product-selection" data-cb-ui-variant="home-03">
-		<div class="hm-heading cb-ui-product-selection__hm-heading">
-			<p class="hm-kicker cb-ui-product-selection__hm-kicker cb-ui-product-selection__kicker cb-ui-product-selection__description" data-cb-ui-kicker="">Клиенты выбирают</p>
-			<h2 id="trending-title" class="cb-ui-product-selection__h2 cb-ui-product-selection__title"><em class="cb-ui-product-selection__em">Фотокниги</em> в&nbsp;тренде</h2>
-		</div>
+	<section class="hm-section hm-inner cb-ui-product-selection cb-landing-grid" aria-labelledby="trending-title" data-cb-ui-block="product-selection" data-cb-ui-variant="home-03">
+		<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+			<p data-cb-ui-kicker="" class="cb-collection-kicker">Клиенты выбирают</p>
+			<h2 id="trending-title"><em class="cb-ui-product-selection__em">Фотокниги</em> в&nbsp;тренде</h2>
+		</header>
 		<div class="hm-products hm-trending cb-ui-product-selection__hm-products">
 			<article class="hm-product cb-ui-product-selection__hm-product" data-product="graphite">
-				<a href="https://couturebook.ru/produkciya/heritage-3" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img class="cb-ui-product-selection__img" src="https://static0.wow2print.com/storage/1619/store/product/8548847786aed9edb9af9f7.22242748.jpg" alt="Graphite&nbsp;— Фотокнига в&nbsp;твердой обложке с&nbsp;паспарту" loading="lazy" decoding="async"></a>
+				<a href="https://couturebook.ru/produkciya/heritage-3" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img class="cb-ui-product-selection__img" src="https://static0.wow2print.com/storage/1619/store/product/16307224036b20f89e602d98.65970358.webp" alt="Graphite&nbsp;— Фотокнига в&nbsp;твердой обложке с&nbsp;паспарту" loading="lazy" decoding="async"></a>
 				<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Наследие · Heritage</p>
 				<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/heritage-3" class="cb-ui-product-selection__a">Graphite</a></h3>
 				<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">Фотокнига в&nbsp;твердой обложке с&nbsp;паспарту<br class="cb-ui-product-selection__br">21 × 30 см · 22 стр.</p>
 				<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;24 990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 6 248 ₽ с&nbsp;Долями</small></p>
 			</article>
 			<article class="hm-product cb-ui-product-selection__hm-product" data-product="365-days">
-				<a href="https://couturebook.ru/kollekciya-klassika" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img class="cb-ui-product-selection__img" src="https://static0.wow2print.com/storage/1619/store/product/51823218169c689b0dfb399.61818639.jpg" alt="365 Days&nbsp;— Фотокнига в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото" loading="lazy" decoding="async"></a>
+				<a href="https://couturebook.ru/kollekciya-klassika" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img class="cb-ui-product-selection__img" src="https://static0.wow2print.com/storage/1619/store/product/2755528656b251c1ea397c8.47076611.webp" alt="365 Days&nbsp;— Фотокнига в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото" loading="lazy" decoding="async"></a>
 				<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Классика · Classic</p>
 				<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/kollekciya-klassika" class="cb-ui-product-selection__a">365 Days</a></h3>
 				<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1259,11 +1254,11 @@ updatePlayback();
 		</div>
 	</section>
 	<section class="hm-section hm-collections cb-ui-story-gallery" data-cb-ui-block="story-gallery" data-cb-ui-variant="home-04">
-		<div class="hm-heading cb-ui-story-gallery__hm-heading">
-			<p class="hm-kicker cb-ui-story-gallery__hm-kicker cb-ui-story-gallery__kicker cb-ui-story-gallery__description" data-cb-ui-kicker="">Для&nbsp;подарка и&nbsp;архива</p>
-			<h2 class="cb-ui-story-gallery__h2 cb-ui-story-gallery__title"><em class="cb-ui-story-gallery__em">Коллекции</em> от&nbsp;COUTURE BOOK</h2>
-		</div>
-		<div class="hm-collection-grid cb-ui-story-gallery__hm-collection-grid">
+		<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+			<p data-cb-ui-kicker="" class="cb-collection-kicker">Для&nbsp;подарка и&nbsp;архива</p>
+			<h2><em class="cb-ui-story-gallery__em">Коллекции</em> от&nbsp;COUTURE BOOK</h2>
+		</header>
+		<div class="hm-collection-grid cb-ui-story-gallery__hm-collection-grid cb-landing-grid">
 			<a class="hm-collection cb-ui-story-gallery__hm-collection" href="https://couturebook.ru/heritage-collection">
 				<img class="cb-ui-story-gallery__img" src="https://static0.wow2print.com/storage/1619/content/image/258946437693be42774efe8.64701961.webp" alt="Коллекция Наследие | Heritage" loading="lazy" decoding="async">
 				<div class="cb-ui-story-gallery__div">
@@ -1323,12 +1318,12 @@ updatePlayback();
 			</a>
 		</div>
 	</section>
-	<section class="hm-section hm-start cb-ui-steps cb-ui-steps--cards" data-cb-ui-block="steps" data-cb-ui-variant="home-05" style=";;;--cb-ui-step-columns:3">
-		<div class="hm-inner cb-ui-steps__hm-inner">
-			<div class="hm-heading cb-ui-steps__hm-heading cb-ui-steps__heading">
-				<p class="hm-kicker cb-ui-steps__hm-kicker cb-ui-steps__kicker cb-ui-steps__description" data-cb-ui-kicker="">Ваша выгода</p>
-				<h2 class="cb-ui-steps__h2 cb-ui-steps__title">Начните <em class="cb-ui-steps__em">создавать</em> с&nbsp;COUTURE BOOK</h2>
-			</div>
+	<section class="hm-section hm-start cb-ui-steps cb-ui-steps--cards" data-cb-ui-block="steps" data-cb-ui-variant="home-05" style="--cb-ui-step-columns:3">
+		<div class="hm-inner cb-ui-steps__hm-inner cb-landing-grid">
+			<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+				<p data-cb-ui-kicker="" class="cb-collection-kicker">Ваша выгода</p>
+				<h2>Начните <em class="cb-ui-steps__em">создавать</em> с&nbsp;COUTURE BOOK</h2>
+			</header>
 			<ol class="hm-steps cb-ui-steps__hm-steps cb-ui-steps__list">
 				<li class="cb-ui-steps__li cb-ui-steps__item">
 					<span class="cb-ui-steps__span cb-ui-steps__number">01</span>
@@ -1350,7 +1345,7 @@ updatePlayback();
 	</section>
 	<div class="hm-seasonal hm-events-module">
 		<section class="ny-events ny-plaid cb-ui-events" id="home-events" data-cb-ui-block="events" data-cb-ui-variant="home-06">
-			<div class="ny-head cb-ui-events__ny-head">
+			<div class="ny-head cb-ui-events__ny-head cb-landing-band">
 				<p class="ny-kicker cb-ui-events__ny-kicker cb-ui-events__kicker cb-ui-events__description" data-cb-ui-kicker="">Для&nbsp;вашей фотохроники</p>
 				<h2 class="cb-ui-events__h2 cb-ui-events__title">События <em class="cb-ui-events__em">года</em></h2>
 				<p class="cb-ui-events__p cb-ui-events__description">
@@ -1358,7 +1353,7 @@ updatePlayback();
 						и&nbsp;мы подскажем, какая фотокнига подойдет
 					</p>
 			</div>
-			<div class="ny-events-grid ny-wrap ny-carousel cb-ui-events__ny-events-grid" tabindex="0" aria-label="События года">
+			<div class="ny-events-grid ny-wrap ny-carousel cb-ui-events__ny-events-grid cb-landing-grid" tabindex="0" aria-label="События года">
 				<article class="ny-event cb-ui-events__ny-event">
 					<h3 class="cb-ui-events__h3 cb-ui-events__item-title cb-ui-events__name">Свадьба</h3>
 					<p class="cb-ui-events__p cb-ui-events__description">История вашей пары&nbsp;— от&nbsp;первого свидания до&nbsp;медового месяца</p>
@@ -1455,11 +1450,11 @@ updatePlayback();
 			</div>
 		</section>
 	</div>
-	<section class="hm-section hm-inner hm-selection cb-ui-product-selection" id="home-selection" data-cb-ui-block="product-selection" data-cb-ui-variant="home-07">
-		<div class="hm-heading cb-ui-product-selection__hm-heading">
-			<p class="hm-kicker cb-ui-product-selection__hm-kicker cb-ui-product-selection__kicker cb-ui-product-selection__description" data-cb-ui-kicker="">Широкий выбор</p>
-			<h2 class="cb-ui-product-selection__h2 cb-ui-product-selection__title">Каждой <em class="cb-ui-product-selection__em">истории</em> своя фотокнига</h2>
-		</div>
+	<section class="hm-section hm-inner hm-selection cb-ui-product-selection cb-landing-grid" id="home-selection" data-cb-ui-block="product-selection" data-cb-ui-variant="home-07">
+		<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+			<p data-cb-ui-kicker="" class="cb-collection-kicker">Широкий выбор</p>
+			<h2>Каждой <em class="cb-ui-product-selection__em">истории</em> своя фотокнига</h2>
+		</header>
 		<div class="hm-tabs cb-ui-product-selection__hm-tabs" role="tablist" aria-label="Событие">
 			<button type="button" role="tab" id="event-tab-0" aria-selected="true" aria-controls="event-products" tabindex="0" data-tab="0" class="cb-ui-product-selection__button">
 					Свадьба</button><button type="button" role="tab" id="event-tab-1" aria-selected="false" aria-controls="event-products" tabindex="-1" data-tab="1" class="cb-ui-product-selection__button">
@@ -1516,14 +1511,14 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;1&nbsp;690 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 423 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-5">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-5" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/199816472269b930c04e6f06.64471055.jpg" alt="Фотокнига «Фактура и&nbsp;форма» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-5" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/16816954096b251cf59c9935.06552764.webp" alt="Фотокнига «Фактура и&nbsp;форма» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-5" class="cb-ui-product-selection__a">«Фактура и&nbsp;форма»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой фотообложке<br class="cb-ui-product-selection__br">22,5х30 см · от&nbsp;40 до&nbsp;120 страниц</p>
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;4&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 1&nbsp;248 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-classic-emb2">
-					<a href="https://couturebook.ru/produkciya/cbk-classic-emb2" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/118217921069ccdf73b4fc03.07469569.jpg" alt="Фотокнига «Про&nbsp;двоих» в&nbsp;твердой жемчужной обложке с&nbsp;тиснением сверху" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-classic-emb2" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/16178877256b251e60f1fd40.43388413.webp" alt="Фотокнига «Про&nbsp;двоих» в&nbsp;твердой жемчужной обложке с&nbsp;тиснением сверху" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Классика · Classic</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-classic-emb2" class="cb-ui-product-selection__a">«Про&nbsp;двоих»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1541,7 +1536,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;8&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 2&nbsp;248 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-9">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-9" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/37009847069b93129bcd563.98804786.jpg" alt="Фотокнига «Внутри&nbsp;света» в&nbsp;твердой фотообложке с&nbsp;тиснением" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-9" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/18086312676b251f0720b6a4.57321698.webp" alt="Фотокнига «Внутри&nbsp;света» в&nbsp;твердой фотообложке с&nbsp;тиснением" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-9" class="cb-ui-product-selection__a">«Внутри&nbsp;света»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1550,7 +1545,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;6&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 1&nbsp;748 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="heritage-1">
-					<a href="https://couturebook.ru/produkciya/heritage-1" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/10464688569ce43d7d36c24.23877319.jpg" alt="Фотокнига Burgundi в&nbsp;твердой обложке с&nbsp;паспарту" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/heritage-1" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/7392093096b20f6ac1faf60.61303019.webp" alt="Фотокнига Burgundi в&nbsp;твердой обложке с&nbsp;паспарту" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Наследие · Heritage</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/heritage-1" class="cb-ui-product-selection__a">Burgundi</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой обложке с&nbsp;паспарту<br class="cb-ui-product-selection__br">21х30 см · 22 страницы</p>
@@ -1580,7 +1575,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;1&nbsp;690 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 423 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-classic-emb3">
-					<a href="https://couturebook.ru/produkciya/cbk-classic-emb3" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/25481193769ccdf8a0b4e48.00734682.jpg" alt="Фотокнига Love в&nbsp;твердой жемчужной обложке с&nbsp;тиснением внизу" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-classic-emb3" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/19776687446b251d47f0e438.50764374.webp" alt="Фотокнига Love в&nbsp;твердой жемчужной обложке с&nbsp;тиснением внизу" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Классика · Classic</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-classic-emb3" class="cb-ui-product-selection__a">Love</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1612,7 +1607,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;3&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 998 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-3">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-3" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/193272241669b930925f04c7.87763069.jpg" alt="Фотокнига «Меньше&nbsp;– лучше» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-3" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/14354022306b251d67b674e9.07485233.webp" alt="Фотокнига «Меньше&nbsp;– лучше» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-3" class="cb-ui-product-selection__a">«Меньше&nbsp;– лучше»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой фотообложке<br class="cb-ui-product-selection__br">22,5х30 см · от&nbsp;40 до&nbsp;120 страниц</p>
@@ -1628,7 +1623,7 @@ updatePlayback();
 			</div>
 			<div class="hm-products cb-ui-product-selection__hm-products" data-selection-group="1" data-selection-occasion="0" hidden="">
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-classic-tree">
-					<a href="https://couturebook.ru/produkciya/cbk-classic-tree" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/148076834369c689ba3beba1.99338174.jpg" alt="Фотокнига Древо в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-classic-tree" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/9677958366b251cc0463f55.93917503.webp" alt="Фотокнига Древо в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Классика · Classic</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-classic-tree" class="cb-ui-product-selection__a">Древо</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1637,7 +1632,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;10&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 2&nbsp;748 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-2">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-2" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/210222690969c283871dfbe1.27794138.jpg" alt="Фотокнига «Без&nbsp;границ» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-2" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/17089687226b251c72eec5a1.81393534.webp" alt="Фотокнига «Без&nbsp;границ» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-2" class="cb-ui-product-selection__a">«Без&nbsp;границ»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой фотообложке<br class="cb-ui-product-selection__br">22,5х30 см · от&nbsp;40 до&nbsp;120 страниц</p>
@@ -1660,7 +1655,7 @@ updatePlayback();
 			</div>
 			<div class="hm-products cb-ui-product-selection__hm-products" data-selection-group="1" data-selection-occasion="1" hidden="">
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-classic-emb4">
-					<a href="https://couturebook.ru/produkciya/cbk-classic-emb4" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/139184006569ccdfcb56cb41.87272354.jpg" alt="Фотокнига «Линии жизни» в&nbsp;твердой тканевой обложке с&nbsp;тиснением по&nbsp;центру" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-classic-emb4" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/5057766366b2521544a6d88.09960160.webp" alt="Фотокнига «Линии жизни» в&nbsp;твердой тканевой обложке с&nbsp;тиснением по&nbsp;центру" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Классика · Classic</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-classic-emb4" class="cb-ui-product-selection__a">«Линии жизни»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1669,7 +1664,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;6&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 1&nbsp;748 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="heritage-4">
-					<a href="https://couturebook.ru/produkciya/heritage-4" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/94761615569ce449c090f18.69179629.jpg" alt="Фотокнига Nature Warm в&nbsp;твердой льняной обложке с&nbsp;паспарту" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/heritage-4" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/18257757076b251e3b581040.27654333.webp" alt="Фотокнига Nature Warm в&nbsp;твердой льняной обложке с&nbsp;паспарту" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Наследие · Heritage</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/heritage-4" class="cb-ui-product-selection__a">Nature Warm</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой льняной обложке с&nbsp;паспарту<br class="cb-ui-product-selection__br">25х35 см · 22 страницы</p>
@@ -1683,7 +1678,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;8&nbsp;490 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 2&nbsp;123 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-classic-tree">
-					<a href="https://couturebook.ru/produkciya/cbk-classic-tree" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/148076834369c689ba3beba1.99338174.jpg" alt="Фотокнига Древо в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-classic-tree" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/9677958366b251cc0463f55.93917503.webp" alt="Фотокнига Древо в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Классика · Classic</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-classic-tree" class="cb-ui-product-selection__a">Древо</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1694,7 +1689,7 @@ updatePlayback();
 			</div>
 			<div class="hm-products cb-ui-product-selection__hm-products" data-selection-group="1" data-selection-occasion="2" hidden="">
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-classic-365">
-					<a href="https://couturebook.ru/produkciya/cbk-classic-365" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/51823218169c689b0dfb399.61818639.jpg" alt="Фотокнига 365 в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-classic-365" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/2755528656b251c1ea397c8.47076611.webp" alt="Фотокнига 365 в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Классика · Classic</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-classic-365" class="cb-ui-product-selection__a">365</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1703,7 +1698,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;10&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 2&nbsp;748 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-classic-emb4">
-					<a href="https://couturebook.ru/produkciya/cbk-classic-emb4" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/139184006569ccdfcb56cb41.87272354.jpg" alt="Фотокнига «Линии жизни» в&nbsp;твердой тканевой обложке с&nbsp;тиснением по&nbsp;центру" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-classic-emb4" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/5057766366b2521544a6d88.09960160.webp" alt="Фотокнига «Линии жизни» в&nbsp;твердой тканевой обложке с&nbsp;тиснением по&nbsp;центру" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Классика · Classic</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-classic-emb4" class="cb-ui-product-selection__a">«Линии жизни»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1719,7 +1714,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;9&nbsp;200 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 2&nbsp;300 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="heritage-3">
-					<a href="https://couturebook.ru/produkciya/heritage-3" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/8548847786aed9edb9af9f7.22242748.jpg" alt="Фотокнига Graphite в&nbsp;твердой обложке с&nbsp;паспарту" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/heritage-3" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/16307224036b20f89e602d98.65970358.webp" alt="Фотокнига Graphite в&nbsp;твердой обложке с&nbsp;паспарту" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Наследие · Heritage</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/heritage-3" class="cb-ui-product-selection__a">Graphite</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой обложке с&nbsp;паспарту<br class="cb-ui-product-selection__br">21х30 см · 22 страницы</p>
@@ -1728,14 +1723,14 @@ updatePlayback();
 			</div>
 			<div class="hm-products cb-ui-product-selection__hm-products" data-selection-group="1" data-selection-occasion="3" hidden="">
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="heritage-5">
-					<a href="https://couturebook.ru/produkciya/heritage-5" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/159743437169ce441c2fc071.34599199.jpg" alt="Фотокнига Nature Grey в&nbsp;твердой льняной обложке с&nbsp;паспарту" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/heritage-5" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/5194933906b251d8f361361.05644259.webp" alt="Фотокнига Nature Grey в&nbsp;твердой льняной обложке с&nbsp;паспарту" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Наследие · Heritage</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/heritage-5" class="cb-ui-product-selection__a">Nature Grey</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой льняной обложке с&nbsp;паспарту<br class="cb-ui-product-selection__br">25х35 см · 22 страницы</p>
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;29&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 7&nbsp;498 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-classic-365">
-					<a href="https://couturebook.ru/produkciya/cbk-classic-365" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/51823218169c689b0dfb399.61818639.jpg" alt="Фотокнига 365 в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-classic-365" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/2755528656b251c1ea397c8.47076611.webp" alt="Фотокнига 365 в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Классика · Classic</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-classic-365" class="cb-ui-product-selection__a">365</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1744,7 +1739,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;10&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 2&nbsp;748 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-classic-tree">
-					<a href="https://couturebook.ru/produkciya/cbk-classic-tree" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/148076834369c689ba3beba1.99338174.jpg" alt="Фотокнига Древо в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-classic-tree" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/9677958366b251cc0463f55.93917503.webp" alt="Фотокнига Древо в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Классика · Classic</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-classic-tree" class="cb-ui-product-selection__a">Древо</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1753,7 +1748,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;10&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 2&nbsp;748 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-classic-emb4">
-					<a href="https://couturebook.ru/produkciya/cbk-classic-emb4" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/139184006569ccdfcb56cb41.87272354.jpg" alt="Фотокнига «Линии жизни» в&nbsp;твердой тканевой обложке с&nbsp;тиснением по&nbsp;центру" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-classic-emb4" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/5057766366b2521544a6d88.09960160.webp" alt="Фотокнига «Линии жизни» в&nbsp;твердой тканевой обложке с&nbsp;тиснением по&nbsp;центру" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Классика · Classic</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-classic-emb4" class="cb-ui-product-selection__a">«Линии жизни»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1803,7 +1798,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;8&nbsp;490 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 2&nbsp;123 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-classic-emb5">
-					<a href="https://couturebook.ru/produkciya/cbk-classic-emb5" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/212411151669ccdeb8b9de42.57179846.jpg" alt="Фотокнига «Детская» в&nbsp;твердой тканевой обложке с&nbsp;тиснением по&nbsp;центру" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-classic-emb5" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/16819677706b2521ce42b834.69491282.webp" alt="Фотокнига «Детская» в&nbsp;твердой тканевой обложке с&nbsp;тиснением по&nbsp;центру" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Классика · Classic</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-classic-emb5" class="cb-ui-product-selection__a">«Детская»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1819,7 +1814,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;7&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 1&nbsp;998 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-1">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-1" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/157357131669b93016439cb5.99139969.jpg" alt="Фотокнига «Точка притяжения» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-1" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/6867735316b251ef6bf8348.72871228.webp" alt="Фотокнига «Точка притяжения» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-1" class="cb-ui-product-selection__a">«Точка притяжения»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой фотообложке<br class="cb-ui-product-selection__br">22,5х30 см · от&nbsp;40 до&nbsp;120 страниц</p>
@@ -1835,7 +1830,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;3&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 998 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-4">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-4" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/53398831569b930abbb0e63.39219286.jpg" alt="Фотокнига «Акценты» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-4" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/2176071316b251c5425e6a0.78824791.webp" alt="Фотокнига «Акценты» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-4" class="cb-ui-product-selection__a">«Акценты»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой фотообложке<br class="cb-ui-product-selection__br">22,5х30 см · от&nbsp;40 до&nbsp;120 страниц</p>
@@ -1858,7 +1853,7 @@ updatePlayback();
 			</div>
 			<div class="hm-products cb-ui-product-selection__hm-products" data-selection-group="2" data-selection-occasion="3" hidden="">
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-8">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-8" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/65076875169b9311731cd23.91062112.jpg" alt="Фотокнига «Ничего лишнего» в&nbsp;твердой фотообложке с&nbsp;тиснением" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-8" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/16017616716b251e4bd8d797.50972292.webp" alt="Фотокнига «Ничего лишнего» в&nbsp;твердой фотообложке с&nbsp;тиснением" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-8" class="cb-ui-product-selection__a">«Ничего лишнего»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1867,7 +1862,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;6&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 1&nbsp;748 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-1">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-1" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/157357131669b93016439cb5.99139969.jpg" alt="Фотокнига «Точка притяжения» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-1" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/6867735316b251ef6bf8348.72871228.webp" alt="Фотокнига «Точка притяжения» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-1" class="cb-ui-product-selection__a">«Точка притяжения»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой фотообложке<br class="cb-ui-product-selection__br">22,5х30 см · от&nbsp;40 до&nbsp;120 страниц</p>
@@ -1881,7 +1876,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;7&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 1&nbsp;998 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-7">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-7" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/125578806969b93101bc4a13.26569987.jpg" alt="Фотокнига «Простое и&nbsp;настоящее» в&nbsp;твердой фотообложке с&nbsp;тиснением" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-7" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/3081121336b251e6db53736.92299488.webp" alt="Фотокнига «Простое и&nbsp;настоящее» в&nbsp;твердой фотообложке с&nbsp;тиснением" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-7" class="cb-ui-product-selection__a">«Простое и&nbsp;настоящее»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1899,14 +1894,14 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;7&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 1&nbsp;998 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="heritage-3">
-					<a href="https://couturebook.ru/produkciya/heritage-3" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/8548847786aed9edb9af9f7.22242748.jpg" alt="Фотокнига Graphite в&nbsp;твердой обложке с&nbsp;паспарту" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/heritage-3" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/16307224036b20f89e602d98.65970358.webp" alt="Фотокнига Graphite в&nbsp;твердой обложке с&nbsp;паспарту" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Наследие · Heritage</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/heritage-3" class="cb-ui-product-selection__a">Graphite</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой обложке с&nbsp;паспарту<br class="cb-ui-product-selection__br">21х30 см · 22 страницы</p>
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;24&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 6&nbsp;248 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-classic-365">
-					<a href="https://couturebook.ru/produkciya/cbk-classic-365" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/51823218169c689b0dfb399.61818639.jpg" alt="Фотокнига 365 в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-classic-365" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/2755528656b251c1ea397c8.47076611.webp" alt="Фотокнига 365 в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Классика · Classic</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-classic-365" class="cb-ui-product-selection__a">365</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1926,7 +1921,7 @@ updatePlayback();
 			</div>
 			<div class="hm-products cb-ui-product-selection__hm-products" data-selection-group="3" data-selection-occasion="1" hidden="">
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-4">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-4" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/53398831569b930abbb0e63.39219286.jpg" alt="Фотокнига «Акценты» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-4" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/2176071316b251c5425e6a0.78824791.webp" alt="Фотокнига «Акценты» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-4" class="cb-ui-product-selection__a">«Акценты»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой фотообложке<br class="cb-ui-product-selection__br">22,5х30 см · от&nbsp;40 до&nbsp;120 страниц</p>
@@ -1958,7 +1953,7 @@ updatePlayback();
 			</div>
 			<div class="hm-products cb-ui-product-selection__hm-products" data-selection-group="3" data-selection-occasion="2" hidden="">
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="heritage-2">
-					<a href="https://couturebook.ru/produkciya/heritage-2" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/12399288716aed9ed2e89226.47472372.jpg" alt="Фотокнига Mocha Mousse в&nbsp;твердой обложке с&nbsp;паспарту" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/heritage-2" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/12177981326b20f930065500.25405431.webp" alt="Фотокнига Mocha Mousse в&nbsp;твердой обложке с&nbsp;паспарту" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Наследие · Heritage</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/heritage-2" class="cb-ui-product-selection__a">Mocha Mousse</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой обложке с&nbsp;паспарту<br class="cb-ui-product-selection__br">21х30 см · 22 страницы</p>
@@ -1990,7 +1985,7 @@ updatePlayback();
 			</div>
 			<div class="hm-products cb-ui-product-selection__hm-products" data-selection-group="3" data-selection-occasion="3" hidden="">
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-classic-emb1">
-					<a href="https://couturebook.ru/produkciya/cbk-classic-emb1" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/93758858069ccdf1ae86e33.41090698.jpg" alt="Фотокнига «Свадебная» в&nbsp;твердой жемчужной обложке с&nbsp;тиснением по&nbsp;центру" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-classic-emb1" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/1305995776b251ed40ad306.08770898.webp" alt="Фотокнига «Свадебная» в&nbsp;твердой жемчужной обложке с&nbsp;тиснением по&nbsp;центру" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Классика · Classic</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-classic-emb1" class="cb-ui-product-selection__a">«Свадебная»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -1999,7 +1994,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;6&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 1&nbsp;748 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="heritage-1">
-					<a href="https://couturebook.ru/produkciya/heritage-1" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/10464688569ce43d7d36c24.23877319.jpg" alt="Фотокнига Burgundi в&nbsp;твердой обложке с&nbsp;паспарту" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/heritage-1" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/7392093096b20f6ac1faf60.61303019.webp" alt="Фотокнига Burgundi в&nbsp;твердой обложке с&nbsp;паспарту" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Наследие · Heritage</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/heritage-1" class="cb-ui-product-selection__a">Burgundi</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой обложке с&nbsp;паспарту<br class="cb-ui-product-selection__br">21х30 см · 22 страницы</p>
@@ -2031,7 +2026,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;8&nbsp;490 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 2&nbsp;123 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-6">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-6" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/95909603769b930da0090d8.50355100.jpg" alt="Фотокнига «Здесь‑и‑сейчас» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-6" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/8054669986b251f13369050.99133554.webp" alt="Фотокнига «Здесь‑и‑сейчас» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-6" class="cb-ui-product-selection__a">«Здесь‑и‑сейчас»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой фотообложке<br class="cb-ui-product-selection__br">22,5х30 см · от&nbsp;40 до&nbsp;120 страниц</p>
@@ -2045,7 +2040,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;7&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 1&nbsp;998 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-7">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-7" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/125578806969b93101bc4a13.26569987.jpg" alt="Фотокнига «Простое и&nbsp;настоящее» в&nbsp;твердой фотообложке с&nbsp;тиснением" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-7" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/3081121336b251e6db53736.92299488.webp" alt="Фотокнига «Простое и&nbsp;настоящее» в&nbsp;твердой фотообложке с&nbsp;тиснением" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-7" class="cb-ui-product-selection__a">«Простое и&nbsp;настоящее»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -2056,7 +2051,7 @@ updatePlayback();
 			</div>
 			<div class="hm-products cb-ui-product-selection__hm-products" data-selection-group="4" data-selection-occasion="1" hidden="">
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-7">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-7" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/125578806969b93101bc4a13.26569987.jpg" alt="Фотокнига «Простое и&nbsp;настоящее» в&nbsp;твердой фотообложке с&nbsp;тиснением" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-7" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/3081121336b251e6db53736.92299488.webp" alt="Фотокнига «Простое и&nbsp;настоящее» в&nbsp;твердой фотообложке с&nbsp;тиснением" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-7" class="cb-ui-product-selection__a">«Простое и&nbsp;настоящее»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -2065,7 +2060,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;6&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 1&nbsp;748 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-6">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-6" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/95909603769b930da0090d8.50355100.jpg" alt="Фотокнига «Здесь‑и‑сейчас» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-6" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/8054669986b251f13369050.99133554.webp" alt="Фотокнига «Здесь‑и‑сейчас» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-6" class="cb-ui-product-selection__a">«Здесь‑и‑сейчас»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой фотообложке<br class="cb-ui-product-selection__br">22,5х30 см · от&nbsp;40 до&nbsp;120 страниц</p>
@@ -2095,7 +2090,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;2&nbsp;990 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 748 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-4">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-4" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/53398831569b930abbb0e63.39219286.jpg" alt="Фотокнига «Акценты» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-4" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/2176071316b251c5425e6a0.78824791.webp" alt="Фотокнига «Акценты» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-4" class="cb-ui-product-selection__a">«Акценты»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой фотообложке<br class="cb-ui-product-selection__br">22,5х30 см · от&nbsp;40 до&nbsp;120 страниц</p>
@@ -2120,7 +2115,7 @@ updatePlayback();
 			</div>
 			<div class="hm-products cb-ui-product-selection__hm-products" data-selection-group="4" data-selection-occasion="3" hidden="">
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-6">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-6" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/95909603769b930da0090d8.50355100.jpg" alt="Фотокнига «Здесь‑и‑сейчас» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-6" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/8054669986b251f13369050.99133554.webp" alt="Фотокнига «Здесь‑и‑сейчас» в&nbsp;твердой фотообложке" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-6" class="cb-ui-product-selection__a">«Здесь‑и‑сейчас»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">в&nbsp;твердой фотообложке<br class="cb-ui-product-selection__br">22,5х30 см · от&nbsp;40 до&nbsp;120 страниц</p>
@@ -2134,7 +2129,7 @@ updatePlayback();
 					<p class="hm-price cb-ui-product-selection__hm-price cb-ui-product-selection__description">от&nbsp;1&nbsp;690 ₽ <small class="cb-ui-product-selection__small">или&nbsp;4 × 423 ₽ с&nbsp;Долями</small></p>
 				</article>
 				<article class="hm-product cb-ui-product-selection__hm-product" data-product="cbk-mini-8">
-					<a href="https://couturebook.ru/produkciya/cbk-mini-8" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/65076875169b9311731cd23.91062112.jpg" alt="Фотокнига «Ничего лишнего» в&nbsp;твердой фотообложке с&nbsp;тиснением" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
+					<a href="https://couturebook.ru/produkciya/cbk-mini-8" class="hm-product-photo cb-ui-product-selection__hm-product-photo"><img src="https://static0.wow2print.com/storage/1619/store/product/16017616716b251e4bd8d797.50972292.webp" alt="Фотокнига «Ничего лишнего» в&nbsp;твердой фотообложке с&nbsp;тиснением" loading="lazy" decoding="async" class="cb-ui-product-selection__img"></a>
 					<p class="hm-product-collection cb-ui-product-selection__hm-product-collection cb-ui-product-selection__description">Минимализм · Minimalism</p>
 					<h3 class="cb-ui-product-selection__h3 cb-ui-product-selection__item-title"><a href="https://couturebook.ru/produkciya/cbk-mini-8" class="cb-ui-product-selection__a">«Ничего лишнего»</a></h3>
 					<p class="hm-product-description cb-ui-product-selection__hm-product-description cb-ui-product-selection__description">
@@ -2173,7 +2168,7 @@ updatePlayback();
 			</section>
 		</div>
 		<div class="hm-section hm-paths cb-ui-split__hm-section">
-			<ol class="hm-steps hm-inner cb-ui-split__hm-steps">
+			<ol class="hm-steps hm-inner cb-ui-split__hm-steps cb-landing-grid">
 				<li class="cb-ui-split__li">
 					<span class="cb-ui-split__span">01</span>
 					<h3 class="cb-ui-split__h3 cb-ui-split__item-title">Соберем за&nbsp;вас</h3>
@@ -2198,19 +2193,9 @@ updatePlayback();
 			</ol>
 		</div>
 	</section>
-	<section class="cb-certificate cb-ui-split" data-cb-ui-block="split" data-cb-ui-variant="home-09">
-		<picture class="cb-ui-split__picture">
-			<source media="(max-width: 767px)" srcset="https://static0.wow2print.com/storage/1619/content/image/19655324766b081a16d6c438.98283254.jpg" width="800" height="800" class="cb-ui-split__source">
-			<img src="https://static0.wow2print.com/storage/1619/content/image/2160261036b081a164f4a37.57870138.jpg" width="1440" height="960" alt="Девушка в&nbsp;красных перчатках держит подарочный сертификат Couture Book" loading="lazy" decoding="async" class="cb-ui-split__img">
-		</picture>
-		<div class="cb-certificate__copy cb-ui-split__cb-certificate--copy">
-			<h2 class="cb-ui-split__h2 cb-ui-split__title">Некоторые <em class="cb-ui-split__em">моменты</em> переживут <em class="cb-ui-split__em">тренды,</em> и&nbsp;смену гаджетов</h2>
-			<p class="cb-ui-split__p cb-ui-split__description">Подарите любимым сертификат на&nbsp;фотокнигу. Владелец самостоятельно выберет фотографии и&nbsp;оформление для&nbsp;ценных воспоминаний  –  в&nbsp;книге ручной работы, которая станет частью интерьера</p>
-			<a class="cb-ui-split__cb-certificate--button cb-ui-split__button cb-ui-buttons__button cb-ui-buttons__button--bronze" href="https://couturebook.ru/produkciya/el-sertificat-cbk">Подарить сертификат</a>
-		</div>
-	</section>
+	<div class="widget-container" data-local-widget="local-collection-certificate">Тренды и смена гаджетов</div>
 	<section class="hm-section hm-manifesto hm-tartan cb-ui-quote" data-cb-ui-block="quote" data-cb-ui-variant="home-10">
-		<div class="hm-heading cb-ui-quote__hm-heading">
+		<div class="hm-heading cb-ui-quote__hm-heading cb-landing-band">
 			<p class="hm-kicker cb-ui-quote__hm-kicker cb-ui-quote__kicker cb-ui-quote__description" data-cb-ui-kicker="">Это не&nbsp;просто фотографии</p>
 			<h2 class="cb-ui-quote__h2 cb-ui-quote__title cb-ui-quote__text">
 					Яркие <em class="cb-ui-quote__em">кадры</em>, текстура бумаги, объем книги.<br class="cb-ui-quote__br">Все что&nbsp;не&nbsp;передать через&nbsp;экран,&nbsp;—
@@ -2220,15 +2205,12 @@ updatePlayback();
 	</section>
 	<div class="hm-seasonal hm-giving-module">
 		<section class="ny-section ny-gift-section cb-ui-gift-grid" aria-labelledby="ny-gift-title" data-cb-ui-block="gift-grid" data-cb-ui-variant="home-11">
-			<div class="ny-head cb-ui-gift-grid__ny-head">
-				<p class="ny-kicker cb-ui-gift-grid__ny-kicker cb-ui-gift-grid__kicker cb-ui-gift-grid__description" data-cb-ui-kicker="">Красиво и&nbsp;нестандартно</p>
-				<h2 id="ny-gift-title" class="cb-ui-gift-grid__h2 cb-ui-gift-grid__title">Оформите фотокнигу как&nbsp;<em class="cb-ui-gift-grid__em">подарок</em></h2>
-				<p class="cb-ui-gift-grid__p cb-ui-gift-grid__description">
-						Ваши снимки, бережно оформленные в&nbsp;стильную книгу, станут оригинальным подарком и&nbsp;знаком внимания
-						для&nbsp;семьи, друзей или&nbsp;коллег
-					</p>
-			</div>
-			<div class="ny-gift-grid ny-wrap cb-ui-gift-grid__ny-gift-grid">
+			<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+				<p data-cb-ui-kicker="" class="cb-collection-kicker">Красиво и&nbsp;нестандартно</p>
+				<h2 id="ny-gift-title">Оформите фотокнигу как&nbsp;<em class="cb-ui-gift-grid__em">подарок</em></h2>
+				<p> Ваши снимки, бережно оформленные в&nbsp;стильную книгу, станут оригинальным подарком и&nbsp;знаком внимания для&nbsp;семьи, друзей или&nbsp;коллег </p>
+			</header>
+			<div class="ny-gift-grid ny-wrap cb-ui-gift-grid__ny-gift-grid cb-landing-grid">
 				<article class="ny-gift cb-ui-gift-grid__ny-gift">
 					<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" class="cb-ui-gift-grid__svg">
 							<path d="M16 8c-4-3-8-3-13-2v18c5-1 9-1 13 2 4-3 8-3 13-2V6c-5-1-9-1-13 2Zm0 0v18m4-15h5v6h-5z" class="cb-ui-gift-grid__path"></path>
@@ -2261,11 +2243,11 @@ updatePlayback();
 		</section>
 	</div>
 	<section class="hm-section hm-business cb-ui-feature-grid" data-cb-ui-block="feature-grid" data-cb-ui-variant="home-12">
-		<div class="hm-inner cb-ui-feature-grid__hm-inner">
-			<div class="hm-heading cb-ui-feature-grid__hm-heading">
-				<p class="hm-kicker cb-ui-feature-grid__hm-kicker cb-ui-feature-grid__kicker cb-ui-feature-grid__description" data-cb-ui-kicker="">Фотографам и&nbsp;брендам</p>
-				<h2 class="cb-ui-feature-grid__h2 cb-ui-feature-grid__title">Для&nbsp;<em class="cb-ui-feature-grid__em">искусства</em> и&nbsp;бизнеса</h2>
-			</div>
+		<div class="hm-inner cb-ui-feature-grid__hm-inner cb-landing-grid">
+			<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+				<p data-cb-ui-kicker="" class="cb-collection-kicker">Фотографам и&nbsp;брендам</p>
+				<h2>Для&nbsp;<em class="cb-ui-feature-grid__em">искусства</em> и&nbsp;бизнеса</h2>
+			</header>
 			<div class="hm-business-grid cb-ui-feature-grid__hm-business-grid">
 				<article class="cb-ui-feature-grid__article">
 					<img class="cb-ui-feature-grid__img" src="https://static0.wow2print.com/storage/1619/content/image/14993689146b055b2d83a069.85264371.jpg" alt="Фотограф работает над&nbsp;портретом в&nbsp;студии" loading="lazy" decoding="async">
@@ -2290,12 +2272,12 @@ updatePlayback();
 	</section>
 	<div class="hm-service hm-reviews-module cb-ui-reviews" data-cb-ui-block="reviews" data-cb-ui-variant="home-13">
 		<section class="sec rev cb-ui-reviews__sec" id="otzyvy" aria-labelledby="h-rev">
-			<div class="w cb-ui-reviews__w">
-				<div class="head c cb-ui-reviews__head">
-					<p class="over cb-ui-reviews__over cb-ui-reviews__description" data-cb-ui-kicker="">Отзывы</p>
-					<h2 id="h-rev" class="cb-ui-reviews__h2 cb-ui-reviews__title">Что&nbsp;говорят <em class="cb-ui-reviews__em">клиенты</em></h2>
-					<p class="lead cb-ui-reviews__lead cb-ui-reviews__description">Впечатления клиентов, которые уже получили свои книги&nbsp;– на&nbsp;Яндекс Картах</p>
-				</div>
+			<div class="w cb-ui-reviews__w cb-landing-grid">
+				<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+					<p data-cb-ui-kicker="" class="cb-collection-kicker">Отзывы</p>
+					<h2 id="h-rev">Что&nbsp;говорят <em class="cb-ui-reviews__em">клиенты</em></h2>
+					<p>Впечатления клиентов, которые уже получили свои книги&nbsp;– на&nbsp;Яндекс Картах</p>
+				</header>
 				<div class="rev-sum cb-ui-reviews__rev-sum">
 					<span class="text-accent rev-num cb-ui-reviews__text-accent">5,0</span>
 					<div class="cb-ui-reviews__div">
@@ -2338,7 +2320,7 @@ updatePlayback();
 		</section>
 	</div>
 	<section class="hm-section hm-bottom cb-ui-feature-grid" data-cb-ui-block="feature-grid" data-cb-ui-variant="home-14">
-		<div class="hm-inner cb-ui-feature-grid__hm-inner">
+		<div class="hm-inner cb-ui-feature-grid__hm-inner cb-landing-grid">
 			<h2 class="hm-comfort-title cb-ui-feature-grid__hm-comfort-title cb-ui-feature-grid__title">
 				<a href="s-nami-komfortno.html" class="cb-ui-feature-grid__a">С&nbsp;нами <em class="cb-ui-feature-grid__em">комфортно</em></a>
 			</h2>
@@ -2383,7 +2365,7 @@ updatePlayback();
 				</article>
 			</div>
 			<div class="hm-seasonal hm-community-module cb-ui-feature-grid__hm-seasonal">
-				<div class="ny-community ny-wrap cb-ui-feature-grid__ny-community">
+				<div class="ny-community ny-wrap cb-ui-feature-grid__ny-community cb-ui-community" data-cb-ui-block="community" data-cb-ui-variant="happy-new-year-13">
 					<section class="ny-community-card cb-ui-feature-grid__ny-community-card" aria-labelledby="ny-social-title">
 						<p class="ny-kicker cb-ui-feature-grid__ny-kicker cb-ui-feature-grid__kicker cb-ui-feature-grid__description" data-cb-ui-kicker="">Начните сейчас</p>
 						<h2 id="ny-social-title" class="cb-ui-feature-grid__h2 cb-ui-feature-grid__title">Будьте в&nbsp;курсе трендов и&nbsp;событий</h2>
@@ -2415,10 +2397,10 @@ updatePlayback();
 				</div>
 			</div>
 			<section class="hm-blog cb-ui-feature-grid__hm-blog">
-				<div class="hm-heading cb-ui-feature-grid__hm-heading">
-					<p class="hm-kicker cb-ui-feature-grid__hm-kicker cb-ui-feature-grid__kicker cb-ui-feature-grid__description" data-cb-ui-kicker=""><a href="https://couturebook.ru/blog" class="cb-ui-feature-grid__a">Блог</a></p>
-					<h2 class="cb-ui-feature-grid__h2 cb-ui-feature-grid__title">Советы, идеи и&nbsp;<em class="cb-ui-feature-grid__em">вдохновение</em></h2>
-				</div>
+				<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+					<p data-cb-ui-kicker="" class="cb-collection-kicker"><a href="https://couturebook.ru/blog" class="cb-ui-feature-grid__a">Блог</a></p>
+					<h2>Советы, идеи и&nbsp;<em class="cb-ui-feature-grid__em">вдохновение</em></h2>
+				</header>
 				<div class="hm-blog-grid cb-ui-feature-grid__hm-blog-grid">
 					<article class="cb-ui-feature-grid__article">
 						<a href="https://couturebook.ru/blog/4-kanona-pozicionirovaniya-tisneniya-dlya-avtorskoy-fotoknigi" class="cb-ui-feature-grid__a"><img src="https://static0.wow2print.com/storage/1619/content/blog/9020879296af2bd2acfe2c6.77835886.jpg" alt="4 канона позиционирования тиснения для&nbsp;авторской фотокниги" loading="lazy" decoding="async" class="cb-ui-feature-grid__img"></a>
@@ -2453,106 +2435,7 @@ updatePlayback();
 			</section>
 		</div>
 	</section>
-</div>
-<script>
-		(() => {
-		  'use strict';
-		  const root = document.querySelector('.cb-home');
-		  if (!root) return;
-		  const tabs = [...root.querySelectorAll('[data-tab]')];
-		  const panel = root.querySelector('#event-products');
-		  const occasionGroups = [...root.querySelectorAll('[data-occasion-group]')];
-		  const selections = [...panel.querySelectorAll('[data-selection-group]')];
-		  let current = 0;
-		  function chooseOccasion(index) {
-		    const group = occasionGroups[current];
-		    group.querySelectorAll('[data-occasion-choice]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.occasionChoice) === index)));
-		    selections.forEach(selection => {
-		      selection.hidden = Number(selection.dataset.selectionGroup) !== current || Number(selection.dataset.selectionOccasion) !== index;
-		    });
-		    const occasion = group.querySelector('[aria-pressed="true"]');
-		    root.querySelector('#selection-status').textContent = `Подборка: ${tabs[current].textContent.trim()}, ${occasion.textContent}`;
-		  }
-		  function selectTab(index, occasion = 0) {
-		    current = index;
-		    tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; });
-		    // Keep the selected tab visible inside its own scrolling row.
-		    const tabRow = root.querySelector('.hm-tabs');
-		    const tabRect = tabs[index].getBoundingClientRect();
-		    const rowRect = tabRow.getBoundingClientRect();
-		    if (tabRect.left < rowRect.left) tabRow.scrollLeft += tabRect.left - rowRect.left;
-		    else if (tabRect.right > rowRect.right) tabRow.scrollLeft += tabRect.right - rowRect.right;
-		    panel.setAttribute('aria-labelledby', tabs[index].id);
-		    occasionGroups.forEach((group, i) => { group.hidden = i !== index; });
-		    occasionGroups[index].scrollLeft = 0;
-		    chooseOccasion(occasion);
-		  }
-		  tabs.forEach((tab, index) => {
-		    tab.addEventListener('click', () => selectTab(index));
-		    tab.addEventListener('keydown', event => {
-		      let next;
-		      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-		      if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
-		      if (event.key === 'Home') next = 0;
-		      if (event.key === 'End') next = tabs.length - 1;
-		      if (next === undefined) return;
-		      event.preventDefault(); selectTab(next); tabs[next].focus();
-		    });
-		  });
-		  occasionGroups.forEach(group => group.addEventListener('click', event => {
-		    const button = event.target.closest('[data-occasion-choice]');
-		    if (button) chooseOccasion(Number(button.dataset.occasionChoice));
-		  }));
-		  root.querySelectorAll('[data-event]').forEach(link => link.addEventListener('click', () => {
-		    selectTab(Number(link.dataset.event), Number(link.dataset.occasion));
-		  }));
-		  // Same native scroll/snap and pagination behavior as the New Year event cards.
-		  const eventTrack = root.querySelector('.ny-events-grid');
-		  const eventCards = [...eventTrack.children];
-		  const eventPagination = root.querySelector('.hm-events-module .ny-carousel-pagination');
-		  const eventButtons = [...eventPagination.querySelectorAll('button')];
-		  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-		  const mobile = matchMedia('(max-width: 767px)');
-		  const offset = card => card.getBoundingClientRect().left - eventCards[0].getBoundingClientRect().left;
-		  function updateEventCard() {
-		    if (!mobile.matches) return;
-		    const active = eventCards.reduce((nearest,card) => Math.abs(offset(card)-eventTrack.scrollLeft)<Math.abs(offset(nearest)-eventTrack.scrollLeft)?card:nearest);
-		    eventCards.forEach((card,index) => {
-		      card.classList.toggle('is-active',card===active);
-		      if(card===active)eventButtons[index].setAttribute('aria-current','true');
-		      else eventButtons[index].removeAttribute('aria-current');
-		    });
-		  }
-		  eventButtons.forEach((button,index)=>button.addEventListener('click',()=>eventTrack.scrollTo({left:offset(eventCards[index]),behavior:reducedMotion.matches?'instant':'smooth'})));
-		  eventTrack.addEventListener('scroll',updateEventCard,{passive:true});
-		  mobile.addEventListener('change',updateEventCard);
-		  new ResizeObserver(updateEventCard).observe(eventTrack);
-		  updateEventCard();
-		  const form = root.querySelector('#home-subscribe');
-		  form.addEventListener('submit', async event => {
-		    event.preventDefault();
-		    if (!form.reportValidity() || form.dataset.pending === 'true') return;
-		    const button = form.querySelector('button');
-		    const email = form.elements.email;
-		    const status = form.querySelector('[role="status"]');
-		    const controller = new AbortController();
-		    const timeout = setTimeout(() => controller.abort(), 15000);
-		    form.dataset.pending = 'true'; button.disabled = true; email.readOnly = true; form.setAttribute('aria-busy','true');
-		    status.textContent = 'Отправляем заявку на подписку…';
-		    try {
-		      const response = await fetch(form.action, {method:'POST',body:new FormData(form),signal:controller.signal});
-		      if (!response.ok) throw new Error('Request failed');
-		      status.textContent = 'Спасибо за подписку! Проверьте почту, чтобы подтвердить подписку.';
-		      form.reset();
-		    } catch {
-		      status.textContent = 'Не удалось отправить заявку. Попробуйте еще раз.';
-		    } finally {
-		      clearTimeout(timeout); button.disabled = false; email.readOnly = false; form.dataset.pending = 'false'; form.removeAttribute('aria-busy');
-		    }
-		  });
-		})();
-	</script>
-<div class="container mt-6 cb-ui-editorial cb-ui-seo" data-cb-ui-block="editorial" data-cb-ui-variant="home-15">
+<div class="cb-ui-editorial cb-ui-seo cb-landing-grid" data-cb-ui-block="editorial" data-cb-ui-variant="home-15">
 	<div class="cb-ui-seo__copy">
 		<div class="cb-ui-seo__column">
 			<h2 class="cb-ui-editorial__h2 cb-ui-editorial__title">Добро пожаловать в&nbsp;мир COUTURE BOOK!</h2>
@@ -2705,4 +2588,102 @@ updatePlayback();
 		</div>
 	</div>
 	<details class="cb-ui-seo__toggle"><summary class="cb-ui-seo__summary"><span class="cb-ui-seo__more">Читать далее</span><span class="cb-ui-seo__less">Скрыть</span></summary></details>
-</div>
+</div></div>
+<script>
+		(() => {
+		  'use strict';
+		  const root = document.querySelector('.cb-home');
+		  if (!root) return;
+		  const tabs = [...root.querySelectorAll('[data-tab]')];
+		  const panel = root.querySelector('#event-products');
+		  const occasionGroups = [...root.querySelectorAll('[data-occasion-group]')];
+		  const selections = [...panel.querySelectorAll('[data-selection-group]')];
+		  let current = 0;
+		  function chooseOccasion(index) {
+		    const group = occasionGroups[current];
+		    group.querySelectorAll('[data-occasion-choice]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.occasionChoice) === index)));
+		    selections.forEach(selection => {
+		      selection.hidden = Number(selection.dataset.selectionGroup) !== current || Number(selection.dataset.selectionOccasion) !== index;
+		    });
+		    const occasion = group.querySelector('[aria-pressed="true"]');
+		    root.querySelector('#selection-status').textContent = `Подборка: ${tabs[current].textContent.trim()}, ${occasion.textContent}`;
+		  }
+		  function selectTab(index, occasion = 0) {
+		    current = index;
+		    tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; });
+		    // Keep the selected tab visible inside its own scrolling row.
+		    const tabRow = root.querySelector('.hm-tabs');
+		    const tabRect = tabs[index].getBoundingClientRect();
+		    const rowRect = tabRow.getBoundingClientRect();
+		    if (tabRect.left < rowRect.left) tabRow.scrollLeft += tabRect.left - rowRect.left;
+		    else if (tabRect.right > rowRect.right) tabRow.scrollLeft += tabRect.right - rowRect.right;
+		    panel.setAttribute('aria-labelledby', tabs[index].id);
+		    occasionGroups.forEach((group, i) => { group.hidden = i !== index; });
+		    occasionGroups[index].scrollLeft = 0;
+		    chooseOccasion(occasion);
+		  }
+		  tabs.forEach((tab, index) => {
+		    tab.addEventListener('click', () => selectTab(index));
+		    tab.addEventListener('keydown', event => {
+		      let next;
+		      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+		      if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+		      if (event.key === 'Home') next = 0;
+		      if (event.key === 'End') next = tabs.length - 1;
+		      if (next === undefined) return;
+		      event.preventDefault(); selectTab(next); tabs[next].focus();
+		    });
+		  });
+		  occasionGroups.forEach(group => group.addEventListener('click', event => {
+		    const button = event.target.closest('[data-occasion-choice]');
+		    if (button) chooseOccasion(Number(button.dataset.occasionChoice));
+		  }));
+		  root.querySelectorAll('[data-event]').forEach(link => link.addEventListener('click', () => {
+		    selectTab(Number(link.dataset.event), Number(link.dataset.occasion));
+		  }));
+		  // Same native scroll/snap and pagination behavior as the New Year event cards.
+		  const eventTrack = root.querySelector('.ny-events-grid');
+		  const eventCards = [...eventTrack.children];
+		  const eventPagination = root.querySelector('.hm-events-module .ny-carousel-pagination');
+		  const eventButtons = [...eventPagination.querySelectorAll('button')];
+		  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+		  const mobile = matchMedia('(max-width: 767px)');
+		  const offset = card => card.getBoundingClientRect().left - eventCards[0].getBoundingClientRect().left;
+		  function updateEventCard() {
+		    if (!mobile.matches) return;
+		    const active = eventCards.reduce((nearest,card) => Math.abs(offset(card)-eventTrack.scrollLeft)<Math.abs(offset(nearest)-eventTrack.scrollLeft)?card:nearest);
+		    eventCards.forEach((card,index) => {
+		      card.classList.toggle('is-active',card===active);
+		      if(card===active)eventButtons[index].setAttribute('aria-current','true');
+		      else eventButtons[index].removeAttribute('aria-current');
+		    });
+		  }
+		  eventButtons.forEach((button,index)=>button.addEventListener('click',()=>eventTrack.scrollTo({left:offset(eventCards[index]),behavior:reducedMotion.matches?'instant':'smooth'})));
+		  eventTrack.addEventListener('scroll',updateEventCard,{passive:true});
+		  mobile.addEventListener('change',updateEventCard);
+		  new ResizeObserver(updateEventCard).observe(eventTrack);
+		  updateEventCard();
+		  const form = root.querySelector('#home-subscribe');
+		  form.addEventListener('submit', async event => {
+		    event.preventDefault();
+		    if (!form.reportValidity() || form.dataset.pending === 'true') return;
+		    const button = form.querySelector('button');
+		    const email = form.elements.email;
+		    const status = form.querySelector('[role="status"]');
+		    const controller = new AbortController();
+		    const timeout = setTimeout(() => controller.abort(), 15000);
+		    form.dataset.pending = 'true'; button.disabled = true; email.readOnly = true; form.setAttribute('aria-busy','true');
+		    status.textContent = 'Отправляем заявку на подписку…';
+		    try {
+		      const response = await fetch(form.action, {method:'POST',body:new FormData(form),signal:controller.signal});
+		      if (!response.ok) throw new Error('Request failed');
+		      status.textContent = 'Спасибо за подписку! Проверьте почту, чтобы подтвердить подписку.';
+		      form.reset();
+		    } catch {
+		      status.textContent = 'Не удалось отправить заявку. Попробуйте еще раз.';
+		    } finally {
+		      clearTimeout(timeout); button.disabled = false; email.readOnly = false; form.dataset.pending = 'false'; form.removeAttribute('aria-busy');
+		    }
+		  });
+		})();
+	</script>

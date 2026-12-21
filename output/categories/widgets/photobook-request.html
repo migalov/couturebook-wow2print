@@ -37,8 +37,8 @@
 .cb-photobook-request .request-bitrix .b24-form-success .b24-form-state-text em{font-family:inherit;font-weight:300;font-style:italic;color:inherit}
 .cb-photobook-request .request-bitrix .b24-form-success-icon,.cb-photobook-request .request-bitrix .b24-form-success .b24-form-inner-box,.cb-photobook-request .request-bitrix .b24-form-header-padding{display:none}
 .cb-photobook-request .request-bitrix .b24-form-content{padding:0}
-.cb-photobook-request .request-bitrix .b24-form-sign{margin:16px 0 0;padding:0;justify-content:flex-start}
-.cb-photobook-request .request-bitrix .b24-form-sign-abuse{display:block;margin:0;padding:0;text-align:left}
+.cb-photobook-request .request-bitrix .b24-form-sign:has(.b24-form-sign-abuse:only-child){display:none!important}
+.cb-photobook-request .request-bitrix .b24-form-sign-abuse,.cb-photobook-request .request-bitrix .b24-form-field-agreement .b24-form-control-required{display:none!important}
 .cb-photobook-request .request-bitrix .b24-form-content form>div:has(>.b24-form-field):not([data-testid=crm-agreements-root]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px 24px;grid-auto-flow:row dense;reading-flow:grid-columns}
 .cb-photobook-request .request-bitrix .b24-form-field{min-width:0;margin-bottom:0}
 .cb-photobook-request .request-bitrix .b24-form-field[data-request-field]{order:var(--request-field-order);grid-column:2}

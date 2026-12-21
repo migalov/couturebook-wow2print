@@ -193,3 +193,5 @@ for (const {id} of JSON.parse(await read('data/pages.json')).filter(p => p.categ
   }
 }
 await fs.cp('public/assets/collections','output/categories/assets/collections',{recursive:true});
+import {syncCollections} from '../lib/collection-schema.mjs';
+await syncCollections();

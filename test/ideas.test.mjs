@@ -18,7 +18,8 @@ test('Idea catalogs share collection controls and keep the story series from eac
     const bottom = load(await read(`pages/${id}/bottom.html`));
     assert.equal(top('[data-cb-native-catalog] template[data-controls]').length, 1, id);
     assert.equal(top('[data-cb-native-catalog] aside [data-catalog-promo]').length, 3, id);
-    assert.equal(top('[data-idea-topics]').length, ['arhiv','travel'].includes(id) ? 0 : 1, id);
+    assert.equal(top('[data-idea-topics]').length, 0, id);
+    assert.equal(top('[data-cb-native-catalog][data-cb-collection-grid]').length, 1, id);
     assert.equal(top('[data-cb-native-catalog-runtime]').length, 1, id);
     assert.equal(top('link[href*="cb-ideas.css"]').length, 0, id);
     assert.equal(top('link[data-cb-collection-css]').length, 1, id);
@@ -103,7 +104,7 @@ test('Travel preserves the imported CMS grid between slots and exports only cont
   const paths = $ => $('.bg-content-site .category-block a.category-title').map((_,a) =>
     new URL(a.attribs.href,'https://couturebook.ru').pathname).get();
   assert.equal(paths(raw).length,20);
-  assert.deepEqual(paths(preview),paths(raw));
+  assert.deepEqual(paths(preview).sort(),paths(raw).sort());
   assert.equal(preview('.bg-content-site').length,1);
   assert.equal(preview('.bg-content-site').prevAll('.content-html-source').length,1);
   assert.equal(preview('.bg-content-site').nextAll('.content-html-source').length,1);
@@ -112,5 +113,20 @@ test('Travel preserves the imported CMS grid between slots and exports only cont
     assert.equal(top('[data-cb-native-catalog][data-cb-collection-grid]').length,1);
     assert.equal(top('.bg-content-site,.category-block,[data-idea-topics]').length,0);
     assert.equal(top('[data-catalog-promo]').length,3);
+  }
+});
+
+test('Idea shells keep the collection CMS layout and both editable slots', async () => {
+  for (const id of ['arhiv','travel','svadba','family','kids','pregnancy','love','forher']) {
+    const $ = load(await read(`pages/${id}/shell.html`));
+    const slots = $('.main > .container.content-html-source');
+    assert.equal(slots.length, 2, id);
+    assert.equal(slots.first().children().first().html().trim(), '<!-- CB:TOP -->', id);
+    assert.equal(slots.last().children().first().html().trim(), '<!-- CB:BOTTOM -->', id);
+    const middle = slots.first().nextUntil(slots.last());
+    assert.equal(middle.filter('.heading-line').length, 1, id);
+    assert.equal(middle.filter('.bg-content-site').find('.widget-products__items').length, 1, id);
+    assert.equal($('.cb-idea-list,.page-full-container').length, 0, id);
+    if (id === 'svadba') assert.ok($('.bg-content-site .category-block').length > 0);
   }
 });

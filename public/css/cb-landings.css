@@ -1,0 +1,63 @@
+/* Content width follows the collection steps and catalog. */
+.cb-landing.cb-status {
+  --landing-space:64px;
+  --landing-gap:40px;
+  --landing-width:min(100%,var(--cb-collection-container));
+}
+@media(max-width:767px) {
+  .cb-landing.cb-status { --landing-space:48px; --landing-gap:24px }
+}
+.cb-landing.cb-status :is(.cb-landing-grid,.ny-widget.ny-wrap) {
+  box-sizing:border-box;
+  width:calc(var(--landing-width) - 2 * var(--cb-collection-gutter)) !important;
+  max-width:none !important;
+  margin-inline:auto !important;
+  padding-inline:0 !important;
+}
+.cb-landing.cb-status .hm-bottom .ny-community {
+  width:100%;margin:var(--landing-space) auto;padding:0;
+}
+.cb-landing.cb-status .cb-ui-seo {margin-block:0;padding-block:var(--landing-space)}
+.cb-landing.cb-status .cb-collection-heading {
+  padding:0 var(--cb-collection-gutter);
+  margin:0 auto var(--landing-gap);
+}
+.cb-landing.cb-status :is(.hm-inner,.w) .cb-collection-heading {padding-inline:0}
+.cb-landing.cb-status .cb-collection-heading h2:last-child,
+.cb-landing.cb-status .hm-brand .cb-collection-heading {margin-bottom:0}
+.cb-landing.cb-status .cb-collection-heading + :is(div,ol,.hm-tabs),
+.cb-landing.cb-status .ny-events .ny-events-grid {margin-top:0}
+.cb-landing.cb-status .ny-events .cb-landing-band {margin-bottom:var(--landing-gap)}
+.cb-landing.cb-status .ny-events .cb-landing-band > p:last-child {color:white}
+.cb-landing.cb-status :is(.ny-section,.ny-events,.ny-band) {padding-block:var(--landing-space)}
+.cb-landing.cb-status .ny-community {margin-block:0;padding-block:var(--landing-space) 0}
+.cb-landing.cb-status .ny-faq {padding-top:var(--landing-space)}
+.cb-landing.cb-status .cb-request {margin-top:var(--landing-space)}
+#home-main.cb-landing .hm-brand {max-width:960px;padding-top:var(--landing-space)}
+#home-main.cb-landing .hm-collection-grid {gap:24px}
+@media(max-width:767px) {
+  #home-main.cb-landing .hm-collection-grid {gap:24px 16px}
+}
+.cb-landing.cb-status .cb-collection-gallery figure:focus-within {outline:2px solid currentColor;outline-offset:-2px}
+.cb-landing.cb-status .cb-collection-gallery .ny-story-arrow {width:20px;height:20px;vertical-align:middle}
+.cb-landing.cb-status .cb-ui-steps.cb-ui-steps--light {padding:0}
+.cb-landing.cb-status .cb-ui-steps--light > .cb-landing-steps {
+  max-width:none;
+  padding-block:var(--landing-space);
+}
+.cb-landing.cb-status .cb-ui-steps--light .cb-ui-steps__list {margin-block:0}
+.cb-landing.cb-status .ny-service > .cb-request {padding-block:0}
+#home-main.cb-landing .hm-collections {padding-inline:0}
+#home-main.cb-landing .hm-start {padding-inline:0}
+#home-main.cb-landing .hm-start .cb-ui-steps__list {margin-top:0}
+#home-main.cb-landing .hm-start .cb-collection-heading {margin-bottom:var(--landing-gap)}
+.content-html-source #cb-hero-main.cb-ui-banner-slider.cb-slider {width:100%;margin-inline:0}
+.cb-landing.cb-status .cb-collection-gallery figure > a {position:absolute;inset:0;display:grid;align-items:end;justify-items:end;padding:20px;color:white}
+.cb-landing.cb-status .cb-collection-gallery figcaption {padding-right:52px}
+/* Each imported home block declares its own spacing variables. */
+#home-main.cb-landing [data-cb-ui-block] {
+  --hm-section-gap:var(--landing-space);
+  --hm-section-inset:calc(var(--landing-space) / 2);
+}
+#home-main.cb-landing :is(.ny-events,.hm-manifesto,.ny-gift-section) {padding-block:var(--landing-space)}
+#home-main.cb-landing .hm-manifesto {border-top:0}
