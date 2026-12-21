@@ -3252,6 +3252,22 @@
     "https://couturebook.ru/css/5.1.5.83/aa827ab5e7c1407132c0abea9aacf73c.css": {
       "local": "/assets/mirror/0da919542205b73f8e6e.css",
       "bytes": 301051
+    },
+    "https://couturebook.ru/css/5.1.5.83/a47546fbb2ab077ca6b1216c386efc6e.css": {
+      "local": "/assets/mirror/4327d81306924112b26a.css",
+      "bytes": 302094
+    },
+    "https://couturebook.ru/js/cbh.min.js?v=8": {
+      "local": "/assets/mirror/0a6a707f6cdc420c7b94.js",
+      "bytes": 10962
+    },
+    "https://couturebook.ru/css/global.css?v=6": {
+      "local": "/assets/mirror/f6850a47f150a6d7271c.css",
+      "bytes": 5091
+    },
+    "https://couturebook.ru/css/cbh.min.css?v=11": {
+      "local": "/assets/mirror/faaf8a916c882b5b520d.css",
+      "bytes": 28349
     }
   },
   "failures": [

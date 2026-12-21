@@ -10,6 +10,34 @@ const categories = [
 ];
 const runtime = (await read('public/cb-native-catalog.js')).trim().replaceAll('\r','');
 
+test('collection and idea slots share one scoped UI stylesheet', async () => {
+  const css = await read('public/css/cb-collections.css');
+  assert.match(css, /:where\(\.cb-collection-page\) \.cb-ui-hero/);
+  assert.match(css, /:where\(\.cb-collection-page\) \.cb-ui-seo\b/);
+  assert.equal(css.match(/@keyframes cb-sheet-enter/g)?.length, 1);
+  const ideas = JSON.parse(await read('data/pages.json')).filter(p => p.categoryGroup === 'ideas');
+  for (const id of [...categories.map(([id]) => id), ...ideas.map(p => p.id)]) {
+    const top = await read(`pages/${id}/top.html`);
+    const preview = load(await previewPage('categories',id));
+    for (const doc of [load(top),load(await exportCode(top)),load(await read('output/categories/'+id+'/top.html'))]) {
+      assert.equal(doc('.widget-container[data-hash="b9b4131d0a790d55c6acc4c7cbb72fdb"]').length,1,id);
+      assert.equal(doc('.widget-container[data-hash="305309b97aca9ff1f3e3441b5732e555"]').length,1,id);
+      assert.equal(doc('link[data-cb-collection-css],script[data-cb-native-catalog-runtime]').length,0,id);
+    }
+    assert.equal(preview('link[data-cb-collection-css]').length,1,id);
+    assert.equal(preview('script[data-cb-native-catalog-runtime][async]').length,1,id);
+    for (const [name,selector,attr] of [['css','link[data-cb-collection-css]','href'],['js','script[data-cb-native-catalog-runtime]','src']]) {
+      const widget = load(await read('output/categories/widgets/'+name+'-catalog-page-type.html'));
+      assert.equal(preview(selector).attr(attr),widget(selector).attr(attr),id);
+    }
+    for (const slot of ['top','bottom']) {
+      const path = `${id}/${slot}.html`;
+      assert.doesNotMatch(await exportCode(await read('pages/'+path)), /data-cb-ui-export/, path);
+      assert.doesNotMatch(await read('output/categories/'+path), /data-cb-ui-export/, path);
+    }
+  }
+});
+
 for (const [id,count] of categories) {
   test(id + ' retains CMS products and exports a single portable catalog', async () => {
     const [top,bottom,preview] = await Promise.all([
@@ -35,23 +63,24 @@ for (const [id,count] of categories) {
         const links=page('.cb-catalog-promo > a.cb-ui-feature-grid__button[href]');
         assert.deepEqual(links.map((_,a)=>page(a).parent().attr('data-catalog-promo')).get().sort(),
           [...(settings.promoOrder ?? ['new-year','gift','service'])].sort());
-        assert.match(page('style[data-cb-ui-export]').text(),/\.cb-catalog-promo>\.cb-ui-feature-grid__button\[href\].*::before\{[^}]*position:absolute;inset:0/);
+        assert.equal(page('style[data-cb-ui-export]').length,0);
+        assert.match(await read('public/css/cb-collections.css'),/\.cb-catalog-promo>\.cb-ui-feature-grid__button\[href\].*::before\{[^}]*position:absolute;inset:0/);
       }
     }
     assert.equal(portableTop('#cb-card-products,[data-local-widget]').length,0);
     assert.equal(portableTop(productWidget).length,1);
     assert.doesNotMatch(exp,/\/api\/category-catalog|local-preview\.js/);
-    assert.equal(head('script[data-cb-native-catalog-runtime]').length,1);
-    const script = head('script[data-cb-native-catalog-runtime]');
+    assert.equal($('script[data-cb-native-catalog-runtime]').length,1);
+    const script = $('script[data-cb-native-catalog-runtime]');
     const scriptPath = script.attr('src').split('?')[0];
     assert.match(script.attr('src'),/^\/js\/cb-native-catalog\.js\?v=[a-f0-9]{12}$/);
-    assert.equal($('script[data-cb-native-catalog-runtime]').attr('src'),script.attr('src'));
+    assert.ok(script.is('[async]'));
     assert.equal((await read('public'+scriptPath)).trim().replaceAll('\r',''),runtime);
     assert.equal((await read('output/categories'+scriptPath)).trim().replaceAll('\r',''),runtime);
     const controls = load(head('template[data-controls]').html());
     assert.equal(controls('.cb-catalog-sort option').length,id === 'photocards' ? 5 : 7);
-    const styleLink = head('link[data-cb-collection-css]').attr('href');
-    const styles = styleLink ? await read('public'+styleLink.split('?')[0]) : head('[data-cb-catalog-design]').text();
+    const styleLink = $('link[data-cb-collection-css]').attr('href');
+    const styles = await read('public/css/cb-collections.css');
     assert.match(styles,/\.cb-native-catalog__toolbar \.cb-sort-panel/);
     assert.doesNotMatch(exp,/\/css\/collection\.min\.css/);
     const cards = id === 'photocards';
@@ -63,11 +92,11 @@ for (const [id,count] of categories) {
     assert.equal($(`.cb-${request} .request-bitrix .cb-local-form`).length,1);
     if (id === 'photocards') {
       for (const page of [head, portableTop]) {
-        assert.equal(page('style').length,1);
-        assert.equal(page('style[data-cb-ui-export]').length,1);
-        assert.equal(page('link[data-cb-collection-css]').attr('href'),styleLink);
+        assert.equal(page('style').length,0);
+        assert.equal(page('style[data-cb-ui-export]').length,0);
+        assert.equal(page('.widget-container[data-hash="b9b4131d0a790d55c6acc4c7cbb72fdb"]').length,1);
       }
-      assert.match(styleLink,/^\/css\/cb-collections\.css\?v=[a-f0-9]{12}$/);
+      assert.match(styleLink,/^\/css\/cb-collections\.min\.css\?v=[a-f0-9]{12}$/);
       const normalizeEol = css => css.replaceAll('\r\n', '\n');
       const bundle = normalizeEol(styles);
       assert.ok(bundle.includes(normalizeEol(await read('public/cb-photocards.css'))));
@@ -77,7 +106,7 @@ for (const [id,count] of categories) {
       assert.doesNotMatch($('script[data-cb-photocards-catalog]').text(), /category-title|price::after/);
       return;
     }
-    assert.match(styleLink,/^\/css\/cb-collections\.css\?v=[a-f0-9]{12}$/);
+    assert.match(styleLink,/^\/css\/cb-collections\.min\.css\?v=[a-f0-9]{12}$/);
     assert.equal(head('.category-block').length,0);
     assert.equal($('.cb-collection-gallery img').length,4);
     for (const n of $('.cb-collection-gallery img,.cb-collection-hero img').toArray()) {

@@ -95,7 +95,7 @@ body:has(.cb-fotoknigi) :is(button, select, summary, a, input, [tabindex]):focus
 .cb-fotoknigi .widget-products .product-tags { position: absolute; top: 19px; left: 16px; z-index: 1; display: flex; margin: 0; padding: 0; list-style: none; pointer-events: none; }
 .cb-fotoknigi .widget-products .product-tag { padding: 0; background: transparent; color: var(--color-bronze-dark); font: 400 10px/1.5 Inter, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
 .cb-fotoknigi .cb-book-collection { display: block; margin: 0 0 6px; color: var(--color-bronze-dark); font: 400 11px/1.5 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
-.cb-fotoknigi .widget-products .category-title { display: block; margin: 0; color: var(--catalog-ink) !important; font-family: Font2Light, "TT Livret Display", sans-serif; font-weight:400;  font-size: clamp(22px, 1.95vw, 26px); line-height: 1.13; text-decoration: none; }
+.cb-fotoknigi .widget-products .category-title { display: block; margin: 0; color: var(--catalog-ink) !important; font-family: Font2Light, "TT Livret Display", sans-serif; font-weight: 300; font-size: clamp(22px, 1.95vw, 26px); line-height: 1.13; text-decoration: none; }
 .cb-fotoknigi .widget-products .category-title:hover { color: #8b714e !important; }
 .cb-fotoknigi .cb-book-description { margin: 6px 0 0; color: var(--catalog-muted); font: 400 13px/1.45 Inter, sans-serif; }
 .cb-fotoknigi .widget-products .additional-description-wrapper { display: flex; flex-direction: column; justify-content: flex-start; flex: 1; }
@@ -150,21 +150,6 @@ body:has(.cb-fotoknigi) :is(button, select, summary, a, input, [tabindex]):focus
 @media (prefers-reduced-motion: reduce) { .cb-fotoknigi *, .cb-fotoknigi *::before, .cb-fotoknigi *::after { transition: none !important; } }
 .cb-fotoknigi .cb-catalog-sort select { border: 0 !important; border-radius: 0; box-shadow: none; min-height: 0; height: auto; padding: 0 20px 0 0 !important; }
 .cb-fotoknigi .widget-products .product-tag { border: 0; border-radius: 0; }
-.cb-fotoknigi .cb-catalog-promotions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 40px auto; }
-.cb-fotoknigi.cb-catalog-ready .cb-catalog-promotions { display: none; }
-.cb-fotoknigi .cb-catalog-promo { display: flex; flex-direction: column; min-width: 0; min-height: 390px; padding: 24px 20px; background: #d7d8d9; color: var(--catalog-ink); }
-.cb-fotoknigi .cb-catalog-promo--gift { background: var(--color-bronze); }
-.cb-fotoknigi .cb-catalog-promo h2 { margin: 12px 0; color: inherit; font-family: Font2Light, "TT Livret Display", sans-serif; font-weight:400;  font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
-.cb-fotoknigi .cb-catalog-promo em { font-family: inherit !important; font-weight: inherit; }
-.cb-fotoknigi .cb-catalog-promo--gift h2 { color: white; }
-.cb-fotoknigi .cb-catalog-promo > p:not(.cb-catalog-eyebrow) { margin: 0; font: 400 14px/1.5 Inter, sans-serif; }
-.cb-fotoknigi .cb-catalog-promo--gift > p:not(.cb-catalog-eyebrow) { color: white; }
-.cb-fotoknigi .cb-catalog-promo a { margin-top: auto; padding-top: 40px; color: inherit; font: 400 12px/1.5 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
-.cb-fotoknigi .cb-catalog-promo a::after { content: ''; display: inline-block; vertical-align: middle; width: 22px; height: 1px; margin-left: 12px; background: currentColor; }
-.cb-fotoknigi .cb-catalog-promo a::before { content: ''; position: absolute; inset: 0; }
-.cb-fotoknigi .cb-catalog-promo { position: relative; }
-.cb-fotoknigi .cb-catalog-promo--gift .cb-catalog-eyebrow { color: var(--catalog-ink); }
-@media (max-width: 700px) { .cb-fotoknigi .cb-catalog-promo { min-height: 330px; padding: 10px 14px 18px; } .cb-fotoknigi .cb-catalog-promo h2 { font-size: 25px; } }
 /* Native fallback also works when CMS inserts the added HTML outside a wrapper. */
 :where(body:has(.cb-catalog-intro)) .bg-content-site > .container > .row { display: flex !important; }
 :where(body:has(.cb-catalog-intro)) .bg-content-site .widget-products { display: block !important; }
@@ -174,7 +159,7 @@ body:has(.cb-fotoknigi) :is(button, select, summary, a, input, [tabindex]):focus
 .cb-catalog-redesign .main > .container.content-html-source:has(.cb-catalog-intro) { width: 100%; max-width: none; padding: 0; }
 
 /* Livret is the display family for catalog headings and prices. */
-.cb-fotoknigi :is(h1, h2, h3),
+.cb-fotoknigi :is(h1, h2, h3):not(:where([data-catalog-promo] *)),
 .cb-fotoknigi .cb-collection__price,
 .cb-fotoknigi .widget-products .category-title,
 .cb-fotoknigi .widget-products .product-min-price-container .text-3 {
@@ -291,18 +276,13 @@ body.cb-catalog-sheet-open { overflow: hidden; }
 	.cb-fotoknigi .widget-products .product-min-price-container { padding-top: 12px; }
 	.cb-fotoknigi .widget-products .product-tags { top: 10px; left: 10px; }
 	.cb-fotoknigi .widget-products .product-tag { font-size: 9px; }
-	.cb-fotoknigi .cb-catalog-promo { grid-column: 1 / -1; min-height: 0; padding: 10px 16px 20px; }
-	.cb-fotoknigi .cb-catalog-promo h2 { margin: 10px 0; font-size: 28px; }
-	.cb-fotoknigi .cb-catalog-promo h2 br { display: none; }
-	.cb-fotoknigi .cb-catalog-promo > p:not(.cb-catalog-eyebrow) { font-size: 13px; }
-	.cb-fotoknigi .cb-catalog-promo a { padding-top: 18px; font-size: 10px; }
 	.cb-fotoknigi .cb-catalog-more:not([hidden]) { display: block; width: 100%; min-height: 48px; margin: 24px 0 0; padding: 12px; border: 1px solid var(--catalog-ink); border-radius: 0; background: white; color: var(--catalog-ink); font: 400 12px/1.5 var(--font-default, Inter, sans-serif); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 	/* Keep the existing chat widget's decorative pulse inside the viewport. */
 	body:has(.cb-fotoknigi) .b24-widget-button-inner-container[data-b24-crm-button-block-button] { transform: scale(.5) !important; }
 }
 @media (prefers-reduced-motion: reduce) { .cb-fotoknigi .cb-catalog-sheet[open] { animation: none; } }
 
-.cb-fotoknigi :is(h1,h2,h3,h4,h5,h6) em, .cb-fotoknigi .cb-catalog-promo :is(h1,h2,h3,h4,h5,h6) em { font-family: var(--font-unique) !important; font-weight: 300 !important; }
+.cb-fotoknigi :is(h1,h2,h3,h4,h5,h6):not(:where([data-catalog-promo] *)) em { font-family: var(--font-unique) !important; font-weight: 300 !important; }
 
 /* The CMS container already supplies the outer gutters on /fotoknigi. */
 .cb-ideas-grid > .cb-ui-seo[data-cb-ui-variant="fotoknigi-04"] {

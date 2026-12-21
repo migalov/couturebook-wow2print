@@ -13,7 +13,8 @@ test('additional catalog cards survive export and can be replaced or removed',as
   const exported=load(await exportCode(draft));
   const links=doc=>load(doc('template[data-cb-extra-products]').html())('a.category-title');
   assert.deepEqual(links(exported).toArray().map(a=>a.attribs.href),paths);
-  assert.equal(exported('[data-cb-native-catalog-runtime]').attr('src'),'/js/cb-native-catalog.js?v='+version);
+  assert.equal(exported('.widget-container[data-hash="305309b97aca9ff1f3e3441b5732e555"]').length,1);
+  assert.equal(exported('[data-cb-native-catalog-runtime]').length,0);
   const changed=updateCatalogProducts(draft,await selectionHtml({paths:paths.slice(1)}),version);
   assert.equal(links(load(changed)).length,1);
   const removed=updateCatalogProducts(changed,'',version);

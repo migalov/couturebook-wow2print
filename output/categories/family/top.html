@@ -1,189 +1,3 @@
-<style data-cb-ui-export="">
-/* cb-ui-appearance: element choices are independent of panel themes */
-/* cb-ui-palette-v2 */
-
-/* Imported page variants */
-
-/* Shared UI-kit typography; layout remains specific to the pattern. */
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-}
-/* cb-ui-appearance: element choices are independent of panel themes */
-/* cb-ui-palette-v2 */
-
-/* cb-ui-standard-start */
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-}
-
-/* cb-ui-standard-end */
-
-.cb-ui-hero,.cb-ui-hero *,.cb-ui-hero *::before,.cb-ui-hero *::after{box-sizing:border-box}.cb-ui-hero{display:flex;align-items:center;justify-content:center;min-height:750px;padding:96px 40px;background:var(--cb-ui-hero-background,var(--cb-ui-bronze, var(--color-brown, #ab9371)));color:var(--cb-ui-hero-text,#fff);text-align:center}.cb-ui-hero .cb-ui-hero__content{width:100%;max-width:820px}.cb-ui-hero .cb-ui-hero__title{margin:50px 0 32px;color:inherit;font:300 clamp(26px,3vw,46px)/1.15 var(--cb-ui-font-display, Font2Light, "TT Livret Display", Georgia, serif)!important}.cb-ui-hero .cb-ui-hero__description{margin:0 auto 32px;max-width:720px;color:inherit;font:400 16px/1.6 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif)}.cb-ui-hero .cb-ui-hero__actions{display:flex;justify-content:center;flex-wrap:wrap;gap:16px}.cb-ui-hero .cb-ui-hero__button{display:inline-flex;align-items:center;justify-content:center;padding:18px 28px;min-height:56px;border:1px solid transparent;border-radius:0;background:var(--cb-ui-hero-button,var(--cb-ui-ink, var(--color-black, #231f20)));color:var(--cb-ui-hero-button-text,#fff)!important;text-decoration:none!important;text-transform:uppercase;letter-spacing:.06em;font:500 12.5px/1.4 var(--cb-ui-font-medium, FontMedium, Inter, Arial, sans-serif)!important}.cb-ui-hero .cb-ui-hero__button:hover{opacity:.85}.cb-ui-hero .cb-ui-hero__kicker{display:flex;align-items:center;justify-content:center;gap:24px;margin:0;font:400 12px/1.5 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);letter-spacing:.18em;text-transform:uppercase;color:var(--cb-ui-hero-kicker,var(--cb-ui-bronze-dark, #98825f))}.cb-ui-hero .cb-ui-hero__kicker::before,.cb-ui-hero .cb-ui-hero__kicker::after{content:"";flex:0 0 48px;height:1px;background:currentColor}@media(max-width:767px){.cb-ui-hero .cb-ui-hero__kicker{font-size:10px;gap:14px}.cb-ui-hero .cb-ui-hero__kicker::before,.cb-ui-hero .cb-ui-hero__kicker::after{flex-basis:28px}}.cb-ui-hero em{font-family:var(--cb-ui-font-accent, var(--font-unique, "TT Livret Display")), Georgia, serif!important;font-weight:300!important;font-style:italic!important}.cb-ui-hero--gray{--cb-ui-hero-background:var(--cb-ui-gray, #d7d9d9);--cb-ui-hero-text:var(--cb-ui-ink, var(--color-black, #231f20));--cb-ui-hero-muted:var(--cb-ui-muted, var(--color-gray-5, #848381));--cb-ui-hero-kicker:var(--cb-ui-ink, var(--color-black, #231f20))}.cb-ui-hero--gray{--cb-ui-hero-button:var(--cb-ui-bronze, var(--color-brown, #ab9371));--cb-ui-hero-button-text:var(--cb-ui-ink, var(--color-black, #231f20))}.cb-ui-hero :is(a,button,input):focus-visible{outline:2px solid currentColor;outline-offset:5px}@media(max-width:767px){.cb-ui-hero{min-height:0;padding:56px 16px}.cb-ui-hero .cb-ui-hero__title{font-size:26px!important;margin:32px 0 24px}.cb-ui-hero .cb-ui-hero__description{font-size:14px;margin-bottom:24px}.cb-ui-hero .cb-ui-hero__description br{display:none}.cb-ui-hero .cb-ui-hero__actions{flex-direction:column;gap:10px}.cb-ui-hero .cb-ui-hero__button{width:100%;min-height:48px}.cb-ui-hero .cb-ui-hero__kicker::before,.cb-ui-hero .cb-ui-hero__kicker::after{display:none}}
-.cb-ui-hero .cb-ui-buttons__button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:18px 30px;border:1px solid transparent;border-radius:0;text-decoration:none!important;text-align:center;cursor:pointer;font:500 12.5px/1.4 var(--cb-ui-font-medium, FontMedium, Inter, Arial, sans-serif)!important;letter-spacing:.06em;text-transform:uppercase;transition:opacity .2s,background .2s}.cb-ui-hero .cb-ui-buttons__button--bronze{color:#fff!important;background:var(--cb-ui-bronze, var(--color-brown, #ab9371));border-color:var(--cb-ui-bronze, var(--color-brown, #ab9371))}.cb-ui-hero .cb-ui-buttons__button:hover{opacity:.82}.cb-ui-hero .cb-ui-buttons__button:disabled{opacity:.45;cursor:default}@media(max-width:480px){.cb-ui-hero .cb-ui-buttons__button{width:100%}}
-/* cb-ui-appearance: element choices are independent of panel themes */
-/* cb-ui-palette-v2 */
-.cb-ui-hero.cb-ui-text--black,.cb-ui-hero .cb-ui-text--black{color:var(--cb-ui-ink, var(--color-black, #231f20))!important}
-.cb-ui-hero.cb-ui-text--white,.cb-ui-hero .cb-ui-text--white{color:#fff!important}
-.cb-ui-hero.cb-ui-text--bronze,.cb-ui-hero .cb-ui-text--bronze{color:var(--cb-ui-bronze-dark, #98825f)!important}
-.cb-ui-hero.cb-ui-bg--bronze-fill,.cb-ui-hero .cb-ui-bg--bronze-fill{background:var(--cb-ui-bronze, var(--color-brown, #ab9371))!important}
-.cb-ui-hero.cb-ui-bg--light,.cb-ui-hero .cb-ui-bg--light{background:var(--cb-ui-light, #f2f2f3)!important}
-.cb-ui-hero .cb-ui-hero__button.cb-ui-bg--bronze-fill{border-color:var(--cb-ui-bronze, var(--color-brown, #ab9371))!important}
-
-/* cb-ui-standard-start */
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-.cb-ui-hero.cb-ui-hero.cb-ui-hero :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
-.cb-ui-hero.cb-ui-hero.cb-ui-hero h1{line-height:1.2!important}
-.cb-ui-hero.cb-ui-hero.cb-ui-hero :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
-.cb-ui-hero.cb-ui-hero.cb-ui-hero [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
-@media(min-width:768px){.cb-ui-hero.cb-ui-hero.cb-ui-hero :is(h1,h2){font-size:28px!important}}
-@media(min-width:1025px){.cb-ui-hero.cb-ui-hero.cb-ui-hero :is(h1,h2){font-size:32px!important}.cb-ui-hero.cb-ui-hero.cb-ui-hero [data-cb-ui-kicker]{font-size:14px!important}}
-@media(min-width:1440px){.cb-ui-hero.cb-ui-hero.cb-ui-hero :is(h1,h2){font-size:36px!important}}
-}
-
-/* cb-ui-standard-end */
-
-
-/* Imported page variants */
-@keyframes cb-sheet-enter{ from { transform: translateY(36px); } to { transform: translateY(0); } }
-
-/* Shared UI-kit typography; layout remains specific to the pattern. */
-.cb-ui-feature-grid.cb-ui-feature-grid .cb-ui-feature-grid__title{font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important;font-weight:300!important}
-.cb-ui-feature-grid.cb-ui-feature-grid .cb-ui-feature-grid__title em{font-family:var(--cb-ui-font-accent,var(--font-unique,"TT Livret Display")),Georgia,serif!important;font-weight:300!important;font-style:italic!important}
-.cb-ui-feature-grid.cb-ui-feature-grid .cb-ui-feature-grid__description{font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif)}
-.cb-ui-feature-grid.cb-ui-feature-grid .cb-ui-feature-grid__button{font-family:var(--cb-ui-font-medium,FontMedium,Inter,Arial,sans-serif)!important}
-.cb-ui-feature-grid.cb-ui-feature-grid,.cb-ui-feature-grid.cb-ui-feature-grid *{box-sizing:border-box}
-.cb-ui-feature-grid.cb-ui-feature-grid img{max-width:100%}
-.cb-ui-feature-grid.cb-ui-feature-grid [hidden]{display:none!important}
-.cb-ui-feature-grid.cb-ui-feature-grid :is(a,button,input,summary):focus-visible{outline:2px solid currentColor;outline-offset:4px}
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
-.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid h1{line-height:1.2!important}
-.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
-.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
-@media(min-width:768px){.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid :is(h1,h2){font-size:28px!important}}
-@media(min-width:1025px){.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid :is(h1,h2){font-size:32px!important}.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid [data-cb-ui-kicker]{font-size:14px!important}}
-@media(min-width:1440px){.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid :is(h1,h2){font-size:36px!important}}
-}
-/* cb-ui-appearance: element choices are independent of panel themes */
-/* cb-ui-palette-v2 */
-
-/* cb-ui-standard-start */
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
-.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid h1{line-height:1.2!important}
-.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
-.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
-@media(min-width:768px){.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid :is(h1,h2){font-size:28px!important}}
-@media(min-width:1025px){.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid :is(h1,h2){font-size:32px!important}.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid [data-cb-ui-kicker]{font-size:14px!important}}
-@media(min-width:1440px){.cb-ui-feature-grid.cb-ui-feature-grid.cb-ui-feature-grid :is(h1,h2){font-size:36px!important}}
-}
-/* Product-grid promotions: tall desktop cards, compact mobile panels. */
-.cb-ui-feature-grid.cb-ui-feature-grid--promotions{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;
-  width:100%;max-width:1216px;margin:0 auto;padding:0;
-  font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif);
-}
-.cb-ui-feature-grid.cb-ui-feature-grid--promotion-single{grid-template-columns:minmax(0,1fr);max-width:none}
-.cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo){
-  display:flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;
-  width:100%;min-width:0;min-height:480px;aspect-ratio:388/545;padding:20px;
-  overflow-wrap:anywhere;
-  border:0;background:var(--cb-ui-gray,#d7d9d9);
-}
-.cb-ui-feature-grid :is(.cb-ui-feature-grid__promo--gift,.cb-catalog-promo--gift){background:var(--cb-ui-bronze,#ab9371)}
-.cb-ui-feature-grid .cb-ui-feature-grid__promo--new-year{
-  background:#1c3b2a url("https://static0.wow2print.com/storage/1619/content/image/3888415056af6ea949b4942.49804096.jpg") repeat center/163px 163px;
-}
-.cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__kicker{
-  display:block;margin:0 0 12px;padding:0;color:var(--cb-ui-bronze-dark,#98825f);
-  font:400 10px/1.5 var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif);letter-spacing:.18em;text-transform:uppercase;
-}
-.cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__kicker::before,
-.cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__kicker::after{content:none}
-.cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__title{
-  margin:0 0 12px;padding:0;color:var(--cb-ui-ink,#231f20);
-  font:300 26px/1.15 var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif);
-}
-.cb-ui-feature-grid .cb-ui-feature-grid__promo em{font-family:var(--cb-ui-font-accent,"TT Livret Display"),Georgia,serif;font-weight:300;font-style:italic}
-.cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__description{
-  margin:0 0 12px;padding:0;color:var(--cb-ui-ink,#231f20);
-  font:400 13px/1.35 var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif);
-}
-.cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__button{
-  display:inline-flex;align-items:center;gap:10px;max-width:100%;min-height:24px;
-  margin:auto 0 0;padding:0;border:0;background:transparent;color:var(--cb-ui-bronze-dark,#98825f);
-  text-decoration:none;font:400 11px/1.5 var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif);
-  letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow-wrap:normal;
-}
-.cb-ui-feature-grid .cb-catalog-promo{position:relative}
-.cb-ui-feature-grid .cb-catalog-promo>.cb-ui-feature-grid__button[href]{position:static}
-.cb-ui-feature-grid .cb-catalog-promo>.cb-ui-feature-grid__button[href]:not([data-cb-preview-node])::before{content:"";position:absolute;inset:0;z-index:1}
-.cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__button::after{content:"";flex:none;width:clamp(10px,8cqi,22px);height:1px;background:currentColor}
-.cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo){container-type:inline-size}
-.cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo)>.cb-ui-feature-grid__button{font-size:clamp(8px,5cqi,11px);gap:clamp(4px,4cqi,10px)}
-.cb-ui-feature-grid .cb-ui-feature-grid__promo>.cb-ui-feature-grid__button:hover{text-decoration:underline;text-underline-offset:4px}
-.cb-ui-feature-grid .cb-ui-feature-grid__promo>.cb-ui-feature-grid__button:focus-visible{outline:2px solid currentColor;outline-offset:5px}
-.cb-ui-feature-grid :is(.cb-ui-feature-grid__promo--gift,.cb-ui-feature-grid__promo--new-year)>:is(.cb-ui-feature-grid__title,.cb-ui-feature-grid__description){color:#fff}
-.cb-ui-feature-grid .cb-ui-feature-grid__promo--gift>:is(.cb-ui-feature-grid__kicker,.cb-ui-feature-grid__button){color:var(--cb-ui-ink,#231f20)}
-.cb-ui-feature-grid .cb-ui-feature-grid__promo--new-year>:is(.cb-ui-feature-grid__kicker,.cb-ui-feature-grid__button){color:#fff}
-@media(max-width:767px){
-  .cb-ui-feature-grid.cb-ui-feature-grid--promotions{grid-template-columns:minmax(0,1fr);gap:24px}
-  .cb-ui-feature-grid :is(.cb-ui-feature-grid__promo,.cb-catalog-promo){min-height:170px;aspect-ratio:auto;padding:20px}
-  .cb-ui-feature-grid .cb-ui-feature-grid__promo-break{display:none}
-}
-
-/* cb-ui-standard-end */
-
-
-/* Imported page variants */
-
-/* Shared UI-kit typography; layout remains specific to the pattern. */
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-}
-/* cb-ui-appearance: element choices are independent of panel themes */
-/* cb-ui-palette-v2 */
-
-/* cb-ui-standard-start */
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-}
-/* cb-ui-standard-end */
-
-
-/* Imported page variants */
-@keyframes cb-sheet-enter{ from { transform: translateY(36px); } to { transform: translateY(0); } }
-
-/* Shared UI-kit typography; layout remains specific to the pattern. */
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-}
-/* cb-ui-appearance: element choices are independent of panel themes */
-/* cb-ui-palette-v2 */
-
-/* cb-ui-standard-start */
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-}
-
-/* cb-ui-standard-end */
-
-/* cb-ui-typography-standard */
-@layer cb-ui-typography {
-.cb-collection-page.cb-collection-page.cb-collection-page :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
-.cb-collection-page.cb-collection-page.cb-collection-page h1{line-height:1.2!important}
-.cb-collection-page.cb-collection-page.cb-collection-page :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
-.cb-collection-page.cb-collection-page.cb-collection-page :is(.ny-community-card,.cb-community__card) h2{font-family:FontLight,Inter,Arial,sans-serif!important;font-weight:300!important;font-size:clamp(24px, 1.5vw, 30px)!important}
-.cb-collection-page.cb-collection-page.cb-collection-page [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
-@media(min-width:768px){.cb-collection-page.cb-collection-page.cb-collection-page :is(h1,h2){font-size:28px!important}}
-@media(min-width:1025px){.cb-collection-page.cb-collection-page.cb-collection-page :is(h1,h2){font-size:32px!important}.cb-collection-page.cb-collection-page.cb-collection-page [data-cb-ui-kicker]{font-size:14px!important}}
-@media(min-width:1440px){.cb-collection-page.cb-collection-page.cb-collection-page :is(h1,h2){font-size:36px!important}}
-}
-
-</style>
 <script type="application/ld+json" data-cb-collection="" data-cb-idea-schema="">
 {
 	"@context": "https://schema.org",
@@ -520,7 +334,7 @@
 	]
 }
 </script>
-<link rel="stylesheet" data-cb-collection-css="" href="/css/cb-collections.css?v=5a74c42f4459">
+<div class="widget-container" data-hash="b9b4131d0a790d55c6acc4c7cbb72fdb">CSS catalog page type</div>
 <div class="cb-collection-page cb-collection-cms cb-status" data-cb-collection-id="family">
 	<div class="cb-idea-hero" id="cb-hero-main">
 		<picture class="ny-hero-media"><img src="https://static0.wow2print.com/storage/1619/content/image/4598007369f1e767587238.82475180.jpg" alt="Семья" fetchpriority="high"></picture>
@@ -613,30 +427,23 @@
 		<p class="cb-catalog-count" role="status" aria-live="polite" aria-atomic="true"></p>
 		<p class="cb-catalog-error" role="alert" hidden="">Не&nbsp;удалось обновить каталог. Попробуйте выбрать параметры еще раз.</p>
 	</div></div></template>
-	<aside class="cb-catalog-promotions cb-ui-feature-grid cb-ui-feature-grid--promotions cb-ui-feature-grid--promotion-single" aria-label="Дополнительные возможности" data-cb-ui-block="feature-grid" data-cb-ui-variant="promo-new-year">
-		<article class="cb-catalog-promo cb-catalog-promo--new-year cb-ui-feature-grid__promo cb-ui-feature-grid__promo--new-year" data-catalog-promo="new-year">
-			<p class="cb-ui-feature-grid__kicker" data-cb-ui-kicker="">Подарки</p>
-			<h3 class="cb-ui-feature-grid__title">К&nbsp;Новому <em>году</em></h3>
-			<p class="cb-ui-feature-grid__description">Соберите самые приятные события<br>в&nbsp;новогоднюю фотокнигу</p>
-			<a class="cb-ui-feature-grid__button" href="https://couturebook.ru/happy-new-year">Подробнее</a>
-		</article>
-	</aside>
-	<aside class="cb-catalog-promotions cb-ui-feature-grid cb-ui-feature-grid--promotions cb-ui-feature-grid--promotion-single" aria-label="Дополнительные возможности" data-cb-ui-block="feature-grid" data-cb-ui-variant="promo-gift">
-		<article class="cb-catalog-promo cb-catalog-promo--gift cb-ui-feature-grid__promo cb-ui-feature-grid__promo--gift" data-catalog-promo="gift">
-			<p class="cb-ui-feature-grid__kicker" data-cb-ui-kicker="">Подарочный сертификат</p>
-			<h3 class="cb-ui-feature-grid__title">Нет времени,<br class="cb-ui-feature-grid__promo-break"> но&nbsp;нужен <em>подарок?</em></h3>
-			<p class="cb-ui-feature-grid__description">Вручите сертификат сейчас — книгу соберете, когда будет удобно</p>
-			<a class="cb-ui-feature-grid__button" href="https://couturebook.ru/sertificat">Оформить сертификат</a>
-		</article>
-	</aside>
-	<aside class="cb-catalog-promotions cb-ui-feature-grid cb-ui-feature-grid--promotions cb-ui-feature-grid--promotion-single" aria-label="Дополнительные возможности" data-cb-ui-block="feature-grid" data-cb-ui-variant="promo-service">
-		<article class="cb-catalog-promo cb-catalog-promo--service cb-ui-feature-grid__promo cb-ui-feature-grid__promo--service" data-catalog-promo="service">
-			<p class="cb-ui-feature-grid__kicker" data-cb-ui-kicker="">Услуга</p>
-			<h3 class="cb-ui-feature-grid__title">Соберем книгу <em>за&nbsp;вас</em></h3>
-			<p class="cb-ui-feature-grid__description">Пришлите фото — специалист по&nbsp;сборке макета подготовит книгу. От&nbsp;1&nbsp;490&nbsp;₽.</p>
-			<a class="cb-ui-feature-grid__button" href="https://couturebook.ru/fotokniga-za-vas">Подробнее</a>
-		</article>
-	</aside>
+	<div hidden="" data-cb-promo-options="">
+		<div data-catalog-promo="new-year">
+			<h3>К&nbsp;Новому году</h3>
+		</div>
+		<div data-catalog-promo="gift">
+			<h3>Нет времени, но&nbsp;нужен подарок?</h3>
+		</div>
+		<div data-catalog-promo="service">
+			<h3>Соберем книгу за&nbsp;вас</h3>
+		</div>
+		<div data-catalog-promo="stamp">
+			<h3>Индивидуальное клише</h3>
+		</div>
+		<div data-catalog-promo="proof">
+			<h3>Цветопроба</h3>
+		</div>
+	</div>
 </div>
 <script type="application/json" id="cb-status-product-data">
 {
@@ -653,4 +460,23 @@
 }
 </script>
 <div class="widget-container" data-hash="07df6e7af1f1f60ee5041f8ef141fc0f">Общий справочник карточек товаров</div>
-<script defer="" data-cb-native-catalog-runtime="" src="/js/cb-native-catalog.js?v=e26e773b8e02"></script>
+<div hidden="" data-cb-promo-library="">
+	<div class="widget-container" data-hash="8ccb059cea5c8cc05bfd995c35df6202">Промоблоки</div>
+</div>
+<script>
+(() => {
+  const template = document.querySelector('[data-cb-promo-library] template[data-cb-catalog-promotions]');
+  const target = document.querySelector('[data-cb-native-catalog]');
+  const config = document.querySelector('#cb-status-product-data, #cb-collection-catalog-settings');
+  if (!target || !template || !config) return;
+  const {promoOrder} = JSON.parse(config.textContent);
+  for (const item of template.content.children) {
+    const key = item.querySelector('[data-catalog-promo]')?.dataset.catalogPromo;
+    if (!key || (Array.isArray(promoOrder) && !promoOrder.includes(key))) continue;
+    const slot = document.importNode(item, true);
+    slot.setAttribute('data-cb-promo-slot', '');
+    target.append(slot);
+  }
+})();
+</script>
+<div class="widget-container" data-hash="305309b97aca9ff1f3e3441b5732e555">JS catalog page type</div>

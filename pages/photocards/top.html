@@ -1,4 +1,4 @@
-<link rel="stylesheet" data-cb-collection-css="" href="/css/cb-collections.css?v=5a74c42f4459">
+<div class="widget-container" data-hash="b9b4131d0a790d55c6acc4c7cbb72fdb">CSS catalog page type</div>
 <!-- BEGIN HEAD SECTION -->
 <div class="cb-collection-page cb-collection-cms cb-status" data-collection="photocards" data-cb-collection-id="photocards">
 	<section class="cb-collection-hero cb-ui-split cb-ui-split--viewport cb-ui-split--collection" id="cb-hero-main" data-cb-ui-block="split" data-cb-ui-variant="photocards-01">
@@ -59,6 +59,7 @@
 <script type="application/json" id="cb-collection-catalog-settings">
 {
   "hideFilters": true,
+  "promoOrder": [],
   "hiddenProductUrlFragments": [
     "/fotokartochki-s-paspartu-cbk",
     "/produkciya/fotokartochki-cbk",
@@ -129,7 +130,8 @@
 	</div>
 </div>
 <!-- END HEAD SECTION -->
-<div data-cb-native-catalog="" data-cb-category-id="photocards"><template data-controls=""><div class="cb-native-catalog__toolbar cb-catalog-ready" data-products="photocards"><div class="cb-catalog-controls">
+<div data-cb-native-catalog="" data-cb-category-id="photocards">
+	<template data-controls=""><div class="cb-native-catalog__toolbar cb-catalog-ready" data-products="photocards"><div class="cb-catalog-controls">
 		<div class="cb-catalog-mobile-actions"></div>
 		<div class="cb-catalog-toolbar">
 			<div class="cb-catalog-filter-rows"></div>
@@ -153,5 +155,42 @@
 		<div class="cb-catalog-selection" aria-label="Выбранные параметры"></div>
 		<p class="cb-catalog-count" role="status" aria-live="polite" aria-atomic="true"></p>
 		<p class="cb-catalog-error" role="alert" hidden="">Не&nbsp;удалось обновить каталог. Попробуйте выбрать параметры еще раз.</p>
-	</div></div></template></div>
-<script defer="" data-cb-native-catalog-runtime="" src="/js/cb-native-catalog.js?v=e26e773b8e02"></script>
+	</div></div></template>
+	<div hidden="" data-cb-promo-options="">
+		<div data-catalog-promo="new-year">
+			<h3>К&nbsp;Новому году</h3>
+		</div>
+		<div data-catalog-promo="gift">
+			<h3>Нет времени, но&nbsp;нужен подарок?</h3>
+		</div>
+		<div data-catalog-promo="service">
+			<h3>Соберем книгу за&nbsp;вас</h3>
+		</div>
+		<div data-catalog-promo="stamp">
+			<h3>Индивидуальное клише</h3>
+		</div>
+		<div data-catalog-promo="proof">
+			<h3>Цветопроба</h3>
+		</div>
+	</div>
+</div>
+<div hidden="" data-cb-promo-library="">
+	<div class="widget-container" data-hash="8ccb059cea5c8cc05bfd995c35df6202">Промоблоки</div>
+</div>
+<script>
+(() => {
+  const template = document.querySelector('[data-cb-promo-library] template[data-cb-catalog-promotions]');
+  const target = document.querySelector('[data-cb-native-catalog]');
+  const config = document.querySelector('#cb-status-product-data, #cb-collection-catalog-settings');
+  if (!target || !template || !config) return;
+  const {promoOrder} = JSON.parse(config.textContent);
+  for (const item of template.content.children) {
+    const key = item.querySelector('[data-catalog-promo]')?.dataset.catalogPromo;
+    if (!key || (Array.isArray(promoOrder) && !promoOrder.includes(key))) continue;
+    const slot = document.importNode(item, true);
+    slot.setAttribute('data-cb-promo-slot', '');
+    target.append(slot);
+  }
+})();
+</script>
+<div class="widget-container" data-hash="305309b97aca9ff1f3e3441b5732e555">JS catalog page type</div>

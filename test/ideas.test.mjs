@@ -17,21 +17,23 @@ test('Idea catalogs share collection controls and keep the story series from eac
     const top = load(await read(`pages/${id}/top.html`));
     const bottom = load(await read(`pages/${id}/bottom.html`));
     assert.equal(top('[data-cb-native-catalog] template[data-controls]').length, 1, id);
-    assert.equal(top('[data-cb-native-catalog] aside [data-catalog-promo]').length, 3, id);
+    assert.equal(top('[data-cb-promo-library] [data-hash="8ccb059cea5c8cc05bfd995c35df6202"]').length, 1, id);
+    assert.equal(JSON.parse(top('#cb-status-product-data').text()).promoOrder.length, 3, id);
     assert.equal(top('[data-idea-topics]').length, 0, id);
     assert.equal(top('[data-cb-native-catalog][data-cb-collection-grid]').length, 1, id);
-    assert.equal(top('[data-cb-native-catalog-runtime]').length, 1, id);
+    assert.equal(top('[data-hash="305309b97aca9ff1f3e3441b5732e555"]').length, 1, id);
     assert.equal(top('link[href*="cb-ideas.css"]').length, 0, id);
-    assert.equal(top('link[data-cb-collection-css]').length, 1, id);
+    assert.equal(top('[data-hash="b9b4131d0a790d55c6acc4c7cbb72fdb"]').length, 1, id);
     const stories = bottom('.cb-idea-stories');
     assert.equal(stories.find('h2 em').text(), 'Истории', id);
     assert.equal(stories.next().hasClass('widget-container'), true, id);
     const cdn = 'https://static0.wow2print.com/storage/1619/content/image/';
-    if (id !== 'arhiv') {
-      assert.equal(top('img').filter((_, img) => img.attribs.src?.startsWith(cdn)).length, 5, id);
-    }
+    assert.equal(top('img').filter((_, img) => img.attribs.src?.startsWith(cdn)).length, 5, id);
     assert.deepEqual(stories.find('img').map((_, img) => img.attribs.src).get(),
-      id === 'arhiv' ? [1,2,3,4].map(n => `/assets/ideas/story-${group}-${n}.jpeg`)
+      id === 'arhiv' ? [cdn + '18457684146b2927f5eb5f89.79805432.webp',
+          cdn + '15993656526b2927f63be867.20183819.webp',
+          cdn + '4350431916b2927f66b3392.25034616.webp',
+          cdn + '18322469896b2927f68fc988.50272704.webp']
         : storyFiles[group].map(name => cdn + name), id);
   }
 });
@@ -75,7 +77,7 @@ test('Idea heroes keep separate paragraphs, list items and explicit colors in bo
       const hero = load(html)('.cb-idea-hero .cb-ui-hero--gray.cb-ui-bg--light');
       assert.equal(hero.find('.cb-ui-hero__kicker.cb-ui-text--bronze').length, 1, id);
       assert.equal(hero.find('.cb-ui-hero__button.cb-ui-bg--bronze-fill.cb-ui-text--white').length, 2, id);
-      assert.equal(hero.find('ul > li').length, ['family','arhiv','pregnancy'].includes(id) ? 4 : 0, id);
+      assert.equal(hero.find('ul > li').length, id === 'arhiv' ? 3 : ['family','pregnancy'].includes(id) ? 4 : 0, id);
       assert.equal(hero.find('p.cb-idea-summary + .cb-ui-hero__actions').length, id === 'travel' ? 1 : 0, id);
       if(id==='travel') assert.match(hero.text(), /тысячи фото/);
       assert.equal(hero.find('.cb-ui-hero__description br').length, 0, id);
@@ -128,5 +130,23 @@ test('Idea shells keep the collection CMS layout and both editable slots', async
     assert.equal(middle.filter('.bg-content-site').find('.widget-products__items').length, 1, id);
     assert.equal($('.cb-idea-list,.page-full-container').length, 0, id);
     if (id === 'svadba') assert.ok($('.bg-content-site .category-block').length > 0);
+  }
+});
+
+test('Archive preserves CMS order and separates the family tabs from the catalog', async () => {
+  const raw = load(await read('pages/arhiv/import-arhiv.html'));
+  const preview = load(await previewPage('categories','arhiv'));
+  const urls = $ => $('.bg-content-site a.category-title').map((_,a) =>
+    new URL(a.attribs.href,'https://couturebook.ru').href).get();
+  const expected = urls(raw);
+  assert.equal(expected.length,14);
+  assert.deepEqual(urls(preview),expected);
+  for (const root of ['pages','output/categories','output/ideas']) {
+    const top = load(await read(root+'/arhiv/top.html'));
+    const bottom = load(await read(root+'/arhiv/bottom.html'));
+    const list = JSON.parse(top('[data-cb-idea-schema]').text())['@graph'].find(item => item['@type'] === 'ItemList');
+    assert.deepEqual(list.itemListElement.map(entry => entry.item.url),expected);
+    assert.equal(top('.cb-collection-gallery figcaption strong').length,4);
+    assert.equal(bottom('.cb-idea-tabs [data-hash="ec9a4dfa1419bfe14a2fabe8d161e0df"]').length,1);
   }
 });

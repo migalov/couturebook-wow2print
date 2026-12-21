@@ -744,7 +744,7 @@ test('Status filtered preview reads actual CMS HTML and keeps a raw local snapsh
 test('Status export contains native adapter and scoped styles without local preview API',async()=>{
   const {exportCode}=await import('../lib/project.mjs');
   const top=await exportCode(await read('pages/status-collection/top.html'));
-  assert.match(top,/data-cb-native-catalog-runtime/);
+  assert.match(top,/data-hash="305309b97aca9ff1f3e3441b5732e555"/);
   assert.match(await read('public/js/cb-native-catalog.js'),/MutationObserver/);
   assert.doesNotMatch(top,/\/api\/category-catalog|\/local-preview\.js|\/ui-components\.css/);
   const $=load(top);assert.equal($('.category-block').length,0);

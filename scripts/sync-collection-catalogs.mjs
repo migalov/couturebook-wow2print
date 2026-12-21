@@ -3,6 +3,8 @@ import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {load} from 'cheerio';
 import postcss from 'postcss';
+import {transform} from 'esbuild';
+import {portableUiContent} from '../lib/ui-css.mjs';
 import {read,saveResource,exportCode,writeCategoryExport,widgetInsertion} from '../lib/project.mjs';
 import {catalogProductRank} from '../public/catalog-settings.js';
 import {indentHtml} from '../public/html-indent.js';
@@ -108,9 +110,60 @@ const certificate = widgets.find(w => w.id === 'local-collection-certificate');
 const certificateHtml = await read('widgets/'+certificate.id+'/source.html');
 await fs.writeFile('output/categories/certificate.html',certificateHtml);
 await fs.writeFile('output/categories/certificate-insertion.html',widgetInsertion(certificate)+'\n');
-const sharedCss = await sharedAsset('css/cb-collections.css',
-  legacyCss.toString()+'\n/* Collection page base */\n'+critical+'\n'+stepsCss+'\n'+collectionCss.trimEnd()+'\n'+catalogDesign+'\n'+photoCss+'\n'+ideaCss+'\n');
+const ideas = JSON.parse(await read('data/pages.json')).filter(p => p.categoryGroup === 'ideas');
+const cssWidget = widgets.find(w => w.hash === 'b9b4131d0a790d55c6acc4c7cbb72fdb');
+const jsWidget = widgets.find(w => w.hash === '305309b97aca9ff1f3e3441b5732e555');
+if (!cssWidget || !jsWidget) throw Error('Missing catalog asset widgets');
+const widgetSelector = w => `.widget-container[data-hash="${w.hash}"],.widget-container[data-local-widget="${w.id}"]`;
+const cssSelector = 'link[data-cb-collection-css],'+widgetSelector(cssWidget);
+const jsSelector = 'script[data-cb-native-catalog-runtime],'+widgetSelector(jsWidget);
+const sharedIdeas = [];
+for (const {id} of ideas) {
+  const top = await read('pages/'+id+'/top.html');
+  if (load(top,{},false)(cssSelector).length) sharedIdeas.push(id);
+}
+const sharedIds = [...ids,...sharedIdeas];
+async function writeAssetWidget(widget, name, source) {
+  const path = 'widgets/'+widget.id+'/source.html';
+  if (await read(path) !== source) await saveResource('widgets',widget.id,'source',source);
+  await fs.copyFile(path,'output/categories/widgets/'+name+'.html');
+}
+function installAssets($) {
+  $(cssSelector+','+jsSelector).remove();
+  $.root().prepend(widgetInsertion(cssWidget));
+  $.root().append(widgetInsertion(jsWidget));
+}
+// Select variants once across all pages, preserving the original top / page / bottom cascade.
+async function collectionUi(slot) {
+  const fragments = await Promise.all(sharedIds.map(id => read(`pages/${id}/${slot}.html`)));
+  const source = load(fragments.join('\n'),{},false);
+  source('[data-cb-ui-block="steps"]').removeAttr('data-cb-ui-block'); // already in stepsCss
+  const ui = load(await portableUiContent(source.html()),{},false);
+  const root = postcss.parse(ui('style[data-cb-ui-export]').text());
+  root.walkAtRules('keyframes', at => {
+    if (at.params === 'cb-sheet-enter' && controlsCss.includes('@keyframes cb-sheet-enter')) at.remove();
+  });
+  root.walkRules(rule => {
+    if (rule.parent.name === 'keyframes') return;
+    rule.selectors = rule.selectors.map(selector => {
+      if (selector.startsWith('.cb-collection-page')) return selector;
+      const outer = selector.match(/^(?:\.container)?\.content-html-source /)?.[0] || '';
+      return outer + ':where(.cb-collection-page) ' + selector.slice(outer.length);
+    });
+  });
+  return root.toString().trim();
+}
+const bundle = [
+  await collectionUi('top'), legacyCss.toString(), '/* Collection page base */',
+  critical, stepsCss, collectionCss.trimEnd(), catalogDesign, photoCss, ideaCss,
+  await collectionUi('bottom'), ''
+].join('\n');
+const minified = await transform(bundle, {loader:'css', minify:true, charset:'utf8'});
+await sharedAsset('css/cb-collections.css',bundle);
+const sharedCss = await sharedAsset('css/cb-collections.min.css',minified.code);
 const sharedJs = await sharedAsset('js/cb-native-catalog.js',runtime);
+await writeAssetWidget(cssWidget,'css-catalog-page-type',`<link rel="stylesheet" data-cb-collection-css href="${sharedCss}">`);
+await writeAssetWidget(jsWidget,'js-catalog-page-type',`<script async="" data-cb-native-catalog-runtime="" src="${sharedJs}"></script>`);
 const bookStyleUrl = await sharedAsset('css/cb-photobooks-catalog.css',bookCss);
 reference('style[data-catalog-styles]').first().before('<link rel="stylesheet" data-catalog-styles>');
 reference('style[data-catalog-styles]').remove();
@@ -155,10 +208,9 @@ for (const id of ids) {
   install.attr('data-cb-category-id',id);
   install.children('.cb-native-catalog__toolbar,template').remove();
   install.prepend(template(photo));
-  $('[data-cb-native-catalog-runtime],[data-cb-catalog-design]').remove();
+  $('[data-cb-catalog-design]').remove();
   {
-    $('style[data-cb-status-styles],link[data-cb-collection-css],link[href="/css/collection.min.css"]').remove();
-    $.root().prepend(`<link rel="stylesheet" data-cb-collection-css href="${sharedCss}">`);
+    $('style[data-cb-status-styles],link[href="/css/collection.min.css"]').remove();
     $('style:not([data-cb-status-styles])').filter((_,n) => $(n).text().startsWith('.cb-status .cb-collection-hero-copy>p:last-child')).remove();
     $('.cb-status').attr('data-cb-collection-id',id);
     foot('.cb-status').attr('data-cb-collection-id',id);
@@ -168,7 +220,7 @@ for (const id of ids) {
     related.find('script,style').remove();
     related.find('.category-block [id]').removeAttr('id');
   }
-  $.root().append(`<script ${photo ? "defer" : "async"} data-cb-native-catalog-runtime src="${sharedJs}"></script>`);
+  installAssets($);
   const slots = {top:$.html(),bottom:foot.html()};
   for (const [slot,source] of Object.entries(slots)) {
     const old = slot === 'top' ? top : bottom;
@@ -177,13 +229,13 @@ for (const id of ids) {
   }
   console.log(id,slots.top.length,slots.bottom.length);
 }
-// Ideas keep their authored controls, promotions and deferred initialization.
-for (const {id} of JSON.parse(await read('data/pages.json')).filter(p => p.categoryGroup === 'ideas')) {
+// Ideas keep their authored controls and promotions.
+for (const id of sharedIdeas) {
   const top = await read('pages/'+id+'/top.html');
-  if (!top.includes('data-cb-collection-css')) continue;
-  const updated = top.replace(/<link[^>]*href="\/css\/cb-ideas\.css[^"]*"[^>]*>\s*/, '')
-    .replace(/\/css\/cb-collections\.css\?v=[a-f0-9]+/g,sharedCss)
-    .replace(/\/js\/cb-native-catalog\.js\?v=[a-f0-9]+/g,sharedJs);
+  const $ = load(top,{},false);
+  $('link[href^="/css/cb-ideas.css"]').remove();
+  installAssets($);
+  const updated = $.html();
   for (const slot of ['top','bottom']) {
     const content = slot === 'bottom' ? await read('pages/'+id+'/bottom.html')
       : updated === top ? top : await saveResource('categories',id,'top',updated);

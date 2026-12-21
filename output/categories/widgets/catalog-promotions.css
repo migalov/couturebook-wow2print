@@ -1,0 +1,48 @@
+aside.cb-ui-feature-grid--promotion-single {
+  display:grid; grid-template-columns:minmax(0,1fr); align-items:stretch;
+  width:100%; min-width:0; max-width:none; height:auto; margin:0; padding:0; border:0;
+}
+article.cb-catalog-promo.cb-ui-feature-grid__promo {
+  display:flex; flex-direction:column; align-items:flex-start; position:relative;
+  box-sizing:border-box; width:100%; min-width:0; max-width:100%; min-height:390px;
+  height:auto; aspect-ratio:auto; padding:20px; border:0; margin:0;
+  text-align:left; overflow-wrap:anywhere; container-type:inline-size;
+  background:#d7d9d9; color:#231f20; font:400 13px/1.35 FontRegular,Inter,Arial,sans-serif;
+}
+aside.cb-ui-feature-grid--promotion-single>article.cb-catalog-promo.cb-ui-feature-grid__promo{min-height:0;align-self:stretch}
+article.cb-catalog-promo.cb-ui-feature-grid__promo[hidden]{display:none!important}
+article.cb-catalog-promo[data-catalog-promo="gift"].cb-ui-feature-grid__promo{background:#ab9371;color:white}
+article.cb-catalog-promo[data-catalog-promo="new-year"].cb-ui-feature-grid__promo{
+  background:#1c3b2a url("https://static0.wow2print.com/storage/1619/content/image/3888415056af6ea949b4942.49804096.jpg") repeat center/163px 163px;color:white;
+}
+article.cb-catalog-promo.cb-ui-feature-grid__promo[data-catalog-promo]>.cb-ui-feature-grid__kicker{
+  display:block;margin:0 0 12px;padding:0;color:#98825f;
+  font:400 14px/1.5 FontRegular,Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;
+}
+article.cb-catalog-promo.cb-ui-feature-grid__promo>.cb-ui-feature-grid__kicker::before,
+article.cb-catalog-promo.cb-ui-feature-grid__promo>.cb-ui-feature-grid__kicker::after{content:none}
+article.cb-catalog-promo.cb-ui-feature-grid__promo>.cb-ui-feature-grid__title{
+  margin:0 0 12px;padding:0;color:inherit;font:300 26px/1.15 Font2Light,"TT Livret Display",Georgia,serif;letter-spacing:normal;text-transform:none;
+}
+article.cb-catalog-promo.cb-ui-feature-grid__promo>.cb-ui-feature-grid__title em{font-family:"TT Livret Display",Georgia,serif!important;font-weight:300!important;font-style:italic!important;font-synthesis:none;font-size:inherit;line-height:inherit;color:inherit}
+article.cb-catalog-promo.cb-ui-feature-grid__promo[data-catalog-promo]>.cb-ui-feature-grid__description{
+  margin:0 0 12px;padding:0;color:inherit;font:400 13px/1.35 FontRegular,Inter,Arial,sans-serif;
+}
+article.cb-catalog-promo.cb-ui-feature-grid__promo>.cb-ui-feature-grid__button[href]{
+  display:inline-flex;align-items:center;gap:clamp(4px,4cqi,10px);max-width:100%;min-height:24px;
+  position:static;margin:auto 0 0;padding:0;border:0;background:transparent;color:#98825f;
+  text-decoration:none;font:400 clamp(8px,5cqi,11px)/1.5 FontRegular,Inter,Arial,sans-serif;
+  letter-spacing:.1em;text-transform:uppercase;white-space:normal;overflow-wrap:normal;
+}
+article.cb-catalog-promo.cb-ui-feature-grid__promo>.cb-ui-feature-grid__button[href]:not([data-cb-preview-node])::before{content:"";position:absolute;inset:0;z-index:1}
+article.cb-catalog-promo.cb-ui-feature-grid__promo>.cb-ui-feature-grid__button[href]::after{content:"";flex:none;width:clamp(10px,8cqi,22px);height:1px;background:currentColor;margin:0}
+article.cb-catalog-promo.cb-ui-feature-grid__promo>.cb-ui-feature-grid__button[href]:hover{text-decoration:underline;text-underline-offset:4px}
+article.cb-catalog-promo.cb-ui-feature-grid__promo>.cb-ui-feature-grid__button[href]:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+article.cb-catalog-promo.cb-ui-feature-grid__promo[data-catalog-promo="gift"]>.cb-ui-feature-grid__kicker,
+article.cb-catalog-promo.cb-ui-feature-grid__promo[data-catalog-promo="gift"]>.cb-ui-feature-grid__button[href]{color:#231f20}
+article.cb-catalog-promo.cb-ui-feature-grid__promo[data-catalog-promo="new-year"]>.cb-ui-feature-grid__kicker,
+article.cb-catalog-promo.cb-ui-feature-grid__promo[data-catalog-promo="new-year"]>.cb-ui-feature-grid__button[href]{color:#fff}
+@media(max-width:767px){
+  aside.cb-ui-feature-grid--promotion-single,article.cb-catalog-promo.cb-ui-feature-grid__promo{grid-column:1/-1}
+  article.cb-catalog-promo.cb-ui-feature-grid__promo,aside.cb-ui-feature-grid--promotion-single>article.cb-catalog-promo.cb-ui-feature-grid__promo{min-height:180px;padding:20px}
+}

@@ -1806,7 +1806,8 @@ text-transform: uppercase;
             <div style="margin: 15px auto"><!-- CB:TOP --></div>
         </div>
         <div class="heading-line" style="margin-bottom: 0px">
-        <div class="container text-center" style="margin-bottom: 0px; display: flex; align-items: center; justify-content: space-between;">
+        <div class="container text-center"
+             style="margin-bottom: 0px; display: flex; align-items: center; justify-content: space-between;">
             <h1 style="margin: 0;">Семейный архив</h1>
             <div class="dynamic-button-container"></div>
         </div>
@@ -1824,7 +1825,7 @@ text-transform: uppercase;
                     <div class="tags-for-group small-text">
                                                     <div class="tags-for-group__item mb-2 ">
                                 <label class="custom-label">
-                                    <input class="custom-input tag-item " type="checkbox" name="tag" data-tag="tverdyy">
+                                    <input class="custom-input tag-item " type="checkbox" name="tag"  data-tag="tverdyy">
                                     <span class="text-gray-700 small-text">Твердый</span>
                                 </label>
                             </div>
@@ -1837,14 +1838,20 @@ text-transform: uppercase;
                     <div class="tags-for-group small-text">
                                                     <div class="tags-for-group__item mb-2 ">
                                 <label class="custom-label">
-                                    <input class="custom-input tag-item " type="checkbox" name="tag" data-tag="tonkie-kshs">
+                                    <input class="custom-input tag-item " type="checkbox" name="tag"  data-tag="tonkie-kshs">
                                     <span class="text-gray-700 small-text">Тонкие (КШС)</span>
                                 </label>
                             </div>
                                                                             <div class="tags-for-group__item mb-2 ">
                                 <label class="custom-label">
-                                    <input class="custom-input tag-item " type="checkbox" name="tag" data-tag="tverdye-s-paspartu">
+                                    <input class="custom-input tag-item " type="checkbox" name="tag"  data-tag="tverdye-s-paspartu">
                                     <span class="text-gray-700 small-text">Твердые с паспарту</span>
+                                </label>
+                            </div>
+                                                                            <div class="tags-for-group__item mb-2 ">
+                                <label class="custom-label">
+                                    <input class="custom-input tag-item " type="checkbox" name="tag"  data-tag="layflat">
+                                    <span class="text-gray-700 small-text">LayFlat</span>
                                 </label>
                             </div>
                                                                                             </div>
@@ -1856,7 +1863,7 @@ text-transform: uppercase;
                     <div class="tags-for-group small-text">
                                                     <div class="tags-for-group__item mb-2 ">
                                 <label class="custom-label">
-                                    <input class="custom-input tag-item " type="checkbox" name="tag" data-tag="novinka">
+                                    <input class="custom-input tag-item " type="checkbox" name="tag"  data-tag="novinka">
                                     <span class="text-gray-700 small-text">Новинка</span>
                                 </label>
                             </div>
@@ -1865,8 +1872,22 @@ text-transform: uppercase;
                                     </div>
                         </div>
                                         <div class="col-sm-9">
-                        <div class="widget-products widget-products-696d00ae4d2eeaad5cf7a44f60ba3fe8 py-4">
-                            
+                        <div class="widget-products widget-products-4bfded9db1cbe5163aba091c8e34c019 py-4">
+                            <script>
+
+    function reloadPage() {
+        let html = document.getElementsByTagName('html');
+        for (let i = 0; i < html.length; i++) {
+            html = html[i];
+            if (html) break;
+        }
+        if (!html.hasAttribute('lang')) {
+            location.reload();
+        }
+    }
+    reloadPage();
+
+</script>
     <div class="widget-products__items">
                                 <div class="widget-products__item category-block d-flex flex-column justify-content-between">
                 <div class="widget-products__item-image d-flex flex-column justify-content-between align-content-stretch">
@@ -1875,11 +1896,28 @@ text-transform: uppercase;
                                                     </ul>
                                         <a href="/produkciya/status-tisnenie-5" id="/produkciya/status-tisnenie-5">
     <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Status «Семья» в твердой обложке с тиснением" title="Фотокнига Status «Семья» в твердой обложке с тиснением" src="https://static0.wow2print.com/storage/1619/store/product/7185233856afeb99b75a630.85373362.jpg">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокнига Status «Семья» в твердой обложке с тиснением"
+                 title="Фотокнига Status «Семья» в твердой обложке с тиснением"
+                 src="https://static0.wow2print.com/storage/1619/store/product/7185233856afeb99b75a630.85373362.jpg">
     </div>
 </a>
 
-    
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/20279584276b05582c3d0837.36868794.jpg";
+            imgElement.alt = "Фотокнига Status «Семья» в твердой обложке с тиснением";
+            imgElement.title = "Фотокнига Status «Семья» в твердой обложке с тиснением";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/status-tisnenie-5').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
 
 <style>
     .preview-image {
@@ -1899,15 +1937,15 @@ text-transform: uppercase;
                         <div class="product-min-price-container mb-2 text-gray-700">
         <span class="text-3">от</span>
         <span class="price text-3">
-            7 900.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+            7 900.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
 
                     <span class="quantity">&nbsp;</span>
         
                     <div>
-                Изготовим: 29 декабря            </div>
+                Изготовим: 30 декабря            </div>
             </div>
                                             <div class="additional-description text-gray-900 small-text mb-2">
-                            25х25, 22,5х30 см I от 20 до 50 страниц                        </div>
+                            22.5×30 см, 25×25 см | от 20 до 50 стр.                        </div>
                                     </div>
                 <div class="widget-products__button-wrapper">
                     <a href="/produkciya/status-tisnenie-5" class="btn btn-primary">Заказать</a>
@@ -1919,11 +1957,28 @@ text-transform: uppercase;
                                                     </ul>
                                         <a href="/produkciya/cbk-classic-emb7s" id="/produkciya/cbk-classic-emb7s">
     <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига «Оттенки детства» <br />с суперобложкой" title="Фотокнига «Оттенки детства» <br />с суперобложкой" src="https://static0.wow2print.com/storage/1619/store/product/18636536169fc77a419d0d2.39874858.jpg">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокнига «Оттенки детства» <br />с суперобложкой"
+                 title="Фотокнига «Оттенки детства» <br />с суперобложкой"
+                 src="https://static0.wow2print.com/storage/1619/store/product/18636536169fc77a419d0d2.39874858.jpg">
     </div>
 </a>
 
-    
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/44438121369fc77df9357b1.92656490.jpg";
+            imgElement.alt = "Фотокнига «Оттенки детства» &lt;br /&gt;с суперобложкой";
+            imgElement.title = "Фотокнига «Оттенки детства» &lt;br /&gt;с суперобложкой";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/cbk-classic-emb7s').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
 
 <style>
     .preview-image {
@@ -1936,22 +1991,22 @@ text-transform: uppercase;
     }
 </style>                    <div>
                         <a href="/produkciya/cbk-classic-emb7s" class="category-title text-3 text-gray-900">
-                            Фотокнига «Оттенки детства» <br>с суперобложкой                        </a>
+                            Фотокнига «Оттенки детства» <br />с суперобложкой                        </a>
                     </div>
                 </div>
                                 <div class="additional-description-wrapper">
                         <div class="product-min-price-container mb-2 text-gray-700">
         <span class="text-3">от</span>
         <span class="price text-3">
-            8 490.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+            8 490.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
 
                     <span class="quantity">&nbsp;</span>
         
                     <div>
-                Изготовим: 29 декабря            </div>
+                Изготовим: 30 декабря            </div>
             </div>
                                             <div class="additional-description text-gray-900 small-text mb-2">
-                            22,5х30 см I от 40 до 120 страниц                        </div>
+                            22.5×30 см | от 40 до 120 стр.                        </div>
                                     </div>
                 <div class="widget-products__button-wrapper">
                     <a href="/produkciya/cbk-classic-emb7s" class="btn btn-primary">Заказать</a>
@@ -1960,148 +2015,31 @@ text-transform: uppercase;
                                 <div class="widget-products__item category-block d-flex flex-column justify-content-between">
                 <div class="widget-products__item-image d-flex flex-column justify-content-between align-content-stretch">
                                             <ul class="product-tags">
-                                                            <li class="product-tag ">Новинка</li>
-                                                    </ul>
-                                        <a href="/produkciya/status-tisnenie-3" id="/produkciya/status-tisnenie-3">
-    <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Status «Летопись» в твердой обложке с тиснением" title="Фотокнига Status «Летопись» в твердой обложке с тиснением" src="https://static0.wow2print.com/storage/1619/store/product/5573459246afeb982d5b793.89336484.jpg">
-    </div>
-</a>
-
-    
-
-<style>
-    .preview-image {
-        display: block;
-        padding-top: 0;
-        object-fit: cover;
-        object-position: center;
-        background-repeat: no-repeat;
-        aspect-ratio: 1 / 1;
-    }
-</style>                    <div>
-                        <a href="/produkciya/status-tisnenie-3" class="category-title text-3 text-gray-900">
-                            Фотокнига Status «Летопись» в твердой обложке с тиснением                        </a>
-                    </div>
-                </div>
-                                <div class="additional-description-wrapper">
-                        <div class="product-min-price-container mb-2 text-gray-700">
-        <span class="text-3">от</span>
-        <span class="price text-3">
-            7 900.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
-
-                    <span class="quantity">&nbsp;</span>
-        
-                    <div>
-                Изготовим: 29 декабря            </div>
-            </div>
-                                            <div class="additional-description text-gray-900 small-text mb-2">
-                            25х25, 22,5х30 см I от 20 до 50 страниц                        </div>
-                                    </div>
-                <div class="widget-products__button-wrapper">
-                    <a href="/produkciya/status-tisnenie-3" class="btn btn-primary">Заказать</a>
-                </div>
-            </div>
-                                <div class="widget-products__item category-block d-flex flex-column justify-content-between">
-                <div class="widget-products__item-image d-flex flex-column justify-content-between align-content-stretch">
-                                            <ul class="product-tags">
-                                                            <li class="product-tag ">Новинка</li>
-                                                    </ul>
-                                        <a href="/produkciya/status-tisnenie-2" id="/produkciya/status-tisnenie-2">
-    <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Status «Вместе» в твердой обложке с тиснением" title="Фотокнига Status «Вместе» в твердой обложке с тиснением" src="https://static0.wow2print.com/storage/1619/store/product/4546447166afeb987260d02.35589495.jpg">
-    </div>
-</a>
-
-    
-
-<style>
-    .preview-image {
-        display: block;
-        padding-top: 0;
-        object-fit: cover;
-        object-position: center;
-        background-repeat: no-repeat;
-        aspect-ratio: 1 / 1;
-    }
-</style>                    <div>
-                        <a href="/produkciya/status-tisnenie-2" class="category-title text-3 text-gray-900">
-                            Фотокнига Status «Вместе» в твердой обложке с тиснением                        </a>
-                    </div>
-                </div>
-                                <div class="additional-description-wrapper">
-                        <div class="product-min-price-container mb-2 text-gray-700">
-        <span class="text-3">от</span>
-        <span class="price text-3">
-            7 900.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
-
-                    <span class="quantity">&nbsp;</span>
-        
-                    <div>
-                Изготовим: 29 декабря            </div>
-            </div>
-                                            <div class="additional-description text-gray-900 small-text mb-2">
-                            25х25, 22,5х30 см I от 20 до 50 страниц                        </div>
-                                    </div>
-                <div class="widget-products__button-wrapper">
-                    <a href="/produkciya/status-tisnenie-2" class="btn btn-primary">Заказать</a>
-                </div>
-            </div>
-                                <div class="widget-products__item category-block d-flex flex-column justify-content-between">
-                <div class="widget-products__item-image d-flex flex-column justify-content-between align-content-stretch">
-                                            <ul class="product-tags">
-                                                            <li class="product-tag ">Новинка</li>
-                                                    </ul>
-                                        <a href="/produkciya/cbk-mini-2" id="/produkciya/cbk-mini-2">
-    <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига «Без границ» <br />в&nbsp;твердой фотообложке" title="Фотокнига «Без границ» <br />в&nbsp;твердой фотообложке" src="https://static0.wow2print.com/storage/1619/store/product/210222690969c283871dfbe1.27794138.jpg">
-    </div>
-</a>
-
-
-<style>
-    .preview-image {
-        display: block;
-        padding-top: 0;
-        object-fit: cover;
-        object-position: center;
-        background-repeat: no-repeat;
-        aspect-ratio: 1 / 1;
-    }
-</style>                    <div>
-                        <a href="/produkciya/cbk-mini-2" class="category-title text-3 text-gray-900">
-                            Фотокнига «Без границ» <br>в&nbsp;твердой фотообложке                        </a>
-                    </div>
-                </div>
-                                <div class="additional-description-wrapper">
-                        <div class="product-min-price-container mb-2 text-gray-700">
-        <span class="text-3">от</span>
-        <span class="price text-3">
-            4 990.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
-
-                    <span class="quantity">&nbsp;</span>
-        
-                    <div>
-                Изготовим: 28 декабря            </div>
-            </div>
-                                            <div class="additional-description text-gray-900 small-text mb-2">
-                            22,5х30 см I от 40 до 120 страниц                        </div>
-                                    </div>
-                <div class="widget-products__button-wrapper">
-                    <a href="/produkciya/cbk-mini-2" class="btn btn-primary">Заказать</a>
-                </div>
-            </div>
-                                <div class="widget-products__item category-block d-flex flex-column justify-content-between">
-                <div class="widget-products__item-image d-flex flex-column justify-content-between align-content-stretch">
-                                            <ul class="product-tags">
                                                     </ul>
                                         <a href="/produkciya/heritage-3" id="/produkciya/heritage-3">
     <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Graphite <br />в&nbsp;твердой обложке с&nbsp;паспарту" title="Фотокнига Graphite <br />в&nbsp;твердой обложке с&nbsp;паспарту" src="https://static0.wow2print.com/storage/1619/store/product/16307224036b20f89e602d98.65970358.webp">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокнига Graphite <br />в твердой обложке с паспарту"
+                 title="Фотокнига Graphite <br />в твердой обложке с паспарту"
+                 src="https://static0.wow2print.com/storage/1619/store/product/16307224036b20f89e602d98.65970358.webp">
     </div>
 </a>
 
-    
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/21180206986aed9eece247d0.84108533.jpg";
+            imgElement.alt = "Фотокнига Graphite &lt;br /&gt;в твердой обложке с паспарту";
+            imgElement.title = "Фотокнига Graphite &lt;br /&gt;в твердой обложке с паспарту";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/heritage-3').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
 
 <style>
     .preview-image {
@@ -2114,22 +2052,22 @@ text-transform: uppercase;
     }
 </style>                    <div>
                         <a href="/produkciya/heritage-3" class="category-title text-3 text-gray-900">
-                            Фотокнига Graphite <br>в&nbsp;твердой обложке с&nbsp;паспарту                        </a>
+                            Фотокнига Graphite <br />в твердой обложке с паспарту                        </a>
                     </div>
                 </div>
                                 <div class="additional-description-wrapper">
                         <div class="product-min-price-container mb-2 text-gray-700">
         <span class="text-3">от</span>
         <span class="price text-3">
-            24 990.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+            24 990.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
 
                     <span class="quantity">&nbsp;</span>
         
                     <div>
-                Изготовим: 30 декабря            </div>
+                Изготовим: 11 января            </div>
             </div>
                                             <div class="additional-description text-gray-900 small-text mb-2">
-                            21х30 см  I 22 страницы                        </div>
+                            21×30 см | 22 стр.                        </div>
                                     </div>
                 <div class="widget-products__button-wrapper">
                     <a href="/produkciya/heritage-3" class="btn btn-primary">Заказать</a>
@@ -2142,11 +2080,28 @@ text-transform: uppercase;
                                                     </ul>
                                         <a href="/produkciya/status-combi-03" id="/produkciya/status-combi-03">
     <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Almond / «Миндаль» в твердой составной обложке с большим фото" title="Фотокнига Almond / «Миндаль» в твердой составной обложке с большим фото" src="https://static0.wow2print.com/storage/1619/store/product/8830742826b055cd920e107.63636881.jpg">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокнига Almond / «Миндаль» в твердой составной обложке с большим фото"
+                 title="Фотокнига Almond / «Миндаль» в твердой составной обложке с большим фото"
+                 src="https://static0.wow2print.com/storage/1619/store/product/8830742826b055cd920e107.63636881.jpg">
     </div>
 </a>
 
-    
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/2753984076b055cd6eb8886.82175543.jpg";
+            imgElement.alt = "Фотокнига Almond / «Миндаль» в твердой составной обложке с большим фото";
+            imgElement.title = "Фотокнига Almond / «Миндаль» в твердой составной обложке с большим фото";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/status-combi-03').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
 
 <style>
     .preview-image {
@@ -2166,15 +2121,15 @@ text-transform: uppercase;
                         <div class="product-min-price-container mb-2 text-gray-700">
         <span class="text-3">от</span>
         <span class="price text-3">
-            7 400.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+            7 400.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
 
                     <span class="quantity">&nbsp;</span>
         
                     <div>
-                Изготовим: 28 декабря            </div>
+                Изготовим: 11 января            </div>
             </div>
                                             <div class="additional-description text-gray-900 small-text mb-2">
-                            25х25, 22,5х30 см I от 20 до 50 страниц                        </div>
+                            22.5×30 см, 25×25 см | от 20 до 50 стр.                        </div>
                                     </div>
                 <div class="widget-products__button-wrapper">
                     <a href="/produkciya/status-combi-03" class="btn btn-primary">Заказать</a>
@@ -2185,12 +2140,154 @@ text-transform: uppercase;
                                             <ul class="product-tags">
                                                             <li class="product-tag ">Новинка</li>
                                                     </ul>
-                                        <a href="/produkciya/cbk-classic-365" id="/produkciya/cbk-classic-365">
+                                        <a href="/produkciya/status-tisnenie-2" id="/produkciya/status-tisnenie-2">
     <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига 365 в твердой тканевой обложке и сливере с вашим фото" title="Фотокнига 365 в твердой тканевой обложке и сливере с вашим фото" src="https://static0.wow2print.com/storage/1619/store/product/51823218169c689b0dfb399.61818639.jpg">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокнига Status «Вместе» в твердой обложке с тиснением"
+                 title="Фотокнига Status «Вместе» в твердой обложке с тиснением"
+                 src="https://static0.wow2print.com/storage/1619/store/product/4546447166afeb987260d02.35589495.jpg">
     </div>
 </a>
 
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/18155078386b0559a67d7d18.20295301.jpg";
+            imgElement.alt = "Фотокнига Status «Вместе» в твердой обложке с тиснением";
+            imgElement.title = "Фотокнига Status «Вместе» в твердой обложке с тиснением";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/status-tisnenie-2').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
+
+<style>
+    .preview-image {
+        display: block;
+        padding-top: 0;
+        object-fit: cover;
+        object-position: center;
+        background-repeat: no-repeat;
+        aspect-ratio: 1 / 1;
+    }
+</style>                    <div>
+                        <a href="/produkciya/status-tisnenie-2" class="category-title text-3 text-gray-900">
+                            Фотокнига Status «Вместе» в твердой обложке с тиснением                        </a>
+                    </div>
+                </div>
+                                <div class="additional-description-wrapper">
+                        <div class="product-min-price-container mb-2 text-gray-700">
+        <span class="text-3">от</span>
+        <span class="price text-3">
+            7 900.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
+
+                    <span class="quantity">&nbsp;</span>
+        
+                    <div>
+                Изготовим: 11 января            </div>
+            </div>
+                                            <div class="additional-description text-gray-900 small-text mb-2">
+                            22.5×30 см, 25×25 см | от 20 до 50 стр.                        </div>
+                                    </div>
+                <div class="widget-products__button-wrapper">
+                    <a href="/produkciya/status-tisnenie-2" class="btn btn-primary">Заказать</a>
+                </div>
+            </div>
+                                <div class="widget-products__item category-block d-flex flex-column justify-content-between">
+                <div class="widget-products__item-image d-flex flex-column justify-content-between align-content-stretch">
+                                            <ul class="product-tags">
+                                                            <li class="product-tag ">Новинка</li>
+                                                    </ul>
+                                        <a href="/produkciya/status-tisnenie-3" id="/produkciya/status-tisnenie-3">
+    <div class="position-relative h-auto card-image mb-2">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокнига Status «Летопись» в твердой обложке с тиснением"
+                 title="Фотокнига Status «Летопись» в твердой обложке с тиснением"
+                 src="https://static0.wow2print.com/storage/1619/store/product/5573459246afeb982d5b793.89336484.jpg">
+    </div>
+</a>
+
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/2797050766b055981b831c9.36238580.jpg";
+            imgElement.alt = "Фотокнига Status «Летопись» в твердой обложке с тиснением";
+            imgElement.title = "Фотокнига Status «Летопись» в твердой обложке с тиснением";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/status-tisnenie-3').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
+
+<style>
+    .preview-image {
+        display: block;
+        padding-top: 0;
+        object-fit: cover;
+        object-position: center;
+        background-repeat: no-repeat;
+        aspect-ratio: 1 / 1;
+    }
+</style>                    <div>
+                        <a href="/produkciya/status-tisnenie-3" class="category-title text-3 text-gray-900">
+                            Фотокнига Status «Летопись» в твердой обложке с тиснением                        </a>
+                    </div>
+                </div>
+                                <div class="additional-description-wrapper">
+                        <div class="product-min-price-container mb-2 text-gray-700">
+        <span class="text-3">от</span>
+        <span class="price text-3">
+            7 900.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
+
+                    <span class="quantity">&nbsp;</span>
+        
+                    <div>
+                Изготовим: 11 января            </div>
+            </div>
+                                            <div class="additional-description text-gray-900 small-text mb-2">
+                            22.5×30 см, 25×25 см | от 20 до 50 стр.                        </div>
+                                    </div>
+                <div class="widget-products__button-wrapper">
+                    <a href="/produkciya/status-tisnenie-3" class="btn btn-primary">Заказать</a>
+                </div>
+            </div>
+                                <div class="widget-products__item category-block d-flex flex-column justify-content-between">
+                <div class="widget-products__item-image d-flex flex-column justify-content-between align-content-stretch">
+                                            <ul class="product-tags">
+                                                            <li class="product-tag ">Новинка</li>
+                                                    </ul>
+                                        <a href="/produkciya/cbk-classic-365" id="/produkciya/cbk-classic-365">
+    <div class="position-relative h-auto card-image mb-2">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокнига 365 в твердой тканевой обложке и сливере с вашим фото"
+                 title="Фотокнига 365 в твердой тканевой обложке и сливере с вашим фото"
+                 src="https://static0.wow2print.com/storage/1619/store/product/2755528656b251c1ea397c8.47076611.webp">
+    </div>
+</a>
+
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/3635137786b251c245f9bd2.73299125.webp";
+            imgElement.alt = "Фотокнига 365 в твердой тканевой обложке и сливере с вашим фото";
+            imgElement.title = "Фотокнига 365 в твердой тканевой обложке и сливере с вашим фото";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/cbk-classic-365').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
 
 <style>
     .preview-image {
@@ -2210,15 +2307,15 @@ text-transform: uppercase;
                         <div class="product-min-price-container mb-2 text-gray-700">
         <span class="text-3">от</span>
         <span class="price text-3">
-            10 990.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+            10 990.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
 
                     <span class="quantity">&nbsp;</span>
         
                     <div>
-                Изготовим: 11 января            </div>
+                Изготовим: 12 января            </div>
             </div>
                                             <div class="additional-description text-gray-900 small-text mb-2">
-                            22,5х30 см I 120 страниц                        </div>
+                            22.5×30 см | 120 стр.                        </div>
                                     </div>
                 <div class="widget-products__button-wrapper">
                     <a href="/produkciya/cbk-classic-365" class="btn btn-primary">Заказать</a>
@@ -2229,12 +2326,92 @@ text-transform: uppercase;
                                             <ul class="product-tags">
                                                             <li class="product-tag ">Новинка</li>
                                                     </ul>
-                                        <a href="/produkciya/cbk-classic-emb5" id="/produkciya/cbk-classic-emb5">
+                                        <a href="/produkciya/cbk-mini-2" id="/produkciya/cbk-mini-2">
     <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига «Детская» <br />в твердой тканевой обложке с тиснением по центру" title="Фотокнига «Детская» <br />в твердой тканевой обложке с тиснением по центру" src="https://static0.wow2print.com/storage/1619/store/product/212411151669ccdeb8b9de42.57179846.jpg">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокнига «Без границ» <br />в твердой фотообложке"
+                 title="Фотокнига «Без границ» <br />в твердой фотообложке"
+                 src="https://static0.wow2print.com/storage/1619/store/product/17089687226b251c72eec5a1.81393534.webp">
     </div>
 </a>
 
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/20714878236b251c9c244642.82611928.webp";
+            imgElement.alt = "Фотокнига «Без границ» &lt;br /&gt;в твердой фотообложке";
+            imgElement.title = "Фотокнига «Без границ» &lt;br /&gt;в твердой фотообложке";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/cbk-mini-2').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
+
+<style>
+    .preview-image {
+        display: block;
+        padding-top: 0;
+        object-fit: cover;
+        object-position: center;
+        background-repeat: no-repeat;
+        aspect-ratio: 1 / 1;
+    }
+</style>                    <div>
+                        <a href="/produkciya/cbk-mini-2" class="category-title text-3 text-gray-900">
+                            Фотокнига «Без границ» <br />в твердой фотообложке                        </a>
+                    </div>
+                </div>
+                                <div class="additional-description-wrapper">
+                        <div class="product-min-price-container mb-2 text-gray-700">
+        <span class="text-3">от</span>
+        <span class="price text-3">
+            4 990.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
+
+                    <span class="quantity">&nbsp;</span>
+        
+                    <div>
+                Изготовим: 29 декабря            </div>
+            </div>
+                                            <div class="additional-description text-gray-900 small-text mb-2">
+                            22.5×30 см | от 40 до 120 стр.                        </div>
+                                    </div>
+                <div class="widget-products__button-wrapper">
+                    <a href="/produkciya/cbk-mini-2" class="btn btn-primary">Заказать</a>
+                </div>
+            </div>
+                                <div class="widget-products__item category-block d-flex flex-column justify-content-between">
+                <div class="widget-products__item-image d-flex flex-column justify-content-between align-content-stretch">
+                                            <ul class="product-tags">
+                                                            <li class="product-tag ">Новинка</li>
+                                                    </ul>
+                                        <a href="/produkciya/cbk-classic-emb5" id="/produkciya/cbk-classic-emb5">
+    <div class="position-relative h-auto card-image mb-2">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокнига «Детская» <br />в твердой тканевой обложке с тиснением по центру"
+                 title="Фотокнига «Детская» <br />в твердой тканевой обложке с тиснением по центру"
+                 src="https://static0.wow2print.com/storage/1619/store/product/16819677706b2521ce42b834.69491282.webp">
+    </div>
+</a>
+
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/20397291856b2521d130dc02.29385562.webp";
+            imgElement.alt = "Фотокнига «Детская» &lt;br /&gt;в твердой тканевой обложке с тиснением по центру";
+            imgElement.title = "Фотокнига «Детская» &lt;br /&gt;в твердой тканевой обложке с тиснением по центру";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/cbk-classic-emb5').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
 
 <style>
     .preview-image {
@@ -2247,22 +2424,22 @@ text-transform: uppercase;
     }
 </style>                    <div>
                         <a href="/produkciya/cbk-classic-emb5" class="category-title text-3 text-gray-900">
-                            Фотокнига «Детская» <br>в твердой тканевой обложке с тиснением по центру                        </a>
+                            Фотокнига «Детская» <br />в твердой тканевой обложке с тиснением по центру                        </a>
                     </div>
                 </div>
                                 <div class="additional-description-wrapper">
                         <div class="product-min-price-container mb-2 text-gray-700">
         <span class="text-3">от</span>
         <span class="price text-3">
-            6 990.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+            6 990.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
 
                     <span class="quantity">&nbsp;</span>
         
                     <div>
-                Изготовим: 29 декабря            </div>
+                Изготовим: 30 декабря            </div>
             </div>
                                             <div class="additional-description text-gray-900 small-text mb-2">
-                            22,5х30 см I от 40 до 120 страниц                        </div>
+                            22.5×30 см | от 40 до 120 стр.                        </div>
                                     </div>
                 <div class="widget-products__button-wrapper">
                     <a href="/produkciya/cbk-classic-emb5" class="btn btn-primary">Заказать</a>
@@ -2275,10 +2452,28 @@ text-transform: uppercase;
                                                     </ul>
                                         <a href="/produkciya/cbk-classic-tree" id="/produkciya/cbk-classic-tree">
     <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Древо <br />в твердой тканевой обложке и сливере с вашим фото" title="Фотокнига Древо <br />в твердой тканевой обложке и сливере с вашим фото" src="https://static0.wow2print.com/storage/1619/store/product/148076834369c689ba3beba1.99338174.jpg">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокнига Древо <br />в твердой тканевой обложке и сливере с вашим фото"
+                 title="Фотокнига Древо <br />в твердой тканевой обложке и сливере с вашим фото"
+                 src="https://static0.wow2print.com/storage/1619/store/product/9677958366b251cc0463f55.93917503.webp">
     </div>
 </a>
 
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/1166105376b251cc596f802.16111755.webp";
+            imgElement.alt = "Фотокнига Древо &lt;br /&gt;в твердой тканевой обложке и сливере с вашим фото";
+            imgElement.title = "Фотокнига Древо &lt;br /&gt;в твердой тканевой обложке и сливере с вашим фото";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/cbk-classic-tree').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
 
 <style>
     .preview-image {
@@ -2291,22 +2486,22 @@ text-transform: uppercase;
     }
 </style>                    <div>
                         <a href="/produkciya/cbk-classic-tree" class="category-title text-3 text-gray-900">
-                            Фотокнига Древо <br>в твердой тканевой обложке и сливере с вашим фото                        </a>
+                            Фотокнига Древо <br />в твердой тканевой обложке и сливере с вашим фото                        </a>
                     </div>
                 </div>
                                 <div class="additional-description-wrapper">
                         <div class="product-min-price-container mb-2 text-gray-700">
         <span class="text-3">от</span>
         <span class="price text-3">
-            10 990.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+            10 990.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
 
                     <span class="quantity">&nbsp;</span>
         
                     <div>
-                Изготовим: 11 января            </div>
+                Изготовим: 12 января            </div>
             </div>
                                             <div class="additional-description text-gray-900 small-text mb-2">
-                            22,5х30 см I 120 страниц                        </div>
+                            22.5×30 см | 120 стр.                        </div>
                                     </div>
                 <div class="widget-products__button-wrapper">
                     <a href="/produkciya/cbk-classic-tree" class="btn btn-primary">Заказать</a>
@@ -2318,10 +2513,28 @@ text-transform: uppercase;
                                                     </ul>
                                         <a href="/produkciya/cbk-classic-emb4" id="/produkciya/cbk-classic-emb4">
     <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига «Линии жизни» <br />в твердой тканевой обложке с тиснением по центру" title="Фотокнига «Линии жизни» <br />в твердой тканевой обложке с тиснением по центру" src="https://static0.wow2print.com/storage/1619/store/product/139184006569ccdfcb56cb41.87272354.jpg">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокнига «Линии жизни» <br />в твердой тканевой обложке с тиснением по центру"
+                 title="Фотокнига «Линии жизни» <br />в твердой тканевой обложке с тиснением по центру"
+                 src="https://static0.wow2print.com/storage/1619/store/product/5057766366b2521544a6d88.09960160.webp">
     </div>
 </a>
 
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/14759933166b252157c230e1.37910404.webp";
+            imgElement.alt = "Фотокнига «Линии жизни» &lt;br /&gt;в твердой тканевой обложке с тиснением по центру";
+            imgElement.title = "Фотокнига «Линии жизни» &lt;br /&gt;в твердой тканевой обложке с тиснением по центру";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/cbk-classic-emb4').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
 
 <style>
     .preview-image {
@@ -2334,22 +2547,22 @@ text-transform: uppercase;
     }
 </style>                    <div>
                         <a href="/produkciya/cbk-classic-emb4" class="category-title text-3 text-gray-900">
-                            Фотокнига «Линии жизни» <br>в твердой тканевой обложке с тиснением по центру                        </a>
+                            Фотокнига «Линии жизни» <br />в твердой тканевой обложке с тиснением по центру                        </a>
                     </div>
                 </div>
                                 <div class="additional-description-wrapper">
                         <div class="product-min-price-container mb-2 text-gray-700">
         <span class="text-3">от</span>
         <span class="price text-3">
-            6 990.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+            6 990.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
 
                     <span class="quantity">&nbsp;</span>
         
                     <div>
-                Изготовим: 29 декабря            </div>
+                Изготовим: 30 декабря            </div>
             </div>
                                             <div class="additional-description text-gray-900 small-text mb-2">
-                            22,5х30 см I от 40 до 120 страниц                        </div>
+                            22.5×30 см | от 40 до 120 стр.                        </div>
                                     </div>
                 <div class="widget-products__button-wrapper">
                     <a href="/produkciya/cbk-classic-emb4" class="btn btn-primary">Заказать</a>
@@ -2361,10 +2574,28 @@ text-transform: uppercase;
                                                     </ul>
                                         <a href="/produkciya/heritage-5" id="/produkciya/heritage-5">
     <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Nature Grey <br />в&nbsp;твердой льняной обложке с&nbsp;паспарту" title="Фотокнига Nature Grey <br />в&nbsp;твердой льняной обложке с&nbsp;паспарту" src="https://static0.wow2print.com/storage/1619/store/product/668467306b20f73f1c6894.82752188.webp">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокнига Nature Grey <br />в твердой льняной обложке с паспарту"
+                 title="Фотокнига Nature Grey <br />в твердой льняной обложке с паспарту"
+                 src="https://static0.wow2print.com/storage/1619/store/product/5194933906b251d8f361361.05644259.webp">
     </div>
 </a>
 
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/14812420886b251d92aa9da7.77517775.webp";
+            imgElement.alt = "Фотокнига Nature Grey &lt;br /&gt;в твердой льняной обложке с паспарту";
+            imgElement.title = "Фотокнига Nature Grey &lt;br /&gt;в твердой льняной обложке с паспарту";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/heritage-5').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
 
 <style>
     .preview-image {
@@ -2377,22 +2608,22 @@ text-transform: uppercase;
     }
 </style>                    <div>
                         <a href="/produkciya/heritage-5" class="category-title text-3 text-gray-900">
-                            Фотокнига Nature Grey <br>в&nbsp;твердой льняной обложке с&nbsp;паспарту                        </a>
+                            Фотокнига Nature Grey <br />в твердой льняной обложке с паспарту                        </a>
                     </div>
                 </div>
                                 <div class="additional-description-wrapper">
                         <div class="product-min-price-container mb-2 text-gray-700">
         <span class="text-3">от</span>
         <span class="price text-3">
-            29 990.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+            29 990.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
 
                     <span class="quantity">&nbsp;</span>
         
                     <div>
-                Изготовим: 30 декабря            </div>
+                Изготовим: 12 января            </div>
             </div>
                                             <div class="additional-description text-gray-900 small-text mb-2">
-                            25х35 см  I 22 страницы                        </div>
+                            25×35 см | 22 стр.                        </div>
                                     </div>
                 <div class="widget-products__button-wrapper">
                     <a href="/produkciya/heritage-5" class="btn btn-primary">Заказать</a>
@@ -2402,57 +2633,30 @@ text-transform: uppercase;
                 <div class="widget-products__item-image d-flex flex-column justify-content-between align-content-stretch">
                                             <ul class="product-tags">
                                                     </ul>
-                                        <a href="/produkciya/fotokniga-arhivnaya-cbk" id="/produkciya/fotokniga-arhivnaya-cbk">
-    <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Семейный архив" title="Фотокнига Семейный архив" src="https://static0.wow2print.com/storage/1619/store/product/52609444967efe3f0bd9a48.78389147.jpg">
-    </div>
-</a>
-
-    
-
-<style>
-    .preview-image {
-        display: block;
-        padding-top: 0;
-        object-fit: cover;
-        object-position: center;
-        background-repeat: no-repeat;
-        aspect-ratio: 1 / 1;
-    }
-</style>                    <div>
-                        <a href="/produkciya/fotokniga-arhivnaya-cbk" class="category-title text-3 text-gray-900">
-                            Фотокнига Семейный архив                        </a>
-                    </div>
-                </div>
-                                    <div class="product-signature small-text mb-auto pb-2"><span>Фотокнига FlexBind</span></div>
-                                <div class="additional-description-wrapper">
-                        <div class="product-min-price-container mb-2 text-gray-700">
-        <span class="text-3">от</span>
-        <span class="price text-3">
-            9 200.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
-
-                    <span class="quantity">&nbsp;</span>
-        
-                    <div>
-                Изготовим: 25 декабря            </div>
-            </div>
-                                            <div class="additional-description text-gray-900 small-text mb-2">
-                            FlexBind · 32–96 стр.                        </div>
-                                    </div>
-                <div class="widget-products__button-wrapper">
-                    <a href="/produkciya/fotokniga-arhivnaya-cbk" class="btn btn-primary">Заказать</a>
-                </div>
-            </div>
-                                <div class="widget-products__item category-block d-flex flex-column justify-content-between">
-                <div class="widget-products__item-image d-flex flex-column justify-content-between align-content-stretch">
-                                            <ul class="product-tags">
-                                                    </ul>
                                         <a href="/produkciya/heritage-4" id="/produkciya/heritage-4">
     <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Nature Warm <br />в&nbsp;твердой льняной обложке с&nbsp;паспарту" title="Фотокнига Nature Warm <br />в&nbsp;твердой льняной обложке с&nbsp;паспарту" src="https://static0.wow2print.com/storage/1619/store/product/5104668366b20f7b0b441e4.97562318.webp">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокнига Nature Warm <br />в твердой льняной обложке с паспарту"
+                 title="Фотокнига Nature Warm <br />в твердой льняной обложке с паспарту"
+                 src="https://static0.wow2print.com/storage/1619/store/product/18257757076b251e3b581040.27654333.webp">
     </div>
 </a>
 
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/16612790666b251e3da60c26.64091254.webp";
+            imgElement.alt = "Фотокнига Nature Warm &lt;br /&gt;в твердой льняной обложке с паспарту";
+            imgElement.title = "Фотокнига Nature Warm &lt;br /&gt;в твердой льняной обложке с паспарту";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/heritage-4').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
 
 <style>
     .preview-image {
@@ -2465,22 +2669,22 @@ text-transform: uppercase;
     }
 </style>                    <div>
                         <a href="/produkciya/heritage-4" class="category-title text-3 text-gray-900">
-                            Фотокнига Nature Warm <br>в&nbsp;твердой льняной обложке с&nbsp;паспарту                        </a>
+                            Фотокнига Nature Warm <br />в твердой льняной обложке с паспарту                        </a>
                     </div>
                 </div>
                                 <div class="additional-description-wrapper">
                         <div class="product-min-price-container mb-2 text-gray-700">
         <span class="text-3">от</span>
         <span class="price text-3">
-            29 990.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+            29 990.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
 
                     <span class="quantity">&nbsp;</span>
         
                     <div>
-                Изготовим: 30 декабря            </div>
+                Изготовим: 11 января            </div>
             </div>
                                             <div class="additional-description text-gray-900 small-text mb-2">
-                            25х35 см  I 22 страницы                        </div>
+                            25×35 см | 22 стр.                        </div>
                                     </div>
                 <div class="widget-products__button-wrapper">
                     <a href="/produkciya/heritage-4" class="btn btn-primary">Заказать</a>
@@ -2492,11 +2696,28 @@ text-transform: uppercase;
                                                     </ul>
                                         <a href="/produkciya/cbk-classic-emb10s" id="/produkciya/cbk-classic-emb10s">
     <div class="position-relative h-auto card-image mb-2">
-            <img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига «Оттенки семьи» <br />с суперобложкой" title="Фотокнига «Оттенки семьи» <br />с суперобложкой" src="https://static0.wow2print.com/storage/1619/store/product/190066215569fc77af90e213.32056406.jpg">
+            <img class="slider__product_block-image preview-image w-100 h-100"
+                 alt="Фотокнига «Оттенки семьи» <br />с суперобложкой"
+                 title="Фотокнига «Оттенки семьи» <br />с суперобложкой"
+                 src="https://static0.wow2print.com/storage/1619/store/product/190066215569fc77af90e213.32056406.jpg">
     </div>
 </a>
 
-    
+    <script>
+        if (!('ontouchstart' in window)) {
+            let imgElement = document.createElement('img');
+
+            // Устанавливаем классы и стили
+            imgElement.className = 'slider__product_block-image slider__product_block-hover-image preview-image w-100 h-100';
+            imgElement.src = "https://static0.wow2print.com/storage/1619/store/product/187584641569fc77c9344e74.77867592.jpg";
+            imgElement.alt = "Фотокнига «Оттенки семьи» &lt;br /&gt;с суперобложкой";
+            imgElement.title = "Фотокнига «Оттенки семьи» &lt;br /&gt;с суперобложкой";
+
+            // Добавляем элемент на страницу
+            document.getElementById('/produkciya/cbk-classic-emb10s').querySelector('div').appendChild(imgElement);
+        }
+
+    </script>
 
 <style>
     .preview-image {
@@ -2509,22 +2730,22 @@ text-transform: uppercase;
     }
 </style>                    <div>
                         <a href="/produkciya/cbk-classic-emb10s" class="category-title text-3 text-gray-900">
-                            Фотокнига «Оттенки семьи» <br>с суперобложкой                        </a>
+                            Фотокнига «Оттенки семьи» <br />с суперобложкой                        </a>
                     </div>
                 </div>
                                 <div class="additional-description-wrapper">
                         <div class="product-min-price-container mb-2 text-gray-700">
         <span class="text-3">от</span>
         <span class="price text-3">
-            8 490.00&nbsp;<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span>        </span>
+            8 490.00&nbsp;<span class='w2p-icon-currency-rub2 currency-icon-type-2 d-inline'></span>        </span>
 
                     <span class="quantity">&nbsp;</span>
         
                     <div>
-                Изготовим: 29 декабря            </div>
+                Изготовим: 31 декабря            </div>
             </div>
                                             <div class="additional-description text-gray-900 small-text mb-2">
-                            22,5х30 см I от 40 до 120 страниц                        </div>
+                            22.5×30 см | от 40 до 120 стр.                        </div>
                                     </div>
                 <div class="widget-products__button-wrapper">
                     <a href="/produkciya/cbk-classic-emb10s" class="btn btn-primary">Заказать</a>
@@ -2637,7 +2858,7 @@ text-transform: uppercase;
     });
 
     function getProductsForCategory(tag = null) {
-        $('.widget-products-696d00ae4d2eeaad5cf7a44f60ba3fe8 .widget-products__items').css('opacity', '0.3');
+        $('.widget-products-4bfded9db1cbe5163aba091c8e34c019 .widget-products__items').css('opacity', '0.3');
         if (tag) {
             tag.toggleClass('active');
         }
@@ -2659,7 +2880,7 @@ text-transform: uppercase;
                 tags: tags,
             },
             success: function (data) {
-                $('.widget-products-696d00ae4d2eeaad5cf7a44f60ba3fe8').html(data);
+                $('.widget-products-4bfded9db1cbe5163aba091c8e34c019').html(data);
             }
         });
     }

@@ -47,6 +47,41 @@ export const server = http.createServer(async (req,res) => {
     const host = req.headers.host;
     if (![ `127.0.0.1:${port}`, `localhost:${port}` ].includes(host)) return send(res,403,{error:'Localhost only'});
     const url = new URL(req.url,`http://${host}`);
+    const formPreview = url.pathname.match(/^\/preview-forms\/(photobook|photocards)$/);
+    if (formPreview && req.method === 'GET') {
+      const id = 'local-' + formPreview[1] + '-request';
+      const { content } = await getResource('widgets', id);
+      const layout = await fs.readFile(path.join(ROOT,'layout/category.html'),'utf8');
+      let fonts = layout.match(/@font-face\s*\{[^}]*font-family:\s*(?:FontRegular|Font2Regular|TT Livret Display);[^}]*\}/g)?.join('\n') || '';
+      // Sandboxed pages cannot load same-origin fonts without CORS.
+      for (const [url] of fonts.matchAll(/\/assets\/mirror\/[a-f0-9]+\.ttf/g)) {
+        const bytes = await fs.readFile(path.join(ROOT,'public',url)).catch(()=>null);
+        if (bytes) fonts = fonts.replaceAll(url,'data:font/ttf;base64,'+bytes.toString('base64'));
+      }
+      const shell = `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Предпросмотр форм Битрикс24</title><style>${fonts}*{box-sizing:border-box}body{margin:0;font:14px FontRegular,Arial,sans-serif}</style>
+        <body><!-- REQUEST PREVIEW --></body></html>`;
+      const notice = `<nav style="padding:16px;text-align:center;background:#f1ece4">
+        <a href="/preview-forms/photobook">Фотокнига</a> · <a href="/preview-forms/photocards">Фотокарточки</a>
+        — предпросмотр Битрикс24. Отправка отключена. Используйте тестовые данные.
+      </nav><script>
+        // The sandbox has an opaque origin. Keep Bitrix drafts in memory for this page only.
+        for (const key of ['localStorage','sessionStorage']) {
+          const items = new Map();
+          Object.defineProperty(window,key,{value:{
+            getItem:k=>items.get(k)??null,setItem:(k,v)=>items.set(k,String(v)),
+            removeItem:k=>items.delete(k),clear:()=>items.clear()
+          }});
+        }
+        document.addEventListener('submit', function(e){e.preventDefault();e.stopImmediatePropagation()}, true);
+        document.addEventListener('click', function(e){
+          if(e.target.closest('[type=submit]')){e.preventDefault();e.stopImmediatePropagation()}
+        }, true);
+      </script>`;
+      res.setHeader('Referrer-Policy','no-referrer');
+      res.setHeader('Content-Security-Policy', `sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdn-ru.bitrix24.ru/b35515002/crm/form/ https://myphotopages.bitrix24.ru/bitrix/js/crm/site/form/dist/ https://fineart-print.bitrix24.ru/bitrix/js/crm/site/form/dist/; style-src 'self' 'unsafe-inline' https://myphotopages.bitrix24.ru/bitrix/js/crm/site/form/dist/ https://fineart-print.bitrix24.ru/bitrix/js/crm/site/form/dist/; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'`);
+      return send(res,200,shell.replace('<!-- REQUEST PREVIEW -->',()=>notice+content.source),'text/html; charset=utf-8',{autoReload:false});
+    }
     if(url.pathname==='/api/live-reload' && req.method==='GET') return send(res,200,{revision:reload.revision(),instance});
     if (!['GET','HEAD'].includes(req.method) && req.headers.origin !== `http://${host}`) return send(res,403,{error:'Invalid origin'});
     if (url.pathname === '/api/restart' && req.method === 'POST') {

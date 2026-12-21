@@ -430,5 +430,18 @@
     "createdAt": "2026-12-15T14:41:35.171Z",
     "source": "https://couturebook.ru/family",
     "image": "/assets/ideas/family-0.jpg"
+  },
+  {
+    "id": "for-photographers",
+    "title": "Фотографам",
+    "type": "category",
+    "url": "/for-photographers",
+    "slots": [
+      "top",
+      "bottom"
+    ],
+    "shell": "pages/for-photographers/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-21T10:22:40.774Z"
   }
 ]

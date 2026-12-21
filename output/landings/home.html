@@ -2412,12 +2412,20 @@
   font: inherit;
 }
 
-.cb-ui-seo__copy .cb-ui-seo__column :is(p, ul, ol) {
-  margin-block: 0 20px;
+.cb-ui-seo__copy .cb-ui-seo__column > :is(h2, h3, p, ul, ol) {
+  margin-block: 0;
 }
 
-.cb-ui-seo__copy .cb-ui-seo__column > :last-child {
-  margin-bottom: 0;
+.cb-ui-seo__copy .cb-ui-seo__column > :is(p, ul, ol):not(:first-child) {
+  margin-top: 6px;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column > :is(h2, h3):not(:first-child) {
+  margin-top: 16px;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column > p:empty {
+  display: none;
 }
 
 @layer cb-ui-typography {
@@ -2428,7 +2436,6 @@
   }
 
   .cb-ui-seo .cb-ui-seo__copy > .cb-ui-seo__column.cb-ui-seo__column :is(h2, h3):not([class*="--type-"]) {
-    margin: 0 0 5px;
     color: inherit;
     font: 400 14px/1.35 FontRegular, Inter, Arial, sans-serif !important;
   }
@@ -2923,7 +2930,7 @@
 }
 
 </style>
-<link rel="stylesheet" href="/css/cb-collections.css?v=0fd083e32f86">
+<link rel="stylesheet" href="/css/cb-collections.css?v=4d0f4e5cf8a6">
 <link rel="stylesheet" href="/css/cb-landings.css?v=598f11b0d78a">
 <style>
 		/* Home page, based on the supplied desktop and 390 px layouts. */

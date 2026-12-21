@@ -3265,12 +3265,20 @@
   font: inherit;
 }
 
-.cb-ui-seo__copy .cb-ui-seo__column :is(p, ul, ol) {
-  margin-block: 0 20px;
+.cb-ui-seo__copy .cb-ui-seo__column > :is(h2, h3, p, ul, ol) {
+  margin-block: 0;
 }
 
-.cb-ui-seo__copy .cb-ui-seo__column > :last-child {
-  margin-bottom: 0;
+.cb-ui-seo__copy .cb-ui-seo__column > :is(p, ul, ol):not(:first-child) {
+  margin-top: 6px;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column > :is(h2, h3):not(:first-child) {
+  margin-top: 16px;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column > p:empty {
+  display: none;
 }
 
 @layer cb-ui-typography {
@@ -3281,7 +3289,6 @@
   }
 
   .cb-ui-seo .cb-ui-seo__copy > .cb-ui-seo__column.cb-ui-seo__column :is(h2, h3):not([class*="--type-"]) {
-    margin: 0 0 5px;
     color: inherit;
     font: 400 14px/1.35 FontRegular, Inter, Arial, sans-serif !important;
   }
@@ -3365,7 +3372,7 @@
 }
 
 </style>
-<link rel="stylesheet" href="/css/cb-collections.css?v=0fd083e32f86">
+<link rel="stylesheet" href="/css/cb-collections.css?v=4d0f4e5cf8a6">
 <link rel="stylesheet" href="/css/cb-landings.css?v=598f11b0d78a">
 <style>
 		.container-breadcrumb {
@@ -5358,11 +5365,16 @@
 						padding-right: 40px;
 					}
 			
-					.cb-request .request-bitrix :is(.b24-form-control:focus-visible, .b24-form-btn:focus-visible),
-					.cb-request .request-bitrix [role="combobox"]:focus-visible > .b24-form-control {
-						outline: 2px solid var(--request-red);
-						outline-offset: 1px;
-					}
+					.cb-request .request-bitrix .b24-form-btn:focus-visible{outline:2px solid var(--request-red);outline-offset:1px}
+					.cb-request .request-bitrix [role=combobox]:focus{outline:none;box-shadow:none}
+					.cb-request .request-bitrix input.b24-form-control:focus,.cb-request .request-bitrix textarea.b24-form-control:focus,.cb-request .request-bitrix [role=combobox]:focus-within>.b24-form-control,.cb-request .request-bitrix [role=combobox][aria-expanded=true]>.b24-form-control{outline:none;border:1px solid var(--request-red);box-shadow:none}
+					.cb-request .request-bitrix .b24-form-control-list .b24-form-dropdown-container{padding:6px;border:0;border-radius:0;background:#fff;box-shadow:0 8px 24px #231f2026;box-sizing:border-box;width:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--color-bronze,#ab9371) #f7f5f2}
+					.cb-request .request-bitrix .b24-form-control-list-selector-item{min-height:44px;padding:10px 12px;gap:12px;border:0;background:#fff;transition:background-color .15s}
+					.cb-request .request-bitrix .b24-form-control-list-selector-item-title{font:400 14px/1.45 var(--request-sans);color:var(--request-ink);overflow-wrap:anywhere}
+					.cb-request .request-bitrix .b24-form-control-list-selector-item-focused,.cb-request .request-bitrix .b24-form-control-list-selector-item:hover{background:#f7f5f2}
+					.cb-request .request-bitrix .b24-form-control-list-selector-item[aria-selected=true]{background:#f1ece4}
+					.cb-request .request-bitrix .b24-form-control-list-selector-item[aria-selected=true] .b24-form-control-list-selector-item-title{color:#6d5537}
+					.cb-request .request-bitrix .b24-form-control-list-selector-item[aria-selected=true]:after{content:"";flex:none;width:6px;height:11px;border:solid #6d5537;margin-right:3px;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
 			
 					.cb-request .request-bitrix .b24-form-control-comment {
 						margin-top: 5px;
@@ -5563,6 +5575,124 @@
 					</ol>
 				</div>
 				<div class="request-bitrix cb-ui-service-table__request-bitrix">
+					<script data-skip-moving="true">
+					(function () {
+					  var root = document.currentScript?.closest('.request-bitrix') || document.querySelector('.cb-request .request-bitrix');
+					  if (!root) return;
+					  // Bitrix marks the keyboard cursor separately from the saved choice.
+					  // Bitrix formats the digits and stores the value. Keep an empty optional field empty.
+					  var phoneSelector = 'input[type=tel][name=phone]';
+					  var russianPhone = /^7(?![89]40)(?:(?:[2-5]|9)\d{2}|8(?:0\d|1[0-8]|2[01]|3[13456]|4[0-8]|5[01567]|6[0-35679]|7[123789]|80))\d{7}$/;
+					  function checkPhone(phone) {
+					    var digits = phone.value.replace(/\D/g, '');
+					    var empty = !digits || digits === '7';
+					    var valid = empty ? phone.getAttribute('aria-required') !== 'true' : russianPhone.test(digits);
+					    phone.setCustomValidity(valid ? '' : 'Введите российский номер в формате +7 (999) 123-45-67');
+					    return valid;
+					  }
+					  root.addEventListener('focusin', function (event) {
+					    var phone = event.target;
+					    if (phone.matches(phoneSelector) && !phone.value) phone.value = '+7';
+					  });
+					  root.addEventListener('input', function (event) {
+					    var phone = event.target;
+					    if (!phone.matches(phoneSelector)) return;
+					    var digits = phone.value.replace(/\D/g, '');
+					    if (!phone.value && document.activeElement !== phone) return;
+					    if (phone.value.startsWith('+') && !phone.value.startsWith('+7')) digits = '';
+					    if (phone.value.startsWith('+7')) digits = digits.slice(1);
+					    if (digits.length === 11 && /^[78]/.test(digits) && !/^[0-9]$/.test(event.data)) digits = digits.slice(1);
+					    var normalized = '+7' + digits.slice(0, 10);
+					    if (phone.value.replace(/[^\d+]/g, '') !== normalized) phone.value = normalized;
+					    checkPhone(phone);
+					  }, true);
+					  root.addEventListener('paste', function (event) {
+					    var phone = event.target;
+					    if (!phone.matches(phoneSelector) || !event.clipboardData) return;
+					    var text = event.clipboardData.getData('text').trim();
+					    var digits = text.replace(/\D/g, '');
+					    if (digits.length < 10 && !text.startsWith('+')) return;
+					    event.preventDefault();
+					    var fullNumber = '7' + digits.slice(-10);
+					    var format = text.startsWith('+') ? /^7\d{10}$/ : /^[78]?\d{10}$/;
+					    if (!format.test(digits) || !russianPhone.test(fullNumber)) {
+					      phone.setCustomValidity('Введите российский номер с кодом +7');
+					      phone.reportValidity();
+					      checkPhone(phone);
+					      return;
+					    }
+					    phone.value = '+' + fullNumber;
+					    phone.dispatchEvent(new Event('input', {bubbles:true}));
+					    checkPhone(phone);
+					  });
+					  root.addEventListener('blur', function (event) {
+					    var phone = event.target;
+					    if (!phone.matches(phoneSelector)) return;
+					    if (phone.value === '+7') {
+					      phone.value = '';
+					      phone.dispatchEvent(new Event('input', {bubbles:true}));
+					    }
+					    checkPhone(phone);
+					  }, true);
+					  function guardPhone(event) {
+					    var phone = root.querySelector(phoneSelector);
+					    if (phone && !checkPhone(phone)) {
+					      event.preventDefault();
+					      event.stopImmediatePropagation();
+					      phone.reportValidity();
+					    }
+					  }
+					  root.addEventListener('submit', guardPhone, true);
+					  root.addEventListener('click', function (event) {
+					    if (event.target.closest('[type=submit]')) guardPhone(event);
+					  }, true);
+					  function fitLists() {
+					    root.querySelectorAll('[role=combobox][aria-expanded=true]').forEach(function (box) {
+					      var panel = box.querySelector('.b24-form-dropdown-container');
+					      var input = box.querySelector('input.b24-form-control');
+					      if (!panel || !input) return;
+					      // Bitrix uses a fixed bottom sheet on phones.
+					      if (window.matchMedia('(max-width: 520px)').matches) {
+					        panel.style.removeProperty('max-height');
+					        panel.style.removeProperty('top');
+					        return;
+					      }
+					      var field = input.getBoundingClientRect();
+					      var anchor = panel.parentElement.getBoundingClientRect().top;
+					      var below = window.innerHeight - field.bottom - (window.innerWidth <= 700 ? 80 : 20) - 6;
+					      var above = field.top - 26;
+					      var up = below < 132 && above > below && panel.scrollHeight > below;
+					      var height = Math.max(0, Math.floor(up ? above : below));
+					      panel.style.maxHeight = height + 'px';
+					      panel.style.top = (up ? field.top - anchor - 6 - Math.min(height, panel.scrollHeight) : field.bottom - anchor + 6) + 'px';
+					    });
+					  }
+					  var frame;
+					  function scheduleFit() {
+					    if (!frame) frame = requestAnimationFrame(function () {
+					      frame = 0;
+					      fitLists();
+					    });
+					  }
+					  window.addEventListener('resize', scheduleFit);
+					  window.addEventListener('scroll', scheduleFit, {passive:true});
+					  function markSelection() {
+					    var phone = root.querySelector(phoneSelector);
+					    if (phone) phone.placeholder = '+7';
+					    scheduleFit();
+					    root.querySelectorAll('[role=combobox]').forEach(function (box) {
+					      var input = box.querySelector('input.b24-form-control');
+					      if (!input) return;
+					      box.querySelectorAll('[role=option]').forEach(function (option) {
+					        var title = option.querySelector('.b24-form-control-list-selector-item-title');
+					        if (title) option.setAttribute('aria-selected', String(title.textContent.trim() === input.value.trim()));
+					      });
+					    });
+					  }
+					  new MutationObserver(markSelection).observe(root, {childList:true, subtree:true, attributes:true, attributeFilter:['aria-expanded']});
+					  root.addEventListener('input', markSelection);
+					})();
+					</script>
 					<script data-b24-form="inline/9/yfk7n7" data-b24-form-telemetry-sign="v1:9:site.8a408268c1acfaab094f95a7a733d61f40b9a9d8d69160e6e42fe5d119d910a7" data-skip-moving="true">
 							(function (w, d, u) {
 								var s = d.createElement("script");

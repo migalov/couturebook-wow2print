@@ -380,5 +380,40 @@
     "cmsLabel": "Каталог Для нее",
     "noDefaultStyle": true,
     "usedOn": []
+  },
+  {
+    "id": "local-fdae8fb8-77ab-4cd3-ac17-76c61bb1aad3",
+    "title": "Промоблоки",
+    "cmsId": null,
+    "hash": "8ccb059cea5c8cc05bfd995c35df6202",
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-21T11:09:06.898Z",
+    "cmsLabel": "Промоблоки"
+  },
+  {
+    "id": "local-ec847fd7-7e34-40b1-8083-8b011f2a1bf7",
+    "title": "CSS catalog page type",
+    "cmsId": null,
+    "hash": "b9b4131d0a790d55c6acc4c7cbb72fdb",
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-21T12:12:14.660Z",
+    "cmsLabel": "CSS catalog page type"
+  },
+  {
+    "id": "local-9a0884e3-5ffd-4ce9-aad4-fad71835aceb",
+    "title": "JS catalog page type",
+    "cmsId": null,
+    "hash": "305309b97aca9ff1f3e3441b5732e555",
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-21T12:12:14.743Z",
+    "cmsLabel": "JS catalog page type"
+  },
+  {
+    "id": "local-00a205fd-b0f2-4988-8744-08d0e6feb0c0",
+    "title": "Привилегии и сообщество для фотографов",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-21T14:17:51.300Z"
   }
 ]

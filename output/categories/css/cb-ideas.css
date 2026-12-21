@@ -46,9 +46,18 @@ body:has(.cb-idea-hero) .cbh-mobile-dock.is-hero-top .cbh-dock-home svg {filter:
   border-top:1px solid #231f20;
 }
 .cb-status .cb-idea-benefits h3 {
-  font:300 clamp(28px,2.08vw,40px)/1.15 Font2Light,"TT Livret Display",serif;
+  font:300 26px/1.15 Font2Light,"TT Livret Display",serif;
   color:#231f20;
   margin:0 0 clamp(18px,1.45vw,28px);
+}
+@media (min-width:768px) {
+  .cb-status .cb-idea-benefits h3 {font-size:28px}
+}
+@media (min-width:1025px) {
+  .cb-status .cb-idea-benefits h3 {font-size:32px}
+}
+@media (min-width:1440px) {
+  .cb-status .cb-idea-benefits h3 {font-size:36px}
 }
 .cb-status .cb-idea-benefits p {
   margin:0;

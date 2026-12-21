@@ -361,10 +361,15 @@ async function openResource(id, requestedSlot) {
   $('#export-ui-option').hidden = section !== 'pages' || !project.pages.some(page=>page.id===id && page.type==='landing');
   $('#export-ui-styles').checked = true;
   const top = new DOMParser().parseFromString(resource.content.top ?? '', 'text/html');
-  setAssetDownload('#download-collection-css', top.querySelector('link[data-cb-collection-css]')?.getAttribute('href'), '/css/cb-collections.css');
+  const hasWidget = hash => top.querySelector(`.widget-container[data-hash="${hash}"]`);
+  const css = hasWidget('b9b4131d0a790d55c6acc4c7cbb72fdb') ? '/css/cb-collections.min.css' : '/css/cb-collections.css';
+  setAssetDownload('#download-collection-css', top.querySelector('link[data-cb-collection-css]')?.getAttribute('href') || (css.endsWith('.min.css') ? css : null), css);
   const booksScript = top.querySelector('link[data-cb-books-preload]')?.getAttribute('href');
   if (booksScript) setAssetDownload('#download-collection-js', booksScript, '/js/cb-photobooks-catalog.js');
-  else setAssetDownload('#download-collection-js', top.querySelector('script[data-cb-native-catalog-runtime]')?.getAttribute('src'), '/js/cb-native-catalog.js');
+  else {
+    const js = '/js/cb-native-catalog.js';
+    setAssetDownload('#download-collection-js', hasWidget('305309b97aca9ff1f3e3441b5732e555') ? js : top.querySelector('script[data-cb-native-catalog-runtime]')?.getAttribute('src'), js);
+  }
   $('#screen-title').textContent = labels[section];
   $('#slot-tabs').innerHTML = resource.slots.map(s=>`<button data-slot="${s}">${labels[s] || s}</button>`).join('');
   $('#slot-tabs').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>changeSlot(button.dataset.slot)));
@@ -1266,7 +1271,7 @@ $('#download-css').addEventListener('click',()=>downloadCss().catch(reportError)
 $('#download-js').addEventListener('click',()=>downloadJs().catch(reportError));
 for (const [selector, mimeType] of [['#download-collection-css','text/css'], ['#download-collection-js','text/javascript']]) {
   $(selector).addEventListener('click',event=>{
-    if (!$('#minify-download').checked) return;
+    if (!$('#minify-download').checked || event.currentTarget.pathname.endsWith('.min.css')) return;
     event.preventDefault();
     downloadSharedAsset(event.currentTarget,mimeType).catch(reportError);
   });

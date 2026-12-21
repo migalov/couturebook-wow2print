@@ -410,7 +410,7 @@
 	]
 }
 </script>
-<link rel="stylesheet" data-cb-collection-css="" href="/css/cb-collections.css?v=5a74c42f4459">
+<div class="widget-container" data-hash="b9b4131d0a790d55c6acc4c7cbb72fdb">CSS catalog page type</div>
 <div class="cb-collection-page cb-collection-cms cb-status" data-cb-collection-id="love">
 	<div class="cb-idea-hero" id="cb-hero-main">
 		<picture class="ny-hero-media"><img src="https://static0.wow2print.com/storage/1619/content/image/205384035869f86de6202656.66550517.jpg" alt="Из фотоснимков" fetchpriority="high"></picture>
@@ -498,30 +498,23 @@
 		<p class="cb-catalog-count" role="status" aria-live="polite" aria-atomic="true"></p>
 		<p class="cb-catalog-error" role="alert" hidden="">Не&nbsp;удалось обновить каталог. Попробуйте выбрать параметры еще раз.</p>
 	</div></div></template>
-	<aside class="cb-catalog-promotions cb-ui-feature-grid cb-ui-feature-grid--promotions cb-ui-feature-grid--promotion-single" aria-label="Дополнительные возможности" data-cb-ui-block="feature-grid" data-cb-ui-variant="promo-new-year">
-		<article class="cb-catalog-promo cb-catalog-promo--new-year cb-ui-feature-grid__promo cb-ui-feature-grid__promo--new-year" data-catalog-promo="new-year">
-			<p class="cb-ui-feature-grid__kicker" data-cb-ui-kicker="">Подарки</p>
-			<h3 class="cb-ui-feature-grid__title">К&nbsp;Новому <em>году</em></h3>
-			<p class="cb-ui-feature-grid__description">Соберите самые приятные события<br>в&nbsp;новогоднюю фотокнигу</p>
-			<a class="cb-ui-feature-grid__button" href="https://couturebook.ru/happy-new-year">Подробнее</a>
-		</article>
-	</aside>
-	<aside class="cb-catalog-promotions cb-ui-feature-grid cb-ui-feature-grid--promotions cb-ui-feature-grid--promotion-single" aria-label="Дополнительные возможности" data-cb-ui-block="feature-grid" data-cb-ui-variant="promo-gift">
-		<article class="cb-catalog-promo cb-catalog-promo--gift cb-ui-feature-grid__promo cb-ui-feature-grid__promo--gift" data-catalog-promo="gift">
-			<p class="cb-ui-feature-grid__kicker" data-cb-ui-kicker="">Подарочный сертификат</p>
-			<h3 class="cb-ui-feature-grid__title">Нет времени,<br class="cb-ui-feature-grid__promo-break"> но&nbsp;нужен <em>подарок?</em></h3>
-			<p class="cb-ui-feature-grid__description">Вручите сертификат сейчас — книгу соберете, когда будет удобно</p>
-			<a class="cb-ui-feature-grid__button" href="https://couturebook.ru/sertificat">Оформить сертификат</a>
-		</article>
-	</aside>
-	<aside class="cb-catalog-promotions cb-ui-feature-grid cb-ui-feature-grid--promotions cb-ui-feature-grid--promotion-single" aria-label="Дополнительные возможности" data-cb-ui-block="feature-grid" data-cb-ui-variant="promo-service">
-		<article class="cb-catalog-promo cb-catalog-promo--service cb-ui-feature-grid__promo cb-ui-feature-grid__promo--service" data-catalog-promo="service">
-			<p class="cb-ui-feature-grid__kicker" data-cb-ui-kicker="">Услуга</p>
-			<h3 class="cb-ui-feature-grid__title">Соберем книгу <em>за&nbsp;вас</em></h3>
-			<p class="cb-ui-feature-grid__description">Пришлите фото — специалист по&nbsp;сборке макета подготовит книгу. От&nbsp;1&nbsp;490&nbsp;₽.</p>
-			<a class="cb-ui-feature-grid__button" href="https://couturebook.ru/fotokniga-za-vas">Подробнее</a>
-		</article>
-	</aside>
+	<div hidden="" data-cb-promo-options="">
+		<div data-catalog-promo="new-year">
+			<h3>К&nbsp;Новому году</h3>
+		</div>
+		<div data-catalog-promo="gift">
+			<h3>Нет времени, но&nbsp;нужен подарок?</h3>
+		</div>
+		<div data-catalog-promo="service">
+			<h3>Соберем книгу за&nbsp;вас</h3>
+		</div>
+		<div data-catalog-promo="stamp">
+			<h3>Индивидуальное клише</h3>
+		</div>
+		<div data-catalog-promo="proof">
+			<h3>Цветопроба</h3>
+		</div>
+	</div>
 </div>
 <script type="application/json" id="cb-status-product-data">
 {
@@ -538,4 +531,23 @@
 }
 </script>
 <div class="widget-container" data-hash="07df6e7af1f1f60ee5041f8ef141fc0f">Справочник продукции (JSON)</div>
-<script defer="" data-cb-native-catalog-runtime="" src="/js/cb-native-catalog.js?v=e26e773b8e02"></script>
+<div hidden="" data-cb-promo-library="">
+	<div class="widget-container" data-hash="8ccb059cea5c8cc05bfd995c35df6202">Промоблоки</div>
+</div>
+<script>
+(() => {
+  const template = document.querySelector('[data-cb-promo-library] template[data-cb-catalog-promotions]');
+  const target = document.querySelector('[data-cb-native-catalog]');
+  const config = document.querySelector('#cb-status-product-data, #cb-collection-catalog-settings');
+  if (!target || !template || !config) return;
+  const {promoOrder} = JSON.parse(config.textContent);
+  for (const item of template.content.children) {
+    const key = item.querySelector('[data-catalog-promo]')?.dataset.catalogPromo;
+    if (!key || (Array.isArray(promoOrder) && !promoOrder.includes(key))) continue;
+    const slot = document.importNode(item, true);
+    slot.setAttribute('data-cb-promo-slot', '');
+    target.append(slot);
+  }
+})();
+</script>
+<div class="widget-container" data-hash="305309b97aca9ff1f3e3441b5732e555">JS catalog page type</div>

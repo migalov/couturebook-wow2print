@@ -1,17 +1,20 @@
 <!-- BEGIN FOOT CATALOG -->
-<aside class="container cb-catalog-promotions cb-ui-feature-grid" aria-label="Дополнительные возможности" data-cb-ui-block="feature-grid" data-cb-ui-variant="fotoknigi-02">
-	<article class="cb-catalog-promo cb-catalog-promo--gift cb-ui-feature-grid__cb-catalog-promo" data-catalog-promo="gift">
-		<p class="cb-catalog-eyebrow cb-ui-feature-grid__cb-catalog-eyebrow cb-ui-feature-grid__kicker cb-ui-feature-grid__description" data-cb-ui-kicker="">Подарочный сертификат</p>
-		<h2 class="cb-ui-feature-grid__h2 cb-ui-feature-grid__title">Нет времени,<br class="cb-ui-feature-grid__br">но&nbsp;нужен <em class="cb-ui-feature-grid__em">подарок?</em></h2>
-		<p class="cb-ui-feature-grid__p cb-ui-feature-grid__description">Вручите сертификат сейчас&nbsp;— книгу соберете, когда&nbsp;будет удобно.</p>
-		<a href="https://couturebook.ru/sertificat" class="cb-ui-feature-grid__a cb-ui-feature-grid__button">Оформить сертификат</a>
-	</article>
-	<article class="cb-catalog-promo cb-catalog-promo--service cb-ui-feature-grid__cb-catalog-promo" data-catalog-promo="service">
-		<p class="cb-catalog-eyebrow cb-ui-feature-grid__cb-catalog-eyebrow cb-ui-feature-grid__kicker cb-ui-feature-grid__description" data-cb-ui-kicker="">Услуга</p>
-		<h2 class="cb-ui-feature-grid__h2 cb-ui-feature-grid__title">Соберем книгу <em class="cb-ui-feature-grid__em">за&nbsp;вас</em></h2>
-		<p class="cb-ui-feature-grid__p cb-ui-feature-grid__description">Пришлите фото&nbsp;— специалисты по&nbsp;сборке макета подготовят книгу.</p>
-		<a href="https://couturebook.ru/fotokniga-za-vas" class="cb-ui-feature-grid__a cb-ui-feature-grid__button">Подробнее</a>
-	</article>
+<div hidden data-cb-promo-library>
+	<div class="widget-container" data-hash="8ccb059cea5c8cc05bfd995c35df6202">Промоблоки</div>
+</div>
+<aside class="container cb-catalog-promotions" data-cb-promo-target aria-label="Дополнительные возможности">
+	<script>
+(() => {
+  const target = document.querySelector('[data-cb-promo-target]');
+  const template = document.querySelector('[data-cb-promo-library] template[data-cb-catalog-promotions]');
+  if (!template || !target) return;
+  const {promoPositions} = JSON.parse(document.getElementById('cb-catalog-metadata').textContent);
+  for (const key of Object.keys(promoPositions || {})) {
+    const item = Array.from(template.content.children).find(el => el.querySelector('[data-catalog-promo]')?.dataset.catalogPromo === key);
+    if (item) target.append(document.importNode(item.querySelector('[data-catalog-promo]'), true));
+  }
+})();
+</script>
 </aside>
 <script type="text/javascript" src="/js/cb-photobooks-catalog.js?v=15d8facad166"></script>
 <link href="/css/catalog-banner.css" rel="stylesheet">
