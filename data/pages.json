@@ -443,5 +443,41 @@
     "shell": "pages/for-photographers/shell.html",
     "remoteImages": true,
     "createdAt": "2026-12-21T10:22:40.774Z"
+  },
+  {
+    "id": "lyubitelyam",
+    "title": "Услуги COUTURE BOOK",
+    "type": "landing",
+    "display": "full",
+    "url": "/lyubitelyam",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/lyubitelyam/shell.html",
+    "remoteImages": false
+  },
+  {
+    "id": "pechat-cvetoproby",
+    "title": "Печать цветопробы",
+    "type": "landing",
+    "display": "full",
+    "url": "/pechat-cvetoproby",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/pechat-cvetoproby/shell.html",
+    "remoteImages": false
+  },
+  {
+    "id": "individual-noe-ulishe",
+    "title": "Индивидуальное тиснение",
+    "type": "landing",
+    "display": "full",
+    "url": "/individual-noe-ulishe",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/individual-noe-ulishe/shell.html",
+    "remoteImages": false
   }
 ]

@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { setCategoryMarker } from '../lib/category-areas.mjs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { load } from 'cheerio';
@@ -85,8 +86,8 @@ for(const page of pageImports){
   const downloaded=await Promise.allSettled(tasks);for(const result of downloaded)if(result.status==='rejected')throw result.reason;
   shellOnly($);
   roots.each((i,n)=>{
-    const marker=`<!-- CB:${page.slots[i].toUpperCase()} -->`;
-    if(page.type==='category')$(n).children().first().html(marker);else $(n).html(marker);
+    if(page.type==='category')setCategoryMarker($(n),page.slots[i]);
+    else $(n).html('<!-- CB:CONTENT -->');
   });
   $('body').attr('data-cb-remote-images','true');
   await write(page.shell,$.html());

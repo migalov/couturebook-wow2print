@@ -56,6 +56,7 @@
 - Выбор товаров и необязательный заголовок .widget-products-title задаются в wow2print. Обертка .site-widget-instance[data-widget-id] охватывает весь виджет. У [виджета 505](https://couturebook.ru/heritage-test) на момент проверки не было класса сброса. Хэш вставки неизвестен. Исходные ответы сохранены в imports/heritage-test/desktop.html и mobile.html.
 - На ПК товары лежат в .widget-products__items, ссылка — в заголовке. На телефоне CMS формирует .widget-products-slider .slider-inner для Slick и h3.category-title без ссылки. Путь товара в этом случае берется из ссылки изображения.
 - Установить файлы output/widgets/products-505/widget.css и widget.js в соответствующие поля виджета. Включить сброс стилей и отключить встроенные скрипты. Если Slick уже запущен, пользовательский JS снимает его только внутри этого виджета. Сетка из четырех колонок переходит в две до 767 px включительно.
+- Характеристики товаров заполняются в CMS. Поле `specification` в JSON общего справочника `#cb-card-products` не добавлять.
 - На странице нужен один общий справочник #cb-card-products (виджет 07df6e7af1f1f60ee5041f8ef141fc0f). Поля shortTitle, description, collectionLabel берутся по пути товара. При отсутствии записи остается карточка CMS. Цена, ссылка и фотография всегда из CMS.
 
 ### Подборка Heritage внутри .cb-status-related

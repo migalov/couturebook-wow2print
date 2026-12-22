@@ -1,0 +1,14 @@
+<aside class="container cb-catalog-promotions" data-cb-promo-target="" aria-label="Дополнительные возможности"></aside>
+<script>
+(() => {
+  const target = document.querySelector('[data-cb-promo-target]');
+  const template = document.querySelector('[data-cb-promo-library] template[data-cb-catalog-promotions]');
+  if (!template || !target) return;
+  const {promoPositions} = JSON.parse(document.getElementById('cb-catalog-metadata').textContent);
+  for (const key of Object.keys(promoPositions || {})) {
+    const item = Array.from(template.content.children).find(el => el.querySelector('[data-catalog-promo]')?.dataset.catalogPromo === key);
+    if (item) target.append(document.importNode(item.querySelector('[data-catalog-promo]'), true));
+  }
+})();
+</script>
+<script async="" src="/js/cb-for-photographers.js?v=306b7d04397f"></script>

@@ -1,11 +1,61 @@
 <!-- BEGIN HEAD CATALOG -->
-<link rel="stylesheet" data-catalog-styles="" href="/css/cb-photobooks-catalog.css?v=d65cccfbcc05">
+<link rel="stylesheet" data-catalog-styles="" fetchpriority="high" href="/css/cb-photobooks-catalog.css?v=d65cccfbcc05">
+<link rel="preload" as="script" href="/js/cb-for-photographers.js?v=306b7d04397f" fetchpriority="high">
+<style>
+.cb-pro.cb-pro-grid .bg-content-site > .container > .row { grid-template-columns: minmax(0, 1fr); }
+.cb-pro.cb-pro-grid .bg-content-site .row > .col-sm-3 { display: none; }
+</style>
+<script>
+(() => {
+  const main = document.currentScript.closest('.main');
+  if (!main) return;
+  main.classList.add('cb-fotoknigi', 'cb-pro', 'cb-pro-grid');
+
+  // Use the CMS heading as soon as it arrives, before the products finish loading.
+  const observer = new MutationObserver(() => {
+    const heading = main.querySelector(':scope > .heading-line');
+    const title = heading?.querySelector('h1');
+    const install = main.querySelector('#cb-catalog-install');
+    const slot = install?.querySelector('[data-catalog-native-heading]');
+    if (!title || !slot) return;
+    observer.disconnect();
+    title.id = 'cb-catalog-title';
+    slot.replaceWith(title);
+    const intro = install.querySelector('.cb-catalog-intro');
+    heading.before(intro, install.querySelector('.cb-catalog-controls'), install.querySelector('.cb-catalog-meta'));
+    intro.hidden = false;
+    document.body.classList.add('cb-catalog-redesign');
+
+    // Match the initial sort without waiting for the full CMS grid.
+    const metadata = document.getElementById('cb-catalog-metadata');
+    const {recommendedOrder} = JSON.parse(metadata.textContent);
+    if (!Array.isArray(recommendedOrder)) return;
+    const order = document.createElement('style');
+    order.textContent = recommendedOrder.map((path, index) =>
+      `.cb-pro-grid .bg-content-site .category-block:has(.category-title[href="${CSS.escape(path)}"]) { order: ${index - recommendedOrder.length}; }`
+    ).join('\n');
+    install.append(order);
+  });
+  observer.observe(main, {childList: true, subtree: true});
+
+  // Keep the native filters available if the catalog script fails.
+  const finish = event => {
+    if (event.target !== document && !event.target.matches?.('script[src^="/js/cb-for-photographers.js"]')) return;
+    main.classList.remove('cb-pro-grid');
+    observer.disconnect();
+    window.removeEventListener('load', finish, true);
+    window.removeEventListener('error', finish, true);
+  };
+  window.addEventListener('load', finish, true);
+  window.addEventListener('error', finish, true);
+})();
+</script>
 <div id="cb-catalog-install" class="cb-ui-catalog-controls" data-cb-ui-block="catalog-controls" data-cb-ui-variant="fotoknigi-01">
 	<section class="container cb-catalog-intro cb-ui-catalog-controls__container" aria-labelledby="cb-catalog-title" hidden="">
 		<p class="cb-catalog-eyebrow cb-ui-catalog-controls__cb-catalog-eyebrow cb-ui-catalog-controls__kicker cb-ui-catalog-controls__description" data-cb-ui-kicker="">Каталог фотокниг Couture Book</p>
 		<div class="cb-catalog-heading cb-ui-catalog-controls__cb-catalog-heading">
 			<div data-catalog-native-heading="" class="cb-ui-catalog-controls__div"></div>
-			<p class="cb-catalog-mobile-copy cb-ui-catalog-controls__cb-catalog-mobile-copy cb-ui-catalog-controls__description">Профессиональный снимок живет на&nbsp;экране считанные секунды. Фотокнига возвращает ему ценность: превращает разрозненные кадры в&nbsp;целостную историю, которую листают, хранят и&nbsp;передают дальше. Для&nbsp;фотографа это не&nbsp;просто дополнительная услуга, а&nbsp;способ усилить впечатление от&nbsp;съемки и&nbsp;повысить средний чек.</p>
+			<p class="cb-catalog-mobile-copy cb-ui-catalog-controls__cb-catalog-mobile-copy cb-ui-catalog-controls__description">Профессиональный снимок живет на&nbsp;экране считанные секунды. Фотокнига возвращает ему ценность: превращает разрозненные кадры в&nbsp;целостную историю, которую листают, хранят и&nbsp;передают дальше. Для&nbsp;фотографа это не&nbsp;просто дополнительная услуга, а&nbsp;способ усилить впечатление от&nbsp;съемки и&nbsp;повысить средний чек</p>
 		</div>
 		<nav class="pro-row" aria-label="Услуги"><span class="cb-catalog-eyebrow">Услуги</span><a class="cb-filter-chip" href="/individual-noe-ulishe">Индивидуальное тиснение</a><a class="cb-filter-chip" href="/produkciya/cvetoproba-couture-book">Цветопроба</a><a class="cb-filter-chip" href="/fotokniga-za-vas">Соберем за&nbsp;вас</a></nav>
 		<div class="pro-row" id="pro-types"><span class="cb-catalog-eyebrow">Продукты</span><button type="button" class="cb-filter-chip" aria-pressed="true">Все</button><button type="button" class="cb-filter-chip" aria-pressed="false">Фотокниги</button><button type="button" class="cb-filter-chip" aria-pressed="false">Портфолио</button><button type="button" class="cb-filter-chip" aria-pressed="false">Подарочная упаковка</button><button type="button" class="cb-filter-chip" aria-pressed="false">Фотокарточки и&nbsp;открытки</button><button type="button" class="cb-filter-chip" aria-pressed="false">Каталог материалов</button></div>
@@ -108,7 +158,6 @@
 @media(min-width:1100px){.cb-pro .cb-catalog-controls{height:0;position:relative;z-index:5}.cb-pro .cb-catalog-toolbar{position:absolute;right:24px;padding:0;border:0}.cb-pro .cb-catalog-meta{padding-right:340px;min-height:86px}.cb-pro .cb-catalog-parameters{margin-top:0;padding-top:0}}
 .cb-fotoknigi.cb-pro.cb-catalog-ready .bg-content-site .widget-products .widget-products__items > :is(.category-block[hidden],.cb-catalog-promo[hidden],.category-block.cb-catalog-paged-out){display:none!important}
 .cb-pro .additional-description{display:none!important}
-.cb-pro .pro-spec{margin-top:3px}
 .pro-gallery,.pro-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin:48px auto}
 .pro-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pro-gallery a{position:relative;display:flex;flex-direction:column;justify-content:end;aspect-ratio:3/4;padding:22px;color:white!important;background:#333;isolation:isolate;text-decoration:none}
@@ -124,7 +173,7 @@
 .pro-pair small{font-size:12px;text-transform:uppercase;letter-spacing:.13em}
 @media(max-width:760px){.pro-pair{grid-template-columns:1fr;margin:24px auto}.cb-pro .pro-row{flex-wrap:nowrap;overflow-x:auto}.cb-pro .cb-collections-heading{display:none}}
 
-.pro-pair.pro-wide{gap:0;max-width:1920px;margin:0 auto;padding:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pro-pair.pro-wide{gap:0;margin:0 auto;padding:0;grid-template-columns:repeat(2,minmax(0,1fr))}
 .pro-wide,.pro-wide *{box-sizing:border-box}
 .pro-wide>img{width:100%;height:100%;min-height:0;object-fit:cover;aspect-ratio:3/2}
 .pro-wide>div.pro-bronze{gap:24px;min-width:0;padding:70px 24px}

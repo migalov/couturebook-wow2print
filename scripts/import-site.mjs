@@ -1,4 +1,5 @@
 import { indentHtml } from '../public/html-indent.js';
+import { setCategoryMarker } from '../lib/category-areas.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -152,8 +153,8 @@ await localize(previewOnly(raw));
 
 // Store the CMS catalog separately. It is rendered in place, never exported as an editable area.
 const preview = load(previewOnly(raw));
-preview('.content-html-source').eq(0).children().first().html('<!-- CB:TOP -->');
-preview('.content-html-source').eq(1).children().first().html('<!-- CB:BOTTOM -->');
+setCategoryMarker(preview('.content-html-source').eq(0), 'top');
+setCategoryMarker(preview('.content-html-source').eq(1), 'bottom');
 for (const [name, marker] of [['HEADER', 'HEADER'], ['FOOTER', 'FOOTER']]) {
   // Replace only complete marker-delimited regions; preserve the surrounding CMS shell.
   const html = preview.html();
