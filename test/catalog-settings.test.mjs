@@ -5,6 +5,7 @@ import {read,previewPage,exportCode} from '../lib/project.mjs';
 import {load} from 'cheerio';
 const ids=['status-collection','heritage-collection','premium-collection','kollekciya-klassika','kollekciya-light','kollekciya-minimalizm'];
 const promos=['new-year','gift','service'];
+const available=[...promos,'stamp','proof'];
 test('catalog JSON rejects invalid layouts before applying the draft',()=>{
  for(const value of [null,[],{products:{}},{recommendedOrder:['https://example.com/a']},{recommendedOrder:['/produkciya/a','/produkciya/a']},{promoOrder:['other']},{promoOrder:['gift'],promoAfter:[0,1]},{promoOrder:['gift','gift','service']},{promoAfter:[0,-2,2]},{promoAfter:[1,2]},{promoAfter:[1,2,2.5]}]) {
   assert.throws(()=>validateCatalogSettings(value,promos));
@@ -14,7 +15,7 @@ test('catalog JSON rejects invalid layouts before applying the draft',()=>{
 for(const id of ids) test(id+' has independent portable JSON using actual CMS paths',async()=>{
  const html=await read('pages/'+id+'/top.html');
  const $=load(html),preview=load(await previewPage('categories',id));
- const settings=validateCatalogSettings(JSON.parse($('#cb-status-product-data').text()),promos);
+ const settings=validateCatalogSettings(JSON.parse($('#cb-status-product-data').text()),available);
  const paths=new Set(preview('.bg-content-site .widget-products .category-title').toArray().map(a=>new URL(preview(a).attr('href'),'https://couturebook.ru').pathname.replace(/\/$/,'')));
  assert.ok(paths.size>0);
  const products=Array.from(paths,path=>({path}));
@@ -23,8 +24,8 @@ for(const id of ids) test(id+' has independent portable JSON using actual CMS pa
  assert.deepEqual(new Set(ordered),paths);
  if(!settings.recommendedOrder)assert.deepEqual(ordered,[...paths]);
  const selected=settings.promoOrder??promos;
- const rendered=preview('[data-cb-native-catalog] [data-catalog-promo]').map((_,el)=>el.attribs['data-catalog-promo']).get();
- assert.deepEqual(rendered.sort(),[...selected].sort());
+ const rendered=preview('[data-cb-native-catalog] [data-cb-promo-options][hidden] [data-catalog-promo]').map((_,el)=>el.attribs['data-catalog-promo']).get();
+ assert.deepEqual(rendered,available);
  const positions=settings.promoAfter??[5,7,11];
  const expected=selected.map((id,i)=>({id,after:Math.min(positions[i],paths.size-1)})).sort((a,b)=>a.after-b.after);
  assert.deepEqual(layout.filter(item=>item.type==='promo').map(({id,after})=>({id,after})),expected);
@@ -61,7 +62,8 @@ test('moving mixed cards and promotions round-trips through JSON, including befo
  assert.deepEqual(catalogLayout(examples,json,promoItems).map(key),list.map(key));
 });
 test('portable runtime embeds the exact editor matching function',async()=>{
- assert.ok((await read('public/cb-native-catalog.js')).includes(catalogProductRank.toString()));
+ const normalize = text => text.replaceAll('\r\n','\n');
+ assert.ok(normalize(await read('public/cb-native-catalog.js')).includes(normalize(catalogProductRank.toString())));
 });
 
 test('hidden CMS cards retain their product order without shifting visible promo positions',()=>{
@@ -70,15 +72,17 @@ test('hidden CMS cards retain their product order without shifting visible promo
  assert.deepEqual(result.promoAfter,[-1,0]);
 });
 
-test('removed promos stay out of exports and can be restored from the same source',async()=>{
+test('exports keep all editor options and select only requested promotions through JSON',async()=>{
  const source=await read('pages/premium-collection/top.html');
  const raw=load(source)('#cb-status-product-data').text();
- for(const promoOrder of [[],['gift'],['new-year','gift','service']]){
-  const settings=validateCatalogSettings({...JSON.parse(raw),promoOrder,promoAfter:promoOrder.map(()=>3)},promos);
+ for(const promoOrder of [[],['gift'],['proof','stamp'],available]){
+  const settings=validateCatalogSettings({...JSON.parse(raw),promoOrder,promoAfter:promoOrder.map(()=>3)},available);
   const {html}=updateCatalogOrder(source,{id:'cb-status-product-data',textContent:raw},settings);
   const output=load(await exportCode(html));
-  assert.deepEqual(output('[data-catalog-promo]').map((_,el)=>el.attribs['data-catalog-promo']).get(),promoOrder);
-  assert.deepEqual(catalogLayout(examples,settings,promoItems).filter(item=>item.type==='promo').map(item=>item.id),promoOrder);
+  assert.deepEqual(JSON.parse(output('#cb-status-product-data').text()).promoOrder,promoOrder);
+  assert.deepEqual(output('[data-cb-promo-options] [data-catalog-promo]').map((_,el)=>el.attribs['data-catalog-promo']).get(),available);
+  assert.equal(output('[data-cb-native-catalog] aside').length,0);
+  assert.deepEqual(catalogLayout(examples,settings,available.map(id=>({id}))).filter(item=>item.type==='promo').map(item=>item.id),promoOrder);
  }
 });
 

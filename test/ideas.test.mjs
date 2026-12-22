@@ -114,7 +114,8 @@ test('Travel preserves the imported CMS grid between slots and exports only cont
     const top = load(await read(root+'/travel/top.html'));
     assert.equal(top('[data-cb-native-catalog][data-cb-collection-grid]').length,1);
     assert.equal(top('.bg-content-site,.category-block,[data-idea-topics]').length,0);
-    assert.equal(top('[data-catalog-promo]').length,3);
+    assert.equal(top('[data-cb-promo-options][hidden] [data-catalog-promo]').length,5);
+    assert.deepEqual(JSON.parse(top('#cb-status-product-data').text()).promoOrder,['service','gift','new-year']);
   }
 });
 

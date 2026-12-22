@@ -60,12 +60,16 @@ for (const [id,count] of categories) {
     assert.deepEqual(images(portableTop), images(head));
     if (id !== 'photocards') {
       for (const page of [head, portableTop]) {
-        const links=page('.cb-catalog-promo > a.cb-ui-feature-grid__button[href]');
-        assert.deepEqual(links.map((_,a)=>page(a).parent().attr('data-catalog-promo')).get().sort(),
-          [...(settings.promoOrder ?? ['new-year','gift','service'])].sort());
+        assert.equal(page('[data-cb-promo-library] .widget-container[data-hash="8ccb059cea5c8cc05bfd995c35df6202"]').length,1);
         assert.equal(page('style[data-cb-ui-export]').length,0);
-        assert.match(await read('public/css/cb-collections.css'),/\.cb-catalog-promo>\.cb-ui-feature-grid__button\[href\].*::before\{[^}]*position:absolute;inset:0/);
+        assert.deepEqual(JSON.parse(page('#cb-status-product-data').text()).promoOrder,settings.promoOrder);
       }
+      const library=$('[data-cb-promo-library]');
+      const cards=load(library.find('template[data-cb-catalog-promotions]').html());
+      const links=cards('.cb-catalog-promo > a.cb-ui-feature-grid__button[href]');
+      const ids=links.map((_,a)=>cards(a).parent().attr('data-catalog-promo')).get();
+      assert.deepEqual(ids,['new-year','gift','service','stamp','proof']);
+      assert.match(library.find('style').text(),/\.cb-ui-feature-grid__button\[href\]:not\(\[data-cb-preview-node\]\)::before\{[^}]*position:absolute;inset:0/);
     }
     assert.equal(portableTop('#cb-card-products,[data-local-widget]').length,0);
     assert.equal(portableTop(productWidget).length,1);

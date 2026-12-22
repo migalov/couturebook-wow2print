@@ -99,7 +99,8 @@ export function catalogOrder(config) {
 
 export function updateCatalogOrder(source, config, order) {
   const settings = config.id === 'cb-collection-catalog-settings'
-    ? {...JSON.parse(config.textContent), recommendedOrder:undefined, promoOrder:undefined, promoAfter:undefined, ...order} : order;
+    ? {...JSON.parse(config.textContent), recommendedOrder:undefined,
+       ...('promoOrder' in order ? {promoAfter:undefined} : {}), ...order} : order;
   const json = JSON.stringify(settings,null,2).replaceAll('<','\\u003c');
   const html = source.replace(/(<script\b[^>]*\bid=["'](?:cb-status-product-data|cb-collection-catalog-settings)["'][^>]*>)[\s\S]*?(<\/script\s*>)/i,
     (_,open,close)=>open+'\n'+json+'\n'+close);

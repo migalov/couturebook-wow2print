@@ -7,7 +7,7 @@
     "start": "node --watch server.mjs",
     "assets:restore": "node scripts/restore-assets.mjs",
     "import:status": "node scripts/import-site.mjs",
-    "test": "node --test --test-concurrency=1"
+    "test": "node --test --test-concurrency=1 test/*.test.mjs"
   },
   "engines": {
     "node": ">=22"
