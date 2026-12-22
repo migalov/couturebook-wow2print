@@ -2,6 +2,22 @@
 
 /* Imported page variants */
 
+/* Shared UI-kit typography; layout remains specific to the pattern. */
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+}
+/* cb-ui-appearance: element choices are independent of panel themes */
+/* cb-ui-palette-v2 */
+
+/* cb-ui-standard-start */
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+}
+/* cb-ui-standard-end */
+
+
+/* Imported page variants */
+
 .cb-ui-editorial[data-cb-ui-variant="fotoknigi-04"]{min-width:0;font-family:var(--cb-ui-font-body,FontRegular,Inter,Arial,sans-serif)}
 .cb-ui-editorial[data-cb-ui-variant="fotoknigi-04"]{
     --color-gray-3: #d7d8d9}
@@ -218,32 +234,47 @@
   }
 })();
 </script>
-<script async="" src="/js/cb-for-photographers.js?v=306b7d04397f"></script>
+<script type="text/javascript" src="/js/cb-for-photographers.js?v=2954996a62f2"></script>
 <style>
 .main:has(.pro-pair.pro-wide){container-type:inline-size;--pro-section-gap:64px}
 .main .pro-pair.pro-wide{width:100cqi;max-width:none;margin-inline:calc(50% - 50cqi)!important}
 .main:has(.pro-pair.pro-wide) .container-widget:has(.cb-pro-community){width:100%;max-width:none;padding-inline:0}
 .main:has(.pro-pair.pro-wide) .cb-pro-community{width:100%}
-.main .pro-gallery,.main:has(.pro-pair.pro-wide) .cb-pro-community{margin-block:var(--pro-section-gap)}
-.main .pro-gallery a{width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+.main .cb-pro-stories,.main:has(.pro-pair.pro-wide) .cb-pro-community{margin-block:var(--pro-section-gap)}
+.cb-pro-stories.container{width:100%;max-width:none;padding-inline:0}
+.cb-pro-stories .cb-collection-gallery figcaption{box-sizing:border-box}
+.cb-pro-stories figcaption>strong{display:block;font:500 clamp(18px,1.5vw,20px)/1.25 FontMedium,Inter,Arial,sans-serif;margin-bottom:6px}
+.cb-pro-stories figure>a{display:block;position:absolute;inset:0}
+.cb-pro-stories figure>a>img{display:block;width:100%;height:100%;object-fit:cover}
+.cb-pro-stories figure>figcaption{pointer-events:none}
+.cb-pro-stories figure:focus-within{outline:2px solid #ab9371;outline-offset:-2px}
 .main .pro-seo.cb-ui-seo{max-width:min(1572px,calc(100vw - 48px));padding-inline:0;color:#231f20}
-@media(max-width:1199px){
- .main .pro-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
- .main .pro-gallery a{aspect-ratio:4/5}
-}
 @media(max-width:767px){
  .main .pro-seo.cb-ui-seo{max-width:calc(100vw - 32px)}
- .main .pro-gallery{gap:16px}
- .main .pro-gallery a{padding:20px}
- .main .pro-gallery strong{font-size:24px}
-}
-@media(max-width:600px){
- .main .pro-gallery{grid-template-columns:minmax(0,1fr)}
- .main .pro-gallery a{aspect-ratio:1;min-height:320px}
- .main .pro-gallery a:after{background:linear-gradient(transparent 15%,#000c)}
+ .cb-pro-stories.cb-status .cb-collection-gallery{padding-left:0;scroll-padding-left:0}
 }
 </style>
-<nav class="pro-gallery" aria-label="Возможности для фотографов"><a href="/connoisseurs"><img loading="lazy" alt="" src="https://static0.wow2print.com/storage/1619/content/image/20028096786b29765f5e3e98.69920147.webp"><strong>Программа привилегий</strong><span>Фотокниги&nbsp;— часть вашего бизнеса. Станьте участником нашей программы и&nbsp;получайте выгоду с&nbsp;каждого заказа.</span></a><a href="/individual-noe-ulishe"><img loading="lazy" alt="" src="https://static0.wow2print.com/storage/1619/content/image/14938118846b29765f0cc456.62818020.webp"><strong>Индивидуальное клише</strong><span>Клише позволяет оттиснуть на&nbsp;обложке то, что&nbsp;есть только у&nbsp;вас&nbsp;— фамилию, имя или&nbsp;название съемки.</span></a><a href="/produkciya/cvetoproba-couture-book"><img loading="lazy" alt="" src="https://static0.wow2print.com/storage/1619/content/image/9202393286b29765ed6e787.51876695.webp"><strong>Цветопроба</strong><span>Контрольный отпечаток страницы или&nbsp;разворота до&nbsp;запуска тиража показывает заранее, как&nbsp;изображение ляжет на&nbsp;бумагу.</span></a><a href="/materialcatalog"><img loading="lazy" alt="" src="https://static0.wow2print.com/storage/1619/content/image/5098086136b29765f2ea2b1.23236664.webp"><strong>Каталог материалов</strong><span>Оцените фактуру и&nbsp;плотность бумаги, сравните материалы для&nbsp;обложек и&nbsp;посмотрите, как&nbsp;на них выглядит тиснение.</span></a></nav>
+<nav class="container cb-status cb-pro-stories" aria-label="Возможности для&nbsp;фотографов">
+	<div class="cb-collection-gallery" data-cb-ui-block="story-gallery" data-cb-ui-variant="status">
+		<figure>
+			<a href="/connoisseurs"><img loading="lazy" alt="Программа привилегий" src="https://static0.wow2print.com/storage/1619/content/image/20028096786b29765f5e3e98.69920147.webp"></a>
+			<figcaption><strong>Программа привилегий</strong>Фотокниги&nbsp;— часть вашего бизнеса. Станьте участником нашей программы и&nbsp;получайте выгоду с&nbsp;каждого заказа.</figcaption>
+		</figure>
+		<figure>
+			<a href="/individual-noe-ulishe"><img loading="lazy" alt="Индивидуальное клише" src="https://static0.wow2print.com/storage/1619/content/image/14938118846b29765f0cc456.62818020.webp"></a>
+			<figcaption><strong>Индивидуальное клише</strong>Клише позволяет оттиснуть на&nbsp;обложке то, что&nbsp;есть только у&nbsp;вас&nbsp;— фамилию, имя или&nbsp;название съемки.</figcaption>
+		</figure>
+		<figure>
+			<a href="/produkciya/cvetoproba-couture-book"><img loading="lazy" alt="Цветопроба" src="https://static0.wow2print.com/storage/1619/content/image/9202393286b29765ed6e787.51876695.webp"></a>
+			<figcaption><strong>Цветопроба</strong>Контрольный отпечаток страницы или&nbsp;разворота до&nbsp;запуска тиража показывает заранее, как&nbsp;изображение ляжет на&nbsp;бумагу.</figcaption>
+		</figure>
+		<figure>
+			<a href="/materialcatalog"><img loading="lazy" alt="Каталог материалов" src="https://static0.wow2print.com/storage/1619/content/image/5098086136b29765f2ea2b1.23236664.webp"></a>
+			<figcaption><strong>Каталог материалов</strong>Оцените фактуру и&nbsp;плотность бумаги, сравните материалы для&nbsp;обложек и&nbsp;посмотрите, как&nbsp;на&nbsp;них выглядит тиснение.</figcaption>
+		</figure>
+	</div>
+</nav>
+<div class="widget-container" data-hash="305309b97aca9ff1f3e3441b5732e555">JS catalog page type</div>
 <section class="pro-pair pro-wide">
 	<img src="https://static0.wow2print.com/storage/1619/content/image/5664768356b2977c8dd0ac8.31820168.webp" loading="lazy" alt="Клише для тиснения">
 	<div class="pro-bronze">

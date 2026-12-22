@@ -1,0 +1,232 @@
+<style data-cb-ui-export="">
+
+/* Imported page variants */
+@keyframes cb-sheet-enter{ from { transform: translateY(36px); } to { transform: translateY(0); } }
+
+/* Shared UI-kit typography; layout remains specific to the pattern. */
+.cb-ui-editorial.cb-ui-editorial,.cb-ui-editorial.cb-ui-editorial *{box-sizing:border-box}
+.cb-ui-editorial.cb-ui-editorial img{max-width:100%}
+.cb-ui-editorial.cb-ui-editorial [hidden]{display:none!important}
+.cb-ui-editorial.cb-ui-editorial :is(a,button,input,summary):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial h1{line-height:1.2!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:32px!important}.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:36px!important}}
+}
+/* cb-ui-appearance: element choices are independent of panel themes */
+/* cb-ui-palette-v2 */
+
+/* cb-ui-standard-start */
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial h1{line-height:1.2!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:32px!important}.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-ui-editorial.cb-ui-editorial.cb-ui-editorial :is(h1,h2){font-size:36px!important}}
+}
+
+/* cb-ui-standard-end */
+.cb-ui-seo {
+  --cb-seo-fade: linear-gradient(to bottom, #000 29%, transparent);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 2.5vw, 36px);
+}
+
+.cb-ui-seo > .cb-ui-seo__copy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  color: color-mix(in srgb, currentColor 64%, transparent);
+  font: 400 12px/1.4 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);
+  height: auto;
+  overflow: clip;
+}
+
+.cb-ui-seo:not(:has(> .cb-ui-seo__toggle[open], > .cb-ui-seo__copy :focus-visible)) > .cb-ui-seo__copy {
+  height: 88px;
+  -webkit-mask-image: var(--cb-seo-fade);
+  mask-image: var(--cb-seo-fade);
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column :is(p, li) {
+  color: inherit;
+  font: inherit;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column > :is(h2, h3, p, ul, ol) {
+  margin-block: 0;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column > :is(p, ul, ol):not(:first-child) {
+  margin-top: 6px;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column > :is(h2, h3):not(:first-child) {
+  margin-top: 16px;
+}
+
+.cb-ui-seo__copy .cb-ui-seo__column > p:empty {
+  display: none;
+}
+
+@layer cb-ui-typography {
+  .cb-ui-seo .cb-ui-seo__copy :is(em, i) {
+    font-family: inherit !important;
+    font-style: normal !important;
+    font-weight: inherit !important;
+  }
+
+  .cb-ui-seo .cb-ui-seo__copy > .cb-ui-seo__column.cb-ui-seo__column h2:not([class*="--type-"]) {
+    color: inherit;
+    font: 500 14px/1.35 FontMedium, Inter, Arial, sans-serif !important;
+  }
+
+  .cb-ui-seo .cb-ui-seo__copy > .cb-ui-seo__column.cb-ui-seo__column h3:not([class*="--type-"]) {
+    color: inherit;
+    font: 400 14px/1.35 FontRegular, Inter, Arial, sans-serif !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cb-ui-seo > .cb-ui-seo__copy {
+    interpolate-size: allow-keywords;
+    transition: height 320ms ease-in-out;
+  }
+}
+
+.cb-ui-seo > .cb-ui-seo__toggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.cb-ui-seo .cb-ui-seo__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  color: inherit;
+  cursor: pointer;
+  list-style: none;
+  font: 400 12px/1.4 var(--cb-ui-font-body, FontRegular, Inter, Arial, sans-serif);
+}
+
+.cb-ui-seo__summary::-webkit-details-marker {
+  display: none;
+}
+
+.cb-ui-seo__summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.cb-ui-seo__toggle[open] .cb-ui-seo__summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.cb-ui-seo__toggle[open] .cb-ui-seo__more,
+.cb-ui-seo__toggle:not([open]) .cb-ui-seo__less {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .cb-ui-seo > .cb-ui-seo__copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* cb-ui-typography-standard */
+@layer cb-ui-typography {
+.cb-collection-page.cb-collection-page.cb-collection-page :is(h1,h2){font-size:26px!important;font-weight:300!important;line-height:1.25!important}
+.cb-collection-page.cb-collection-page.cb-collection-page h1{line-height:1.2!important}
+.cb-collection-page.cb-collection-page.cb-collection-page :is(h1,h2):not([class*="--type-"]){font-family:var(--cb-ui-font-display,Font2Light,"TT Livret Display",Georgia,serif)!important}
+.cb-collection-page.cb-collection-page.cb-collection-page :is(.ny-community-card,.cb-community__card) h2{font-family:FontLight,Inter,Arial,sans-serif!important;font-weight:300!important;font-size:clamp(24px, 1.5vw, 30px)!important}
+.cb-collection-page.cb-collection-page.cb-collection-page [data-cb-ui-kicker]{font-size:12px!important;line-height:1.5!important}
+@media(min-width:768px){.cb-collection-page.cb-collection-page.cb-collection-page :is(h1,h2){font-size:28px!important}}
+@media(min-width:1025px){.cb-collection-page.cb-collection-page.cb-collection-page :is(h1,h2){font-size:32px!important}.cb-collection-page.cb-collection-page.cb-collection-page [data-cb-ui-kicker]{font-size:14px!important}}
+@media(min-width:1440px){.cb-collection-page.cb-collection-page.cb-collection-page :is(h1,h2){font-size:36px!important}}
+}
+
+</style>
+<div class="cb-proof-end sv-page cb-collection-page cb-status">
+	<div class="cb-idea-faq">
+		<div>
+			<div class="widget-container" data-hash="ab42557d46dc5ea8d3dac13b03263702">Общий FAQ</div>
+		</div>
+		<div>
+			<section class="cb-faq">
+<header><p>Цветопроба</p><h2>Другие вопросы</h2></header>
+<details><summary>Какой размер у&nbsp;цветопробы?</summary><div><p>Один лист А3, 420 × 297 мм. Печатаем с&nbsp;одной стороны.</p></div></details>
+<details><summary>Почему цвет на&nbsp;экране отличается от&nbsp;печати?</summary><div><p>Экран излучает свет, а&nbsp;бумага его отражает. На&nbsp;результат влияют и&nbsp;настройки дисплея, и&nbsp;оттенок листа.</p></div></details>
+<details><summary>Можно сравнить несколько бумаг?</summary><div><p>Да, закажите по&nbsp;одному оттиску одного файла на&nbsp;каждом из&nbsp;выбранных материалов.</p></div></details>
+<details><summary>Сколько стоит проба?</summary><div><p>Один лист стоит 1 400 ₽. Цена одинакова для&nbsp;всех четырех видов бумаги.</p></div></details>
+<details><summary>Можно напечатать черно-белый снимок?</summary><div><p>Да, доступна цветная и&nbsp;черно-белая печать.</p></div></details>
+<details><summary>Какую бумагу выбрать?</summary><div><p>Выберите ту же бумагу, на&nbsp;которой планируете печатать книгу. Для&nbsp;книг КШС предусмотрена отдельная матовая бумага.</p></div></details>
+<details><summary>Как&nbsp;передать файл?</summary><div><p>Загрузите его в&nbsp;редактор при&nbsp;оформлении заказа или&nbsp;укажите ссылку на&nbsp;файл в&nbsp;заявке.</p></div></details>
+</section>
+<style data-cb-widget-css="">
+.cb-faq {width:min(790px,calc(100% - 40px));margin:48px auto;color:#231f20;overflow-wrap:anywhere;font:400 14px/1.55 FontRegular,Inter,Arial,sans-serif}
+.cb-faq:not(:has(details)),.cb-idea-faq > div:not(:has(details,.widget-container)){display:none}
+.cb-idea-faq {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,3vw,60px);width:100%;margin:clamp(48px,4vw,80px) auto}
+.cb-status .cb-idea-faq,
+.cb-status .cb-idea-faq + .cb-ui-seo {
+  box-sizing:border-box;
+  width:100%;
+  max-width:var(--cb-collection-container);
+  margin-inline:auto;
+  padding-inline:var(--cb-collection-gutter);
+}
+.cb-idea-faq .container-widget {max-width:none;padding:0}
+.cb-idea-faq .cb-faq {width:100%;margin:0 auto}
+.cb-faq header {text-align:center;margin:0 0 32px}
+.cb-faq header p {display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.25vw,24px);margin:0 0 12px;color:#846e4b;text-transform:uppercase;letter-spacing:.18em;font:inherit;font-size:13px}
+.cb-faq header p::before,.cb-faq header p::after {content:"";width:clamp(20px,2.5vw,48px);height:1px;background:currentColor}
+.cb-faq header h2 {margin:0;color:inherit;font:300 clamp(32px,2.7vw,52px)/1.1 Font2Light,"TT Livret Display",serif}
+.cb-faq details {border-top:1px solid #878582}
+.cb-faq details:last-child {border-bottom:1px solid #878582}
+.cb-faq summary {display:flex;justify-content:space-between;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font:inherit;font-size:clamp(15px,calc(1.1vw - 2px),18px)}
+.cb-faq summary::-webkit-details-marker {display:none}
+.cb-faq summary::after {content:"+";flex:none;width:32px;text-align:center;color:#846e4b;font:300 24px/1.2 FontLight,Inter,sans-serif}
+.cb-faq details[open] summary::after {content:"−"}
+.cb-faq summary:focus-visible {outline:2px solid #98825f;outline-offset:3px}
+.cb-faq details > div {padding-bottom:22px}
+.cb-faq details :is(p,ul,li,a) {margin:0;color:inherit;font:inherit}
+.cb-faq details strong,.cb-faq details b {font-weight:700}
+.cb-faq details a {text-decoration:underline}
+.cb-faq details ul {list-style:disc;padding-left:22px}
+.cb-faq details div > * + * {margin-top:10px}
+@media(max-width:767px){.cb-idea-faq {grid-template-columns:100%}.cb-faq header {margin-bottom:20px}}
+</style>
+
+		</div>
+	</div>
+	<div class="cb-ui-editorial cb-ui-seo sv-wrap" data-cb-ui-block="editorial">
+		<div class="cb-ui-seo__copy">
+			<div class="cb-ui-seo__column">
+				<h3>Как&nbsp;выбрать кадры для&nbsp;цветопробы</h3>
+				<p>Разместите на&nbsp;листе А3 снимки с&nbsp;разным освещением. Добавьте портрет, кадр с&nbsp;глубокими тенями и&nbsp;фотографию со светлым фоном, чтобы&nbsp;оценить оттенки кожи и&nbsp;детали изображения.</p>
+			</div>
+			<div class="cb-ui-seo__column">
+				<h3>Как&nbsp;сравнить оттиски</h3>
+				<p>Рассмотрите образцы рядом при&nbsp;одинаковом освещении. Обратите внимание на&nbsp;нейтральные серые тона, цвет лиц и&nbsp;переходы между светом и&nbsp;тенью.</p>
+			</div>
+		</div>
+		<details class="cb-ui-seo__toggle"><summary class="cb-ui-seo__summary"><span class="cb-ui-seo__more">Читать далее</span><span class="cb-ui-seo__less">Скрыть</span></summary></details>
+	</div>
+</div>

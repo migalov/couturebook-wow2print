@@ -265,7 +265,7 @@ text-transform: uppercase;
 }
 </script>
 <script data-cbh-initial>document.documentElement.toggleAttribute('data-cbh-home', location.pathname === '/' || Boolean(document.getElementById('cb-hero-main')));</script>
-<link href="/css/cbh.min.css?v=12" rel="stylesheet" type="text/css" />
+<link href="/css/cbh.min.css?v=16" rel="stylesheet" type="text/css" />
 <header class="cbh" data-cbh>
 	<div class="cbh-preheader">
 		<div class="cbh-preheader-left">
@@ -666,8 +666,10 @@ text-transform: uppercase;
 	</nav>
 </header>
 <div class="cbh-mobile-dock" data-cb-bottom-layer="navigation" aria-label="Быстрые переходы">
-	<a class="cbh-dock-catalog" href="/fotoknigi">Каталог</a>
-	<a href="/profile">Профиль</a>
+	<div class="cbh-dock-group">
+		<a class="cbh-dock-catalog" href="/fotoknigi">Каталог</a>
+		<a href="/profile">Профиль</a>
+	</div>
 	<a class="cbh-dock-home" href="/" aria-label="Couture Book, главная">
 		<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="126" height="73" viewBox="0 0 126 73" fill="none">
 			<mask id="cbh-dock-logo-a" style="mask-type: luminance" maskUnits="userSpaceOnUse" x="4" y="4" width="118" height="65">
@@ -728,8 +730,10 @@ text-transform: uppercase;
 			<path d="M103.014 42.983l10.848-9.73h-2.046L97.558 46.13V33.254H96.03v18.768h-.89v7.793h3.136v-7.793h-.718V48.02l4.419-4.056 5.02 6.875h1.664l-5.647-7.857zm9.238 11.157l-.045-.054h-1.055l-.564-.791h-1.664l.564.79h-1.155l3.992 5.73h3.956l-4.029-5.674zm1.392-40.89h-5.411v1.1h5.411v-1.1zm-9.575 13.666v-4.374h4.737v-.445h4.137v-1.228h-4.137v-.527h-4.737v-2.71h-.5v-3.283h1.909v-1.127h-3.119v4.41h-.564v11.52h12.131v-2.236h-9.857z" fill="#000"></path>
 		</svg>
 	</a>
-	<a href="/kollekcii">Коллекции</a>
-	<a href="/cart">Корзина</a>
+	<div class="cbh-dock-group">
+		<a href="/kollekcii">Коллекции</a>
+		<a href="/cart">Корзина</a>
+	</div>
 </div>
 <button class="cbh-backdrop" aria-label="Закрыть меню" hidden></button>
 <script defer src="/js/cbh.min.js?v=8"></script>

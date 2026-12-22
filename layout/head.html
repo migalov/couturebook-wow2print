@@ -254,7 +254,7 @@ scroll-margin-top: var(--header-height);
 
 <script>
 	(() => {
-		if (location.pathname.replace(/\/+$/, '') !== '/fotoknigi') return;
+		if (!['/fotoknigi', '/for-photographers'].includes(location.pathname.replace(/\/+$/, ''))) return;
 		document.documentElement.classList.add('cb-catalog-pending');
 		window.setTimeout(() => {
 			document.documentElement.classList.remove('cb-catalog-pending');

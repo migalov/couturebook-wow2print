@@ -70,21 +70,28 @@
   text-wrap: balance;
 }
 .cb-pro-community h2 em { font: italic 300 1em/1 "TT Livret Display", Georgia, serif !important; color: inherit; font-synthesis: none; }
-.cb-pro-community__actions, .cb-pro-community__social { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.cb-pro-community__actions, .cb-pro-community__social { display: flex; flex-wrap: wrap; justify-content: center; }
+.cb-pro-community__actions { max-width: 100%; gap: 20px; margin-top: 16px; }
 .cb-pro-community .cb-pro-community__actions a {
   box-sizing: border-box;
-  padding: 16px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  max-width: 100%;
+  padding: 16px 26px;
+  border: 1px solid transparent;
   background: white;
   color: #292724;
-  font: 400 12px/1.4 FontRegular, Inter, Arial, sans-serif;
+  font: 400 clamp(13px, .9vw, 17px)/1.25 FontRegular, Arial, sans-serif;
   text-decoration: none;
   text-transform: uppercase;
-  letter-spacing: .06em;
+  letter-spacing: .025em;
 }
 .cb-pro-community .cb-pro-community__actions a + a { background: #292724; color: white; }
 .cb-pro-community__actions a:hover { opacity: .85; }
-.cb-pro-community__benefits { display: grid; width: 100%; grid-template-columns: repeat(4, 1fr); gap: 16px 10px; font-size: 12px; }
-.cb-pro-community__benefits b { display: block; font: 300 27px/1.3 Font2Light, "TT Livret Display", Georgia, serif; }
+.cb-pro-community__benefits { display: grid; width: 100%; grid-template-columns: repeat(4, 1fr); gap: 16px 10px; font-size: clamp(12px, .875vw, 14px); }
+.cb-pro-community__benefits b { display: block; font: 300 clamp(27px, 2.25vw, 36px)/1.3 Font2Light, "TT Livret Display", Georgia, serif; }
 .cb-pro-community .cb-pro-community__card--social p { max-width: none; margin-bottom: 20px; }
 .cb-pro-community .cb-pro-community__card--social .cb-pro-community__label { gap: clamp(12px, 1.5vw, 28px); }
 .cb-pro-community__card--social .cb-pro-community__label::before,
@@ -106,6 +113,7 @@
 @media (max-width: 767px) {
   .cb-pro-community { grid-template-columns: 1fr; margin: 48px auto; width: calc(100% - 32px); }
   .cb-pro-community .cb-pro-community__card { padding: 40px 24px; }
-  .cb-pro-community__actions { width: 100%; }
+  .cb-pro-community__actions { width: min(100%, 460px); gap: 12px; margin-top: 0; }
+  .cb-pro-community .cb-pro-community__actions a { min-height: 56px; }
 }
 </style>

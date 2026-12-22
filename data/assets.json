@@ -1,6 +1,14 @@
 {
   "importedAt": "2026-12-10T10:15:19.531Z",
   "assets": {
+    "https://static0.wow2print.com/storage/1619/gallery/image/44535018686bb3dfd72be8.36986767.jpg": {
+      "local": "/assets/mirror/07c43bcba917015c2b92.jpg",
+      "bytes": 257957
+    },
+    "https://couturebook.ru/css/5.1.5.83/b7cf24e8b06bdc85c2929ec7ba9cafbf.css": {
+      "local": "/assets/mirror/6bff291540ed53677b0f.css",
+      "bytes": 289990
+    },
     "https://couturebook.ru/assets/bd5417eb/css/city-confirmation-modal.css?v=5.1.5.82": {
       "local": "/assets/mirror/6c848df133ca0b07a5d7.css",
       "bytes": 1557

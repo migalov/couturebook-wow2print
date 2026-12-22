@@ -50,7 +50,8 @@
   <form id="create-resource-form">
     <h2 id="create-resource-title">Создать страницу</h2>
     <label class="admin-label">Название<input name="title" maxlength="150" required autocomplete="off"></label>
-    <label class="admin-label" id="create-slug-label">Адрес страницы<input name="slug" placeholder="new-page" pattern="[a-z0-9][a-z0-9-]{0,100}" autocomplete="off"><small>Латинские буквы, цифры и дефис. Например: travel-photographers</small></label>
+    <label class="admin-label" id="create-slug-label">Локальный ID<input name="slug" placeholder="new-page" pattern="[a-z0-9][a-z0-9\-]{0,100}" autocomplete="off"><small>Строчные латинские буквы, цифры и дефис</small></label>
+    <label class="admin-label" id="create-url-label">URL страницы<input name="url" placeholder="/about_project/team" maxlength="540" autocomplete="off"><small>Оставьте пустым, чтобы использовать ID. Для статей добавится /blog/.</small></label>
     <label class="admin-label" id="create-display-label">Отображение на сайте<select name="display"><option value="full">По всей ширине</option><option value="center">По центру</option></select></label>
     <div id="create-import-fields" hidden>
       <label class="admin-label" id="category-source-label" hidden>Источник категории<select id="category-source-mode"><option value="url">По ссылке с couturebook.ru</option><option value="html">HTML-файл или код страницы</option></select></label>

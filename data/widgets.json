@@ -415,5 +415,41 @@
     "hash": "7826e9b8661efc34b4fc80f65047eecc",
     "noDefaultStyle": false,
     "createdAt": "2026-12-21T14:17:51.300Z"
+  },
+  {
+    "id": "local-e905d33f-6e06-4588-8d64-56cc11e99679",
+    "title": "FAQ — Услуги COUTURE BOOK",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-22T08:54:38.960Z",
+    "type": "faq"
+  },
+  {
+    "id": "local-00d8dc5a-366d-419d-9d9b-ceaa8b0db887",
+    "title": "FAQ — Печать цветопробы",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-22T08:54:38.991Z",
+    "type": "faq"
+  },
+  {
+    "id": "local-47ab55d9-7855-4c0a-9269-9a3a52ba5f94",
+    "title": "FAQ — Индивидуальное тиснение",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-22T08:54:39.011Z",
+    "type": "faq"
+  },
+  {
+    "id": "local-db637347-04ed-4b5a-9831-952873147858",
+    "title": "FAQ — Соберем за вас",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-22T08:54:39.031Z",
+    "type": "faq"
   }
 ]

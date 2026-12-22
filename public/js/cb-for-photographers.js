@@ -139,34 +139,24 @@
         if (typeof path === "string" && !recommendedOrder.has(path)) recommendedOrder.set(path, recommendedOrder.size);
       });
     }
-    const products = metadata.products || {};
-    const records = metadata.recommendedOrder.map(path => products[path]).filter(Boolean);
-    let category = '';
-    const groups = Object.entries(metadata.groups).map(([name,field]) => {
-      const values = records.filter(p => field !== 'collectionLabel' || p.productGroup === 'Фотокниги').map(p => p[field]).filter(Boolean);
-      return {name, field, inputs: [...new Set(values)].map(value => {
-        const input = document.createElement('input');
-        input.type = 'checkbox';
-        input.dataset.tag = field + ':' + value;
-        input.value = value;
-        return input;
-      })};
-    }).filter(g => g.inputs.length);
-    const inputs = groups.flatMap(group => group.inputs);
-    const inputByTag = new Map(inputs.map(input => [input.dataset.tag, input]));
+    const inputs = [...nativeFilters.querySelectorAll("input[data-tag]")];
+    const inputByTag = new Map(inputs.map((input) => [input.dataset.tag, input]));
     const humanText = (text) => text.replace(/\u0451/g, "е").replace(/\u0401/g, "Е").replace(/(^|[\s(«])(и|а|но|или|не|ни|в|во|на|с|со|к|ко|у|о|об|от|до|за|из|по|для|под|над|без|при|про|через|между|перед|после)[ \t]+(?=\S)/giu, "$1$2 ").replace(/\s+—/g, " —").replace(/(?<=\p{L})-(?=\p{L})/gu, "‑");
-    const labelFor = (input) => humanText(input.value);
+    const labelFor = (input) => humanText(input.closest("label").textContent.trim());
     const productName = (text) => humanText(text.split(/\s*[|/]\s*/u)[0].replace(/[«»„“”"]/g, "").trim());
-    const collectionGroup = null, rowGroups = [], parameterGroups = groups;
-    const nativeCards = () => [...catalog.querySelectorAll(".category-block")].filter(card => {
-      const info = products[pathFor(card)] || {};
-      const visible = (!category || info.productGroup === category) && groups.every(group => {
-        const active = group.inputs.filter(input => input.checked);
-        return !active.length || active.some(input => info[group.field] === input.value);
-      });
-      card.hidden = !visible;
-      return visible;
-    });
+    const groups = [...nativeFilters.querySelectorAll(".tag-block, .accordion")].map((group) => ({
+      name: (group.querySelector('.block-title, [data-toggle="collapse"]')?.textContent || "").replace(/\s+/g, " ").trim(),
+      inputs: [...group.querySelectorAll("input[data-tag]")]
+    })).filter((group) => group.name && group.inputs.length);
+    const productGroup = groups.find(group => group.name.toLowerCase() === "продукты");
+    const priorities = ["обложка", "переплет", "страницы"];
+    const priority = group => {
+      const index = priorities.indexOf(group.name.toLowerCase());
+      return index < 0 ? priorities.length : index;
+    };
+    const parameterGroups = groups.filter(group => group !== productGroup)
+      .sort((a, b) => priority(a) - priority(b));
+    const nativeCards = () => [...catalog.querySelectorAll(".category-block")];
     const pathFor = (card) => new URL(card.querySelector(".category-title").getAttribute("href"), location.href).pathname;
     const recommendationFor = (card) => {
       if (!recommendedTitles) return recommendedOrder.get(pathFor(card)) ?? Infinity;
@@ -201,15 +191,20 @@
     }
     function applySelection(next) {
       visibleLimit = 12;
-      inputs.forEach(input => input.checked = next.has(input.dataset.tag));
-      enhance();
+      const before = selected();
+      const trigger = inputs.find((input) => before.has(input.dataset.tag) !== next.has(input.dataset.tag));
+      if (!trigger) {
+        sync();
+        return;
+      }
+      inputs.forEach((input) => {
+        const on = input === trigger ? !next.has(input.dataset.tag) : next.has(input.dataset.tag);
+        input.checked = on;
+        input.classList.toggle("active", on);
+      });
+      trigger.click();
+      sync();
     }
-    const tabs = [...root.querySelectorAll('#pro-types button')];
-    tabs.forEach((tab,i) => tab.addEventListener('click', () => {
-      category = i ? tab.textContent.trim() : '';
-      tabs.forEach(btn => btn.setAttribute('aria-pressed',String(btn===tab)));
-      applySelection(new Set());
-    }));
     function toggle(tag, exclusive = []) {
       const next = selected();
       const wasSelected = next.has(tag);
@@ -218,9 +213,27 @@
       else next.add(tag);
       applySelection(next);
     }
-    const collectionTags = collections.map((c) => c.tag);
+    const productTags = productGroup?.inputs.map(input => input.dataset.tag) || [];
+    const booksTag = productGroup?.inputs.find(input => labelFor(input).toLowerCase() === "фотокниги")?.dataset.tag;
+    const allProductsButtons = [];
+    function allProductsButton(className) {
+      const chip = button(className, "Все", () => {
+        const next = selected();
+        if (!productTags.some(tag => next.has(tag))) return;
+        productTags.forEach(tag => next.delete(tag));
+        applySelection(next);
+      });
+      allProductsButtons.push(chip);
+      return chip;
+    }
+    const productRow = root.querySelector("#pro-types");
+    if (productGroup && productRow) {
+      const list = productRow.querySelector(".cb-theme-list");
+      list.append(allProductsButton("cb-filter-chip"));
+      for (const input of productGroup.inputs) list.append(tagButton("cb-filter-chip", input, productTags));
+      productRow.hidden = false;
+    }
     const bookCount = count => count + ' ' + (count%10===1 && count%100!==11 ? 'товар' : [2,3,4].includes(count%10) && ![12,13,14].includes(count%100) ? 'товара' : 'товаров');
-    const groupResetButtons = [];
     const dropdowns = [];
     const allDropdowns = () => [...root.querySelectorAll(".cb-filter-dropdown")];
     function registerDropdown(details) {
@@ -295,10 +308,9 @@
     });
     function sync() {
       const active = selected();
+      const allProducts = !productTags.some(tag => active.has(tag));
+      allProductsButtons.forEach(chip => chip.setAttribute("aria-pressed", String(allProducts)));
       root.querySelectorAll("[data-filter-tag]").forEach((control) => control.setAttribute("aria-pressed", String(active.has(control.dataset.filterTag))));
-      groupResetButtons.forEach(({ group, control }) => {
-        control.setAttribute("aria-pressed", String(!group.inputs.some((input) => active.has(input.dataset.tag))));
-      });
       dropdowns.forEach(({ details, group, appliedCount }) => {
         const count = group.inputs.filter((input) => active.has(input.dataset.tag)).length;
         appliedCount.textContent = count || "";
@@ -329,7 +341,7 @@
     sortSummary.append(sortLabel, sortValue);
     const sortPanel = node("div", "cb-filter-dropdown__panel cb-sort-panel");
     sortPanel.setAttribute("role", "group");
-    sortPanel.setAttribute("aria-label", "Сортировка книг");
+    sortPanel.setAttribute("aria-label", "Сортировка товаров");
     [...sort.options].forEach((option) => {
       const label = node("label", "cb-filter-option cb-sort-option");
       const radio = document.createElement("input");
@@ -361,7 +373,7 @@
     sortDropdown.addEventListener("toggle", fitSortPanel);
     window.addEventListener("resize", fitSortPanel);
     sort.closest(".cb-catalog-sort").hidden = true;
-    sort.closest(".cb-catalog-sort").after(sortDropdown);
+    root.querySelector(".cb-catalog-parameters").append(sortDropdown);
     const sheet = node("dialog", "cb-catalog-sheet");
     sheet.id = "cb-catalog-sheet";
     sheet.setAttribute("aria-labelledby", "cb-catalog-sheet-title");
@@ -374,19 +386,14 @@
     sheetClose.setAttribute("aria-label", "Закрыть фильтры");
     sheetHeader.append(sheetTitle, sheetClose);
     const sheetBody = node("div", "cb-catalog-sheet__body");
-    const sheetGroups = [collectionGroup, ...rowGroups, ...parameterGroups].filter(Boolean);
+    const sheetGroups = [productGroup, ...parameterGroups].filter(Boolean);
     sheetGroups.forEach((group) => {
       const fieldset = node("fieldset", "cb-sheet-group");
-      const name = group === collectionGroup ? "Коллекция" : humanText(group.name);
-      fieldset.append(node("legend", "", name));
+      fieldset.append(node("legend", "", humanText(group.name)));
       const choices = node("div", "cb-sheet-choices");
-      const exclusive = group === collectionGroup || rowGroups.includes(group) ? group.inputs.map((input) => input.dataset.tag) : [];
-      if (exclusive.length) choices.append(groupReset(group, "cb-sheet-chip"));
-      const orderedInputs = group === collectionGroup ? [...group.inputs].sort((a, b) => collectionTags.indexOf(a.dataset.tag) - collectionTags.indexOf(b.dataset.tag)) : group.inputs;
-      orderedInputs.forEach((input) => {
-        const collection = collectionByTag.get(input.dataset.tag);
-        choices.append(tagButton("cb-sheet-chip", input, exclusive, collection?.name || labelFor(input)));
-      });
+      const exclusive = group === productGroup ? productTags : [];
+      if (group === productGroup) choices.append(allProductsButton("cb-sheet-chip"));
+      for (const input of group.inputs) choices.append(tagButton("cb-sheet-chip", input, exclusive));
       fieldset.append(choices);
       sheetBody.append(fieldset);
     });
@@ -420,7 +427,8 @@
       applySelection(/* @__PURE__ */ new Set());
     });
     const showBooks = button("cb-sheet-apply", "", () => {
-      sheet.close();
+      if (!sheetError.hidden) restoreQuery();
+      else sheet.close();
     });
     sheetFooter.append(resetSheet, showBooks);
     sheet.append(sheetHandle, sheetHeader, sheetBody, sheetFooter);
@@ -499,7 +507,9 @@
           title.setAttribute("aria-label", productName(title.textContent.trim()));
           title.textContent = productName(meta?.shortTitle || title.textContent.trim());
           if (meta?.collectionLabel || collection) title.before(node("span", "cb-book-collection", meta.collectionLabel || collection.name + " · " + collection.english));
-          if (meta?.description) title.after(node("p", "cb-book-description", meta.description));
+          const hasMaterialDetails = meta?.productGroup === "Каталог материалов"
+            && card.querySelector(".additional-description")?.textContent.trim();
+          if (meta?.description && !hasMaterialDetails) title.after(node("p", "cb-book-description", meta.description));
           card.querySelectorAll("img").forEach((image) => {
             ["alt", "title"].forEach((attribute) => {
               if (image.hasAttribute(attribute)) image.setAttribute(attribute, productName(image.getAttribute(attribute)));
@@ -544,13 +554,15 @@
       moreBooks.hidden = !mobile.matches || !remaining;
       moreBooks.textContent = "Показать еще " + remaining;
       const items = catalog.querySelector(".widget-products__items");
+      const activeTags = selected();
+      const filtered = activeTags.size > 0 && !(activeTags.size === 1 && activeTags.has(booksTag));
       promotions.forEach((promo) => {
         const device = mobile.matches ? "mobile" : "desktop";
         const key = promo.dataset.catalogPromo;
         const configured = metadata.promoPositions?.[key]?.[device];
         const after = Number.isSafeInteger(configured) && configured >= 0 ? Math.min(configured, cards.length) : defaultPromoPositions[key]?.[device] ?? cards.length;
         const visibleCards = mobile.matches ? Math.min(cards.length, visibleLimit) : cards.length;
-        promo.hidden = !!category || selected().size > 0 || mode !== "recommended" || cards.length < 14 || after > visibleCards;
+        promo.hidden = filtered || mode !== "recommended" || cards.length < 14 || after > visibleCards;
         promo.style.order = after * 2 - 1;
         if (items && promo.parentElement !== items) items.append(promo);
       });
@@ -589,12 +601,62 @@
       enhance();
     });
 
+    if (window.jQuery) {
+      let pending;
+      const isCatalog = (settings) => {
+        const url = new URL(settings.url, location.href);
+        return url.pathname === location.pathname && (url.searchParams.has("tags") || String(settings.data || "").includes("tags="));
+      };
+      jQuery(document).on("ajaxSend.cbCatalog", (_, xhr, settings) => {
+        if (!isCatalog(settings)) return;
+        if (pending && pending !== xhr && pending.readyState !== 4) pending.abort();
+        pending = xhr;
+        catalog.setAttribute("aria-busy", "true");
+        root.querySelector(".cb-catalog-error").hidden = true;
+        sheetError.hidden = true;
+        syncSheet();
+      }).on("ajaxComplete.cbCatalog", (_, xhr, settings) => {
+        if (!isCatalog(settings) || pending !== xhr) return;
+        catalog.setAttribute("aria-busy", "false");
+        syncSheet();
+      }).on("ajaxError.cbCatalog", (_, xhr, settings) => {
+        if (!isCatalog(settings) || xhr.statusText === "abort") return;
+        root.querySelector(".cb-catalog-error").hidden = false;
+        sheetError.hidden = false;
+        syncSheet();
+        catalog.querySelector(".widget-products__items")?.style.removeProperty("opacity");
+      });
+    }
+    new MutationObserver(syncSheet).observe(catalog, { attributes: true, attributeFilter: ["aria-busy"] });
     enhance();
     intro.hidden = false;
     intro.dataset.initialized = "true";
     root.querySelectorAll(".cb-catalog-controls, .cb-catalog-meta").forEach((section) => section.hidden = false);
     root.classList.add("cb-catalog-ready");
     document.body.classList.add("cb-catalog-redesign");
+
+    function restoreQuery() {
+      const query = new URLSearchParams(location.search);
+      const tags = query.get("tags") || "";
+      const active = new Set(tags.split(";").filter(Boolean));
+      if (document.getElementById("cb-catalog-install").dataset.localPreview) {
+        applySelection(active);
+        return;
+      }
+      if (!window.jQuery) return;
+      inputs.forEach(input => {
+        input.checked = active.has(input.dataset.tag);
+        input.classList.toggle("active", input.checked);
+      });
+      sync();
+      jQuery.ajax({ url: location.href, data: { tags }, success: html => jQuery(catalog).html(html) });
+    }
+    function initialSelection() {
+      if (!selected().size && new URLSearchParams(location.search).get("tags")) restoreQuery();
+    }
+    if (document.readyState === "loading" && new URLSearchParams(location.search).get("tags")) document.addEventListener("DOMContentLoaded", initialSelection, { once: true });
+    else initialSelection();
+    window.addEventListener("popstate", restoreQuery);
   }
   function start() {
     mount();

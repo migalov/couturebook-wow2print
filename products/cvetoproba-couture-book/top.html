@@ -1,0 +1,155 @@
+<link rel="stylesheet" href="/css/cb-collections.css?v=f6a5f42193c6">
+<link rel="stylesheet" href="/css/cb-services.css?v=604c721731d8">
+<div class="cb-proof-start sv-page cb-collection-page cb-status">
+	<div class="cb-idea-hero" id="cb-hero-main">
+		<picture class="ny-hero-media"><img src="/assets/services/proof.jpg" alt="Печать цветопробы" fetchpriority="high"></picture>
+		<section class="cb-ui-hero cb-ui-hero--gray cb-ui-text--black" data-cb-ui-block="hero">
+			<div class="cb-ui-hero__content">
+				<p class="cb-ui-hero__kicker cb-ui-text--bronze" data-cb-ui-kicker="" data-cb-original-max-width="[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]" data-cb-max-width="517px" style="width: 100% !important; max-width: min(100%, 517px) !important;">Услуга «Печать цветопробы»</p>
+				<h1 class="cb-ui-hero__title">Напечатать <em>цветопробу</em></h1>
+				<p class="cb-ui-hero__description">Пробный оттиск поможет проверить подготовку файла и&nbsp;цветопередачу до&nbsp;печати всей книги. Используем то же оборудование и&nbsp;ту же бумагу, что&nbsp;и&nbsp;для&nbsp;готового издания.</p>
+				<div class="cb-idea-benefits">
+					<div>
+						<h3>420 × 297 мм</h3>
+						<p>Формат цветопробы</p>
+					</div>
+					<div>
+						<h3>4 типа бумаги</h3>
+						<p>Матовая 216 г/м²<br>E-Photo Lustre<br>E-Photo Matt<br>Матовая, книги КШС</p>
+					</div>
+					<div>
+						<h3>1 400 ₽</h3>
+						<p>За&nbsp;один лист на&nbsp;любой бумаге</p>
+					</div>
+				</div>
+				<div class="cb-ui-hero__actions"><a href="#cb-proof-order" class="cb-ui-buttons__button cb-ui-buttons__button--bronze">Заказать цветопробу</a></div>
+			</div>
+		</section>
+	</div>
+	<header id="cb-proof-order" tabindex="-1" class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+		<p class="cb-collection-kicker">Стоимость</p>
+		<h2>Цветопроба <i>на&nbsp;заказ</i></h2>
+		<p>Выберите количество листов и&nbsp;бумагу для&nbsp;печати. Цена за&nbsp;лист одинакова для&nbsp;всех видов бумаги.</p>
+	</header>
+</div>
+<style>
+.container.content-html-source:has(.cb-proof-start),
+.container.content-html-source:has(.cb-proof-end) { max-width:none!important; padding:0!important; width:100% }
+.container.content-html-source:has(.cb-proof-start) > .mt-3 { margin-top:0!important }
+.main:has(.cb-proof-start) > :is(.container-breadcrumb,.breadcrumbs-block) { display:none }
+#cb-proof-order { scroll-margin-top:110px; margin-block:clamp(40px,5vw,80px) 32px }
+.cb-proof-photo { width:100% }
+.cb-proof-calc {
+	& .product-name-container, & .product-vendor-code, & .product-vendor-code + div,
+	& .product-add-cart > a[href$="/fotokniga-za-vas"],
+	& .product-add-info .row > div:nth-child(2), & .calculation-price-container > .mt-2,
+	& .production-time-calc-module:not(:has(select option:nth-child(2), .production-time-variants > :nth-child(2))) { display:none!important }
+	& .sv-panel { margin:0; align-items:stretch!important; gap:0 }
+	& .sv-panel > div { max-width:none; width:100% }
+	& .sv-panel > .sticky:has(.cb-proof-photo), & .content-html-source:has(.cb-proof-photo) { display:contents }
+	& .sticky:has(.cb-proof-photo) .calculation-gallery-container { display:none }
+	& .sv-panel .cb-proof-photo { position:static; grid-area:1/1/3/2; min-height:0; height:100%; width:100%; object-fit:cover; aspect-ratio:1 }
+	& .sv-controls {
+		grid-area:1/2;
+		padding:clamp(28px,3vw,48px) 20px 24px clamp(28px,3.5vw,56px);
+		gap:20px;
+		justify-content:flex-start;
+	}
+	& .cb-proof-note {
+		grid-area:2/2;
+		margin:0 0 0 20px;
+		padding:16px 12px 16px clamp(8px,calc(3.5vw - 20px),36px);
+		border-top:var(--rule);
+		font:14px/1.5 FontRegular,Inter,sans-serif;
+	}
+	& .sv-specs { display:flex; flex-direction:column; gap:22px; margin:0 }
+	& .sv-specs > .front-calculation-module:not(.hidden) { display:contents }
+	& .sv-specs :is(.calculation-module-attribute,.calculation-module-row) { margin:0; padding:0 }
+	& .sv-specs .sv-label { color:#777!important; margin:0 0 12px }
+	& .sv-field, & .calculation-stepping-icon {
+		margin:0!important;
+		border:0!important;
+		border-radius:0!important;
+		min-height:46px;
+		height:46px;
+		background:#f2f2f2!important;
+		color:#666!important;
+		font:14px/1.5 FontRegular,Inter,sans-serif;
+	}
+	& .sv-specs .sv-field { width:100%; padding:12px 24px; text-align:left; opacity:1 }
+	& .calculation-module-attribute-stepping .field__set_change { position:relative }
+	& .calculation-module-attribute-stepping .field__set_change::after {
+		content:"шт."; position:absolute; left:42px; top:50%; transform:translateY(-50%);
+		font:14px FontRegular,Inter,sans-serif; color:#666; pointer-events:none;
+	}
+	& .calculation-stepping-icon:not(.disabled):hover { background:#eee7dd!important }
+	& .sv-options { margin:0; display:grid; grid-template-columns:1.08fr 1fr .95fr 1.28fr; gap:clamp(8px,1vw,18px) }
+	& .sv-options .radio-calc-block { width:auto; padding:0; margin:0; min-width:0 }
+	& .sv-options .custom-label {
+		width:100%; height:100%; min-height:42px; display:flex; align-items:center; justify-content:center;
+		padding:8px 4px; background:white!important; border:1px solid #ddd!important;
+		border-radius:0; box-shadow:none!important; color:#231f20!important;
+	}
+	& .custom-label .label-icon { font:clamp(13px,1vw,15px)/1.35 FontRegular,Inter,sans-serif; text-wrap:balance; color:inherit }
+	& .sv-options .custom-label:is(:has(input:checked),:hover) { border-color:#555!important }
+	& .sv-options .custom-label:focus-within { outline:2px solid #796444; outline-offset:2px }
+	& .sv-cost { background:transparent; border-radius:0; padding:20px 0 0; margin:clamp(20px,3vw,52px) 0 0 }
+	& .sv-cost .product-add-info-title { font:18px/1.4 FontRegular,Inter,sans-serif!important; color:#777; margin:0 }
+	& .sv-cost .row { margin:0; flex-wrap:nowrap }
+	& .sv-cost .row > div:first-child { flex:0 0 auto; max-width:none; padding:0 }
+	& .sv-cost .product-add-cart-price { font:300 clamp(26px,2.2vw,36px)/1.2 Font2Light,serif!important; color:#231f20; white-space:nowrap; margin:0!important }
+	& .product-add-cart .cb-ui-buttons__button { margin:0!important; width:100%; background:#ab9371!important; opacity:1; font:14px/1.4 FontRegular,Inter,sans-serif!important }
+	& .product-add-cart .cb-ui-buttons__button:enabled:hover { background:#8c7557!important }
+	& .product-add-cart .cb-ui-buttons__button:disabled { cursor:not-allowed }
+	@media(max-width:1250px) {
+		& .sv-options { grid-template-columns:repeat(2,minmax(0,1fr)) }
+	}
+	@media(max-width:1024px) {
+		& .sv-panel .cb-proof-photo { grid-area:1/1; height:auto; aspect-ratio:1.2 }
+		& .sv-controls { grid-area:2/1; padding:24px 0 }
+		& .cb-proof-note { grid-area:3/1; margin:0; padding:16px 0 }
+	}
+}
+</style>
+<script>
+(() => {
+	function init() {
+		const calc = document.querySelector('.card-calculation-container[data-product-id="93"]');
+		if (!calc || calc.classList.contains('cb-proof-calc')) return;
+		const panel = calc.querySelector(':scope > .container > .row');
+		const form = panel?.querySelector('form.calculation-module[data-product="93"]');
+		if (!form) return;
+		calc.classList.add('sv-page', 'cb-status', 'cb-proof-calc');
+		panel.parentElement.classList.add('sv-wrap');
+		panel.classList.add('sv-panel');
+		const controls = form.parentElement;
+		controls.classList.add('sv-controls');
+		function decorate() {
+			const add = (selector, ...names) => controls.querySelectorAll(selector).forEach(el => el.classList.add(...names));
+			const label = (selector, text) => {
+				const el = controls.querySelector(selector);
+				if (el && !el.childElementCount && el.textContent.trim() !== text) el.textContent = text;
+			};
+			add('form.calculation-module[data-product="93"]', 'sv-specs');
+			add('.label-name', 'sv-label');
+			add('.product-calc-circulation, .product-size-calc-module .view-disabled', 'sv-field');
+			add('.select-material-module .radio-modules-container', 'sv-options');
+			add('.product-add-info', 'sv-cost');
+			add('.btn-create-layout', 'cb-ui-buttons__button', 'cb-ui-buttons__button--bronze');
+			label('.calculation-module-attribute-stepping .label-name', 'Количество листов');
+			label('.product-size-calc-module .label-name', 'Формат');
+			label('.select-material-module .label-name', 'Бумага для цветопробы');
+			label('.product-add-info-title', 'Печать цветопробы');
+			const button = controls.querySelector('.btn-create-layout');
+			if (button && [button.dataset.createEditor, button.dataset.text].includes(button.textContent.trim())) {
+				label('.btn-create-layout', 'Собрать цветопробу');
+			}
+		}
+		decorate();
+		// wow2print can replace modules when the configuration changes.
+		new MutationObserver(decorate).observe(controls, { childList:true, subtree:true });
+	}
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+	else init();
+})();
+</script>

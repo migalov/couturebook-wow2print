@@ -1,51 +1,10 @@
-<link rel="stylesheet" data-catalog-styles="" fetchpriority="high" href="/css/cb-photobooks-catalog.css?v=d65cccfbcc05">
-<link rel="preload" as="script" href="/js/cb-for-photographers.js?v=306b7d04397f" fetchpriority="high">
+<div class="widget-container" data-hash="b9b4131d0a790d55c6acc4c7cbb72fdb">CSS catalog page type</div>
+<link rel="stylesheet" data-catalog-styles="" fetchpriority="high" href="/css/cb-photobooks-catalog.css?v=d3f8af275beb">
+<link rel="preload" as="script" href="/js/cb-for-photographers.js?v=2954996a62f2" fetchpriority="high">
 <style>
-.cb-pro.cb-pro-grid .bg-content-site > .container > .row { grid-template-columns: minmax(0, 1fr); }
-.cb-pro.cb-pro-grid .bg-content-site .row > .col-sm-3 { display: none; }
+.main.cb-pro > .bg-content-site { animation-name: none !important; }
+.cb-pro .bg-content-site .widget-products__items { opacity: 1 !important; }
+.cb-pro #cb-local-catalog-status:empty { display: none; }
+.cb-pro .bg-content-site:has(.widget-products[aria-busy="true"]) #cb-local-catalog-status { position: absolute; clip-path: inset(50%); }
+@media (min-width: 701px) { .cb-pro .cb-catalog-selection { min-height: 47px; } }
 </style>
-<script>
-(() => {
-  const main = document.currentScript.closest('.main');
-  if (!main) return;
-  main.classList.add('cb-fotoknigi', 'cb-pro', 'cb-pro-grid');
-
-  // Use the CMS heading as soon as it arrives, before the products finish loading.
-  const observer = new MutationObserver(() => {
-    const heading = main.querySelector(':scope > .heading-line');
-    const title = heading?.querySelector('h1');
-    const install = main.querySelector('#cb-catalog-install');
-    const slot = install?.querySelector('[data-catalog-native-heading]');
-    if (!title || !slot) return;
-    observer.disconnect();
-    title.id = 'cb-catalog-title';
-    slot.replaceWith(title);
-    const intro = install.querySelector('.cb-catalog-intro');
-    heading.before(intro, install.querySelector('.cb-catalog-controls'), install.querySelector('.cb-catalog-meta'));
-    intro.hidden = false;
-    document.body.classList.add('cb-catalog-redesign');
-
-    // Match the initial sort without waiting for the full CMS grid.
-    const metadata = document.getElementById('cb-catalog-metadata');
-    const {recommendedOrder} = JSON.parse(metadata.textContent);
-    if (!Array.isArray(recommendedOrder)) return;
-    const order = document.createElement('style');
-    order.textContent = recommendedOrder.map((path, index) =>
-      `.cb-pro-grid .bg-content-site .category-block:has(.category-title[href="${CSS.escape(path)}"]) { order: ${index - recommendedOrder.length}; }`
-    ).join('\n');
-    install.append(order);
-  });
-  observer.observe(main, {childList: true, subtree: true});
-
-  // Keep the native filters available if the catalog script fails.
-  const finish = event => {
-    if (event.target !== document && !event.target.matches?.('script[src^="/js/cb-for-photographers.js"]')) return;
-    main.classList.remove('cb-pro-grid');
-    observer.disconnect();
-    window.removeEventListener('load', finish, true);
-    window.removeEventListener('error', finish, true);
-  };
-  window.addEventListener('load', finish, true);
-  window.addEventListener('error', finish, true);
-})();
-</script>

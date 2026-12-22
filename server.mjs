@@ -10,7 +10,7 @@ import { transform } from 'esbuild';
 import { ROOT, json, list, getResource, saveResource, writeCategoryExport, createWidget, widgetInsertion, widgetTitle, renameWidget, exportCode, previewPage, rewriteAssets, widgetUses } from './lib/project.mjs';
 import { extractWidgetSection } from './lib/widget-extraction.mjs';
 import { uiBlocks, uiBlock, uiKitPage, uiBlockPage } from './lib/ui-blocks.mjs';
-import { createPage } from './lib/page-creation.mjs';
+import { createPage, updatePageUrl } from './lib/page-creation.mjs';
 
 const port = Number(process.env.PORT || 3000);
 const instance = randomUUID();
@@ -166,12 +166,15 @@ export const server = http.createServer(async (req,res) => {
           });
           return send(res,200,{saved:true,content,title});
         }
-        const content=await saveResource(kind,id,data.slot,data.content);
-        if(kind==='categories'){
+        const saveContent=()=>saveResource(kind,id,data.slot,data.content);
+        const result=data.url===undefined ? {content:await saveContent()}
+          : await updatePageUrl(kind,id,data.url,()=>data.content===undefined ? undefined : saveContent());
+        const {content}=result;
+        if(kind==='categories' && content!==undefined){
           try { await writeCategoryExport(id,data.slot,content); }
           catch(error) { throw new Error('Область сохранена, но файл экспорта не обновлен. ' + error.message); }
         }
-        return send(res,200,{saved:true,content});
+        return send(res,200,{saved:true,...result});
       }
       if (action === 'export' && req.method === 'GET') {
         const value = (await getResource(kind,id)).content[slot];
@@ -202,8 +205,8 @@ export const server = http.createServer(async (req,res) => {
       res.setHeader('Content-Security-Policy',categoryCsp(page.type==='category'?page.id:null,host));
       return send(res,200,await previewPage(page.type==='category'?'categories':'pages',page.id),'text/html; charset=utf-8');
     }
-    if (url.pathname === '/status-collection' || url.pathname.startsWith('/produkciya/') || url.pathname.startsWith('/widget/')) {
-      const [kind,id] = url.pathname === '/status-collection' ? ['categories','status-collection'] : url.pathname.startsWith('/widget/') ? ['widgets',url.pathname.split('/').pop()] : ['products',url.pathname.split('/').pop()];
+    if (url.pathname.startsWith('/produkciya/') || url.pathname.startsWith('/widget/')) {
+      const [kind,id] = url.pathname.startsWith('/widget/') ? ['widgets',url.pathname.split('/').pop()] : ['products',url.pathname.split('/').pop()];
       res.setHeader('Content-Security-Policy',previewCsp);
       return send(res,200,await previewPage(kind,id),'text/html; charset=utf-8');
     }

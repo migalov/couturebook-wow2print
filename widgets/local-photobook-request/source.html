@@ -91,18 +91,19 @@
 .cb-photobook-request .request-bitrix .b24-form-field-agreement .b24-form-field-agreement-link:hover{text-decoration:underline}
 .cb-photobook-request .request-bitrix .b24-form-content .b24-form-btn-container{margin:27px 0 0}
 .cb-photobook-request .request-bitrix .b24-form-content .b24-form-btn-block{flex:0 1 auto;max-width:100%;padding:0}
-.cb-photobook-request .request-bitrix .b24-form-btn[type=submit]{width:min(300px,100cqw);min-height:64px;border-radius:0;box-shadow:none;font:400 17px/1.35 var(--request-sans);letter-spacing:.025em;text-transform:uppercase}
+.cb-photobook-request .request-bitrix .b24-form-btn[type=submit]{width:min(300px,100cqw);min-height:52px;padding:16px 26px;border-radius:0;box-shadow:none;font:400 clamp(13px,.9vw,17px)/1.25 var(--request-sans);letter-spacing:.025em;text-transform:uppercase}
 @container request-bitrix (max-width: 490px){
   .cb-photobook-request .request-bitrix .b24-form-content form>div:has(>.b24-form-field):not([data-testid=crm-agreements-root]){grid-template-columns:minmax(0,1fr);gap:16px;grid-auto-flow:row;reading-flow:grid-rows}
   .cb-photobook-request .request-bitrix .b24-form-field[data-request-field]{grid-column:1 / -1}
   .cb-photobook-request .request-bitrix .b24-form-content .b24-form-btn-block{flex:1}
-  .cb-photobook-request .request-bitrix .b24-form-btn[type=submit]{width:100%;min-height:56px}
+  .cb-photobook-request .request-bitrix .b24-form-btn[type=submit]{width:100%}
   .cb-photobook-request .request-bitrix .b24-form-control-string .b24-form-control,.cb-photobook-request .request-bitrix .b24-form-control-list .b24-form-control,.cb-photobook-request .request-bitrix .b24-form-control-text .b24-form-control{font-size:16px}
   }
 @media(max-width:1100px){
   .cb-photobook-request .request-section{grid-template-columns:31% 1fr;gap:28px}
 }
 @media(max-width:767px){
+  .cb-photobook-request .request-bitrix .b24-form-btn[type=submit]{min-height:56px}
   .cb-photobook-request .request-desktop{display:none}
   .cb-photobook-request .request-section{grid-template-columns:minmax(0,1fr);gap:26px;padding:26px clamp(15px,5.4vw,24px)}
   .cb-photobook-request .request-info{text-align:center}

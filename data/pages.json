@@ -433,6 +433,7 @@
   },
   {
     "id": "for-photographers",
+    "source": "https://couturebook.ru/for-photographers",
     "title": "Фотографам",
     "type": "category",
     "url": "/for-photographers",
@@ -449,7 +450,7 @@
     "title": "Услуги COUTURE BOOK",
     "type": "landing",
     "display": "full",
-    "url": "/lyubitelyam",
+    "url": "/services",
     "slots": [
       "content"
     ],

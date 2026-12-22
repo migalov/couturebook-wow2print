@@ -247,9 +247,9 @@ test('saved section becomes an editable shared widget, supports UI-kit blocks an
   }
 });
 
-test('import contains two category slots, 13 products and four distinct widget roots',async()=>{
+test('import contains two category slots, 13 Status products and four distinct widget roots',async()=>{
   const project = await list();
-  assert.equal(project.products.length,13);
+  assert.equal(project.products.filter(p=>p.id.startsWith('status-')).length,13);
   const imported=project.widgets.filter(w=>w.id.startsWith('imported-'));
   assert.equal(imported.length,4);
   assert.equal(imported.filter(w=>w.noDefaultStyle).length,2);
@@ -263,6 +263,18 @@ test('import contains two category slots, 13 products and four distinct widget r
   assert.equal(bottom('script[data-b24-form]').length, 0);
   const widget = load(await read(`widgets/${request.id}/source.html`));
   assert.equal(widget('script[data-b24-form^="inline/9/"]').length, 1);
+});
+
+test('color proof product uses the CMS calculator directly between editable areas',async()=>{
+  const id='cvetoproba-couture-book';
+  const $=load(await previewPage('products',id));
+  assert.equal($('.cb-proof-start a').attr('href'),'#cb-proof-order');
+  const calculator=$('#cb-proof-order').closest('.content-html-source').nextAll('.card-calculation-container[data-product-id="93"]');
+  assert.equal(calculator.find('form.calculation-module').length,1);
+  assert.equal(calculator.find('input[data-module="18577"][data-object="1"]').length,4);
+  assert.equal(calculator.find('button.btn-create-layout').length,1);
+  assert.equal($('.content-html-source :is(form, .btn-create-layout, input[name="paper"])').length,0);
+  assert.equal(calculator.nextAll('.content-html-source').find('.cb-proof-end').length,1);
 });
 
 test('preview keeps catalog, resolves assets locally and disables remote integrations',async()=>{

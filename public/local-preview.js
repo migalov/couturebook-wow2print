@@ -11,8 +11,10 @@ document.documentElement.toggleAttribute('data-cbh-home',Boolean(document.getEle
 // Local shells omit the remote AJAX handler. Use one real CMS response per selection.
 (() => {
   const marker = document.querySelector('[data-cb-native-catalog]');
-  const categoryId = marker?.dataset.cbCategoryId ||
-    (marker ? 'status-collection' : document.querySelector('#cb-catalog-install') ? 'fotoknigi' : null);
+  const install = document.querySelector('#cb-catalog-install');
+  if (install) install.dataset.localPreview = 'true';
+  const categoryId = install?.dataset.cbCategoryId || marker?.dataset.cbCategoryId ||
+    (marker ? 'status-collection' : install ? 'fotoknigi' : null);
   if (!categoryId) return;
   document.addEventListener('click', event => {
     if (!event.target.matches('.bg-content-site .tag-item')) return;

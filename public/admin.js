@@ -321,7 +321,7 @@ async function showList(next = section, initial = false) {
 }
 function localViewUrl(item) {
   if(section==='widgets')return '/widget/'+item.id;
-  if(section==='layout')return '/status-collection';
+  if(section==='layout')return project.pages.find(p=>p.id==='status-collection')?.url || '/status-collection';
   return item.url || '/'+item.id;
 }
 async function openResource(id, requestedSlot) {
@@ -333,6 +333,12 @@ async function openResource(id, requestedSlot) {
   $('#resource-name').textContent = resource.title;
   const entries=section==='products' ? project.products : project.pages;
   $('#view-page').href=localViewUrl(entries.find(item=>item.id===id) || resource);
+  if(['pages','articles','categories'].includes(section)){
+    $('#resource-name').insertAdjacentHTML('beforeend','<label class="admin-label">URL страницы<input id="page-url" required maxlength="540" placeholder="/about_project/team" autocomplete="off" spellcheck="false"></label>');
+    const input=$('#page-url');
+    input.defaultValue=$('#view-page').getAttribute('href');
+    input.oninput=()=>setDirty(contentDirty || input.value!==input.defaultValue,true);
+  }
   if(section==='widgets'){
     $('#resource-name').innerHTML='<label class="admin-label">Название виджета<input id="widget-title" maxlength="150" required autocomplete="off"></label>';
     $('#widget-title').value=resource.title;
@@ -387,6 +393,8 @@ async function openResource(id, requestedSlot) {
 }
 function changeSlot(next,initial = false) {
   if (!initial && !canLeave()) return;
+  const urlField=$('#page-url');
+  if(urlField)urlField.value=urlField.defaultValue;
   previewScroll={x:0,y:0};previewSelected=null;
   slot = next; setAreaCode(resource.content[slot]);
   history.replaceState(null, '', adminUrl(section, resource.id, slot));
@@ -875,14 +883,21 @@ function updateWidgetInsertion(){
   $('#widget-info code').textContent=widgetReference(document,{...widget,hash,cmsLabel,title:$('#widget-title').value}).outerHTML;
 }
 async function save() {
+  const urlField=$('#page-url');
+  if(urlField && !urlField.reportValidity())return;
+  const url=urlField && urlField.value!==urlField.defaultValue ? urlField.value : undefined;
   const titleField=section==='widgets' ? $('#widget-title') : null;
   if(titleField && !titleField.reportValidity()) return;
   const field=$('#widget-hash');
   if(field && !field.reportValidity()) return;
   const hash=field && widgetHashChanged() ? field.value : undefined;
   const title=titleField && (hash!==undefined || titleField.value!==resource.title) ? titleField.value : undefined;
-  const content=title!==undefined && !contentDirty ? undefined : widgetCode();
-  const saved=await api(`/api/resource/${section === 'articles' ? 'pages' : section}/${resource.id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({slot,content,title,hash,cmsLabel:field?.dataset.label})});
+  const content=(title!==undefined || url!==undefined) && !contentDirty ? undefined : widgetCode();
+  const saved=await api(`/api/resource/${section === 'articles' ? 'pages' : section}/${resource.id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({slot,content,url,title,hash,cmsLabel:field?.dataset.label})});
+  if(saved.url){
+    urlField.defaultValue=urlField.value=saved.url;
+    $('#view-page').href=saved.url;
+  }
   if(typeof saved.content==='string'){if(section==='widgets')loadWidgetCode(saved.content);else setAreaCode(saved.content);}
   if(typeof saved.content==='string') resource.content[slot]=saved.content;
   if(saved.title!==undefined){
@@ -891,7 +906,7 @@ async function save() {
     updateWidgetInsertion();
   }
   setDirty(false);
-  toast(section === 'categories'
+  toast(section === 'categories' && saved.content!==undefined
     ? `Обновлен output/categories/${resource.id}/${slot}.html. ZIP-архивы остались без изменений.`
     : 'Изменения сохранены на этом ПК');
   project = await api('/api/project');
@@ -1198,6 +1213,7 @@ function openCreate(mode){
   $('#widget-type').hidden=!widget;
   $('#create-resource-title').textContent=widget?'Создать виджет':mode==='import'?'Импортировать страницу':'Создать страницу';
   $('#create-slug-label').hidden=$('#create-display-label').hidden=widget;
+  $('#create-url-label').hidden=form.elements.url.disabled=widget;
   form.elements.slug.required=!widget;
   $('#create-import-fields').hidden=mode==='page';
   form.elements.content.required=mode==='import';

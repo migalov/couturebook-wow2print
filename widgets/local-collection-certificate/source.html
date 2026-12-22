@@ -33,7 +33,7 @@
   min-width:0;
   padding:70px 24px;
 }
-.cb-collection-certificate > div > :is(h2,p,a) {margin:0 auto!important}
+.cb-collection-certificate > div > :is(h2,p) {margin:0 auto!important}
 .cb-collection-certificate > div > h2 {
   width:100%;
   max-width:800px;
@@ -54,16 +54,17 @@
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-height:56px;
+  margin:16px auto 0;
+  min-height:52px;
   max-width:100%;
-  padding:18px 30px;
+  padding:16px 26px;
   background:#ab9371;
   border:1px solid #ab9371;
   color:#fff;
   text-decoration:none;
   text-transform:uppercase;
-  letter-spacing:.06em;
-  font:500 12.5px/1.4 FontMedium,Inter,Arial,sans-serif;
+  letter-spacing:.025em;
+  font:400 clamp(13px, .9vw, 17px)/1.25 FontRegular, Arial, sans-serif;
   transition:opacity .2s;
 }
 .cb-collection-certificate > div > a.cb-collection-button:hover {opacity:.82}
@@ -77,7 +78,7 @@
   .cb-collection-certificate {grid-template-columns:minmax(0,1fr)}
   .cb-collection-certificate > div {gap:10px;padding:48px 24px}
   .cb-collection-certificate > div > h2 {font-size:26px}
-  .cb-collection-certificate > div > a.cb-collection-button {width:100%}
+  .cb-collection-certificate > div > a.cb-collection-button {width:100%;margin-top:14px;min-height:56px}
 }
 @media(max-width:650px) {
   .cb-collection-certificate > picture {aspect-ratio:1}
@@ -88,6 +89,6 @@
 		<div>
 			<h2 class="cb-ui-split__title">Некоторые <em>впечатления</em> переживут <em>тренды</em><br>и&nbsp;смену гаджетов</h2>
 			<p class="cb-ui-split__description"> Подарите любимым сертификат на&nbsp;фотокнигу. Владелец самостоятельно выберет фотографии и&nbsp;оформление для&nbsp;ценных воспоминаний&nbsp;— в&nbsp;книге ручной работы, которая станет частью интерьера </p>
-			<a class="cb-collection-button cb-ui-split__button cb-ui-buttons__button cb-ui-buttons__button--bronze" href="https://couturebook.ru/produkciya/el-sertificat-cbk">Подарить сертификат</a>
+			<a class="cb-collection-button" href="https://couturebook.ru/produkciya/el-sertificat-cbk">Подарить сертификат</a>
 		</div>
 	</section>

@@ -37,7 +37,7 @@
 [data-cb-community] .ny-social img { width: 24px; height: 24px; }
 [data-cb-community] .ny-subscribe-row { display: flex; gap: 15px; margin: 30px 0 20px; }
 [data-cb-community] .ny-email { min-width: 0; flex: 1; border: 0; padding: 16px; color: #292724; background: white; }
-[data-cb-community] .ny-button { background: #292724; border: 0; color: white; padding: 16px 24px; }
+[data-cb-community] .ny-button { background: #292724; border: 0; color: white; min-height: 52px; padding: 16px 26px; font: 400 clamp(13px, .9vw, 17px)/1.25 FontRegular, Arial, sans-serif; letter-spacing: .025em; text-transform: uppercase; }
 [data-cb-community] .ny-button:disabled { opacity: .75; cursor: wait; }
 [data-cb-community] .ny-privacy { font-size: 12px; }
 [data-cb-community] .ny-privacy a { color: inherit; text-decoration: underline; }
@@ -45,6 +45,7 @@
 @media (max-width: 767px) {
   [data-cb-community].ny-community { grid-template-columns: 1fr; margin: 48px auto; width: calc(100% - 32px); }
   [data-cb-community] .ny-community-card { padding: 40px 24px; }
+  [data-cb-community] .ny-button { min-height: 56px; }
   [data-cb-community] .ny-subscribe-row { flex-direction: column; }
 }
 </style>

@@ -154,5 +154,14 @@
     "image": "https://static0.wow2print.com/storage/1619/store/product/4546447166afeb987260d02.35589495.jpg",
     "price": "7 900.00",
     "parameters": "25х25, 22,5х30 см I от 20 до 50 страниц"
+  },
+  {
+    "id": "cvetoproba-couture-book",
+    "url": "/produkciya/cvetoproba-couture-book",
+    "title": "Цветопроба",
+    "collectionLabel": "Цветопроба",
+    "image": "https://static0.wow2print.com/storage/1619/store/product/863552138686bb9a5860d97.53042067.jpg",
+    "price": "1 400.00",
+    "parameters": "420 × 297 мм"
   }
 ]
