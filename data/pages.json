@@ -458,18 +458,6 @@
     "remoteImages": false
   },
   {
-    "id": "pechat-cvetoproby",
-    "title": "Печать цветопробы",
-    "type": "landing",
-    "display": "full",
-    "url": "/pechat-cvetoproby",
-    "slots": [
-      "content"
-    ],
-    "shell": "pages/pechat-cvetoproby/shell.html",
-    "remoteImages": false
-  },
-  {
     "id": "individual-noe-ulishe",
     "title": "Индивидуальное тиснение",
     "type": "landing",
@@ -480,5 +468,31 @@
     ],
     "shell": "pages/individual-noe-ulishe/shell.html",
     "remoteImages": false
+  },
+  {
+    "id": "portfolio",
+    "title": "Портфолио",
+    "type": "landing",
+    "display": "center",
+    "url": "/portfolio",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/portfolio/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-23T14:36:45.102Z"
+  },
+  {
+    "id": "pro-photographer",
+    "title": "Для профессиональных фотографов — фотокниги и портфолио | COUTURE BOOK",
+    "type": "landing",
+    "display": "center",
+    "url": "/about_project/pro-photographer",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/pro-photographer/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-23T14:36:45.134Z"
   }
 ]

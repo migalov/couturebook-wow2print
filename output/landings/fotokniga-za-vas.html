@@ -2447,8 +2447,8 @@
 }
 
 </style>
-<link rel="stylesheet" href="/css/cb-collections.css?v=f6a5f42193c6">
-<link rel="stylesheet" href="/css/cb-services.css?v=604c721731d8">
+<link rel="stylesheet" href="/css/cb-collections.css?v=c3cf6bb54f44">
+<link rel="stylesheet" href="/css/cb-services.css?v=0ca980b68e59">
 <div class="sv-page cb-collection-page cb-status">
 <div class="cb-idea-hero" id="cb-hero-main">
 <picture class="ny-hero-media"><img src="/assets/services/desk.jpg" alt="Соберем за вас" fetchpriority="high"></picture>
@@ -4948,7 +4948,8 @@
 				<p class="lead cb-ui-service-price__lead cb-ui-service-price__description">Стоимость создания макета. Печать книги оплачивается отдельно, после&nbsp;того как&nbsp;вы утвердите проект</p>
 			</div>
 			<div class="calc cb-ui-service-price__calc">
-				<div class="tabs cb-ui-service-price__tabs" role="tablist" aria-label="Коллекция" id="tabs"></div>
+				<div class="sv-swipe" aria-hidden="true">Выберите коллекцию <span>свайп →</span></div>
+				<div class="sv-collections" role="tablist" aria-label="Коллекция" id="tabs"></div>
 				<div class="card cb-ui-service-price__card" id="card" role="tabpanel" aria-live="polite">
 					<div class="card-pic cb-ui-service-price__card-pic" id="c-pic">
 						<div class="sl cb-ui-service-price__sl" id="c-sl" aria-roledescription="слайдер" aria-label="Примеры книг"></div>
@@ -4960,7 +4961,7 @@
 					<div class="card-body cb-ui-service-price__card-body">
 						<div class="c-head cb-ui-service-price__c-head">
 							<div class="cb-ui-service-price__div">
-								<h3 id="c-name" class="cb-ui-service-price__h3 cb-ui-service-price__item-title">Лайт | Light</h3>
+								<h3 id="c-name" class="cb-ui-service-price__h3 cb-ui-service-price__item-title">Легкая | Light</h3>
 								<div class="card-sub cb-ui-service-price__card-sub" id="c-sub">Коллекция фотокниг в&nbsp;мягком переплете</div>
 							</div>
 							<span class="text-accent c-mprice cb-ui-service-price__text-accent" id="c-mprice">1 490 ₽<small class="cb-ui-service-price__small">Оформление сборки макета</small></span>
@@ -4970,7 +4971,6 @@
 							<div class="pages cb-ui-service-price__pages" id="c-pages"></div>
 						</div>
 						<ul class="inc cb-ui-service-price__inc" id="c-inc"></ul>
-						<p class="fits cb-ui-service-price__fits cb-ui-service-price__description" id="c-fits" hidden=""></p>
 						<div class="price cb-ui-service-price__price"><span class="cb-ui-service-price__span">Оформление сборки макета</span><span class="text-accent cb-ui-service-price__text-accent" id="c-price">1 490 ₽</span></div>
 						<button class="btn red block cb-ui-service-price__btn" type="button" id="c-go">Оставить заявку</button>
 					</div>
@@ -5865,14 +5865,11 @@
 	</div>
 	<script>
           (function () {
-            // тарифы со страницы couturebook.ru/fotokniga-za-vas
             var C = [
   {
     "id": "light",
-    "name": "Лайт | Light",
-    "tabName": "Коллекция Лайт | Light",
-    "tab": "от 1 490 ₽",
-    "sub": "Коллекция в мягком переплете",
+    "name": "Легкая | Light",
+    "sub": "Мягкие журналы и зинбуки с фотоокном, 28⁠–⁠64 страницы",
     "imgs": [
       "https://static0.wow2print.com/storage/1619/store/product/151971814969f88a34bae241.56976237.jpg",
       "https://static0.wow2print.com/storage/1619/store/product/96898748569ce47ccb7ac05.32719375.jpg",
@@ -5904,73 +5901,65 @@
   {
     "id": "minimal",
     "name": "Минимализм | Minimalism",
-    "tabName": "Минимализм | Minimalism",
-    "tab": "от 3 990 ₽",
-    "sub": "Стоимость зависит от количества страниц",
+    "sub": "Фотообложка, формат 22,5×30 см, от 40 до 120 страниц",
     "imgs": [
       "https://static0.wow2print.com/storage/1619/content/image/11875349716b1d0e86203837.16796040.webp"
     ],
-    "label": "Сколько страниц в книге",
+    "label": "Сколько страниц",
     "opts": [
       [
         "40–80 стр.",
         3990,
-        "До 200 фото · ИИ‑обработка до 20 фото"
+        [
+          "До 200 фотографий",
+          "ИИ‑обработка до 20 фото",
+          "До 2 кругов правок"
+        ]
       ],
       [
-        "82–160 стр.",
+        "82–120 стр.",
         5990,
-        "До 300 фото · ИИ‑обработка до 30 фото"
-      ],
-      [
-        "162–204 стр.",
-        7990,
-        "До 400 фото · ИИ‑обработка до 40 фото"
+        [
+          "До 300 фотографий",
+          "ИИ‑обработка до 30 фото",
+          "До 2 кругов правок"
+        ]
       ]
-    ],
-    "inc": [
-      "2 круга правок"
-    ],
-    "byPages": true
+    ]
   },
   {
     "id": "classic",
     "name": "Классика | Classic",
-    "tabName": "Классика | Classic",
-    "tab": "от 3 990 ₽",
-    "sub": "Стоимость зависит от количества страниц",
+    "sub": "Ткань и жемчужный лен с тиснением, сливер или суперобложка",
     "imgs": [
       "https://static0.wow2print.com/storage/1619/content/image/4749721446b1d0e824483d3.01718639.webp"
     ],
-    "label": "Сколько страниц в книге",
+    "label": "Сколько страниц",
     "opts": [
       [
         "40–80 стр.",
         3990,
-        "До 200 фото · ИИ‑обработка до 20 фото"
+        [
+          "До 200 фотографий",
+          "ИИ‑обработка до 20 фото",
+          "До 2 кругов правок"
+        ]
       ],
       [
-        "82–160 стр.",
+        "82–120 стр.",
         5990,
-        "До 300 фото · ИИ‑обработка до 30 фото"
-      ],
-      [
-        "162–204 стр.",
-        7990,
-        "До 400 фото · ИИ‑обработка до 40 фото"
+        [
+          "До 300 фотографий",
+          "ИИ‑обработка до 30 фото",
+          "До 2 кругов правок"
+        ]
       ]
-    ],
-    "inc": [
-      "2 круга правок"
-    ],
-    "byPages": true
+    ]
   },
   {
     "id": "premium",
     "name": "Премиум | Premium",
-    "tabName": "Коллекция Премиум | Premium",
-    "tab": "3 990 ₽",
-    "sub": "Коллекция в твердом тканевом переплете",
+    "sub": "Тканевая обложка с фотоокном и шубер, 80 страниц",
     "imgs": [
       "https://static0.wow2print.com/storage/1619/store/product/148634109369ce487861e3d8.89313486.jpg",
       "https://static0.wow2print.com/storage/1619/store/product/168599730869ce62c36f0478.25863941.jpg",
@@ -5994,9 +5983,7 @@
   {
     "id": "heritage",
     "name": "Наследие | Heritage",
-    "tabName": "Коллекция Наследие | Heritage",
-    "tab": "4 990 ₽",
-    "sub": "Коллекция в твердом переплете с паспарту",
+    "sub": "Составная обложка, страницы с паспарту",
     "imgs": [
       "https://static0.wow2print.com/storage/1619/content/image/14349080446b1d0e8488f5b9.10508641.webp",
       "https://static0.wow2print.com/storage/1619/content/image/11818589676b1d0e84ce8e29.21707454.webp",
@@ -6019,70 +6006,35 @@
   {
     "id": "status",
     "name": "Статус | Status",
-    "tabName": "Статус | Status",
-    "tab": "По запросу",
-    "sub": "Укажите объем книги в комментарии к заявке",
+    "sub": "Твердая обложка с тиснением",
     "imgs": [
       "https://static0.wow2print.com/storage/1619/content/image/250898276b12c8c703a9f6.49827723.webp"
     ],
-    "label": "Расчет стоимости",
+    "label": "Объем заказа",
     "opts": [
       [
-        "Индивидуально",
-        null
+        "20–50 стр. · до 100 фото",
+        4990,
+        [
+          "До 100 фотографий",
+          "ИИ‑обработка до 10 фото",
+          "До 2 кругов правок"
+        ]
+      ],
+      [
+        "20–50 стр. · до 200 фото",
+        4990,
+        [
+          "До 200 фотографий",
+          "ИИ‑обработка до 20 фото",
+          "До 2 кругов правок"
+        ]
       ]
-    ],
-    "inc": [
-      "Согласуем стоимость до начала работы"
-    ],
-    "byPages": false
-  },
-  {
-    "id": "pages",
-    "name": "Другие фотокниги",
-    "tabName": "Другие фотокниги <sup>*</sup>",
-    "tab": "от 2 790 ₽",
-    "sub": "Коллекции: Классика, Минимализм, FlexBind, КШС, фотохимия — цена по числу страниц",
-    "imgs": [
-      "https://static0.wow2print.com/storage/1619/content/image/11875349716b1d0e86203837.16796040.webp",
-      "https://static0.wow2print.com/storage/1619/content/image/519812866b1d0e859c7ff8.16934006.webp",
-      "https://static0.wow2print.com/storage/1619/content/image/4749721446b1d0e824483d3.01718639.webp",
-      "https://static0.wow2print.com/storage/1619/content/image/5107469216b1d0e84254eb6.57205844.webp"
-    ],
-    "label": "Сколько страниц в книге",
-    "opts": [
-      [
-        "20–38",
-        2790,
-        "До 100 фото · ИИ‑обработка до 10 фото",
-        "Фотохимия, FlexBind, КШС"
-      ],
-      [
-        "40–80",
-        3990,
-        "До 200 фото · ИИ‑обработка до 20 фото",
-        "Фотохимия до 60 стр., FlexBind, КШС, Минимализм, Классика"
-      ],
-      [
-        "82–160",
-        5990,
-        "До 300 фото · ИИ‑обработка до 30 фото",
-        "FlexBind, КШС, Минимализм, Классика"
-      ],
-      [
-        "162–204",
-        7990,
-        "До 400 фото · ИИ‑обработка до 40 фото",
-        "FlexBind, КШС, Минимализм, Классика"
-      ]
-    ],
-    "inc": [
-      "2 круга правок"
     ]
   }
 ];
             var fmt = function (n) {
-              if (n === null) return "По запросу"; return n.toLocaleString("ru-RU").replace(/ /g, " ") + " ₽";
+              return n.toLocaleString("ru-RU") + " ₽";
             };
             var root = document.querySelector(".sv-page");
             // Account for every band above the hero, including CMS breadcrumbs.
@@ -6168,32 +6120,25 @@
             C.forEach(function (c, i) {
               var b = document.createElement("button");
               b.type = "button";
-              b.className = "tab";
+              b.className = "sv-collection";
               b.id = "t-" + c.id;
               b.setAttribute("role", "tab");
               b.setAttribute("aria-controls", "card");
-              var tabName = c.name.replace(" | ", "<br>");
-              if (tabName.indexOf("Коллекция ") === 0) {
-                var collectionName = tabName.slice("Коллекция ".length);
-                collectionName = collectionName.replace(/\|\s*(.+)$/, "<span class='tab-collection-translation'>| $1</span>");
-                tabName = "Коллекция <span class='tab-collection-name'>" + collectionName + "</span>";
-              }
-              b.innerHTML = "<span class='text-accent'>" + tabName + "</span><small>" + c.tab + "</small>";
+              b.innerHTML = '<span class="sv-caption">Коллекция</span><span class="sv-name">' +
+                c.name.replace(" | ", "<br>") + '</span><span class="sv-description">' + c.sub +
+                '</span><span class="sv-from">от ' + fmt(c.opts[0][1]) + '</span>';
               b.onclick = function () {
                 cur = i;
                 opt = 0;
                 draw();
-                var cd = $("card"),
-                  r = cd.getBoundingClientRect();
-                if (r.top < 0 || r.top > window.innerHeight * 0.6)
-                  cd.scrollIntoView({ behavior: "smooth", block: "start" });
+                b.scrollIntoView({block:"nearest", inline:"nearest"});
               };
               tabs.appendChild(b);
               c.opts.forEach(function (o, j) {
                 var op = document.createElement("option");
                 op.value = c.id + ":" + j;
                 op.textContent =
-                  c.name + (c.id === "pages" ? ", " + o[0] + " стр." : ", " + o[0]) + " — " + fmt(o[1]);
+                  c.name + ", " + o[0] + " — " + fmt(o[1]);
                 plan.appendChild(op);
               });
             });
@@ -6221,25 +6166,22 @@
                 var b = document.createElement("button");
                 b.type = "button";
                 b.className = "pg";
-                b.textContent = c.id === "pages" ? x[0] + " стр." : x[0];
+                b.textContent = x[0];
                 b.setAttribute("aria-pressed", j === opt ? "true" : "false");
                 b.onclick = function () {
                   opt = j;
                   draw();
+                  pg.children[j].focus({preventScroll:true});
                 };
                 pg.appendChild(b);
               });
-              var inc = c.byPages || c.id === "pages" ? [o[2]].concat(c.inc) : c.inc;
+              var inc = o[2] || c.inc;
               $("c-inc").innerHTML = inc
                 .map(function (t) {
                   return "<li><span>" + t + "</span></li>";
                 })
                 .join("");
-              var fits = $("c-fits");
-              if (o[3]) {
-                fits.hidden = false;
-                fits.textContent = "* Подходит для: " + o[3];
-              } else fits.hidden = true;
+
               $("c-price").textContent = fmt(o[1]);
               $("c-mprice").firstChild.nodeValue = fmt(o[1]);
               $("dock-price").textContent = fmt(o[1]);
@@ -6254,7 +6196,7 @@
               tabs.children[cur].focus();
             });
             $("c-go").onclick = function () {
-              plan.value = C[cur].id + ":" + opt; $("sv-plan").textContent = "Укажите в комментарии — " + plan.selectedOptions[0].textContent;
+              plan.value = C[cur].id + ":" + opt; $("sv-plan").textContent = "Укажите в комментарии — " + plan.selectedOptions[0].textContent;
       root.dispatchEvent(new CustomEvent("cb:plan", {detail:plan.value}));
               $("dock-price").textContent = fmt(C[cur].opts[opt][1]);
               $("zayavka").scrollIntoView({
@@ -6269,6 +6211,10 @@
 
 
 
+            $("dock").querySelector("a").onclick = function (event) {
+              event.preventDefault();
+              $("c-go").click();
+            };
             // нижняя панель на телефоне: появляется после первого экрана, прячется у формы
             var dock = $("dock"),
               hero = document.getElementById("cb-hero-main"),

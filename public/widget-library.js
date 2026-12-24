@@ -53,6 +53,7 @@ export function widgetLibrary(insert){
     const query=normalize(search.value);
     for(const item of items){
       if(replacing && item.type!=='cms-products') continue;
+      if(position.value.startsWith('faq:') && item.type!=='faq') continue;
       const title=item.type==='faq'?'FAQ':item.type==='cms-products'?'Рекомендованная продукция':item.type==='cms-catalog'?'Каталог товаров':'Виджет';
       const detail=title+(item.cmsId?' · CMS '+item.cmsId:'')+(item.hash?' · Вставка CMS':' · Локальная вставка');
       if(!normalize(item.title+' '+detail+' '+item.id).includes(query)) continue;
@@ -88,10 +89,11 @@ export function widgetLibrary(insert){
     dialog.close();
     insert(selected,where,Number(index));
   };
-  return (widgets,current,labels,index,relatedIndex=-1)=>{
+  return (widgets,current,labels,index,relatedIndex=-1,faqPositions=[],faqIndex)=>{
     items=availableWidgets(widgets,current).reverse();
     search.value='';
     position.replaceChildren(new Option('В начало области','start'));
+    for(const slot of faqPositions)position.add(new Option(slot.label+' · блок '+(slot.index+1),'faq:'+slot.index));
     labels.forEach((label,i)=>{
       const name=String(i+1).padStart(2,'0')+' · '+label;
       position.add(new Option('Перед блоком '+name,'before:'+i));
@@ -99,7 +101,7 @@ export function widgetLibrary(insert){
     });
     if(relatedIndex>=0) position.add(new Option('Заменить подборку «Ваш список желаний»','related:'+relatedIndex));
     position.add(new Option('В конец области','end'));
-    position.value=index>=0?'after:'+index:'end';
+    position.value=faqIndex!==undefined?'faq:'+faqIndex:index>=0?'after:'+index:'end';
     render();
     dialog.showModal();
   };

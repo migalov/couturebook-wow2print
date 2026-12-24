@@ -1,0 +1,996 @@
+<style>
+  .container.container-breadcrumb{display:none;}
+  .container-widget:has(+ .cb-widget-content) {display:none;}
+  .cb-widget-content h2{display:none}
+</style>
+<style>
+  
+  .cb-blog-wrap, .cb-widget-content-wrap {
+  	
+  }
+  .cb-catalog-materials .cb-widget-content-wrap {grid-template-columns: repeat(3, 1fr);}
+.cb-participation-splash{display:none}@media(min-width:768px){.cb-participation-splash{display:grid;grid-template-columns:calc(50% + var(--global-gap)) 1fr}}.cb-participation-splash>div{display:flex;flex-direction:column;align-items:flex-start;gap:1rem;padding:2rem 4rem}.cb-participation-splash>div:nth-child(2){background-color:var(--color-gray-4)}.cb-participation-splash h3{font-family:FontRegular,sans-serif!important;font-size:1.5rem}.cb-section-links{padding:clamp(2rem,1.3976rem + 2.5703vw,4rem) 0}@media(min-width:768px){.cb-section-links{background-color:var(--color-gray-4)}}.cb-section-links__list{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(.5rem,.2741rem + .9639vw,1.25rem);padding:0;list-style-type:none}.cb-section-links__list a{position:relative;padding:.5em;border:1px solid var(--color-black);color:var(--color-black);display:inline-block;transition:ease .3s;text-decoration:none}@media(min-width:768px){.cb-section-links__list a{border:1px solid transparent}.cb-section-links__list a:hover{color:var(--color-black)}.cb-section-links__list a:hover:after{width:calc(100% - 1em)}.cb-section-links__list a:after{content:"";position:absolute;bottom:0;left:.5em;width:0;height:1px;background-color:var(--color-black)}}.cb-section-v2--gray{background-color:var(--color-gray-4)}.cb-steps-form-bitrix{display:grid;gap:2rem;padding:2rem 0}.cb-steps-form-bitrix .cb-steps-section-v2__list{display:flex;flex-direction:column}.cb-steps-form-bitrix .cb-steps-section-v2__list li{background-color:#fff}.cb-steps-form-bitrix .b24-form-field-layout-section{font-size:.875rem}.cb-steps-form-bitrix .b24-form-header{border-bottom:none}.cb-steps-form-bitrix__container{display:grid}@media(min-width:768px){.cb-steps-form-bitrix__container{grid-template-columns:1rem 4fr 1fr 5fr 1rem}}@media(min-width:992px){.cb-steps-form-bitrix__container{grid-template-columns:1fr 4fr 1fr 5fr 1fr}}.cb-steps-form-bitrix .b24-form-state-container .b24-form-success{background-color:var(--color-brown)}.cb-steps-form-bitrix .b24-form-success-icon{display:inline-block;margin:0 0 26px;width:169px;height:169px;background-image:url(https://static0.wow2print.com/storage/1619/content/image/5164568….70407697.svg);background-repeat:no-repeat}.b24-form-success .b24-form-state-text{color:var(--color-white)}
+.cb-faq-item{position:relative;padding:1em 0;border-bottom:1px solid var(--color-medium-gray);list-style-type:none!important}.cb-faq-item ul>li{list-style-type:disc!important}.cb-faq-item ol>li{list-style-type:decimal!important}.cb-faq-item h3{font-size:1.25rem;color:var(--color-primary);margin:0 0 .5em;font-weight:500}.cb-faq-item:not(:last-child):after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background-color:var(--color-black)}.cb-faq-item-head{display:flex;justify-content:space-between;column-gap:1rem;align-items:center;cursor:pointer}.cb-faq-item-head input{display:none;appearance:none}.cb-faq-item-head input:checked+.cb-icon{transform:rotate(180deg)}.cb-faq-item-head:has(input:not(:checked)) h3{margin:0}.cb-faq-item-head h3{transition:var(--transition-default);font-family:FontRegular,sans-serif!important;font-size:1.125rem}.cb-faq-item-head:has(input:checked)+.cb-faq-item-answer{grid-template-rows:1fr}.cb-faq-item-answer{display:grid;grid-template-rows:0fr;transition-duration:.5s;transition-property:grid-template-rows,padding;width:100%;padding:0}.cb-faq-item-answer-inner{display:flex;flex-direction:column;gap:.7em;overflow:hidden}.cb-faq-item-answer-inner p{line-height:1.6em;margin:0}.cb-faq-item-answer-inner ul,.cb-faq-item-answer-inner ol{padding:0 0 0 1.2em}.cb-faq-block{margin:0;padding:0;list-style-type:none}.cb-faq-block h2{font-size:1.75rem;font-weight:500;color:var(--color-primary)}.cb-faq-block>li>ul{padding:0}.cb-faq-block:before{content:"";display:block;height:var(--anchor-margin);margin-top:calc(-1 * var(--anchor-margin))}.cb-faq-page{grid-template-areas:"t" "anc" "cont";gap:1.42rem;margin:2rem 0}.cb-faq-page :is(h1,h2,h3){text-transform:none!important;margin:0 0 .5em}@media(min-width:768px){.cb-faq-page{display:grid;grid-template-areas:"anc anc anc t t t t t t t t t" "anc anc anc cont cont cont cont cont cont cont cont cont";grid-template-columns:repeat(12,1fr)}}.cb-faq-page :is(h1,.cb-faq-page__anchors){background-color:#fff}.cb-faq-page h1{padding:1rem 0;margin:0;background-color:var(--color-white);grid-area:t;z-index:1}@media(max-width:767.99px){.cb-faq-page h1{position:sticky;top:var(--title-faq-offset-top)}}@media(min-width:768px){.cb-faq-page h1{padding:0}}.cb-faq-page__anchors{position:sticky;display:flex;gap:1.25rem;background-color:#fff;grid-area:anc;overflow:auto;gap:1em;list-style-type:none;padding:0}.cb-faq-page__anchors a{display:block;text-align:center}.cb-faq-page__anchors a.active{background-color:var(--color-black);color:var(--color-bright-white)}@media(max-width:767.99px){.cb-faq-page__anchors{white-space:nowrap;padding:0 0 1rem;z-index:1;position:sticky;top:var(--anchors-faq-offset)}}@media(min-width:768px){.cb-faq-page__anchors{flex-direction:column;position:sticky;top:var(--anchor-margin);align-self:start}}.cb-faq-page-content>ul:last-child>li>ul>li:last-child{border:none}.cb-faq-item-answer{grid-area:cont;line-height:1.6}.cb-faq-item-answer ul{display:flex;flex-direction:column;gap:.25em}.cb-faq-page__anchors a{padding:.7em 1em;font-size:.875rem;font-weight:400;font-family:Inter,Roboto,Helvetica Neue,sans-serif;background-color:var(--color-medium-gray);color:var(--color-black)}.cb-faq-page__anchors a:hover,.cb-faq-page__anchors a.active{background-color:var(--color-black);color:var(--color-bright-white);font-weight:500;opacity:1}.cb-feature-item{flex:1;padding:1rem;transition-property:color,background-color;transition-timing-function:ease-in-out;transition-duration:.3s;scroll-snap-align:start}.cb-feature-item img{min-width:clamp(13.5rem,7.7018rem + 24.739vw,32.75rem);width:auto;object-fit:cover}@media(min-width:768px){.cb-feature-item img{width:100%;min-width:inherit}}.cb-feature-item h3{line-height:1.4}.cb-feature-item span{color:var(--primary-color);font-weight:500}.cb-feature-item :is(h3,span){font-family:FontRegular,sans-serif!important;font-size:.9375rem}.cb-feature-item p{width:100%;font-size:.75rem;opacity:0}.cb-feature-item:hover{background-color:var(--color-black);color:#fff}.cb-feature-item:hover p{opacity:1}.cb-feature-item__head{display:flex;align-items:center;justify-content:space-between;margin:.75rem 0}.cb-features-section{display:flex;flex-direction:column;gap:2rem;margin:0 var(--global-gap)}.cb-features-list{display:flex;flex-direction:column;gap:var(--global-gap)}@media(min-width:768px){.cb-features-list{flex-direction:row}}.cb-hero-caption{position:relative;display:inline-block;font-size:clamp(.625rem,.537rem + .3756vw,.875rem);letter-spacing:.19em;text-transform:uppercase;text-align:center;color:var(--color-brown)}.cb-hero-caption:before,.cb-hero-caption:after{content:"";position:absolute;top:50%;transform:translateY(-50%);display:block;width:3rem;height:1px;background-color:var(--color-brown)}.cb-hero-caption:before{left:-5em}.cb-hero-caption:after{right:-5em}.cb-head-section{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem;max-width:var(--max-width);margin:0 auto}.cb-head-section :is(h1,h2){margin:1.1em 0 1em}.cb-head-section p{color:var(--color-gray-5)}.cb-head-section>a:first-child{transform:translateY(calc(-1 * var(--header-height)))}.cb-hero-section{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--color-gray-3)}@media(min-width:768px){.cb-hero-section{display:grid;grid-template-columns:calc(50% + var(--global-gap)) 1fr}}@media(min-width:768px){.cb-hero-section,.cb-hero-picture,.cb-hero-image{height:calc(100dvh - var(--header-height))}}.cb-hero-image{width:100%;height:inherit;display:block;object-fit:cover}.cb-hero-content{display:grid;gap:2rem;text-align:center;padding:3.5rem}.cb-hero-content .cb-buttons-group-v2{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:992px){.cb-hero-content .cb-buttons-group-v2{grid-template-columns:1fr 1fr}}.cb-hero-title{margin:0 0 20px;max-width:680px}.cb-hero-text{margin:0 0 32px;max-width:570px;color:#4f4b48;font-size:1rem;line-height:1.75}.cb-buttons-group-v2{display:grid;grid-template-columns:1fr;gap:16px}.cb-hero-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;width:100%;padding:0;margin:0;list-style:none}.cb-hero-metrics li{display:flex;flex-direction:column;gap:8px}.cb-hero-metrics span{font-size:.95rem;line-height:1.5}.cb-hero-metrics span.cb-hero-metrics__percent{display:block;font-size:clamp(1.75rem,1.466rem + 1.212vw,2.2rem);line-height:1.1;font-family:Font2Regular,sans-serif;color:var(--color-brown)}.cb-hero-metrics__percent{display:block;font-size:clamp(1.75rem,1.466rem + 1.212vw,2.2rem);line-height:1.1;color:var(--color-black);font-family:Font2Regular,sans-serif}@media(min-width:768px){.cb-hero-section{flex-direction:row;align-items:center}.cb-hero-visual{max-width:56%}}@media(min-width:1200px){.cb-buttons-group-v2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1200px){.cb-hero-metrics{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:30px}}.cb-preview-table-price{display:grid;gap:clamp(1.25rem,.497rem + 3.2129vw,3.75rem)}.cb-preview-table-price img,.cb-preview-table-price table{width:100%}.cb-preview-table-price table thead{background:#eaeaea47}.cb-preview-table-price table tbody tr{border-bottom:1px solid rgba(234,234,234,.3)}.cb-preview-table-price table th{text-transform:uppercase;font-weight:400;font-size:.875rem;border-bottom:1px solid rgba(255,255,255,.2)}.cb-preview-table-price table th:first-child{width:40%}.cb-preview-table-price table th:nth-child(2){width:30%}.cb-preview-table-price table th:nth-child(3){width:30%}.cb-preview-table-price table td{font-size:clamp(.8125rem,.756rem + .241vw,1rem)}.cb-preview-table-price table :is(td,th){padding:.75rem 1.5rem}.cb-preview-table-price table tfoot p{padding:1.5rem 0 0}@media(min-width:768px){.cb-preview-table-price-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:var(--global-gap)}.cb-preview-table-price-wrapper>*{flex:1}}.cb-preview-table-price__container{display:flex;place-items:center;padding:1.5rem clamp(1rem,.0964rem + 3.8554vw,4rem);background:var(--color-brown);color:#fff}.cb-steps-section-v2__list{display:flex;flex-direction:column;align-items:stretch;gap:var(--global-gap);padding:0}.cb-steps-section-v2__list li{display:flex;flex-direction:column;background-color:var(--color-gray-4);gap:.5rem;padding:2rem 1.5rem;flex:1}.cb-steps-section-v2__list li span{font-size:6rem;font-family:Font2Regular,sans-serif;line-height:.8;color:var(--color-brown);font-family:var(--font-unique);font-weight:300}.cb-steps-section-v2__list li>h3{font-family:FontRegular,sans-serif!important;font-size:1.25rem}@media(min-width:768px){.cb-steps-section-v2__list{flex-direction:row;text-align:left}}.cb-steps-section-v2__list .cb-steps-section-v2__description:has(+.cb-steps-section-v2__short){margin:0 0 .5em}.cb-steps-section-v2__list .cb-steps-section-v2__short{margin-top:auto;color:var(--color-brown);padding:2em 0 0;border-top:1px solid var(--color-brown)}@font-face{font-family:Liter;src:url(/fonts/Liter-Regular.ttf) format("truetype");font-weight:400;font-style:normal}@font-face{font-family:FontRegular;src:url(/fonts/Inter-Regular.ttf) format("truetype");font-weight:400;font-style:normal}@font-face{font-family:FontMedium;src:url(/fonts/Inter-Medium.ttf) format("truetype");font-weight:500;font-style:normal}@font-face{font-family:FontBold;src:url(/fonts/Inter-Bold.ttf) format("truetype");font-weight:700;font-style:normal}@font-face{font-family:Font2Regular;src:url(/fonts/TT-Livret-Display-Regular.ttf) format("truetype");font-weight:400;font-style:normal}@font-face{font-family:Font2Medium;src:url(/fonts/TT-Livret-Display-Medium.ttf) format("truetype");font-weight:500;font-style:normal}body{font-family:FontRegular,sans-serif;font-size:16px;color:var(--color-black)}h1,h2,h3,h4,h5,h6{font-family:Font2Regular,sans-serif;line-height:1.2}h1{font-size:clamp(2rem,1.466rem + 1.212vw,2.6rem)}h2{font-size:clamp(1.75rem,1.466rem + 1.212vw,2.2rem)}h3{font-size:clamp(1.9rem,1.957rem - .242vw,1.75rem)}:root{--preheader-menu: 43px;--head-logo-user: 85px;--header-height: 176px;--color-white: #fff;--color-black: #231F20;--color-brown: #ab9371;--color-gray-3: #d7d9d9;--color-gray-4: #F2F3F3;--color-gray-5: #848381;--global-gap: clamp(1rem, .8494rem + .6426vw, 1.5rem)}img{max-width:100%}html,body{scroll-behavior:smooth}.cb-landing-page-v3 .container{max-width:auto}.cb-button-v2{display:inline-flex;align-items:center;justify-content:center;padding:1em 1.25em;font-size:clamp(1rem,.9623rem + .1606vw,1.125rem);letter-spacing:.04em;text-align:center;text-decoration:none;text-transform:uppercase;color:inherit}.cb-button-v2:hover{text-decoration:none}.cb-button-v2--primary{background-color:var(--color-brown);color:#fff}.cb-button-v2--primary:hover{opacity:.8;color:#fff}.cb-button-v2--transparent{background-color:transparent;border:1px solid var(--color-black);color:var(--color-black)}.cb-button-v2--transparent:hover{background-color:var(--color-black);color:#fff}.cb-button-v2--black{background-color:var(--color-black);border:1px solid var(--color-black);color:#fff}.cb-button-v2--black:hover{color:#fff;opacity:.8}.cb-button-v2--white{background-color:var(--color-white);border:1px solid var(--color-white);color:var(--color-black)}.cb-button-v2--white:hover{background-color:var(--color-black);border:1px solid var(--color-black);color:var(--color-white)}.cb-scrollbar::-webkit-scrollbar{scroll-margin-top:1rem;height:2px;width:2px}.cb-scrollbar::-webkit-scrollbar-track{border-radius:0;background-color:#e4e4e4}.cb-scrollbar::-webkit-scrollbar-thumb{border-radius:0;background-color:#000}@media(max-width:767.99px){.cb-scrollbar--horizontal{padding:0 0 1rem;overflow-x:auto;justify-content:flex-start!important;flex-direction:row!important;box-sizing:content-box}}.cb-landing-page-v3{display:flex;flex-direction:column;gap:clamp(3rem,1.494rem + 6.4257vw,8rem)}.cb-landing-page-v3 :is(h1,h2,h3) :is(em,i){font-family:var(--font-unique)!important;font-style:italic}
+
+  @media (max-width: 767.99px) {
+      .cb-stories-wrap {
+  display: grid!important;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+        padding: 0 calc(2 * var(--column-gap));
+  }
+  }
+
+  
+</style>
+<link href="/css/index.DwsvhQO9.css" rel="stylesheet">
+<div class="cb-landing-page-v3">
+	<section class="cb-hero-section">
+		<picture class="cb-hero-picture">
+			<source media="(min-width: 768px)" srcset="
+              https://static0.wow2print.com/storage/1619/content/image/4346278416a0577e472c691.95880972.jpg
+            ">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/4346278416a0577e472c691.95880972.jpg" alt="Фотокнига на столе" class="cb-hero-image" loading="eager">
+		</picture>
+		<div class="cb-hero-content">
+			<div class="cb-head-section" style="--max-width: 606px">
+				<span class="cb-hero-caption">Для&nbsp;профессиональных фотографов</span>
+				<h1>Зарабатывайте больше с&nbsp;каждой <em>съемкой</em></h1>
+			</div>
+			<!-- <Caption>Для профессиональных фотографов</Caption>
+        <h1 class="cb-hero-title">Зарабатывайте больше с каждой <em>съемкой</em></h1>
+        <p class="cb-hero-text">Подтвердите статус фотографа и получите дополнительные привилегии</p> -->
+			<div class="cb-buttons-group-v2">
+				<a class="cb-button-v2 cb-button-v2--primary" href="#questionnaire">Получить все привилегии</a>
+				<a class="cb-button-v2 cb-button-v2--white" href="#how-work-program">Как&nbsp;работает программа</a>
+			</div>
+			<ul class="cb-hero-metrics" style="--cols: 4">
+				<li>
+					<span class="cb-hero-metrics__percent">до&nbsp;25%</span>
+					<span>кэшбек с&nbsp;заказов</span>
+				</li>
+				<li>
+					<span class="cb-hero-metrics__percent">-35%</span>
+					<span>на&nbsp;Portfolio Book</span>
+				</li>
+				<li>
+					<span class="cb-hero-metrics__percent">4&nbsp;раза</span>
+					<span>цветопроба бесплатно</span>
+				</li>
+				<li>
+					<span class="cb-hero-metrics__percent">-50%</span>
+					<span>на&nbsp;каталоги материалов</span>
+				</li>
+			</ul>
+		</div>
+	</section>
+	<div class="cb-participation-splash container">
+		<div>
+			<h3>Участие бесплатное</h3>
+			<p>
+ После&nbsp;регистрации и&nbsp;первого заказа вы автоматически подключаетесь к&nbsp;программе накопления кешбэка.
+ </p>
+		</div>
+		<div>
+			<h3>Дополнительные привилегии профессионала</h3>
+			<p>Открываются после&nbsp;подтверждения статуса фотографа.</p>
+			<a class="cb-button-v2 cb-button-v2--primary" href="#questionnaire">Оставить заявку</a>
+		</div>
+	</div>
+	<section class="cb-section-links">
+		<div class="cb-head-section" style="--max-width: 909px">
+			<span class="cb-hero-caption">Экономим ваше время</span>
+			<h2>Если <em>коротко</em></h2>
+			<ul class="cb-section-links__list container">
+				<li><a href="#how-work-program">Как&nbsp;работает программа</a></li>
+				<li><a href="#accumulation-program">Накопительная программа</a></li>
+				<li><a href="#privilege">Привилегии</a></li>
+				<li>
+					<a href="#why-photobook-works">Почему фотокнига работает</a>
+				</li>
+				<li><a href="#discount">-35% на&nbsp;портфолио</a></li>
+				<li><a href="#rules">Правила программы</a></li>
+				<li><a href="#questionnaire">Заполнить анкету</a></li>
+				<li><a href="#faq">FAQ</a></li>
+			</ul>
+		</div>
+	</section>
+	<section class="cb-steps-section-v2">
+		<div class="container">
+			<div class="cb-head-section" style="--max-width: 100%">
+				<a name="how-work-program"></a>
+				<span class="cb-hero-caption">Три шага</span>
+				<h2>Как&nbsp;работает <em>программа</em></h2>
+				<p>
+ Начните копить бонусы уже с&nbsp;первого заказа — без&nbsp;доплат и&nbsp;скрытых
+ условий
+ </p>
+			</div>
+			<ol class="cb-steps-section-v2__list mt-6">
+				<li>
+					<span>01</span>
+					<h3>Подтвердите статус фотографа</h3>
+					<p class="cb-steps-section-v2__description">
+ Заполните форму на&nbsp;подтверждение статуса. Наш менеджер
+ свяжется с&nbsp;вами в&nbsp;течение 48&nbsp;часов.
+ </p>
+				</li>
+				<li>
+					<span>02</span>
+					<h3>Печатайте фотокниги</h3>
+					<p class="cb-steps-section-v2__description">
+ Каждый оплаченный заказ пополняет кэшбек-баланс. От&nbsp;5% до&nbsp;25% в&nbsp;зависимости от&nbsp;вашего уровня.
+ </p>
+				</li>
+				<li>
+					<span>03</span>
+					<h3>Используйте бонусы</h3>
+					<p class="cb-steps-section-v2__description">
+ Списывайте накопленные бонусы в&nbsp;счет оплаты следующих
+ заказов — до&nbsp;25%&nbsp;стоимости. 1&nbsp;бонус = 1&nbsp;₽.
+ </p>
+				</li>
+			</ol>
+		</div>
+	</section>
+	<section class="cb-features-section">
+		<div class="cb-head-section" style="--max-width: 606px">
+			<a name="privilege"></a>
+			<span class="cb-hero-caption">Только для&nbsp;профессионалов</span>
+			<h2>
+ Дополнительные <em>привилегии</em> после&nbsp;подтверждения статуса
+ </h2>
+			<p>
+ Наш менеджер проверяет данные в&nbsp;течение 48 часов — после&nbsp;подтверждения вы получаете письмо с&nbsp;промокодами
+ </p>
+			<a class="cb-button-v2 cb-button-v2--black" href="#questionnaire">Получить все привилегии</a>
+		</div>
+		<div class="cb-features-list container cb-scrollbar cb-scrollbar--horizontal">
+			<div class="cb-feature-item">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/20381794836a05afaf9f72f0.84129817.jpg" alt="">
+				<div class="cb-feature-item__head">
+					<h3>Книга-портфолио</h3>
+					<span>-35%</span>
+				</div>
+				<p>
+ Один раз в&nbsp;год — создайте персональную книгу-портфолио со&nbsp;скидкой
+ 35%. Главный инструмент для&nbsp;повышения стоимости услуг и&nbsp;выхода на&nbsp;клиентов нужного уровня.
+ </p>
+			</div>
+			<div class="cb-feature-item">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/17351787006a05afb0b11330.02945275.jpg" alt="">
+				<div class="cb-feature-item__head">
+					<h3>Цветопроба</h3>
+					<span>4 × бесплатно</span>
+				</div>
+				<p>
+ 4 бесплатные цветопробы в&nbsp;год — раз в&nbsp;сезон. Будьте уверены в&nbsp;точности цветопередачи прежде чем&nbsp;передать готовый альбом клиенту.
+ </p>
+			</div>
+			<div class="cb-feature-item">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/5589325536a05afafe27648.39270072.jpg" alt="">
+				<div class="cb-feature-item__head">
+					<h3>Каталоги материалов</h3>
+					<span>-50%</span>
+				</div>
+				<p>
+ Скидка 50% на&nbsp;демонстрационные каталоги — образцы бумаги, обложек
+ и&nbsp;переплетов. Показывайте клиентам тактильную разницу прямо на&nbsp;встрече.
+ </p>
+			</div>
+		</div>
+	</section>
+	<section class="cb-stories">
+		<div class="cb-head-section" style="--max-width: 100%">
+			<span class="cb-hero-caption">Широкий выбор</span>
+			<h2>Все фотокниги</h2>
+		</div>
+		<div class="cb-stories-wrap">
+			<a class="cb-story-fotobook" href="/photobook-flexbind">
+				<img data-src="https://static0.wow2print.com/storage/1619/content/image/885555738680b8edd5893d7.29842645.webp" alt="" src="https://static0.wow2print.com/storage/1619/content/image/885555738680b8edd5893d7.29842645.webp">
+				<div class="cb-collection-short-info">
+					<div class="cb-collection-short-info-wrap">
+						<p>Фотокниги Flexbind</p>
+					</div>
+					<span class="cb-icon icon-arrow"></span>
+				</div>
+			</a>
+			<a class="cb-story-fotobook" href="/unpas_photobook">
+				<img data-src="https://static0.wow2print.com/storage/1619/content/image/861430160680b8edca99cf5.33758177.webp" alt="" src="https://static0.wow2print.com/storage/1619/content/image/861430160680b8edca99cf5.33758177.webp">
+				<div class="cb-collection-short-info">
+					<div class="cb-collection-short-info-wrap">
+						<p>Фотокниги с&nbsp;фотохимией</p>
+					</div>
+					<span class="cb-icon icon-arrow"></span>
+				</div>
+			</a>
+			<a class="cb-story-fotobook" href="/katalog-kshs">
+				<img data-src="https://static0.wow2print.com/storage/1619/content/image/1637073020680ba3aae56038.90940817.webp" alt="" src="https://static0.wow2print.com/storage/1619/content/image/1637073020680ba3aae56038.90940817.webp">
+				<div class="cb-collection-short-info">
+					<div class="cb-collection-short-info-wrap">
+						<p>Фотокниги в&nbsp;мягком переплете</p>
+					</div>
+					<span class="cb-icon icon-arrow"></span>
+				</div>
+			</a>
+			<a class="cb-story-fotobook" href="/fotoknigi-kshs">
+				<img data-src="https://static0.wow2print.com/storage/1619/content/image/188095365680ba3ab310717.00629783.webp" alt="" style="transform: scale(1.1); transform-origin: bottom" src="https://static0.wow2print.com/storage/1619/content/image/188095365680ba3ab310717.00629783.webp">
+				<div class="cb-collection-short-info">
+					<div class="cb-collection-short-info-wrap">
+						<h3></h3>
+						<p>Фотокниги в&nbsp;шитом переплете</p>
+					</div>
+					<span class="cb-icon icon-arrow"></span>
+				</div>
+			</a>
+			<a class="cb-story-fotobook" href="/photocards">
+				<img data-src="https://static0.wow2print.com/storage/1619/content/image/1130454278680b410674bd66.68212510.webp" alt="" src="https://static0.wow2print.com/storage/1619/content/image/1130454278680b410674bd66.68212510.webp">
+				<div class="cb-collection-short-info">
+					<div class="cb-collection-short-info-wrap">
+						<p>Комплект фотокарточек</p>
+					</div>
+					<span class="cb-icon icon-arrow"></span>
+				</div>
+			</a>
+			<a class="cb-story-fotobook" href="/produkciya/cbk-sliver">
+				<img data-src="https://static0.wow2print.com/storage/1619/gallery/image/45933062668654402ae60c8.38515386.jpg" alt="" style="transform: scale(1.15)" src="https://static0.wow2print.com/storage/1619/gallery/image/45933062668654402ae60c8.38515386.jpg">
+				<div class="cb-collection-short-info">
+					<div class="cb-collection-short-info-wrap">
+						<h3></h3>
+						<p>Подарочная упаковка</p>
+					</div>
+					<span class="cb-icon icon-arrow"></span>
+				</div>
+			</a>
+			<a class="cb-story-fotobook" href="/produkciya/cvetoproba-couture-book">
+				<img data-src="https://static0.wow2print.com/storage/1619/gallery/image/443215437686bb3e0ea2af4.23734339.jpg" alt="" style="transform: scale(1.25)" src="https://static0.wow2print.com/storage/1619/gallery/image/443215437686bb3e0ea2af4.23734339.jpg">
+				<div class="cb-collection-short-info">
+					<div class="cb-collection-short-info-wrap">
+						<h3></h3>
+						<p>Цветопроба</p>
+					</div>
+					<span class="cb-icon icon-arrow"></span>
+				</div>
+			</a>
+			<a class="cb-story-fotobook" href="/professionalam">
+				<img data-src="https://static0.wow2print.com/storage/1619/content/image/1020325587680b8edb6f7d93.59945320.webp" alt="" style="transform: scale(1.15)" src="https://static0.wow2print.com/storage/1619/content/image/1020325587680b8edb6f7d93.59945320.webp">
+				<div class="cb-collection-short-info">
+					<div class="cb-collection-short-info-wrap">
+						<h3></h3>
+						<p>Все фотокниги</p>
+					</div>
+					<span class="cb-icon icon-arrow"></span>
+				</div>
+			</a>
+		</div>
+	</section>
+	<section class="cb-catalog-materials">
+		<div class="cb-head-section" style="--max-width: 606px">
+			<span class="cb-hero-caption">Разнообразие материалов</span>
+			<h2>Каталог материалов COUTURE&nbsp;BOOK</h2>
+			<p>
+ В&nbsp;ассортименте представлены&nbsp;107&nbsp;видов переплетных
+ материалов,&nbsp;13&nbsp;образцов бумаги для&nbsp;печати,&nbsp;44&nbsp;вида бумаги для&nbsp;паспарту фотокниг,&nbsp;25&nbsp;оттенков дизайнерской бумаги для&nbsp;форзацев
+ и&nbsp;10&nbsp;видов фольги для&nbsp;тиснения.
+ </p>
+		</div>
+		<div class="container mt-4 mt-sm-5 mt-md-6">
+			<div class="widget-container" data-hash="44d44ac901f6ea4187c7a565f5753275">Каталог материалов</div>
+		</div>
+	</section>
+	<section class="cb-features-section">
+		<div class="cb-head-section" style="--max-width: 606px">
+			<span class="cb-hero-caption">Все для&nbsp;вас</span>
+			<h2>С&nbsp;нами <em>удобно</em></h2>
+		</div>
+		<div class="cb-features-list container cb-scrollbar cb-scrollbar--horizontal">
+			<div class="cb-feature-item">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/92000659768063ed10cf7d0.71682273.webp" alt="">
+				<div class="cb-feature-item__head">
+					<h3>Премиальность</h3>
+					<span></span>
+				</div>
+				<p>
+ Используем лучшие материалы и&nbsp;передовые технологии для&nbsp;создания
+ фотокниг
+ </p>
+			</div>
+			<div class="cb-feature-item">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/84233456968063ed13fc4b5.33165027.webp" alt="">
+				<div class="cb-feature-item__head">
+					<h3>Персональный подход</h3>
+					<span></span>
+				</div>
+				<p>
+ Индивидуальное сопровождение на&nbsp;каждом этапе, менеджеры учитывают
+ все пожелания
+ </p>
+			</div>
+			<div class="cb-feature-item">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/52249978568063ed1760de9.38718515.webp" alt="">
+				<div class="cb-feature-item__head">
+					<h3>Цветопередача</h3>
+					<span></span>
+				</div>
+				<p>
+ Точная цветопередача – профессиональная калибровка оборудования
+ для&nbsp;печати
+ </p>
+			</div>
+			<div class="cb-feature-item">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/112686278868063ed1b5a213.50658997.webp" alt="">
+				<div class="cb-feature-item__head">
+					<h3>Конфиденциальность</h3>
+					<span></span>
+				</div>
+				<p>
+ Гарантируем полную защиту ваших фотографий и&nbsp;персональных данных
+ </p>
+			</div>
+			<div class="cb-feature-item">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/85426688768063ed0c19e43.94549653.webp" alt="">
+				<div class="cb-feature-item__head">
+					<h3>Онлайн-редактор</h3>
+					<span></span>
+				</div>
+				<p>
+ Создавайте персонализированные фотокниги с&nbsp;помощью готовых модулей
+ </p>
+			</div>
+		</div>
+	</section>
+	<section class="cb-steps-section-v2">
+		<div class="container">
+			<div class="cb-head-section" style="--max-width: 606px">
+				<a name="why-photobook-works"></a>
+				<span class="cb-hero-caption">Почему фотокнига работает</span>
+				<h2>Печатное издание — это статус, доверие и&nbsp;повторные продажи</h2>
+				<p>
+ Фотокнига в&nbsp;руках создает эмоции, которых не&nbsp;добиться, глядя в&nbsp;экран. Глубина цветов, фактура обложки, тактильность бумаги — все
+ это передает атмосферу съемки и&nbsp;работает на&nbsp;вас.
+ </p>
+				<a class="cb-button-v2 cb-button-v2--black" href="#questionnaire">Начать работу с&nbsp;нами</a>
+			</div>
+			<ol class="cb-steps-section-v2__list mt-6">
+				<li>
+					<img width="60" style="" src="https://static0.wow2print.com/storage/1619/content/image/8499546566a070da7407012.81600288.svg">
+					<h3>Повышает средний чек</h3>
+					<p class="cb-steps-section-v2__description">
+ Фотографы, которые показывают фотокнигу при&nbsp;встрече, кратно
+ увеличивают средний чек. Клиент видит физический результат,
+ понимает ценность и&nbsp;чаще выбирает пакет с&nbsp;фотокнигой.
+ </p>
+				</li>
+				<li>
+					<img width="60" style="" src="https://static0.wow2print.com/storage/1619/content/image/17498873996a070da70575a9.33896003.svg">
+					<h3>Рассказывает о&nbsp;вас без&nbsp;слов</h3>
+					<p class="cb-steps-section-v2__description">
+ Пока&nbsp;клиент листает страницы, он&nbsp;уже понимает ваш стиль и&nbsp;подход
+ к&nbsp;съемке&nbsp;—&nbsp;это сильнее любых объяснений. Книга работает как&nbsp;молчаливое, но&nbsp;убедительное портфолио.
+ </p>
+				</li>
+				<li>
+					<img width="60" style="" src="https://static0.wow2print.com/storage/1619/content/image/21085116516a070da6c6fa95.37932841.svg">
+					<h3>Создает повторные продажи</h3>
+					<p class="cb-steps-section-v2__description">
+ Клиент, которому вы продали фотокнигу, возвращается снова.
+ Превращайте разовые съемки в&nbsp;систему повторных заказов — на&nbsp;дни
+ рождения, юбилеи, путешествия.
+ </p>
+				</li>
+			</ol>
+		</div>
+	</section>
+	<section class="cb-preview-table-price">
+		<div class="cb-head-section" style="--max-width: 100%">
+			<a name="accumulation-program"></a>
+			<span class="cb-hero-caption">Накопительная программа</span>
+			<h2>Чем&nbsp;больше заказов — тем выше <em>кэшбек</em></h2>
+			<p>
+ Уровень растет автоматически по&nbsp;мере накопления суммы всех
+ оплаченных заказов с&nbsp;момента регистрации
+ </p>
+		</div>
+		<div class="cb-preview-table-price-wrapper">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/20473569526a06b5e2e6ff22.41207381.jpg" alt="PreviewTablePrice">
+			<div class="cb-preview-table-price__container">
+				<table>
+					<thead>
+						<tr>
+							<th>Уровень</th>
+							<th>Кешбэк*</th>
+							<th>Сумма заказов</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Базовый</td>
+							<td>5%</td>
+							<td>от&nbsp;0&nbsp;₽</td>
+						</tr>
+						<tr>
+							<td>Бронза</td>
+							<td>10%</td>
+							<td>от&nbsp;150&nbsp;000&nbsp;₽</td>
+						</tr>
+						<tr>
+							<td>Серебро</td>
+							<td>15%</td>
+							<td>от&nbsp;250&nbsp;000&nbsp;₽</td>
+						</tr>
+						<tr>
+							<td>Золото</td>
+							<td>20%</td>
+							<td>от&nbsp;500&nbsp;000&nbsp;₽</td>
+						</tr>
+						<tr>
+							<td>Платина</td>
+							<td>25%</td>
+							<td>от&nbsp;955&nbsp;000&nbsp;₽</td>
+						</tr>
+					</tbody>
+					<tfoot>
+						<tr>
+							<td colspan="3">
+								<p>
+ Уровень растет автоматически по&nbsp;мере накопления суммы всех
+ оплаченных заказов c момента регистрации
+ </p>
+								<p>
+ Программа накопительная — учитываются все заказы c момента
+ регистрации на&nbsp;Couture Book (c 2022 года и&nbsp;позднее). 
+ </p>
+								<p>
+ *Кешбэк не&nbsp;начисляется, если&nbsp;в заказе был применен промокод на&nbsp;скидку.
+ </p>
+							</td>
+						</tr>
+					</tfoot>
+				</table>
+			</div>
+		</div>
+	</section>
+	<section>
+		<div class="cb-head-section" style="--max-width: 606px">
+			<a name="discount"></a>
+			<span class="cb-hero-caption">Портфолио со&nbsp;скидкой</span>
+			<h2>Закажите портфолио со&nbsp;скидкой -35%</h2>
+			<p>Книга деликатно раскрывает ваш стиль — без&nbsp;лишних объяснений.</p>
+			<a class="cb-button-v2 cb-button-v2--black" href="#questionnaire">Получить портфолио со&nbsp;скидкой</a>
+		</div>
+		<div class="container mt-4 mt-sm-5 mt-md-6">
+			<div class="widget-container" data-hash="967dc88a21da02422c7cd8cadc26da51">Заказать портфолио</div>
+		</div>
+	</section>
+	<section>
+		<div class="cb-head-section" style="--max-width: 606px">
+			<span class="cb-hero-caption">Следующий уровень</span>
+			<h2>Станьте амбассадором COUTURE&nbsp;BOOK</h2>
+			<p>
+ Получите возможность выпускать собственный продукт на&nbsp;технологической базе Couture Book. Эксклюзивные фотокниги с&nbsp;полностью индивидуальным дизайном станут фирменным почерком ваших
+ съемок.
+ </p>
+			<a class="cb-button-v2 cb-button-v2--black" href="#faq">Узнать условия амбассадорства</a>
+		</div>
+	</section>
+	<div class="widget-container" data-hash="dbc3ded4efb950b9ad8e0aed837a9a53">Начните сегодня — COUTURE CLUB</div>
+	<section class="cb-steps-section-v2">
+		<div class="container">
+			<div class="cb-head-section" style="--max-width: 606px">
+				<a name="rules"></a>
+				<span class="cb-hero-caption">Честно и&nbsp;прозрачно</span>
+				<h2>Правила программы</h2>
+				<p>Мы ценим ваше время, поэтому&nbsp;все условия — кратко и&nbsp;понятно</p>
+			</div>
+			<ol class="cb-steps-section-v2__list mt-6">
+				<li>
+					<img width="40" style="" src="https://static0.wow2print.com/storage/1619/content/image/13403928836a070e41f08b72.53874777.svg">
+					<h3>Срок действия бонусов</h3>
+					<p class="cb-steps-section-v2__description">
+ Бонусы активны 12 месяцев с&nbsp;даты первого начисления.
+ Неиспользованные бонусы сгорают и&nbsp;не продлеваются на&nbsp;новый
+ период.
+ </p>
+				</li>
+				<li>
+					<img width="40" style="" src="https://static0.wow2print.com/storage/1619/content/image/15731170556a070e41c12277.89697218.svg">
+					<h3>Напомним до&nbsp;сгорания</h3>
+					<p class="cb-steps-section-v2__description">
+ За&nbsp;30 дней до&nbsp;окончания срока действия мы пришлем уведомление с&nbsp;напоминанием о&nbsp;текущем балансе.
+ </p>
+				</li>
+				<li>
+					<img width="40" style="" src="https://static0.wow2print.com/storage/1619/content/image/4891149426a070e41926af2.79512813.svg">
+					<h3>Как&nbsp;тратить бонусы</h3>
+					<p class="cb-steps-section-v2__description">
+ Бонусами можно оплатить до&nbsp;25% стоимости фотокниг и&nbsp;упаковки.
+ Услуги доставки бонусами не&nbsp;оплачиваются. 1 бонус = 1 ₽.
+ </p>
+				</li>
+				<li>
+					<img width="40" style="" src="https://static0.wow2print.com/storage/1619/content/image/8426717166a070da5ea9484.07278755.svg">
+					<h3>Начисление кешбэка</h3>
+					<p class="cb-steps-section-v2__description">
+ Кешбэк начисляется через&nbsp;день после&nbsp;получения заказа. На&nbsp;заказы
+ со&nbsp;скидкой кешбэк не&nbsp;начисляется. При&nbsp;возврате начисленные
+ бонусы списываются.
+ </p>
+				</li>
+			</ol>
+		</div>
+	</section>
+	<section class="cb-reviews container">
+		<style>
+.cb-reviews-list-splide .splide__arrows {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--height-image) / 2);
+}
+  
+  .cb-reviews h2 {
+  text-align: center;
+    margin: 0 0 2rem;
+  }
+.cb-reviews-list-splide .splide__arrow {
+  background: transparent;
+}
+.cb-reviews-list-splide .splide__arrow--prev {
+  transform: rotate(180deg);
+}
+.cb-review h3 {
+  font-size: 0.9375rem;
+  font-family: var(--font-title);
+  font-weight: 500;
+  margin: 1em 0;
+}
+.cb-review-text {
+  display: grid;
+  gap: 1rem;
+  grid-template-rows: 0fr;
+  transition: ease grid-template-rows .5s;
+}
+.cb-review-text span {
+  display: block;
+  text-align: right;
+}
+.cb-review-text label {
+  cursor: pointer;
+}
+.cb-review-text label span:nth-of-type(2) {
+  display: none;
+}
+.cb-review-text:has(input:checked) {
+  grid-template-rows: 1fr;
+}
+.cb-review-text:has(input:checked) label span:nth-of-type(1) {
+  display: none;
+}
+.cb-review-text:has(input:checked) label span:nth-of-type(2) {
+  display: block;
+}
+.cb-review-text p {
+  margin: 0;
+}
+.cb-review-text-wrap {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.5em;
+  position: relative;
+  overflow: hidden;
+  min-height: 10lvh;
+}
+.cb-review-text-wrap:has(+ label input):after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4lh;
+  background: linear-gradient(180deg, #fff0, #fff);
+}
+.cb-review-text-wrap:has(+ label input:checked):after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: transparent;
+    </style>
+		<h2>Отзывы <em>фотографов</em> COUTURE&nbsp;BOOK</h2>
+		<div class="cb-reviews-list-splide splide" aria-label="Splide Basic HTML Example" style="--height-image: ">
+			<div class="splide__track">
+				<ul class="splide__list">
+					<div class="splide__slide cb-review">
+						<img src="https://static0.wow2print.com/storage/1619/content/image/474651336680b67d33eeb12.47874280.webp" alt="">
+						<h3>@tina.tsoy</h3>
+						<div class="cb-review-text">
+							<div class="cb-review-text-wrap">
+								<p>
+ Уже несколько лет заказываю в&nbsp;COUTURE BOOK фотоокниги и&nbsp;постеры для&nbsp;своих клиентов. Я работаю в&nbsp;премиальном
+ сегменте и&nbsp;для меня и&nbsp;моих клиентов очень важно высокое
+ качество печати, большой выбор материалов и&nbsp;персональный
+ подход - все это мы получаем в&nbsp;сервисе печати COUTURE
+ BOOK.
+ </p>
+								<p>
+ Так&nbsp;же очень радует система персональных скидок для&nbsp;профессионалов, что&nbsp;позволяет сделать цены на&nbsp;печать более
+ привлекательными.
+ </p>
+								<p>
+ Благодарю компанию COUTURE BOOK за&nbsp;оперативную печать
+ материалов для&nbsp;мой персональной выставке - я рада
+ работать с&nbsp;настоящими профессионалами, и&nbsp;всегда советую
+ ваш сервис моим клиентам и&nbsp;коллегам.
+ </p>
+							</div>
+							<label for="42">
+								<input hidden="" type="checkbox" name="" id="42">
+								<span>Узнать больше</span> <span>Скрыть</span>
+							</label>
+						</div>
+					</div>
+					<div class="splide__slide cb-review">
+						<img src="https://static0.wow2print.com/storage/1619/content/image/1360691487680b41074214c4.35787580.webp" alt="">
+						<h3>@elguapoworld</h3>
+						<div class="cb-review-text">
+							<div class="cb-review-text-wrap">
+								<p>
+ #портретизация теперь - книга! Спасибо COUTURE BOOK за&nbsp;исполнение моей мечты! Это полный восторг! В&nbsp;первом томе
+ вошли мои самые любимые 100 работ 2018 года! Книга пока&nbsp;в
+ лимитированном количестве, не&nbsp;для продажи (надеюсь, это
+ следующий этап).
+ </p>
+								<p>
+ Пишите в&nbsp;комментах, кто бы хотел иметь экземпляр книги на&nbsp;своей полке?
+ </p>
+							</div>
+							<label for="43">
+								<input hidden="" type="checkbox" name="" id="43">
+								<span>Узнать больше</span> <span>Скрыть</span>
+							</label>
+						</div>
+					</div>
+					<div class="splide__slide cb-review">
+						<img src="https://static0.wow2print.com/storage/1619/content/image/1310460822680b41076f1c53.83089003.webp" alt="">
+						<h3>@pulkstene</h3>
+						<div class="cb-review-text">
+							<div class="cb-review-text-wrap">
+								<p>
+ Никакие фотографии не&nbsp;смогут передать то ощущение когда&nbsp;берешь фотокниги в&nbsp;руки. А&nbsp;размер фотокниг настолько
+ внушителен, что&nbsp;мания гигантизма теперь у&nbsp;меня
+ зашкаливает))
+ </p>
+								<p>
+ Наталья Степанова Дмитрий Степанов, ВЫ ОЧЕНЬ КРУТЫ! ОБОЖАЮ
+ ВАС!
+ </p>
+							</div>
+							<label for="44">
+								<input hidden="" type="checkbox" name="" id="44">
+								<span>Узнать больше</span> <span>Скрыть</span>
+							</label>
+						</div>
+					</div>
+					<div class="splide__slide cb-review">
+						<img src="https://static0.wow2print.com/storage/1619/content/image/2042313302680b41079d5742.09321548.webp" alt="">
+						<h3>@juliettekrivosheeva</h3>
+						<div class="cb-review-text">
+							<div class="cb-review-text-wrap">
+								<p>
+ Я давно мечтала о&nbsp;чем то таком для&nbsp;моих клиентов, что&nbsp;не
+ было бы таким официальным и&nbsp;дорогим, как&nbsp;фотокнига, и&nbsp;что
+ можно было бы предложить для&nbsp;каждой фотосессии. Коллекция
+ Light - просто находка! Такой необычный и&nbsp;легкий формат -
+ часть коллекции существует в&nbsp;виде журнала. А&nbsp;кто из&nbsp;нас не&nbsp;мечтает о&nbsp;фото на&nbsp;глянцевой обложке? Я оформила мои
+ творческие съемки для&nbsp;Портфолио в&nbsp;этой коллекции - и&nbsp;я в&nbsp;восторге! COUTURE BOOK - я вас обожаю!
+ </p>
+								<p>
+ Я уже вижу перспективы - любую фотосессию можно оформить в&nbsp;виде фотоистории - шаблоны для&nbsp;верстки позволяют включать
+ текст. Можно сделать детскую книжку для&nbsp;малышей с&nbsp;семейной фотосессией, можно оформить стильные женские
+ истории - у&nbsp;меня руки чешутся, сколько всего я могу
+ сотворить с&nbsp;помощью этой новинки!
+ </p>
+							</div>
+							<label for="45">
+								<input hidden="" type="checkbox" name="" id="45">
+								<span>Узнать больше</span> <span>Скрыть</span>
+							</label>
+						</div>
+					</div>
+					<div class="splide__slide cb-review">
+						<img src="https://static0.wow2print.com/storage/1619/content/image/1909701580694d35e9bdb536.38431885.jpg" alt="">
+						<h3>@maria.panasova</h3>
+						<div class="cb-review-text">
+							<div class="cb-review-text-wrap">
+								<p>Книжки от&nbsp;COUTURE BOOK — это всегда прекрасно!</p>
+								<p>
+ Для&nbsp;личного архива из&nbsp;путешествий я выбрала журнал
+ Lifestyle. Очень порадовало качество и&nbsp;цветопередача!
+ Фотографии я печатала с&nbsp;телефона. Получилась очень
+ красивая память на&nbsp;долгие годы о&nbsp;ярком путешествии.
+ Понравилось, что&nbsp;есть несколько вариантов оформления
+ обложки. Можно выбрать на&nbsp;свой вкус.
+ </p>
+								<p>
+ А&nbsp;вторая книжечка была Zinbook. В&nbsp;ней я разместила
+ фотографии с&nbsp;одной из&nbsp;своих съемок. Мини-формат так&nbsp;же
+ подходит и&nbsp;для личных фотографий и&nbsp;для презентации
+ каких-то своих продуктов.
+ </p>
+							</div>
+							<label for="46">
+								<input hidden="" type="checkbox" name="" id="46">
+								<span>Узнать больше</span> <span>Скрыть</span>
+							</label>
+						</div>
+					</div>
+					<div class="splide__slide cb-review">
+						<img src="https://static0.wow2print.com/storage/1619/content/image/867583284680b41083b17d4.12636754.webp" alt="">
+						<h3>@duplinskaya_art</h3>
+						<div class="cb-review-text">
+							<div class="cb-review-text-wrap">
+								<p>
+ У&nbsp;меня большая профессиональная гордость! Когда-то Дмитрий
+ Степанов, владелец компании couturebook, делающей
+ фотокниги премиум-качества, сделал моей семейной истории
+ "Три сестры" прекраснейшую, тяжелую, достойную
+ фотокнигу со&nbsp;страницами-паспарту, c тканевой обложкой,
+ калькой и&nbsp;множеством вкусных деталей. Эту книгу видели все
+ мои гости и&nbsp;восхищались ею, а&nbsp;ведь редко кого удается
+ заставить смотреть твои семейные фотографии.
+ </p>
+								<p>
+ И&nbsp;буквально несколько дней назад в&nbsp;Лионе мировая компания
+ "Hewlett-Packard", которая известна еще и&nbsp;тем, что&nbsp;производит профессиональные печатные машины HP Indigo,
+ устроила конкурс фотокниг среди тех, кто печатает по&nbsp;их
+ технологиям. Участвовали профессионалы всего мира!
+ Оценивалось все, не&nbsp;только качество печати.
+ </p>
+							</div>
+							<label for="48">
+								<input hidden="" type="checkbox" name="" id="48">
+								<span>Узнать больше</span> <span>Скрыть</span>
+							</label>
+						</div>
+					</div>
+					<div class="splide__slide cb-review">
+						<img src="https://static0.wow2print.com/storage/1619/content/image/1304131532680b4107f2e978.33313617.webp" alt="">
+						<h3>@sergei.romanov.art</h3>
+						<div class="cb-review-text">
+							<div class="cb-review-text-wrap">
+								<p>
+ «Вот такую потрясающую книгу сделали для&nbsp;меня ребята из&nbsp;COUTURE BOOK, и&nbsp;как это водится, самой книги уже нет, а&nbsp;приятные воспоминания остались! Сочетание различных техник
+ печати с&nbsp;дизайнерскими материалами, паспарту на&nbsp;каждой
+ странице! Размер книги 50х70 см, тираж 3 шт. Амбробратья –
+ советую всем»!
+ </p>
+							</div>
+							<label for="47">
+								<input hidden="" type="checkbox" name="" id="47">
+								<span>Узнать больше</span> <span>Скрыть</span>
+							</label>
+						</div>
+					</div>
+					<div class="splide__slide cb-review">
+						<img src="https://static0.wow2print.com/storage/1619/content/image/1645892809680b410870a760.40985005.webp" alt="">
+						<h3>@irinaklimenko</h3>
+						<div class="cb-review-text">
+							<div class="cb-review-text-wrap">
+								<p>
+ В&nbsp;COUTURE BOOK всегда можно найти оптимальное решение, в&nbsp;котором есть особая изюминка. Мы остановились на&nbsp;дизайнерской бумаге, фотографии приобрели особую
+ выразительность. Тираж я получила точно в&nbsp;сроки.
+ Каждая книга упакована в&nbsp;пленку, напечатана и&nbsp;собрана
+ идеально.
+ </p>
+								<p>
+ Спасибо, COUTURE BOOK за&nbsp;то,  что&nbsp;умеете так&nbsp;красиво
+ материализовывать мечты фотографов!
+ </p>
+							</div>
+							<label for="49">
+								<input hidden="" type="checkbox" name="" id="49">
+								<span>Узнать больше</span> <span>Скрыть</span>
+							</label>
+						</div>
+					</div>
+				</ul>
+			</div>
+			<div class="splide__arrows splide__arrows--ltr">
+				<button class="splide__arrow splide__arrow--prev" type="button" aria-label="Previous slide" aria-controls="splide01-track">
+					<img fetchpriority="high" src="https://static0.wow2print.com/storage/1619/content/image/170825080467175d50992066.80224681.svg" alt="">
+				</button>
+				<button class="splide__arrow splide__arrow--next" type="button" aria-label="Next slide" aria-controls="splide01-track">
+					<img fetchpriority="high" src="https://static0.wow2print.com/storage/1619/content/image/170825080467175d50992066.80224681.svg" alt="">
+				</button>
+			</div>
+		</div>
+	</section>
+	<script type="module">
+      const t = () => {
+        let e = `${document.querySelector(".cb-review img")?.clientHeight}px`;
+        document
+          .querySelector(".cb-reviews-list-splide")
+          .style.setProperty("--height-image", e);
+      };
+      t();
+      window.addEventListener("resize", t);
+      window.addEventListener("DOMContentLoaded", t);
+      document.addEventListener("DOMContentLoaded", function () {
+        var e = new Splide(".cb-reviews-list-splide", {
+          updateOnMove: !0,
+          perPage: 4,
+          pagination: !1,
+          arrows: !0,
+          lazyLoad: "nearby",
+          gap: `${window
+            .getComputedStyle(document.documentElement)
+            .getPropertyValue("--gap-column")}`,
+          breakpoints: {
+            992: { perPage: 3 },
+            767: { perPage: 2 },
+            540: { fixedWidth: 200 },
+          },
+        });
+        e.mount();
+      });
+    </script>
+	<section>
+		<div class="cb-head-section" style="--max-width: 100%">
+			<a name="faq"></a>
+			<span class="cb-hero-caption">Вопросы и&nbsp;ответы</span>
+			<h2>FAQ</h2>
+		</div>
+		<div class="cb-faq-page-content container">
+			<ul class="cb-faq-block">
+				<li>
+					<ul>
+						<li class="cb-faq-item">
+							<label class="cb-faq-item-head">
+								<h3>
+ Как&nbsp;присоединиться к&nbsp;COUTURE CLUB и&nbsp;что для&nbsp;этого нужно?
+ </h3>
+								<input type="checkbox">
+								<span class="cb-icon icon-arrow"></span>
+							</label>
+							<div class="cb-faq-item-answer">
+								<div class="cb-faq-item-answer-inner">
+									<p>
+ Заполните короткую форму на&nbsp;сайте и&nbsp;подтвердите статус
+ профессионального фотографа. После&nbsp;одобрения заявки вы
+ получите доступ ко&nbsp;всем привилегиям.
+ </p>
+								</div>
+							</div>
+						</li>
+						<li class="cb-faq-item">
+							<label class="cb-faq-item-head">
+								<h3>
+ Можно ли вернуться в&nbsp;клуб после&nbsp;перерыва и&nbsp;как это
+ сделать?
+ </h3>
+								<input type="checkbox">
+								<span class="cb-icon icon-arrow"></span>
+							</label>
+							<div class="cb-faq-item-answer">
+								<div class="cb-faq-item-answer-inner">
+									<p>
+ Да! Просто оформите заказы на&nbsp;нужную сумму и&nbsp;отправьте
+ нам письмо на&nbsp;support@couturebook.ru — и&nbsp;ваш статус
+ будет восстановлен.
+ </p>
+								</div>
+							</div>
+						</li>
+						<li class="cb-faq-item">
+							<label class="cb-faq-item-head">
+								<h3>Что&nbsp;такое цветопроба и&nbsp;как заказать ее бесплатно?</h3>
+								<input type="checkbox">
+								<span class="cb-icon icon-arrow"></span>
+							</label>
+							<div class="cb-faq-item-answer">
+								<div class="cb-faq-item-answer-inner">
+									<p>
+ Цветопроба — это тестовый отпечаток, чтобы&nbsp;вы могли
+ точно проверить, как&nbsp;будет выглядеть изображение в&nbsp;печати. Вам доступно 4 бесплатные цветопробы в&nbsp;год.
+ </p>
+								</div>
+							</div>
+						</li>
+						<li class="cb-faq-item">
+							<label class="cb-faq-item-head">
+								<h3>
+ Какие бонусы я получаю на&nbsp;старте участия в&nbsp;программе?
+ </h3>
+								<input type="checkbox">
+								<span class="cb-icon icon-arrow"></span>
+							</label>
+							<div class="cb-faq-item-answer">
+								<div class="cb-faq-item-answer-inner">
+									<p>
+ Сразу после&nbsp;одобрения заявки — доступ ко&nbsp;всем
+ преимуществам: скидки до&nbsp;35%, цветопробы, портфолио и&nbsp;каталоги по&nbsp;специальной цене.
+ </p>
+								</div>
+							</div>
+						</li>
+					</ul>
+				</li>
+			</ul>
+		</div>
+	</section>
+	<div class="cb-seo container">
+		<div class="cb-seo-wrap">
+			<div class="cb-seo-column">
+				<h2>Программа привилегий для&nbsp;профессиональных фотографов</h2>
+				<p>Увеличить количество клиентов легко через&nbsp;грамотный подход к&nbsp;своему делу. Для&nbsp;профессионального фотографа это, в&nbsp;первую очередь, оформление работы под&nbsp;ключ. Премиальная фотокнига отлично справляется с&nbsp;этой задачей, а&nbsp;проект COUTURE BOOK и&nbsp;партнерская программа привилегий предлагают клиентам хороший сервис на&nbsp;выгодных условиях. Производство находится в&nbsp;Москве, доставляем готовые заказы транспортной компанией по&nbsp;всей России. Давайте вместе разберемся, как&nbsp;именно печатный формат влияет на&nbsp;вашу востребованность и&nbsp;почему это работает.</p>
+				<h2>Как&nbsp;фотографу увеличить количество заказов</h2>
+				<p>Востребованность специалиста зависит от&nbsp;многих факторов. Часто бывает так: качество фото на&nbsp;высоте, творческий подход очевиден, но&nbsp;желаемое увеличение потока клиентов не&nbsp;происходит. Что&nbsp;мешает получать стабильный объем работы, чтобы&nbsp;запись велась на&nbsp;месяц вперед?</p>
+				<p>Чаще всего фотосессия планируется под&nbsp;ключевые события: свадьба, юбилей или&nbsp;выпускной. Основной мотив людей — сохранить воспоминания. Любой заказчик хочет получить красивые кадры, чтобы&nbsp;погружаться в&nbsp;атмосферу праздника и&nbsp;с гордостью показывать каждый снимок близким.</p>
+				<p>Важную роль играет то, в&nbsp;каком формате вы отдаете готовый заказ. Распространенный вариант — отправить ссылку на&nbsp;скачивание файлов или&nbsp;отдать стопку распечаток. Но&nbsp;для особых торжеств такой способ передачи материала не&nbsp;совсем подходит. К&nbsp;вам обратились, чтобы&nbsp;сохранить ценный день красиво и&nbsp;эстетично. Ссылка на&nbsp;облако редко вызывает яркие эмоции и&nbsp;может немного размыть ваш профессиональный статус.</p>
+				<p>Именно поэтому&nbsp;оформление съемки в&nbsp;печатный формат— это отличный рабочий инструмент. Фотокнига становится тем самым штрихом, который придает результату лоск и&nbsp;завершенность. Подобно тому, как&nbsp;стильный дизайн локации или&nbsp;правильно подобранная фотостудия меняют восприятие кадра, качественная книга меняет восприятие ваших услуг. Любое изображение на&nbsp;плотной бумаге смотрится глубже и&nbsp;фактурнее. Внешний вид напечатанных страниц всегда выигрывает, в&nbsp;сравнении с&nbsp;обычным альбомом.</p>
+				<p>Проект COUTURE BOOK создал все для&nbsp;того, чтобы&nbsp;печать стала удобной частью вашей работы. Партнерская программа продумана так, чтобы&nbsp;каждая привилегия помогала вам предлагать премиальный продукт и&nbsp;повышать лояльность аудитории. Вы получаете специальный статус, приятный бонус на&nbsp;старте, комфортные условия сотрудничества и, конечно, скидку на&nbsp;изготовление тиражей.</p>
+				<p>Ниже мы собрали 3 очевидных факта о&nbsp;печати фотокниг, которые объясняют, как&nbsp;этот формат помогает привлечь новых людей совершенно без&nbsp;дополнительных вложений в&nbsp;рекламу.</p>
+				<h2>Презентабельность</h2>
+				<p>Фотокнига всегда выглядит солиднее, чем&nbsp;обычный альбом с&nbsp;пластиковыми кармашками. Секрет кроется в&nbsp;целостности самого формата. У&nbsp;издания есть объем, приятная фактурная обложка и&nbsp;гармоничный дизайн, где&nbsp;каждое изображение логично дополняет историю. Такой вариант передачи материала отлично подходит для&nbsp;главных жизненных событий. Люди с&nbsp;радостью предпочитают заказывать печать после&nbsp;свадеб, семейных юбилеев, выпускных, таинства крещения или&nbsp;атмосферных новогодних съемок.</p>
+				<p>Даже&nbsp;небольшая детская фотосессия раскрывается совершенно иначе благодаря продуманному оформлению. Для&nbsp;заказчика напечатанная книга становится готовым семейным архивом и&nbsp;прекрасным подарком для&nbsp;близких. Отдавая заказ в&nbsp;таком виде, профессиональный фотограф проявляет искреннюю заботу о&nbsp;результате. Клиент чувствует это бережное отношение к&nbsp;своим фото, что&nbsp;естественно укрепляет доверие и&nbsp;повышает лояльность. А&nbsp;главное — специалиста с&nbsp;таким подходом хочется от&nbsp;души рекомендовать друзьям, что&nbsp;приводит к&nbsp;естественному увеличению количества новых обращений.</p>
+			</div>
+			<div class="cb-seo-column">
+				<h2>Высокое качество</h2>
+				<p>Благодаря профессиональной печати кадры смотрятся эффектно, напоминая иллюстрации в&nbsp;напоминая иллюстрации в&nbsp;художественных книгах или&nbsp;глянцевых журналах. На&nbsp;производстве COUTURE BOOK работают современные печатные машины, а&nbsp;финальная сборка доверена опытным мастерам переплетного дела. Плотная бумага приятна на&nbsp;ощупь и&nbsp;надежна. Книга сохранит первоначальную яркость десятилетиями, тогда как&nbsp;обычные распечатанные снимки могут со&nbsp;временем потускнеть или&nbsp;помяться.</p>
+				<p>Для&nbsp;специалиста всегда важна предсказуемость цвета. Чтобы&nbsp;вы были уверены в&nbsp;результате перед&nbsp;печатью большого проекта, мы добавили в&nbsp;программу привилегий тестовые цветопробы. А&nbsp;выбрать подходящие фактуры обложек, потрогать материалы и&nbsp;посмотреть образцы печати вживую всегда можно в&nbsp;нашем шоуруме на&nbsp;Зорге, 15. Передавая заказ в&nbsp;таком эстетичном формате, вы вручаете клиентам готовую семейную историю, ценность которой с&nbsp;годами будет только расти.</p>
+				<h2>Дизайн</h2>
+				<p>Большое преимущество печатного издания — возможность гибко подходить к&nbsp;пожеланиям заказчика. Вы можете предложить клиенту выбрать тактильно приятную фактуру обложки, определиться с&nbsp;оттенком материалов и&nbsp;добавить индивидуальное тиснение. Чтобы&nbsp;процесс выбора был еще нагляднее, можно заказать каталог материалов и&nbsp;вживую согласовывать все детали с&nbsp;клиентами. Эксклюзивные фотокниги с&nbsp;полностью индивидуальным дизайном станут фирменным почерком ваших съемок.</p>
+				<p>Получая на&nbsp;руки продуманную до&nbsp;мелочей фотокнигу, человек сразу считывает ваш профессионализм и&nbsp;внимательное отношение к&nbsp;его истории. Такой уровень сервиса вызывает естественное желание возвращаться к&nbsp;вам на&nbsp;новые съемки. К&nbsp;тому же, часто одной книгой дело не&nbsp;ограничивается: красивое издание хочется подарить родителям или&nbsp;близким родственникам. В&nbsp;таких случаях возможность заказывать печать дополнительных экземпляров или&nbsp;небольших тиражей в&nbsp;рамках нашей программы привилегий становится самым удобным и&nbsp;выгодным решением для&nbsp;фотографа.</p>
+				<h2>Фотокниги от&nbsp;COUTURE BOOK</h2>
+				<p>Печать отснятого материала — особенный момент для&nbsp;любого автора. Приятно держать в&nbsp;руках готовое издание, перелистывать плотные страницы и&nbsp;наблюдать, как&nbsp;отдельные кадры складываются в&nbsp;красивую осязаемую историю. Такой процесс отлично мотивирует снимать дальше, искать свежие ракурсы и&nbsp;смело экспериментировать. Искренняя любовь к&nbsp;деталям помогает легко воплощать самые интересные творческие задумки.</p>
+				<p>Проект COUTURE BOOK забирает на&nbsp;себя всю производственную рутину, освобождая часы для&nbsp;любимого дела и&nbsp;живого общения на&nbsp;съемках. Внимательный контроль качества печати и&nbsp;удобная программа лояльности делают профессиональное взаимодействие по-настоящему комфортным. Двери клуба всегда открыты для&nbsp;авторов, готовых создавать красивые книги, которыми действительно хочется гордиться.</p>
+			</div>
+		</div>
+		<div class="widget-container" data-hash="4e74d82d0716ee26af72af8689d9e6d3">
+          Toggle SEO
+        </div>
+	</div>
+</div>
+<script>
+    document.querySelectorAll(".container-widget").forEach((widget) => {
+      let newWidgetProducts = document
+        .querySelector("#widget-catalog-tab-content")
+        .content.cloneNode(true);
+      let h2 = document.createElement("h2");
+      h2.innerHTML = widget.querySelector("h2").innerHTML;
+
+      widget
+        .querySelectorAll(".widget-products .category-block")
+        .forEach((product) => {
+          let newProductTemplate = document
+            .querySelector("#product-card")
+            .content.cloneNode(true);
+
+          let title = product.querySelector(".category-title").innerText.trim(),
+            price = product.querySelector(".price").childNodes[0].nodeValue.trim(),
+            srcDefault = product.querySelectorAll(".preview-image")[0].src,
+            srcHover = product.querySelectorAll(".preview-image")[1] ? product.querySelectorAll(".preview-image")[1].src : srcDefault
+            href = product.querySelector("a").href, 
+            tag = product.querySelector(".product-tag")?.innerText ? product.querySelector(".product-tag").innerText : "";
+
+          newProductTemplate.querySelector(".cb-product-card__title").innerText = title;
+          newProductTemplate.querySelectorAll("img")[0].src = srcDefault;
+          if (newProductTemplate.querySelectorAll("img")[1]) {
+             newProductTemplate.querySelectorAll("img")[1].src = srcHover;
+          }
+          newProductTemplate.querySelector(".cb-product-card__price").innerText = `${price.replace(".00", "")} ₽`;
+          newProductTemplate.querySelector("a").href = href;
+          newProductTemplate.querySelector(".cb-product-card__tag").innerText = tag;
+          newWidgetProducts.querySelector(".cb-widget-content-wrap").before(h2);
+          newWidgetProducts
+            .querySelector(".cb-widget-content-wrap")
+            .append(newProductTemplate);
+        });
+
+      widget.after(newWidgetProducts);
+    });
+  </script>
+<link href="/css/catalog-page.css" rel="stylesheet">
+<script src="/js/catalog-page.js"></script>

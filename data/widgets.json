@@ -451,5 +451,30 @@
     "noDefaultStyle": false,
     "createdAt": "2026-12-22T08:54:39.031Z",
     "type": "faq"
+  },
+  {
+    "id": "local-65bdf293-81a2-4a25-8b93-47382a84359f",
+    "title": "Начните сегодня — COUTURE CLUB",
+    "cmsId": null,
+    "hash": "dbc3ded4efb950b9ad8e0aed837a9a53",
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-23T14:36:45.063Z"
+  },
+  {
+    "id": "local-0d6a72c2-c07d-4cd2-86fe-e983ea0f164b",
+    "title": "Индивидуальное тиснение - клише",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-24T08:37:03.790Z",
+    "type": "faq"
+  },
+  {
+    "id": "local-cliche-request",
+    "title": "Заявка на изготовление индивидуального клише",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-24T13:22:13.655Z"
   }
 ]

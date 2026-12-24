@@ -13,11 +13,25 @@ export function blockBundle(block) {
   return nodes;
 }
 
+export function faqNeighbor(block){
+  if(!block?.matches('.cb-idea-faq > div > .widget-container:only-child')) return null;
+  const column=block.parentElement,row=column.parentElement;
+  if(row.children.length!==2) return null;
+  const other=column.nextElementSibling || column.previousElementSibling;
+  return other.querySelector(':scope > .widget-container:only-child');
+}
+
 export function reorderBlocks(blocks,from,to,side){
   if(!Number.isInteger(from)||!Number.isInteger(to)||!['before','after'].includes(side)) return false;
   const block=blocks[from],target=blocks[to];
   if(!block||!target||block===target||block.ownerDocument!==target.ownerDocument) return false;
   if(block.contains(target)||target.contains(block)) return false;
+  if(faqNeighbor(block)===target){
+    const column=block.parentElement,other=target.parentElement;
+    if(side==='before') other.before(column);
+    else other.after(column);
+    return true;
+  }
   const moving=blockBundle(block), anchor=blockBundle(target);
   if(side==='before'){
     if(anchor[0].previousElementSibling===moving.at(-1)) return false;

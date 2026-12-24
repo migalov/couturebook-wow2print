@@ -1,0 +1,102 @@
+/* Only the dictionary on approved pages enables this layer.
+   Keep the CMS grid, visibility, slider and fallback title rules intact.
+   Layered important declarations outrank instance-specific CMS resets. */
+@layer cb-product-cards {
+  html.cb-product-cards :is(
+    .cb-native-catalog__grid,
+    .cb-fotoknigi .bg-content-site .widget-products__items,
+    .cb-status-related,
+    #cb-photocards-archive-widget,
+    .cb-idea-tabs,
+    .widget-products-473, .widget-products-504,
+    .site-widget-instance:is([data-widget-id="505"], [data-widget-id="515"], [class*="cb-products-"]),
+    .cb-ui-products
+  ) .category-block {
+    --cb-card-ink: #231f20;
+    --cb-card-muted: #848381;
+    --cb-card-bronze: #98825f;
+    --cb-card-body: Inter, Arial, sans-serif;
+    --cb-card-display: Font2Light, "TT Livret Display", Georgia, serif;
+    --cb-card-title: clamp(22px, 1.95vw, 26px);
+    --cb-card-leading: 1.13;
+    --cb-card-label: 11px;
+    --cb-card-tracking: .12em;
+    --cb-card-caption: 13px;
+    --cb-card-price: 16px;
+    --cb-card-image-gap: 14px;
+
+    & :is(.card-image, .category-block-images:not(:has(.card-image))):not(.card-image .category-block-images) {
+      margin: 0 0 var(--cb-card-image-gap) !important;
+      background: #f2f2f3 !important;
+      border-radius: 0 !important;
+      overflow: hidden !important;
+    }
+    & :is(.card-image, .category-block-images) img {
+      object-fit: cover !important;
+      transition: opacity .25s !important;
+    }
+    & :is(.card-image, .category-block-images) img + img { opacity: 0 !important }
+    @media (hover: hover) {
+      &:hover :is(.card-image, .category-block-images) img + img { opacity: 1 !important }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      & :is(.card-image, .category-block-images) img { transition: none !important }
+    }
+    & .product-tag {
+      color: var(--cb-card-bronze) !important;
+      font: 400 10px/1.5 var(--cb-card-body) !important;
+      letter-spacing: .13em !important;
+      text-transform: uppercase !important;
+    }
+    & :is(.cb-book-collection, .cb-card-override > span, .cb-ui-products__collection) {
+      margin: 0 0 6px !important;
+      color: var(--cb-card-bronze) !important;
+      font: 400 var(--cb-card-label)/1.5 var(--cb-card-body) !important;
+      letter-spacing: var(--cb-card-tracking) !important;
+      text-transform: uppercase !important;
+    }
+    & :is(.cb-book-name, .category-title, .cb-card-override > a, .cb-ui-products__name) {
+      margin: 0 !important;
+      color: var(--cb-card-ink) !important;
+      font: 300 var(--cb-card-title)/var(--cb-card-leading) var(--cb-card-display) !important;
+      text-decoration: none !important;
+      overflow-wrap: anywhere !important;
+      &:hover { color: #8b714e !important }
+    }
+    & :is(.cb-book-description, .additional-description, .cb-card-override > p, .cb-ui-products__description) {
+      margin: 6px 0 0 !important;
+      color: var(--cb-card-muted) !important;
+      font: 400 var(--cb-card-caption)/1.45 var(--cb-card-body) !important;
+    }
+    & .cb-production-date {
+      margin: 4px 0 0 !important;
+      color: var(--cb-card-muted) !important;
+      font: 400 var(--cb-card-caption)/1.45 var(--cb-card-body) !important;
+      & strong { font-weight: 700 !important }
+    }
+    & .product-min-price-container {
+      padding-top: 12px !important;
+      color: var(--cb-card-ink) !important;
+    }
+    & :is(.product-min-price-container .text-3, .cb-ui-products__price) {
+      color: var(--cb-card-ink) !important;
+      font: 400 var(--cb-card-price)/1.5 var(--cb-card-display) !important;
+    }
+    & .cb-installments {
+      margin: 0 0 0 6px !important;
+      color: var(--cb-card-muted) !important;
+      font: 400 14px/1.45 var(--cb-card-body) !important;
+    }
+    @media (max-width: 767px) {
+      --cb-card-title: 18px;
+      --cb-card-leading: 1.2;
+      --cb-card-label: 9px;
+      --cb-card-tracking: .08em;
+      --cb-card-caption: 12px;
+      --cb-card-price: 15px;
+      --cb-card-image-gap: 12px;
+      & .product-tag { font-size: 9px !important }
+      & .cb-installments { margin: 2px 0 0 !important; font-size: 12px !important }
+    }
+  }
+}

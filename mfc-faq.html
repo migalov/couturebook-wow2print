@@ -1,0 +1,953 @@
+<style>
+  body {
+    overflow: visible !important;
+  }
+
+  .container.container-breadcrumb,
+  .heading-line {
+    display: none;
+  }
+
+  .mpp-faq-page-content .mpp-faqs {
+    margin: 2rem 0 0;
+    max-width: none !important;
+  }
+
+  .mpp-faq-page__title[data-astro-cid-6kmwghhu] {
+    font-size: 1.25rem;
+    text-align: center;
+    font-weight: 500;
+    grid-area: t;
+    position: sticky;
+    background-color: #fff
+  }
+
+  @media (max-width: 992px) {
+    .mpp-faq-page__title[data-astro-cid-6kmwghhu] {
+      padding: 1em 0;
+      position: sticky;
+      top: 150px;
+      text-align: left
+    }
+  }
+
+  @media (max-width: 768px) {
+    .mpp-faq-page__title[data-astro-cid-6kmwghhu] {
+      top: 127px
+    }
+  }
+
+  @media (min-width: 992px) {
+    .mpp-faq-page__title[data-astro-cid-6kmwghhu] {
+      position: static
+    }
+  }
+
+  @media (min-width: 992px) {
+    .mpp-faq-page[data-astro-cid-6kmwghhu] {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-gap: 0 1.25rem;
+      grid-template-areas: "t t t t t t t t""anc anc cont cont cont cont cont ."
+    }
+  }
+
+  .mpp-faq-page-anchors[data-astro-cid-6kmwghhu] {
+    display: flex;
+    flex-flow: row;
+    overflow-x: auto;
+    gap: 1.25rem;
+    position: sticky;
+    top: 191px;
+    padding: 0 0 1rem;
+    background-color: #fff
+  }
+
+  @media (min-width: 768px) {
+    .mpp-faq-page-anchors[data-astro-cid-6kmwghhu] {
+      top: 205px
+    }
+  }
+
+  @media (min-width: 992px) {
+    .mpp-faq-page-anchors[data-astro-cid-6kmwghhu] {
+      top: calc(159px + 2rem);
+      display: flex;
+      flex-direction: column;
+      align-self: start;
+      grid-area: anc;
+      margin: 2rem 0 0;
+    }
+  }
+
+  .mpp-faq-page-content[data-astro-cid-6kmwghhu] {
+    grid-area: cont
+  }
+
+  .mpp-faq-page-anchor[data-astro-cid-6kmwghhu] {
+    display: inline-block;
+    padding: .7em 1em;
+    text-align: center;
+    white-space: nowrap
+  }
+
+  @media (min-width: 992px) {
+    .mpp-faq-page-anchor[data-astro-cid-6kmwghhu] {
+      white-space: normal
+    }
+  }
+
+  .mpp-faq-page-anchor[data-astro-cid-6kmwghhu].btn {
+    border-color: #f0f0f0;
+    border-radius: 15px;
+    background-color: #f0f0f0;
+    font-size: .75rem;
+    font-weight: 700;
+    color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center
+  }
+
+  .mpp-faq-page-anchor[data-astro-cid-6kmwghhu].btn:hover,
+  .mpp-faq-page-anchor[data-astro-cid-6kmwghhu].btn.active {
+    background-color: #f3704e;
+    color: #fff
+  }
+
+  .mpp-faqs-list-item-answer p,
+  .mpp-faqs-list-item-answer li,
+  .mpp-faqs-list-item-answer strong {
+    font-size: .875rem
+  }
+
+  .mpp-faqs-list-item-answer p:has(+ul) {
+    margin: .3em 0
+  }
+  
+  .mpp-faqs-list-item-answer p > a {
+  	color: var(--primaryColor);
+  }
+
+  .mpp-faqs-list-item-answer li {
+    padding: 0 0 0 1em;
+    position: relative
+  }
+  
+  .mpp-faqs-list-item-answer ul:has(+ p) {
+    margin: 0 0 .5em;
+  }
+
+  .mpp-faqs-list-item-answer li:before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 3px;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--blackColor)
+  }
+
+  .mpp-faqs-list-item-lable svg {
+    width: 21px;
+    height: 15px
+  }
+
+  .mpp-faqs-list-item-lable svg path {
+    stroke-width: 1px
+  }
+
+  .mpp-faqs-list-item-checkbox:checked~.mpp-faqs-list-item-lable>svg {
+    transform: rotate(180deg)
+  }
+
+  .mpp-faqs-list-item-checkbox:checked~.mpp-faqs-list-item-lable path {
+    stroke: #f3704e
+  }
+
+  .mpp-faqs[data-astro-cid-al2ca2vr] {
+    max-width: 475px;
+    margin: 1rem auto 0
+  }
+
+  @media (min-width: 768px) {
+    .mpp-faqs[data-astro-cid-al2ca2vr] {
+      margin: 2rem auto 0
+    }
+  }
+
+  .mpp-faqs[data-astro-cid-al2ca2vr] h2[data-astro-cid-al2ca2vr] {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 1em
+  }
+
+  .mpp-faqs-list[data-astro-cid-al2ca2vr] {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem
+  }
+
+  .mpp-faqs-list-item[data-astro-cid-al2ca2vr]:not(:last-child) {
+    border-bottom: 1px solid rgba(0, 0, 0, .4)
+  }
+
+  .mpp-faqs-list-item[data-astro-cid-al2ca2vr] h3[data-astro-cid-al2ca2vr] {
+    font-family: Montserrat, sans-serif;
+    font-size: .875rem;
+    font-weight: 600;
+    margin: 0 1em 0 0
+  }
+
+  .mpp-faqs-list-item-lable[data-astro-cid-al2ca2vr] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 1em;
+    cursor: pointer
+  }
+
+  .mpp-faqs-list-item-answer[data-astro-cid-al2ca2vr] {
+    max-height: 0;
+    overflow: hidden
+  }
+
+  .mpp-faqs-list-item-checkbox[data-astro-cid-al2ca2vr]:checked~.mpp-faqs-list-item-answer[data-astro-cid-al2ca2vr] {
+    max-height: 9999px;
+    margin: 0 0 1rem
+  }
+
+  .mpp-faqs-list-item-checkbox[data-astro-cid-al2ca2vr]:checked~.mpp-faqs-list-item-lable[data-astro-cid-al2ca2vr]>h3[data-astro-cid-al2ca2vr] {
+    color: #f79767
+  }
+</style><div class="mpp-faq-page" data-astro-cid-6kmwghhu>
+  <h1 class="mpp-faq-page__title" data-astro-cid-6kmwghhu>Общие вопросы</h1>
+  <ul class="mpp-faq-page-anchors" data-astro-cid-6kmwghhu>
+    <li data-astro-cid-6kmwghhu>
+      <a class="btn btn-default mpp-faq-page-anchor" href="#kak-zakazat" data-astro-cid-6kmwghhu>Как заказать?</a>
+    </li>
+        <li data-astro-cid-6kmwghhu>
+      <a class="btn btn-default mpp-faq-page-anchor" href="#lichnyi-kabinet" data-astro-cid-6kmwghhu>Личный кабинет</a>
+    </li>
+    <li data-astro-cid-6kmwghhu>
+      <a class="btn btn-default mpp-faq-page-anchor" href="#zakaz" data-astro-cid-6kmwghhu>Заказ</a>
+    </li>
+    <li data-astro-cid-6kmwghhu>
+      <a class="btn btn-default mpp-faq-page-anchor" href="#usluga-soberem-fotoknigu" data-astro-cid-6kmwghhu>Услуга «Соберем фотокнигу»</a>
+    </li>
+    <li data-astro-cid-6kmwghhu>
+      <a class="btn btn-default mpp-faq-page-anchor" href="#podarochnyi-sertifikat" data-astro-cid-6kmwghhu>Подарочный сертификат</a>
+    </li>
+    <li data-astro-cid-6kmwghhu>
+      <a class="btn btn-default mpp-faq-page-anchor" href="#dostavka-i-sroki" data-astro-cid-6kmwghhu>Доставка и сроки</a>
+    </li>
+    <li data-astro-cid-6kmwghhu>
+      <a class="btn btn-default mpp-faq-page-anchor" href="#onlain-redaktor" data-astro-cid-6kmwghhu>Онлайн-редактор</a>
+    </li>
+    <li data-astro-cid-6kmwghhu>
+      <a class="btn btn-default mpp-faq-page-anchor" href="#kachestvo-pechati" data-astro-cid-6kmwghhu>Качество печати</a>
+    </li>
+
+  </ul>
+  <div class="mpp-faq-page-content" data-astro-cid-6kmwghhu>
+    <section id="kak-zakazat" class="mpp-faqs" data-astro-cid-al2ca2vr>
+      <h2 data-astro-cid-al2ca2vr>Как заказать?</h2>
+      <ul class="mpp-faqs-list" data-astro-cid-al2ca2vr>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-16" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-16" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Какая фотокнига мне подойдет? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <ul>
+              <li>
+                <a href="/soft-cover">
+                  <strong>Фотокниги с мягкой обложкой</strong>
+                </a> – это журнальный вариант, отличный выбор для оформления ярких моментов из путешествий, повседневных снимков или создания оригинальных подарков для друзей
+              </li>
+              <li>
+                <a href="/fotooblozhka">
+                  <strong>Фотокниги с твердой обложкой</strong>
+                </a> – прочные и долговечные издания для ценных моментов жизни, которые вы захотите сохранить на долгие годы
+              </li>
+              <li>Фотокниги с тканевой обложкой – элегантный вариант альбома с приятной <a href="/fabric">
+                  <strong>на ощупь обложкой из ткани</strong>
+                </a> для тех, кто ищет особенный подарок для близких или хочет сохранить воспоминания в великолепном издании </li>
+              <li>
+                <a href="/fotoknigi-nashi-istorii-o">
+                  <strong>Фотокниги в обложке из экокожи</strong>
+                </a> – это яркая тактильная серия книг с уникальным дизайном обложки из итальянской экокожи – для всех значимых моментов жизни, от истории любви до рождения малыша и удивительных путешествий. Семейная летопись в фотокнигах украсит ваш дом, сохранит надежно фотографии или станет прекрасным подарком для близких
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-20" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-20" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Сколько фото можно добавить в книгу? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>В наших фотокнигах можно разместить разное количество фотографий, в зависимости от типа книги и количества страниц. </p>
+            <p>В книги с переплетом Layflat вы сможете добавить от 6 до 24 фотографий и от 20 до 100 фотографий в книге с тонкими страницами. В редакторе подберите нужные шаблоны для вашей фотоистории. Определите, располагать по одной фотографии на странице или сразу по несколько. </p>
+            <p>Для примера: в фотокнигу на 20 страниц можно включить приблизительно от 20 до 40 снимков. Также к фотографиям вы можете добавить надписи, выбирая шаблоны с текстом. Подробнее о том, сколько фотографий подойдет для каждого варианта, указано в описании наших продуктов </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-21" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-21" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Как заказать фотокнигу?</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <!--<p>
+                <strong>5 простых шагов:</strong>
+            </p>-->
+            <ul>
+              	<li>Зарегистрируйтесь или войдите в личный кабинет, чтобы ваш проект сохранился автоматически</li>
+				<li>Выберите интересующую вас фотокнигу</li>
+				<li>Перейдя на товарную страницу, выберите параметры и нажмите "Заказать фотокнигу"</li>
+				<li>Вы автоматически попадете в онлайн-редактор, где происходит процесс верстки фотокниги</li>
+				<li>Используйте разные шаблоны: с несколькими фотографиями на развороте, чтобы вместить больше фото, а также с текстом, чтобы вписать историю момента.</li>
+                <li>Как только вы собрали фотокнигу и убедились, что все верно, добавьте проект в корзину</li>
+                <li>Перейдите на оформление заказа: выберите способ получения, заполните свои данные и оплатите</li>
+                <li>Как только ваш заказ будет готов, вам придет уведомление на почту и смс</li>
+              <!--<li>Выберите на сайте фотокнигу или фотопродукт по тематике ваших фотографий и по вашему вкусу. </li>
+              <li>Определитесь с параметрами: цвет ткани, типом бумаги, задайте количество страниц. </li>
+              <li>Нажмите на кнопку «Заказать» </li>
+              <li>В конструкторе расставьте фотографии в нужном порядке, добавьте подписи, тексты, цитаты. </li>
+              <li>Проверьте ваш проект и отправьте в печать </li>-->
+            </ul>
+            <p>Для вашего удобства – <a href="/kak-oformit-zakaz">пошаговая инструкция по оформлению фотокниги.</a></p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-22" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-22" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Вы можете оцифровать мои фото? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>К сожалению, в нашем фотосервисе такой услуги нет. Но вы можете самостоятельно оцифровать изображения. Для этого вам понадобится смартфон с хорошей камерой. Расположите печатное фото у источника естественного света, например, у окна и отсканируйте с помощью приложения Фотосканер от Google в телефоне. Также вы можете использовать камеру смартфона или фотоаппарата, чтобы перефотографировать ретро-кадры. </p>
+            <p>Для более детальной инструкции по переводу изображения в электронный формат ознакомьтесь с рекомендациями в нашем блоге. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-23" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-23" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Как хранить фотокнигу?</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Для сохранения исходного качества фотокниги в разместите её в сухом месте на ровной поверхности, подальше от влаги и солнечных лучей, а также от батарей в зимнее время. Избегайте резких перепадов температуры и влажности, не кладите на нее тяжелые предметы и не используйте толстые закладки, чтобы не деформировать страницы. Лучше всего просматривать крупные фотокниги на столе. Для очистки обложки используйте сухую мягкую ткань, избегайте абразивных и агрессивных чистящих средств. </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section id="lichnyi-kabinet" class="mpp-faqs" data-astro-cid-al2ca2vr>
+      <h2 data-astro-cid-al2ca2vr>Возможности личного кабинета</h2>
+      <ul class="mpp-faqs-list" data-astro-cid-al2ca2vr>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-49" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-49" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Регистрация</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Для регистрации кликните на кнопку «Войти» в правом верхнем углу сайта, введите адрес электронной почты и пароль. </p>
+            <p>После регистрации вы получите уведомление на почту. В личном кабинете будут храниться все ваши проекты. Просматривайте их с любого устройства, вносите правки, отправляйте в печать – с компьютера, смартфона, планшета. </p>
+            <p>Для регистрации на нашем сайте вы можете использовать российские номера телефонов или почтовые ящики российских сервисов (например @mail.ru, @yandex.ru и другие)</p>
+            <p>Использование иностранной электронной почты (например, @gmail.com, @icloud.com и другие) для регистрации на нашем сайте недоступно. по причине вступление в силу закона № 199-ФЗ"</p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-48" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-48" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Возможности аккаунта</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>В вашем аккаунте на сайте МоиФотоСтраницы есть все для создания фотокниг и творческой работы над проектами: </p>
+            <ul>
+              <li>галереи ваших фотографий </li>
+              <li>созданные вами проекты и шаблоны для создания новых макетов из </li>
+              <li>оформленных ранее </li>
+              <li>история заказов </li>
+              <li>баланс бонусного счета, которым вы сможете оплачивать заказы </li>
+              <li>информация о подарочных сертификате и его номинале </li>
+              <li>доступ к реферальной программе «пригласи друга» </li>
+            </ul>
+            <p>Меняйте макет по своему вкусу в любой момент и с любого устройства, подписывайтесь на вдохновляющие новости и акции от бренда МоиФотоСтраницы. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-50" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-50" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Синхронизация проектов на разных устройствах </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Вы можете редактировать вашу фотокнигу на любом устройстве – компьютер, смартфон или планшет. </p>
+            <p>Перед началом работы, зарегистрируйтесь на сайте и войдите в личный кабинет. Все проекты и заказы будут храниться в вашем личном кабинете. Используйте вкладку «Проекты», чтобы вернуться к макету в любое время. </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section id="zakaz" class="mpp-faqs" data-astro-cid-al2ca2vr>
+      <h2 data-astro-cid-al2ca2vr>Вопросы по заказу</h2>
+      <ul class="mpp-faqs-list" data-astro-cid-al2ca2vr>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-18" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-18" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Как получить кешбэк 12%?</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <ol>
+              <li>В приложении банка открой раздел «Кешбэк у партнеров» и найди МоиФотоСтраницы</li>
+              <li>Перейди на наш сайт</li>
+              <li>Сделай заказ и оплати заказ картой Т-Банка</li>
+            </ol>
+            <p>Кешбэк 12% придет в дату следующей выписки. Подробные условия уточняйте на сайте банка.</p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-18" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-18" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Вопросы по заказу</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Ваш заказ можно отменить до его отправки в печать. Для этого обратитесь к нашему менеджеру, и он проверит текущий статус. </p>
+            <p>Если заказ уже находится в процессе печати, его остановка невозможна из-за автоматизации полиграфических процессов. Рекомендуем тщательно проверять проект до отправки, чтобы избежать ошибок. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-19" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-19" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Изменение данных доставки </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Ваши заказы по всей России мы отправляем с помощью транспортной компании СДЕК. Всю информацию о доставке, включая трек-номер, вы получите в смс и в электронном письме, которое придет вам после передачи заказа курьерской службе. Если нужно отследить заказ или внести изменения в адрес в пределах одного города, вы можете сделать это через поддержку СДЕК. Обновить данные получателя или адрес в пределах страны возможно с помощью менеджеров поддержки сервиса МоиФотоСтраницы. Напишите нам на <a href="mailto:support@myphotopages.ru">support@myphotopages.ru</a>, мы обязательно поможем! </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-25" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-25" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Где сейчас заказ</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>О статусе заказа вы можете узнать в личном кабинете на сайте. Также на каждом этапе – от оплаты до отправки в печать – по указанному при регистрации адресу электронной почты. Когда заказ будет готов, вы получите уведомление на почту и по смс. Если вы оформили доставку, письмо с трек-номером придет на email и по смс после передачи заказа в транспортную службу. </p>
+            <p>Если уведомления не приходят, проверьте, пожалуйста, папку «Спам» и сообщите менеджеру о проблеме. Наша поддержка всегда проконсультирует, подскажет статус заказа и поможет решить любой вопрос. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-24" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-24" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Что делать, если фотопродукт пришел с браком? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <!--<p>Нам очень жаль, что вы получили продукт с браком. Обращаем внимание, что при получении товара важно сразу проверить его качество. Если возникла ситуация брака с вашим заказом, в течение 2-х дней напишите менеджеру поддержки, приложите фотографии дефекта. В течение 5 рабочих дней мы рассмотрим вашу заявку и предложим решение. </p>
+            <p>Решение о возврате средств или перепечатке фотопродукта принимается индивидуально, учитывая ваши пожелания. <br>Вне зависимости от способа оплаты и доставки бракованный товар потребуется вернуть. </p>
+            <p>По истечении двух дней после приёмки книги претензии по качеству, к сожалению, принять не сможем. </p>
+            <p>
+              <strong>Что считать производственным браком? </strong>
+            </p>-->
+            <p>
+              <a href="/gost_poligrafiya.pdf">
+                <strong>Полиграфия</strong>
+              </a> – сложное высокотехнологичное производство. При изготовлении полиграфической продукции технические проблемы с оборудованием и сбои могут привести к возникновению брака.
+            </p>
+            <p>Если вы получили заказ с деффектом, просим вас заполнить форму на странице <a href="/report-defect"><b>"Если вы столкнулись с браком"</b></a> находящейся в меню помочь на сайте</p>
+            <!--<p>
+              <strong>Производственным браком считается:</strong>
+            </p>
+            <ul>
+              <li>Несовмещение красок (более 0,5 мм); </li>
+              <li>Марашки – дефекты печати в виде мелких, визуально-заметных на оттиске следов краски, печатных элементов, которых нет в макете, или отсутствия элементов изображения; </li>
+              <li>Полошение цвета в плашечных заливках (полосы на странице) </li>
+              <li>Физические повреждения, царапины на страницах, капли клея; </li>
+              <li>Неправильный переворот и, как следствие, несовпадение лица и оборота изделия; </li>
+              <li>Неверная компоновка страниц; <br>Неправильная или неровная подрезка книжного блока (заметны контрольные метки на краях); </li>
+              <li>Неправильная или неровная фальцовка и биговка; </li>
+              <li>Выпадение отдельных страниц при плохой склейке или отсутствии скобок; </li>
+              <li>Раскол блока по длине корешка; </li>
+              <li>Несоответствие готового изделия техническому заданию. </li>
+            </ul>
+            <p>
+              <strong>Производственным браком не является: </strong>
+            </p>
+            <ul>
+              <li>Несовпадение цвета отпечатанных изображений цвету фотографий на мониторе, если он неоткалиброван в течение 3 месяцев от даты отправки в печать; </li>
+              <li>Использование фотографий низкого разрешения в присланном на печать макете; </li>
+              <li>Нечеткость отпечатанных изображений, вызванная недостаточной обработкой изображений, используемых в макете; </li>
+              <li>Использование не сертифицированных шрифтов при создании макета </li>
+            </ul>-->
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section id="usluga-soberem-fotoknigu" class="mpp-faqs" data-astro-cid-al2ca2vr>
+      <h2 data-astro-cid-al2ca2vr>Вопросы по услуге «Соберем фотокнигу»</h2>
+      <ul class="mpp-faqs-list" data-astro-cid-al2ca2vr>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-26" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-26" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Как создать книгу с помощью услуги «Фотокнига за вас» </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Для оформления услуги <a href="/fotokniga-za-vas">«Соберем фотокнигу за вас»</a>, заполните заявку, прикрепите ссылку на архив фотографий и пожелания по макету. Дизайнер соберет макет вашей книги или фотопродукта, и после согласования менеджер передаст проект в ваш личный кабинет. Отправить фотокнигу в печать вы сможете самостоятельно в любой момент из личного кабинета. </p>
+            <p>Стоимость услуги любой фотокниги 1690₽ вне зависимости от количества страниц в книге или типа фотопродукта. </p>
+            <p>Услуга «Соберем фотокнигу за вас» несрочная, и если книга нужна вам к определенной дате, сообщите об этом менеджеру, он проконсультирует вас о наших возможностях. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-27" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-27" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Как передать фотографии дизайнеру? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Загрузите ваши фото в файлообменник, прикрепите ссылку на архив к заявке на услугу. Убедитеcь, что доступ к изображениям есть для других пользователей. </p>
+            <p>Если вам важна хронологическая последовательность фото в проекте, переименуйте ваши файлы в том порядке, в каком вы хотите их увидеть в макете. </p>
+            <p>После оформления заявки менеджер свяжется с вами для уточнения деталей проекта. В случае, если разместить отдельные фото в макете не получится, мы предложим вам подходящий вариант. <br>Воспользуйтесь инструкциями по размещению фотоархивов в нашем блоге – для <a href="/kak-zagruzit-foto-v-oblachnyy-servis-yandeks-disk">Яндекс.Диска</a>, <a href="/kak-zagruzit-foto-v-google-disk">Google Диска</a>, <a href="/kak-zagruzit-foto-v-oblako-icloud">ICloud</a>. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-28" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-28" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Проверяете ли вы макет на орфографические ошибки? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Специалисты фотосервиса МоиФотоСтраницы не проводят проверку орфографических ошибок и не производят исправления в присланном вами макете. Рекомендуем тщательно перепроверить проект перед отправкой в производство </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section id="podarochnyi-sertifikat" class="mpp-faqs" data-astro-cid-al2ca2vr>
+      <h2 data-astro-cid-al2ca2vr>Подарочный сертификат</h2>
+      <ul class="mpp-faqs-list" data-astro-cid-al2ca2vr>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-30" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-30" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Как заказать сертификат? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Вы можете заказать персонализированный сертификат к любому событию, празднику или без особого повода. Для этого на сайте выберите дизайн и сумму вашего подарка. Отправьте на свой email или напрямую получателю. Также вы можете приобрести печатный сертификат в дизайнерском конверте или подарочный комплект – сертификат с услугой «Фотокнига за вас». </p>
+            <p>Обратите внимание! Сертификат действителен в течение 12 месяцев, применяется однократно и не сочетается с другими акциями. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-29" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-29" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Как использовать сертификат? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>В личном кабинете необходимо ввести промокод, который указан на сертификате. Сумма номинала будет зачислена на ваш Баланс сертификата. <br>1 бонус = 1 рублю. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-31" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-31" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Продлить сертификат</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Если вы не успели воспользоваться вашим сертификатом, то вы можете обратиться в поддержку <a href="mailto:support@myphotopages.ru">support@myphotopages.ru</a> для обновления действия вашего проммокода. </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section id="dostavka-i-sroki" class="mpp-faqs" data-astro-cid-al2ca2vr>
+      <h2 data-astro-cid-al2ca2vr>Доставка и сроки</h2>
+      <ul class="mpp-faqs-list" data-astro-cid-al2ca2vr>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-33" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-33" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Сроки печати и доставки</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Мы придерживаемся заранее установленных временных рамок и гарантируем, что ваш заказ будет выполнен в фиксированные минимальные сроки, которые обеспечат высокое качество продукции. </p>
+            <p>Производство работает только в будние дни. </p>
+            <p>Сроки изготовления: </p>
+            <ul>
+              <li>Фотокниги в твердом переплете – 1 рабочий день </li>
+              <li>Фотокнига в твердом перпелете Layflat – 3 рабочих дня </li>
+              <li>Выпускные – от 3 рабочих дней </li>
+              <li>Фотографии – 1 рабочий день </li>
+              <li>Постер – 1 рабочий день </li>
+              <li>Календари – 1 рабочий день </li>
+              <li>Сертификат – отправляем электронный сертфиикат на почту в течение часа после оплаты в рабочее время офиса после оплаты или печатный сертификат в дизайнерском конверте через 2 рабочих дня. </li>
+            </ul>
+            <p>Готовый заказ вы можете забрать заказ из шоурума в Москве или оформить удобный вариант доставки – курьером или до пункта выдачи. Мы доставляем по всей России. Доставка по Москве – 1-2 рабочих дня, в Санкт-Петербург 2 рабочих дня, в другие города – от 2-х рабочих дней.</p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-32" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-32" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Когда я получу заказ, если сделаю его сегодня? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Срок изготовления в фотосервисе МоиФотоСтраницы – <strong>от 1 рабочего дня</strong>. <br>В карточке товара вы найдете дату готовности. Ориентировочный срок доставки в ваш город будет виден в корзине на этапе отправки заказа в печать. </p>
+            <p>Если вы не находите ваш город в списке, обратитесь, пожалуйста, к менеджеру, он сможет вас сориентировать и поможет завершить оформление заказа в печать. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-34" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-34" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Заказ нужен срочно</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Ускорить процесс изготовления заказа, к сожалению, мы не можем. Поскольку мы стремимся обеспечить высокое качество каждого продукта и точно выдерживаем технологические сроки при изготовлении. Однако мы отслеживаем сроки отгрузки, чтобы заказ был доставлен вовремя. </p>
+            <p>Курьерская служба доставляет заказы в фиксированные сроки – на это мы повлиять никак не можем. Но при возникновении вопросов, вы всегда можете обратиться к менеджеру поддержки СДЭК или сервиса МоиФотоСтраницы <a href="mailto:support@myphotopages.ru">support@myphotopages.ru</a>
+            </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-35" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-35" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Повреждения при доставке </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Если ваш фотопродукт был поврежден во время доставки, это ответственность перевозчика (транспортной компании или курьера). Однако мы готовы помочь в решении этой проблемы. Пожалуйста, свяжитесь нами по телефону <a href="tel:88007750861">8-800-775-0861</a> для консультации с менеджером и обсуждения возможной переделки продукта. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-36" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-36" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Пиковая загрузка производства </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>В сезон выпускных альбомов (май-июнь) и перед новогодними праздниками (декабрь) производство может находиться в состоянии пиковой загрузки. Сроки изготовления заказа могут быть увеличены на 1-2 рабочих дня. Учитывайте это, пожалуйста, при планировании </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="mpp-faqs" data-astro-cid-al2ca2vr>
+      <h2 data-astro-cid-al2ca2vr>Способы доставки</h2>
+      <ul class="mpp-faqs-list" data-astro-cid-al2ca2vr>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-37" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-37" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Доставка курьером</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Ваши заказы доставляются курьером СДЕК до двери – по всей России. При оформлении заказа и выборе варианта доставки укажите ваш адрес и особые пожелания. Если вашего города нет в списке, свяжитесь с нами. </p>
+            <p>
+              <strong>Какая стоимость доставки?</strong>
+              <br>Стоимость доставки до двери начинается <strong>от 450₽</strong> и варьируется в зависимости от региона.
+            </p>
+            <p>
+              <strong>Как осуществляется доставка? </strong>
+            </p>
+            <p>После отправки заказа вы получите письмо на почту и трек-номер для отслеживания заказа. Далее все уведомления вы будете получать от курьeрской службы. В день доставки вам придет смс-сообщение, а за час до приезда курьера к вам поступит звонок от робота – подтвердите доставку и ожидайте курьера. </p>
+            <p>
+              <strong>Возможна ли срочная доставка?</strong>
+            </p>
+            <p>Срочная доставка возможна только, если вы самостоятельно закажете курьера. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-38" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-38" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Доставка в пункт выдачи</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Ваши заказы доставляются курьером СДЕК до пунктов выдачи по России. При оформлении заказа и выборе варианта доставки укажите ваш адрес и особые пожелания. Если вашего города нет в списке, свяжитесь с нами. </p>
+            <p>
+              <strong>Какая стоимость доставки? </strong>
+            </p>
+            <p>Стоимость доставки до пунктов выдачи начинается от 450₽ и варьируется в зависимости от региона. </p>
+            <p>
+              <strong>Как осуществляется доставка? </strong>
+            </p>
+            <p>После отправки заказа вы получите письмо на почту и трек-номер для отслеживания заказа. Далее все уведомления вы будете получать от курьрской службы. В день доставки вам придет смс-сообщение, а за час до приезда курьера к вам поступит звонок от робота – подтвердите доставку и ожидайте курьера. </p>
+            <p>
+              <strong>Возможна ли срочная доставка? </strong>
+            </p>
+            <p>Срочная доставка возможна только, если вы самостоятельно закажете курьера. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-39" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-39" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Доставка за пределы России </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Международная доставку осуществляется компанией CDEK. Стоимость договорная. </p>
+            <p>ВАЖНО! Перед оформлением заказа с международной доставкой обязательно проконсультируйтесь с менеджерами проекта о возможности отправки заказа по электронной почте <a href="mailto:support@myphotopages.ru">support@myphotopages.ru</a>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section id="onlain-redaktor" class="mpp-faqs" data-astro-cid-al2ca2vr>
+      <h2 data-astro-cid-al2ca2vr>Частые вопросы по онлайн-редактору</h2>
+      <ul class="mpp-faqs-list" data-astro-cid-al2ca2vr>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-40" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-40" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Как сделать обложку без текста? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Для оформления обложки без названия, просто удалите надпись «Место для текста (необходимо заполнить)», оставив поле пустым. Так ваша обложка будет напечатана без подписи. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-41" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-41" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Как понять, что качество фото подходит для печати? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>В онлайн-редакторе 3 типа индикации по качеству изображения: </p>
+            <ul>
+              <li>зеленый цвет – с вашим фото все в порядке, снимок подходит для печати в данном формате альбома </li>
+              <li>желтый цвет – качества для печати недостаточно, но это некритично, результат, как правило, хороший </li>
+              <li>красный цвет – плохое качество изображения, фотографию необходимо заменить </li>
+            </ul>
+            <p>Рекомендуем перед сборкой макета удостовериться, что все фото, которые вы планируете добавить в альбом, весят не менее 1,5 Мб. Загружаемые в редактор изображения долюны быть в цветовом пространстве sRGB и не должны иметь дополнительные цветовые профили. </p>
+            <p>Заказы после оформления поступают на печать автоматически. Без дополнительных проверок. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-42" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-42" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Как сменить тип книги, если макет уже собран? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>В процессе оформления фотопродукта, вы можете менять параметры макета – количество страниц, бумагу, материал обложки. </p>
+            <p>К сожалению, в данный момент изменить формат выбранной фотокниги вы сможете только с потерей макета. Поэтому рекомендуем сначала определиться с продуктом и форматом издания и затем приступить к созданию проекта. Если вам трудно выбрать фотокнигу, менеджер поддержки поможет вам это сделать. </p>
+            <p>Мы приносим извинения за неудобства, и стремимся как можно скорее добавить функцию смены формата в наш редактор. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-43" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-43" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Можно ли поделиться макетом? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Вы можете поделиться своим проектом фотокниги с друзьями на любом этапе его создания. Для этого в правом углу редактора выберите «Поделиться». В новом окне вы сможете просмотреть проект, проверить и отправить по электронной почте себе или кому-либо еще. Для более удобной проверки деталей и надписей рекомендуем использовать компьютер. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-44" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-44" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Как менять шаблоны?</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>В разделе «Шаблоны» в левом нижнем углу редактора доступны все возможные варианты размещения фото. Увидеть шаблоны в полноэкранном режиме можно, нажав «развернуть» в нижнем правом углу экрана. Если захотите вернуться к стандартному виду, просто нажмите «свернуть». </p>
+            <p>При желании вы можете заменить выбранный шаблон, кликнув на другой в поле шаблонов. </p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-45" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-45" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Добавить подпись</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Используйте шаблоны с текстом для добавления подписей и цитат к вашей фотоистории. Нажмите на поле с текстом, чтобы сделать надпись, выбрать шрифт, размер, цвет, расстояние между строк и расположение текста на странице. При заполнении текстового поля используйте только русский или английский язык.</p>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-46" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-46" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Не хватает фотографий, что делать? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>Если фотографий для книги не хватает, можно использовать несколько креативных решений: </p>
+            <ul>
+              <li>Разделите книгу на тематические разделы с помощью цветных страниц в палитре МоиФотоСтраницы или полностью белых </li>
+              <li>Cоздайте страницы с общими воспоминаниями в интернете, например, скриншотами переписки или QR-кодами видеороликов, любимых музыкальных треков </li>
+              <li>Добавьте страницы с текстом без фото, где будут ваши воспоминания, цитаты, даты или короткие рассказы </li>
+            </ul>
+          </div>
+        </li>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-47" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-47" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Как изменить количество страниц? </h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p>В наших фотокнигах фиксированное количество страниц – 20, 40, 80 для книг с тонкими страницами и от 6 до 16 для книг с переплетом LayFlat. Если вы начали с 20 страниц и все фотографии не уместились в макет, поменяйте этот параметр на 40 или 80 страниц. </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+        <section id="kachestvo-pechati" class="mpp-faqs" data-astro-cid-al2ca2vr>
+      <h2 data-astro-cid-al2ca2vr>Качество печати</h2>
+      <ul class="mpp-faqs-list" data-astro-cid-al2ca2vr>
+        <li class="mpp-faqs-list-item" data-astro-cid-al2ca2vr>
+          <input class="mpp-faqs-list-item-checkbox" hidden type="checkbox" name="" id="faq-item-51" data-astro-cid-al2ca2vr>
+          <label class="mpp-faqs-list-item-lable" for="faq-item-51" data-astro-cid-al2ca2vr>
+            <h3 data-astro-cid-al2ca2vr>Что считать производственным браком?</h3>
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+              <path d="M1 1L6 6L11 1" stroke-width="2" stroke="black" stroke-opacity="0.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </label>
+          <div class="mpp-faqs-list-item-answer" data-astro-cid-al2ca2vr>
+            <p><strong>Полиграфия</strong> – сложное высокотехнологичное производство. При изготовлении полиграфической продукции технические проблемы с оборудованием и сбои могут привести к возникновению брака.</p>
+            <p><strong>Производственным браком считается:</strong></p>
+            <ul>
+              <li>Несовмещение красок (более 0,5 мм);</li>
+              <li>Марашки – дефекты печати в виде мелких, визуально-заметных на оттиске следов краски, печатных элементов, которых нет в макете, или отсутствия элементов изображения;</li>
+              <li>Полошение цвета в плашечных заливках (полосы на странице);</li>
+              <li>Физические повреждения, царапины на страницах, капли клея;</li>
+              <li>Неправильный переворот и, как следствие, несовпадение лица и оборота изделия;</li>
+              <li>Неверная компоновка страниц;</li>
+              <li>Неправильная или неровная подрезка книжного блока (заметны контрольные метки на краях);</li>
+              <li>Неправильная или неровная фальцовка и биговка;</li>
+              <li>Выпадение отдельных страниц при плохой склейке или отсутствии скобок;</li>
+              <li>Раскол блока по длине корешка;</li>
+              <li>Несоответствие готового изделия техническому заданию.</li>
+            </ul>
+            <p><strong>Производственным браком не является:</strong></p>
+            <ul>
+              <li>Несовпадение цвета отпечатанных изображений цвету фотографий на мониторе, если он неоткалиброван в течение 3 месяцев от даты отправки в печать;</li>
+              <li>Использование фотографий низкого разрешения в присланном на печать макете;</li>
+              <li>Нечеткость отпечатанных изображений, вызванная недостаточной обработкой изображений, используемых в макете;</li>
+              <li>Использование не сертифицированных шрифтов при создании макета.</li>
+              <li>Переполнение полей для текста, выход текста за границы обрезного формата страниц или наложением текста на фотографии.</li>
+            </ul>
+            <p>Для фотокниг мы применяем метод цифровой офсетной печати. Если на изображениях заметна растровая точка, это не является браком.</p>
+            <p>
+              <a href="/gost_poligrafiya.pdf">
+                <strong>Полиграфия</strong>
+              </a> – сложное высокотехнологичное производство. При изготовлении полиграфической продукции технические проблемы с оборудованием и сбои могут привести к возникновению брака.
+            </p>
+            <p>Если вы получили заказ с деффектом, просим вас заполнить форму на странице <a href="/report-defect"><b>"Если вы столкнулись с браком"</b></a> находящейся в меню помочь на сайте</p>
+            
+          </div>
+        </li>
+      </ul>
+    </section>
+    
+  </div>
+</div>
+<script>
+  const navLinks = document.querySelectorAll('.mpp-faq-page-anchor');
+  const anchors = document.querySelectorAll('a[href*="#"]');
+  const sections = document.querySelectorAll('section');
+  const clearActiveClass = () => {
+    navLinks.forEach(link => link.classList.remove('active'));
+  }
+  for (let anchor of anchors) {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      clearActiveClass();
+      const blockID = anchor.getAttribute('href').substr(1);
+      const coordsScrollY = document.getElementById(blockID).offsetTop - document.querySelector('.mpp-headers').clientHeight - (window.innerWidth < 992 ? 70 : 0);
+      window.scrollTo({
+        top: coordsScrollY,
+        behavior: "smooth",
+      });
+    });
+  }
+
+  function setActiveLink() {
+    sections.forEach((section, index) => {
+      const top = section.offsetTop - document.querySelector('.mpp-headers').clientHeight - (window.innerWidth < 992 ? document.querySelector('.mpp-faq-page-anchors').clientHeight : 0);
+      const bottom = top + section.clientHeight;
+      if (window.scrollY >= top && window.scrollY < bottom) {
+        clearActiveClass();
+        navLinks[index].classList.add('active');
+      }
+    });
+  }
+  window.addEventListener('load', setActiveLink);
+  window.addEventListener('scroll', setActiveLink);
+</script>

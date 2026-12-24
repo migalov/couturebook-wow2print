@@ -1,0 +1,34 @@
+<style>
+  .b24-form-header{display:none}
+  .request-bitrix:has(.b24-form input) ~ .form-placeholder{display:none}
+  .form-placeholder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;color:#62605d;font:13px/1.5 FontRegular,Arial,sans-serif}
+  .form-placeholder label{display:block;min-width:0}
+  .form-placeholder :is(input,textarea,select){display:block;margin-top:6px;min-width:0;width:100%;padding:14px;border:0;background:#eff0f0;font:inherit}
+  .form-placeholder .full{grid-column:1/-1}
+  .form-placeholder button{justify-self:start;background:#ab9371;color:white;padding:16px 26px;min-height:52px;font:inherit;letter-spacing:.025em;border:0;text-transform:uppercase}
+  @media(max-width:490px){
+    .form-placeholder{grid-template-columns:1fr}
+    .form-placeholder button{width:100%;min-height:56px}
+  }
+</style>
+<div class="form-placeholder" inert>
+  <label>Имя<span data-forms="photobook cliche"> *</span><input disabled></label>
+  <label>Телефон<span data-forms="photobook cliche"> *</span><input disabled placeholder="+7"></label>
+  <label>E-mail<span data-forms="photobook cliche"> *</span><input disabled></label>
+  <label data-forms="cliche">Номер вашего заказа *<input disabled></label>
+  <label data-forms="cliche">Надпись для клише<input disabled></label>
+  <label data-forms="cliche">Примерный размер надписи для клише<input disabled></label>
+  <label data-forms="cliche" class="full">Загрузите файл<input type="file" disabled></label>
+  <label data-forms="cliche">Срочность<select disabled><option>Выберите</option></select></label>
+  <label data-forms="photobook photocards">Ссылка на архив с фотографиями<span data-forms="photobook"> *</span><input disabled></label>
+  <label data-forms="photobook photocards">Контакт для связи<input disabled></label>
+  <label data-forms="photobook">Идея фотокниги<select disabled></select></label>
+  <label data-forms="photobook">Что собираем<select disabled></select></label>
+  <label data-forms="photobook">Количество страниц<input disabled></label>
+  <label data-forms="photocards">Комплект фотокарточек *<select disabled></select></label>
+  <label data-forms="photocards">Количество фотографий<input disabled></label>
+  <label class="full">Комментарий<textarea rows="4" disabled></textarea></label>
+  <span class="full">□ Согласие на обработку персональных данных</span>
+  <button class="full" disabled>Отправить<span data-forms="photobook cliche"> заявку</span></button>
+  <small class="full">Локальный макет до загрузки Битрикс24.</small>
+</div>

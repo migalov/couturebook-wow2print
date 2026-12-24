@@ -1,0 +1,769 @@
+<style>
+	.container.container-breadcrumb { display: none; }
+	.page-full-container:has(.pp) { width: 100%; max-width: none; padding: 0; }
+	.pp {
+		--ink: #000;
+		--mist: #f2f3f3;
+		--gold: #ab9371;
+		--gap: clamp(1rem, .8494rem + .6426vw, 1.5rem);
+		--display: clamp(1.75rem, 1.466rem + 1.212vw, 2.2rem);
+		display: flex;
+		flex-direction: column;
+		gap: clamp(3rem, 1.494rem + 6.4257vw, 8rem);
+		color: var(--ink);
+		font: 400 1rem/1.375 FontRegular, Arial, sans-serif;
+	}
+	.pp :where(section, nav, div, a, img, li, details, article, button) { box-sizing: border-box; }
+	.pp :is(h1,h2,h3,p,ol,table) { margin: 0; padding: 0; color: inherit; }
+	.pp :is(h1,h2) { font: 400 var(--display)/1.2 Font2Light; font-family: Font2Light !important; }
+	.pp h1 { font-size: clamp(2rem, 1.466rem + 1.212vw, 2.6rem); }
+	.pp :is(h1,h2) em { font-family: var(--font-unique, Font2Light) !important; font-weight: 300; font-style: italic; }
+	.pp h3 { font: 400 1.25rem/1.2 FontRegular, sans-serif; font-family: FontRegular !important; }
+	.pp p { font: inherit; }
+	.pp a:not(.pp-btn) { color: inherit; }
+	.pp img { display: block; max-width: 100%; }
+	.pp-wrap, .pp-info { width: min(1405px, 100%); margin-inline: auto; padding-inline: clamp(16px, 1.4vw, 20px); }
+	.pp-head {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1rem;
+		max-width: 606px;
+		margin-inline: auto;
+		text-align: center;
+	}
+	.pp-head :is(h1,h2) { margin: 1.1em 0 1em; }
+	.pp-head p { color: #848381; padding-bottom: 10px; }
+	.pp-cap {
+		position: relative;
+		max-width: 100%;
+		color: var(--gold);
+		font-size: clamp(.625rem, .537rem + .3756vw, .875rem);
+		letter-spacing: .19em;
+		text-transform: uppercase;
+	}
+	.pp-cap::before, .pp-cap::after {
+		content: '';
+		position: absolute;
+		top: 50%;
+		width: 3rem;
+		height: 1px;
+		background: currentColor;
+	}
+	.pp-cap::before { left: -5em; }
+	.pp-cap::after { right: -5em; }
+	.pp a.pp-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1em 1.25em;
+		max-width: 100%;
+		background: var(--ink);
+		border: 1px solid var(--ink);
+		color: white;
+		text-align: center;
+		text-transform: uppercase;
+		text-decoration: none;
+		font: 400 clamp(1rem, .9623rem + .1606vw, 1.125rem)/1.375 FontRegular, sans-serif;
+		letter-spacing: .04em;
+		transition: opacity .3s, color .3s, background-color .3s, border-color .3s;
+	}
+	.pp a.pp-gold { background: var(--gold); border: none; }
+	.pp a.pp-white { background: white; border-color: white; color: var(--ink); }
+	.pp a.pp-btn:not(.pp-white):hover { opacity: .8; color: white; }
+	.pp a.pp-white:hover { background: var(--ink); border-color: var(--ink); color: white; }
+
+	/* Высоту шапки и нижней панели задает общий шаблон. */
+	.pp-hero {
+		display: grid;
+		grid-template-columns: calc(50% + var(--gap)) minmax(0, 1fr);
+		align-items: center;
+		height: var(--cbh-hero-height, calc(100dvh - var(--header-height, 192px) - var(--cbh-dock-height, 0px)));
+		grid-template-rows: minmax(0, 1fr);
+		background: #d7d9d9;
+	}
+	.pp-hero > img, .pp-split > img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+	.pp-lead { display: grid; gap: 2rem; padding: 3.5rem; min-width: 0; text-align: center; }
+	.pp-lead .pp-head { width: 100%; }
+	.pp-lead h1 { margin-bottom: 0; }
+	.pp-lead p { color: inherit; padding: 0; }
+	.pp-actions, .pp-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+	.pp-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; font-size: .95rem; line-height: 1.5; }
+	.pp-metrics b { display: block; font: 400 var(--display)/1.1 Font2Regular, sans-serif; color: var(--gold); margin-bottom: 8px; }
+	.pp-intro { display: grid; grid-template-columns: calc(50% + var(--gap)) 1fr; }
+	.pp-intro > div { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 2rem 4rem; }
+	.pp-intro > div + div { background: var(--mist); }
+	.pp-intro h3 { font-size: 1.5rem; }
+	.pp-intro p, .pp-cards p, .pp-feature p { padding-bottom: 10px; }
+	.pp-gray { background: var(--mist); padding: 2rem 0; }
+	.pp nav { padding-block: clamp(2rem, 1.3976rem + 2.5703vw, 4rem); }
+	.pp-links { display: flex; flex-wrap: wrap; gap: clamp(.5rem, .2741rem + .9639vw, 1.25rem); max-width: 909px; margin: 1rem auto; justify-content: center; }
+	.pp-links a { position: relative; padding: .5em; border: 1px solid transparent; text-decoration: none; transition: ease .3s; }
+	@media (min-width: 768px) {
+		.pp-links a:hover::after { content: ''; position: absolute; bottom: 0; inset-inline: .5em; height: 1px; background: var(--ink); }
+	}
+
+	.pp-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--gap); }
+	.pp-four { grid-template-columns: repeat(4,minmax(0,1fr)); }
+	.pp-five { grid-template-columns: repeat(5,minmax(0,1fr)); }
+	.pp .pp-cards { list-style: none; counter-reset: step; margin: 3rem 0 1rem; }
+	.pp-cards li { display: flex; flex-direction: column; gap: .5rem; padding: 2rem 1.5rem; background: var(--mist); min-width: 0; overflow-wrap: anywhere; }
+	.pp-count li::before {
+		counter-increment: step;
+		content: counter(step, decimal-leading-zero);
+		display: block;
+		color: var(--gold);
+		font: 400 6rem/.8 Font2Light;
+	}
+	.pp-cards img { width: 60px; height: 60px; }
+	.pp-four img[width] { width: 40px; height: 40px; }
+
+	/* Описание участвует в раскладке и не сдвигает соседние блоки. */
+	.pp-wrap:has(> .pp-features) { width: min(1405px, 100% - 2 * var(--gap)); padding-inline: 0; }
+	.pp-wrap:has(> .pp-features) .pp-head { padding-inline: 1rem; }
+	.pp-features { margin-top: 2rem; }
+	.pp-feature {
+		padding: 1rem;
+		scroll-snap-align: start;
+		transition: color .3s ease-in-out, background-color .3s ease-in-out;
+		overflow-wrap: anywhere;
+	}
+	.pp-feature img { width: 100%; height: auto; object-fit: cover; }
+	.pp-feature h3 { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: .75rem 0; font-size: .9375rem; line-height: 1.4; }
+	.pp-feature b { font-weight: 500; }
+	.pp-feature p { font-size: .75rem; padding: 0; opacity: 0; }
+	.pp-feature:is(:hover,:focus-visible) { background: var(--ink); color: white; }
+	.pp-feature:is(:hover,:focus-visible) p { opacity: 1; }
+
+	.pp-shop { margin-top: 2rem; gap: var(--gap-column, var(--gap)); }
+	.pp-shop a { text-decoration: none; font-size: .825rem; }
+	.pp-photo { display: grid; }
+	.pp-photo img { grid-area: 1 / 1; width: 100%; aspect-ratio: 1; object-fit: cover; }
+	.pp-photo img + img { opacity: 0; transition: opacity .4s ease; }
+	@media (hover: hover) and (pointer: fine) {
+		.pp-photo:hover img + img { opacity: 1; }
+	}
+	.pp-shop strong { display: block; font: 500 1.25rem/1.375 FontMedium, sans-serif; margin: 1em 0 .3em; }
+
+	.pp-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: clamp(1.25rem, .497rem + 3.2129vw, 3.75rem); }
+	.pp-split > img { aspect-ratio: 1.54; }
+	.pp-split > div { padding: 1.5rem clamp(1rem, .0964rem + 3.8554vw, 4rem); min-width: 0; background: var(--gold); color: white; display: grid; align-content: center; gap: 1.5rem; }
+	.pp table { width: 100%; border-collapse: collapse; text-align: left; font-size: clamp(.8125rem, .756rem + .241vw, 1rem); }
+	.pp th, .pp td { font-weight: 400; padding: .75rem 1.5rem; border: 0; border-bottom: 1px solid #eaeaea4d; }
+	.pp thead { background: #eaeaea47; text-transform: uppercase; font-size: .875rem; }
+	.pp thead th:first-child { width: 40%; }
+	.pp-ambassador { text-align: center; padding-inline: 16px; }
+	.pp-ambassador .pp-btn { margin-top: 1rem; }
+
+
+
+
+
+
+
+
+
+	.pp-faq .pp-head { margin-bottom: 2rem; }
+	.pp-faq details { padding: 1em 0; }
+	.pp-faq details:not(:last-child) { border-bottom: 1px solid var(--ink); }
+	.pp-faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 1.125rem; line-height: 1.2; }
+	.pp-faq summary::-webkit-details-marker { display: none; }
+	.pp-faq summary::after, .pp-more::after { content: ''; width: 7px; height: 7px; flex: none; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+	.pp-faq details[open] summary::after, .pp-more[aria-expanded="true"]::after { transform: rotate(225deg); }
+	.pp-faq p { padding-top: .5625rem; line-height: 1.6; }
+	@supports (interpolate-size: allow-keywords) {
+		.pp-faq details { interpolate-size: allow-keywords; }
+		.pp-faq details::details-content { height: 0; overflow: hidden; transition: height .5s, content-visibility .5s allow-discrete; }
+		.pp-faq details[open]::details-content { height: auto; }
+	}
+	.pp-info { display: grid; grid-template-rows: 1fr auto; transition: grid-template-rows 1s; }
+	.pp-info-wrap { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-column, var(--gap)); overflow: hidden; min-height: 6rem; color: #0008; }
+	.pp-info:has(.pp-more[aria-expanded="false"]) { grid-template-rows: 0fr auto; }
+	.pp-info:has(.pp-more[aria-expanded="false"]) .pp-info-wrap::after { content: ''; position: absolute; inset: auto 0 0; height: 4rem; background: linear-gradient(#fff0, white); }
+	.pp .pp-info-column :is(p,li) { font: 400 .75rem/1.4 FontRegular, sans-serif; }
+	.pp .pp-info-column h2 { font: 500 .875rem/1.2 FontMedium, sans-serif !important; margin-bottom: .5em; }
+	.pp-info-column * + h2 { margin-top: 1rem; }
+	.pp-more { display: flex; justify-content: center; align-items: center; gap: .75rem; background: none; border: none; padding: 1em; font: 400 .75rem FontRegular, sans-serif; color: inherit; cursor: pointer; transition: opacity .3s; }
+	.pp-more:hover { opacity: .5; }
+
+	@media (max-width: 1199.98px) {
+		.pp-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+		.pp th, .pp td { padding-inline: .5rem; }
+	}
+	@media (max-width: 991.98px) {
+		.pp-actions { grid-template-columns: 1fr; }
+
+		.pp th, .pp td { padding-inline: .25rem; }
+		.pp-four.pp-cards { grid-template-columns: 1fr 1fr; }
+		.pp-intro > div { padding: 2rem; }
+		.pp-five { overflow-x: auto; grid-template-columns: repeat(5, minmax(13.5rem, 1fr)); }
+	}
+	@media (min-width: 768px) {
+		.pp-hero { container-type: size; }
+		.pp-lead { padding-block: 0; }
+		.pp-lead .pp-cap { max-width: min(100%, 47cqw - 10em); }
+		@container (height < 500px) or ((width < 1200px) and (height < 680px)) {
+			.pp-lead { padding-inline: 2rem; gap: 1.25rem; }
+			.pp-lead h1 { margin-top: .5em; }
+		}
+		@container (height < 450px) or ((width < 1200px) and (height < 540px)) {
+			.pp-lead { gap: .75rem; padding-inline: 1rem; }
+			.pp-lead .pp-head, .pp-metrics { gap: .5rem; }
+			.pp-lead h1 { margin-top: 0; }
+			.pp-actions a.pp-btn { padding: .65em; }
+		}
+		@container (height < 450px) or ((width < 992px) and (height < 610px)) {
+			.pp-lead { max-height: 100%; overflow-y: auto; padding-block: .75rem; }
+		}
+	}
+	@media (max-width: 767.98px) {
+		.pp { overflow-wrap: anywhere; }
+		.pp-hero { display: block; height: auto; }
+		.pp-hero > img { height: auto; aspect-ratio: .9; }
+		.pp-lead { grid-template-columns: minmax(0,1fr); }
+		.pp-lead h1 { margin-top: .225em; }
+		.pp-cap::before, .pp-cap::after { width: 2rem; }
+		.pp-cap::before { left: -3.4em; }
+		.pp-cap::after { right: -3.4em; }
+		.pp-head:not(.pp-lead .pp-head) .pp-cap { max-width: calc(100% - 7em); }
+		.pp-intro { display: none; }
+		.pp nav { background: white; }
+		.pp-links a { border-color: var(--ink); }
+		.pp .pp-cards, .pp .pp-split, .pp-info-wrap { grid-template-columns: minmax(0,1fr); }
+		.pp-split { gap: 0; }
+		.pp-split > img { height: auto; }
+
+		.pp-gray > .pp-head, .pp-levels .pp-head { padding-inline: 16px; }
+		.pp-features, .pp-shop {
+			display: flex;
+			overflow-x: auto;
+			padding-bottom: 1rem;
+			scrollbar-width: thin;
+			scrollbar-color: #000 #e4e4e4;
+		}
+		.pp-feature { flex: 0 0 calc(2rem + clamp(13.5rem, 7.7018rem + 24.739vw, 32.75rem)); }
+		.pp-shop a { flex: 0 0 clamp(12.5rem, 60vw, 18rem); }
+	}
+	@media (max-width: 366px) {
+		.pp-lead { padding-block: 2.8125rem; }
+	}
+</style>
+<div class="pp">
+	<section class="pp-hero">
+		<img src="https://static0.wow2print.com/storage/1619/content/image/4346278416a0577e472c691.95880972.jpg" alt="Разворот портфолио с&nbsp;черно‑белыми портретами" fetchpriority="high">
+		<div class="pp-lead">
+			<div class="pp-head">
+				<span class="pp-cap">Для&nbsp;профессиональных фотографов</span>
+				<h1>Зарабатывайте больше<br>с&nbsp;каждой <em>съемкой</em></h1>
+				<p>Подтвердите статус фотографа<br>и&nbsp;получите дополнительные привилегии</p>
+			</div>
+			<div class="pp-actions">
+				<a class="pp-btn pp-gold" href="#questionnaire">Получить все привилегии</a>
+				<a class="pp-btn pp-white" href="#how-work-program">Как&nbsp;работает программа</a>
+			</div>
+			<div class="pp-metrics">
+				<span><b>до&nbsp;25%</b>кешбэк с&nbsp;заказов</span>
+				<span><b>−35%</b>на&nbsp;Portfolio Book</span>
+				<span><b>4&nbsp;раза</b>цветопроба бесплатно</span>
+				<span><b>−50%</b>на&nbsp;каталоги материалов</span>
+			</div>
+		</div>
+	</section>
+	<div class="pp-wrap pp-intro">
+		<div>
+			<h3>Участие бесплатное</h3>
+			<p>После&nbsp;регистрации и&nbsp;первого заказа вы автоматически подключаетесь к&nbsp;программе накопления кешбэка.</p>
+		</div>
+		<div>
+			<h3>Дополнительные привилегии профессионала</h3>
+			<p>Открываются после&nbsp;подтверждения статуса фотографа.</p>
+			<a class="pp-btn pp-gold" href="#questionnaire">Оставить заявку</a>
+		</div>
+	</div>
+	<nav class="pp-gray">
+		<div class="pp-head">
+			<span class="pp-cap">Экономим ваше время</span>
+			<h2>Если&nbsp;<em>коротко</em></h2>
+		</div>
+		<div class="pp-links">
+			<a href="#how-work-program">Как&nbsp;работает программа</a>
+			<a href="#accumulation-program">Накопительная программа</a>
+			<a href="#privilege">Привилегии</a>
+			<a href="#why-photobook-works">Почему фотокнига работает</a>
+			<a href="#discount">−35% на&nbsp;портфолио</a>
+			<a href="#rules">Правила программы</a>
+			<a href="#questionnaire">Заполнить анкету</a>
+			<a href="#faq">FAQ</a>
+		</div>
+	</nav>
+	<section class="pp-wrap" id="how-work-program">
+		<div class="pp-head">
+			<span class="pp-cap">Три шага</span>
+			<h2>Как&nbsp;работает <em>программа</em></h2>
+			<p>Начните копить бонусы уже с&nbsp;первого заказа&nbsp;— без&nbsp;доплат и&nbsp;скрытых условий</p>
+		</div>
+		<ol class="pp-grid pp-cards pp-count">
+			<li>
+				<h3>Подтвердите статус фотографа</h3>
+				<p>Заполните форму на&nbsp;подтверждение статуса. Наш менеджер свяжется с&nbsp;вами в&nbsp;течение 48&nbsp;часов.</p>
+			</li>
+			<li>
+				<h3>Печатайте фотокниги</h3>
+				<p>Каждый оплаченный заказ пополняет баланс бонусов. От&nbsp;5% до&nbsp;25% в&nbsp;зависимости от&nbsp;вашего уровня.</p>
+			</li>
+			<li>
+				<h3>Используйте бонусы</h3>
+				<p>Списывайте накопленные бонусы в&nbsp;счет оплаты следующих заказов&nbsp;— до&nbsp;40% стоимости. 1&nbsp;бонус&nbsp;=&nbsp;1&nbsp;₽.</p>
+			</li>
+		</ol>
+	</section>
+	<section class="pp-wrap" id="privilege">
+		<div class="pp-head">
+			<span class="pp-cap">Только для&nbsp;профессионалов</span>
+			<h2>Дополнительные <em>привилегии</em><br>после&nbsp;подтверждения статуса</h2>
+			<p>Наш менеджер проверяет данные в&nbsp;течение 48&nbsp;часов&nbsp;— после&nbsp;подтверждения вы получаете письмо с&nbsp;промокодами</p>
+			<a class="pp-btn" href="#questionnaire">Получить все привилегии</a>
+		</div>
+		<div class="pp-grid pp-features">
+			<div class="pp-feature" tabindex="0">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/20381794836a05afaf9f72f0.84129817.jpg" alt="" loading="lazy">
+				<h3>Portfolio Book<b>−35%</b></h3>
+				<p>Один раз в&nbsp;год&nbsp;— создайте персональную книгу‑портфолио со&nbsp;скидкой 35%. Главный инструмент для&nbsp;повышения стоимости услуг и&nbsp;выхода на&nbsp;клиентов нужного уровня.</p>
+			</div>
+			<div class="pp-feature" tabindex="0">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/17351787006a05afb0b11330.02945275.jpg" alt="" loading="lazy">
+				<h3>Цветопроба<b>4&nbsp;×&nbsp;бесплатно</b></h3>
+				<p>Четыре бесплатные цветопробы в&nbsp;год&nbsp;— раз в&nbsp;сезон. Проверьте точность цветопередачи, прежде чем&nbsp;передать готовый альбом клиенту.</p>
+			</div>
+			<div class="pp-feature" tabindex="0">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/5589325536a05afafe27648.39270072.jpg" alt="" loading="lazy">
+				<h3>Каталоги материалов<b>−50%</b></h3>
+				<p>Скидка 50% на&nbsp;демонстрационные каталоги с&nbsp;образцами бумаги, обложек и&nbsp;переплетов. Покажите клиентам разницу на&nbsp;встрече.</p>
+			</div>
+		</div>
+	</section>
+	<section class="pp-wrap">
+		<div class="pp-head">
+			<span class="pp-cap">Разнообразие материалов</span>
+			<h2>Каталог материалов COUTURE&nbsp;BOOK</h2>
+			<p>В&nbsp;ассортименте представлены 107&nbsp;видов переплетных материалов, 13&nbsp;образцов бумаги для&nbsp;печати, 44&nbsp;вида бумаги для&nbsp;паспарту фотокниг, 25&nbsp;оттенков дизайнерской бумаги для&nbsp;форзацев и&nbsp;10&nbsp;видов фольги для&nbsp;тиснения.</p>
+		</div>
+		<div class="pp-grid pp-shop">
+			<a href="https://couturebook.ru/produkciya/katalog-bumag-couturebook">
+				<span class="pp-photo">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/91682110667efdd6ad74216.80924847.jpg" alt="" loading="lazy">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/17657855467efdd6d4d21d1.04334847.jpg" alt="" loading="lazy">
+				</span>
+				<strong>от&nbsp;3&nbsp;500&nbsp;₽</strong>
+				<span>Каталог бумаг Couturebook</span>
+			</a>
+			<a href="https://couturebook.ru/produkciya/katalog-materialov-couturebook">
+				<span class="pp-photo">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/19579044367efdd71935738.11324110.jpg" alt="" loading="lazy">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/149572366967efdd78d17e01.70430515.jpg" alt="" loading="lazy">
+				</span>
+				<strong>от&nbsp;7&nbsp;500&nbsp;₽</strong>
+				<span>Каталог материалов Couturebook</span>
+			</a>
+			<a href="https://couturebook.ru/produkciya/komplecy-katalogov-couturebook">
+				<span class="pp-photo">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/71062363967efdd7d00cad3.91949141.jpg" alt="" loading="lazy">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/175303858967efdd7eefd1c4.81914860.jpg" alt="" loading="lazy">
+				</span>
+				<strong>Смотреть комплект</strong>
+				<span>Комплект каталогов Couturebook</span>
+			</a>
+		</div>
+	</section>
+	<section class="pp-wrap">
+		<div class="pp-head">
+			<span class="pp-cap">Все для&nbsp;вас</span>
+			<h2>С&nbsp;нами <em>удобно</em></h2>
+		</div>
+		<div class="pp-grid pp-features pp-five">
+			<div class="pp-feature" tabindex="0">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/92000659768063ed10cf7d0.71682273.webp" alt="" loading="lazy">
+				<h3>Премиальность</h3>
+				<p>Используем лучшие материалы и&nbsp;передовые технологии для&nbsp;создания фотокниг.</p>
+			</div>
+			<div class="pp-feature" tabindex="0">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/84233456968063ed13fc4b5.33165027.webp" alt="" loading="lazy">
+				<h3>Персональный подход</h3>
+				<p>Менеджер сопровождает вас на&nbsp;каждом этапе и&nbsp;учитывает все пожелания.</p>
+			</div>
+			<div class="pp-feature" tabindex="0">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/17351787006a05afb0b11330.02945275.jpg" alt="" loading="lazy">
+				<h3>Цветопроба</h3>
+				<p>Профессиональная калибровка оборудования для&nbsp;печати обеспечивает точную цветопередачу.</p>
+			</div>
+			<div class="pp-feature" tabindex="0">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/112686278868063ed1b5a213.50658997.webp" alt="" loading="lazy">
+				<h3>Конфиденциальность</h3>
+				<p>Гарантируем полную защиту ваших фотографий и&nbsp;персональных данных.</p>
+			</div>
+			<div class="pp-feature" tabindex="0">
+				<img src="https://static0.wow2print.com/storage/1619/content/image/85426688768063ed0c19e43.94549653.webp" alt="" loading="lazy">
+				<h3>Онлайн‑редактор</h3>
+				<p>Создавайте персонализированные фотокниги с&nbsp;помощью готовых модулей.</p>
+			</div>
+		</div>
+	</section>
+	<section class="pp-wrap" id="why-photobook-works">
+		<div class="pp-head">
+			<span class="pp-cap">Почему фотокнига работает</span>
+			<h2>Печатное издание&nbsp;— это статус,<br>доверие и&nbsp;повторные продажи</h2>
+			<p>Фотокнига в&nbsp;руках создает эмоции, которых не&nbsp;добиться, глядя в&nbsp;экран. Глубина цветов, фактура обложки, тактильность бумаги&nbsp;— все это передает атмосферу съемки и&nbsp;работает на&nbsp;вас.</p>
+			<a class="pp-btn" href="#questionnaire">Начать работу с&nbsp;нами</a>
+		</div>
+		<ol class="pp-grid pp-cards">
+			<li>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/8499546566a070da7407012.81600288.svg" width="56" height="56" alt="" loading="lazy">
+				<h3>Повышает средний чек</h3>
+				<p>Фотографы, которые показывают фотокнигу при&nbsp;встрече, кратно увеличивают средний чек. Клиент видит физический результат, понимает ценность и&nbsp;чаще выбирает пакет с&nbsp;фотокнигой.</p>
+			</li>
+			<li>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/17498873996a070da70575a9.33896003.svg" width="56" height="56" alt="" loading="lazy">
+				<h3>Рассказывает о&nbsp;вас без&nbsp;слов</h3>
+				<p>Пока&nbsp;клиент листает страницы, он уже понимает ваш стиль и&nbsp;подход к&nbsp;съемке&nbsp;— это сильнее любых объяснений. Книга работает как&nbsp;молчаливое, но&nbsp;убедительное портфолио.</p>
+			</li>
+			<li>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/21085116516a070da6c6fa95.37932841.svg" width="56" height="56" alt="" loading="lazy">
+				<h3>Создает повторные продажи</h3>
+				<p>Клиент, который получил фотокнигу, возвращается снова. Превращайте разовые съемки в&nbsp;систему повторных заказов&nbsp;— на&nbsp;дни рождения, юбилеи, путешествия.</p>
+			</li>
+		</ol>
+	</section>
+	<section class="pp-levels" id="accumulation-program">
+		<div class="pp-head">
+			<span class="pp-cap">Накопительная программа</span>
+			<h2>Чем&nbsp;больше заказов&nbsp;—<br>тем выше <em>кешбэк</em></h2>
+			<p>Уровень растет автоматически по&nbsp;мере накопления суммы всех оплаченных заказов с&nbsp;момента регистрации</p>
+		</div>
+		<div class="pp-split">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/20473569526a06b5e2e6ff22.41207381.jpg" alt="Семейная фотокнига на&nbsp;коленях" loading="lazy">
+			<div>
+				<table>
+					<thead>
+						<tr>
+							<th scope="col">Уровень</th>
+							<th scope="col">Кешбэк</th>
+							<th scope="col">Сумма заказов</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row">Базовый</th>
+							<td>5%</td>
+							<td>до&nbsp;99&nbsp;999&nbsp;₽</td>
+						</tr>
+						<tr>
+							<th scope="row">Бронза</th>
+							<td>10%</td>
+							<td>от&nbsp;100&nbsp;000&nbsp;₽</td>
+						</tr>
+						<tr>
+							<th scope="row">Серебро</th>
+							<td>15%</td>
+							<td>от&nbsp;150&nbsp;000&nbsp;₽</td>
+						</tr>
+						<tr>
+							<th scope="row">Золото</th>
+							<td>20%</td>
+							<td>от&nbsp;250&nbsp;000&nbsp;₽</td>
+						</tr>
+						<tr>
+							<th scope="row">Платина</th>
+							<td>25%</td>
+							<td>от&nbsp;1&nbsp;000&nbsp;000&nbsp;₽</td>
+						</tr>
+					</tbody>
+				</table>
+				<p>Программа накопительная&nbsp;— учитываются все заказы с&nbsp;момента регистрации на&nbsp;Couture Book (с&nbsp;2020&nbsp;года и&nbsp;позднее).</p>
+				<p>Ваш текущий уровень и&nbsp;баланс бонусов всегда отображаются в&nbsp;личном кабинете.</p>
+			</div>
+		</div>
+	</section>
+	<section class="pp-wrap" id="discount">
+		<div class="pp-head">
+			<span class="pp-cap">Портфолио со&nbsp;скидкой</span>
+			<h2>Закажите портфолио со&nbsp;скидкой<br>−35%</h2>
+			<p>Книга деликатно раскрывает ваш стиль&nbsp;— без&nbsp;лишних объяснений.</p>
+			<a class="pp-btn" href="#questionnaire">Получить портфолио со&nbsp;скидкой</a>
+		</div>
+		<div class="pp-grid pp-shop pp-four">
+			<a href="https://couturebook.ru/produkciya/portfolio-fbt">
+				<span class="pp-photo">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/40803272169a002826bec92.44993809.jpg" alt="" loading="lazy">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/94126038269a00284cfeb46.10934530.jpg" alt="" loading="lazy">
+				</span>
+				<strong>от&nbsp;9&nbsp;200&nbsp;₽</strong>
+				<span>Портфолио с&nbsp;тиснением</span>
+			</a>
+			<a href="https://couturebook.ru/produkciya/portfolio-kshs">
+				<span class="pp-photo">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/1000758147699ef1d34225d4.76375218.jpg" alt="" loading="lazy">
+				</span>
+				<strong>от&nbsp;7&nbsp;200&nbsp;₽</strong>
+				<span>Портфолио с&nbsp;фотообложкой</span>
+			</a>
+			<a href="https://couturebook.ru/produkciya/portfolio-3kshs">
+				<span class="pp-photo">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/2095805764699ed98223a245.02583295.jpg" alt="" loading="lazy">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/614878999699ed983b29c68.05192770.jpg" alt="" loading="lazy">
+				</span>
+				<strong>от&nbsp;3&nbsp;800&nbsp;₽</strong>
+				<span>Артбук Портфолио</span>
+			</a>
+			<a href="https://couturebook.ru/produkciya/fotokartochki-portfolio">
+				<span class="pp-photo">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/942378880699eefc8d579b2.91675984.webp" alt="" loading="lazy">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/673024471699eefcf509973.65060178.webp" alt="" loading="lazy">
+				</span>
+				<strong>от&nbsp;6&nbsp;190&nbsp;₽</strong>
+				<span>Комплект фотокарточек</span>
+			</a>
+		</div>
+	</section>
+	<section class="pp-ambassador">
+		<div class="pp-head">
+			<span class="pp-cap">Следующий уровень</span>
+			<h2>Станьте амбассадором<br>COUTURE&nbsp;BOOK</h2>
+			<p>Получите возможность выпускать собственный продукт на&nbsp;технологической базе Couture Book. Эксклюзивные фотокниги с&nbsp;полностью индивидуальным дизайном станут фирменным почерком ваших съемок.</p>
+		</div>
+		<a class="pp-btn" href="https://couturebook.ru/ambassador-cbk">Узнать условия амбассадорства</a>
+	</section>
+	<div class="widget-container" data-hash="dbc3ded4efb950b9ad8e0aed837a9a53">Начните сегодня — COUTURE CLUB</div>
+	<section class="pp-wrap" id="rules">
+		<div class="pp-head">
+			<span class="pp-cap">Честно и&nbsp;прозрачно</span>
+			<h2>Правила программы</h2>
+			<p>Мы ценим ваше время, поэтому&nbsp;все условия&nbsp;— кратко и&nbsp;понятно</p>
+		</div>
+		<ol class="pp-grid pp-cards pp-four">
+			<li>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/13403928836a070e41f08b72.53874777.svg" width="56" height="56" alt="" loading="lazy">
+				<h3>Срок действия бонусов</h3>
+				<p>Бонусы активны 12&nbsp;месяцев с&nbsp;даты первого начисления. Неиспользованные бонусы сгорают и&nbsp;не&nbsp;продлеваются на&nbsp;новый период.</p>
+			</li>
+			<li>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/15731170556a070e41c12277.89697218.svg" width="56" height="56" alt="" loading="lazy">
+				<h3>Напомним до&nbsp;сгорания</h3>
+				<p>За&nbsp;30&nbsp;дней до&nbsp;окончания срока действия мы пришлем уведомление с&nbsp;напоминанием о&nbsp;текущем балансе.</p>
+			</li>
+			<li>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/4891149426a070e41926af2.79512813.svg" width="56" height="56" alt="" loading="lazy">
+				<h3>Как&nbsp;тратить бонусы</h3>
+				<p>Бонусами можно оплатить до&nbsp;40% стоимости фотокниг и&nbsp;упаковки. Услуги доставки бонусами не&nbsp;оплачиваются. 1&nbsp;бонус&nbsp;=&nbsp;1&nbsp;₽.</p>
+			</li>
+			<li>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/8426717166a070da5ea9484.07278755.svg" width="56" height="56" alt="" loading="lazy">
+				<h3>Начисление кешбэка</h3>
+				<p>Кешбэк начисляется через&nbsp;день после&nbsp;получения заказа. На&nbsp;заказы со&nbsp;скидкой кешбэк не&nbsp;начисляется. При&nbsp;возврате начисленные бонусы списываются.</p>
+			</li>
+		</ol>
+	</section>
+	<section class="pp-wrap pp-faq" id="faq">
+		<div class="pp-head">
+			<span class="pp-cap">Вопросы и&nbsp;ответы</span>
+			<h2>FAQ</h2>
+		</div>
+		<details>
+			<summary>Нужно ли платить за&nbsp;участие в&nbsp;программе?</summary>
+			<p>Нет, участие бесплатное. Программа действует с&nbsp;первого заказа после&nbsp;регистрации.</p>
+		</details>
+		<details>
+			<summary>Как&nbsp;начисляется кешбэк?</summary>
+			<p>Через&nbsp;день после&nbsp;получения заказа на&nbsp;ваш баланс поступает от&nbsp;5% до&nbsp;25% его стоимости. На&nbsp;заказы со&nbsp;скидкой кешбэк не&nbsp;начисляется.</p>
+		</details>
+		<details>
+			<summary>Как&nbsp;повышается мой уровень?</summary>
+			<p>Уровень меняется автоматически, когда&nbsp;сумма оплаченных заказов достигает следующего порога в&nbsp;<a href="#accumulation-program">таблице уровней</a>.</p>
+		</details>
+		<details>
+			<summary>Сгорают ли бонусы?</summary>
+			<p>Да, через&nbsp;12&nbsp;месяцев с&nbsp;первого начисления. За&nbsp;30&nbsp;дней до&nbsp;окончания срока мы напомним о&nbsp;балансе.</p>
+		</details>
+		<details>
+			<summary>Можно ли оплатить бонусами весь заказ?</summary>
+			<p>Бонусами можно оплатить до&nbsp;40% стоимости фотокниг и&nbsp;упаковки. Доставка оплачивается отдельно.</p>
+		</details>
+		<details>
+			<summary>Учитываются ли прошлые заказы?</summary>
+			<p>Да, учитываются оплаченные заказы с&nbsp;момента регистрации на&nbsp;Couture Book начиная с&nbsp;2020&nbsp;года.</p>
+		</details>
+		<details>
+			<summary>Что&nbsp;происходит с&nbsp;бонусами при&nbsp;возврате?</summary>
+			<p>Бонусы, начисленные за&nbsp;возвращенный заказ, списываются.</p>
+		</details>
+		<details>
+			<summary>Где&nbsp;увидеть баланс и&nbsp;уровень?</summary>
+			<p>Текущий уровень и&nbsp;баланс бонусов отображаются в&nbsp;личном кабинете.</p>
+		</details>
+	</section>
+	<div class="pp-info">
+		<div class="pp-info-wrap" id="pp-about">
+			<div class="pp-info-column">
+				<h2>Добро пожаловать в&nbsp;мир COUTURE BOOK!</h2>
+				<p>
+ Фотокнига от&nbsp;COUTURE BOOK&nbsp;— это премиум‑издание, в&nbsp;котором сочетаются качественные материалы, современные
+ технологии печати и&nbsp;мастерство ручной работы. От&nbsp;оформления заказа до&nbsp;финальной печати&nbsp;— каждый этап
+ изготовления продуман до&nbsp;мелочей. Доверьтесь мастерству&nbsp;— и&nbsp;пусть ваши истории обретут премиальную форму.
+ </p>
+				<h2>О&nbsp;бренде COUTURE BOOK</h2>
+				<p>
+ COUTURE BOOK&nbsp;— это дизайн‑бюро по&nbsp;созданию фотокниг. Это творческое пространство, где&nbsp;воспоминания обретают
+ форму искусства, а&nbsp;личные истории становятся частью семейного наследия. С&nbsp;2015 года мы превращаем мгновения
+ жизни в&nbsp;эксклюзивные стильные издания, где&nbsp;каждая страница наполнена эстетикой.
+ </p>
+				<p>
+ Наша философия родилась из&nbsp;убеждения, что&nbsp;красота скрывается в&nbsp;деталях, а&nbsp;истинная ценность хранится
+ в&nbsp;премиальных изданиях&nbsp;— то, что&nbsp;невозможно передать цифровым форматом. Наши коллекции&nbsp;— от&nbsp;минималистичных
+ журналов и&nbsp;артбуков до&nbsp;роскошных изданий в&nbsp;тканевых переплетах и&nbsp;обложек из&nbsp;экокожи&nbsp;— созданы для&nbsp;тех, кто
+ ценит не&nbsp;только визуальное восприятие, но&nbsp;и&nbsp;эмоциональную глубину. В&nbsp;COUTURE BOOK мы разрабатываем коллекции
+ фотокниг, которые становятся отражением вкуса, стиля и&nbsp;жизненной философии их владельцев.
+ </p>
+				<p>
+ Мы работаем с&nbsp;фотографами, художниками, архитекторами, корпоративными изданиями&nbsp;— фокусируемся на&nbsp;балансе
+ между&nbsp;качеством и&nbsp;эстетикой. Каждая личная история заслуживает быть рассказанной на&nbsp;страницах премиальных
+ изданий.
+ </p>
+				<p>
+ Мы верим, что&nbsp;семейные альбомы, свадебные фото и&nbsp;портфолио профессионалов должны не&nbsp;просто хранить память,
+ а&nbsp;быть вдохновением и&nbsp;напоминать: даже&nbsp;самое простое мгновение может быть оформлено как&nbsp;произведение
+ искусства, если&nbsp;создавать его с&nbsp;любовью.
+ </p>
+				<h2>Коллекции COUTURE BOOK</h2>
+				<p>
+ Каждой истории&nbsp;— своя фотокнига. В&nbsp;мире, где&nbsp;мгновения жизни часто растворяются в&nbsp;цифровом потоке, фотокниги
+ от&nbsp;бренда COUTURE BOOK становятся материальным воплощением памяти&nbsp;— изысканным, прочным и&nbsp;наполненным смыслом.
+ Каждая коллекция&nbsp;— это продуманная основа, которая задает вашей истории ритм и&nbsp;стильный образ.
+ </p>
+				<ul>
+					<li>
+ Коллекция Premium&nbsp;— включает семь стильных фотокниг с&nbsp;твердой обложкой. Персональное тиснение, фото
+ на&nbsp;обложке и&nbsp;финальный штрих&nbsp;— упаковка «Шубер» (футляр)&nbsp;— превращают издание в&nbsp;настоящее событие. Коллекция
+ подходит для&nbsp;оформления тематических фотосессий, свадьбы или&nbsp;семейного торжества.
+ </li>
+					<li>
+ Коллекция Light&nbsp;— это фотожурналы в&nbsp;европейском стиле. Это идеальный баланс между&nbsp;минимализмом
+ и&nbsp;выразительностью: здесь нет лишних деталей, только чистая эстетика, которая позволяет вашим фотоисториям
+ говорить самим за&nbsp;себя. Создайте свой журнал как&nbsp;личный фэшн‑проект в&nbsp;стиле Gloss. Для&nbsp;тех, кто верит,
+ что&nbsp;красота кроется в&nbsp;простоте, этот журнал&nbsp;— идеальный спутник.&nbsp;
+ </li>
+					<li>
+ Коллекция Wedding&nbsp;— превращает свадебные фотоистории в&nbsp;драгоценные реликвии, которые хочется перелистывать
+ снова и&nbsp;снова. Сохраните на&nbsp;страницах издания каждое мгновение: от&nbsp;трепетного взгляда в&nbsp;ожидании «да»
+ до&nbsp;танца молодых.
+ </li>
+					<li>
+ Коллекция Children&nbsp;— это трогательный дневник, в&nbsp;котором живут самые яркие мгновения детства: от&nbsp;первых
+ улыбок до&nbsp;снимков с&nbsp;выпускного. Здесь каждый кадр превращается в&nbsp;сказку, которую хочется перечитывать,
+ как&nbsp;самую драгоценную историю.&nbsp;
+ </li>
+					<li>
+ Коллекция Pattern&nbsp;— стильные ботанические мотивы оживляют фотоистории о&nbsp;путешествиях, свадьбах в&nbsp;духе бохо
+ или&nbsp;семейных портретах на&nbsp;фоне золотой осени. Геометрические принты сопровождают минималистичные портреты,
+ городские кадры или&nbsp;новогодние снимки, где&nbsp;узоры в&nbsp;виде «гусиной лапки» или&nbsp;«горошка» добавляют игривости
+ праздничному настроению.
+ </li>
+					<li>
+ Коллекция ECO&nbsp;— здесь нет места лишним деталям: только чистые линии, спокойные палитры и&nbsp;тиснение
+ с&nbsp;лаконичными фразами, которое поддерживают акцент, не&nbsp;нарушая образ издания. Такие книги подходят
+ для&nbsp;трепетных свадебных кадров или&nbsp;для&nbsp;семейных портретов, в&nbsp;которых улыбки передаются из&nbsp;поколения
+ в&nbsp;поколение.
+ </li>
+					<li>
+ Коллекция Minimalism&nbsp;— меньше деталей, больше эмоций. Минимализм позволяет сосредоточиться на&nbsp;главном&nbsp;—
+ на&nbsp;эмоциях, запечатленных в&nbsp;кадре, без&nbsp;лишних акцентов. Коллекция универсальна: в&nbsp;такие книги можно собрать
+ семейные архивы, фотографии путешествий или&nbsp;портреты детей. Здесь каждое изображение становится
+ выразительным элементом целостной фотоистории.
+ </li>
+					<li>
+ Коллекция Colorblock&nbsp;— подходят для&nbsp;создания арт‑альбомов, оформления&nbsp; личных снимков. Выберите обложку,
+ которая отражает настроение события&nbsp;— цвет становится визуальным сопровождением фотоистории. Коллекция
+ создана для&nbsp;тех, кто видит красоту в&nbsp;ярких контрастах и&nbsp;не&nbsp;боится выражать себя через&nbsp;дерзские сочетания
+ и&nbsp;оттенки цвета.
+ </li>
+					<li>
+ Коллекция La Couture&nbsp;— в&nbsp;переводе с&nbsp;французского языка «ручное шитье». Это классический фотоальбом с&nbsp;твердым
+ переплетом сшитым на&nbsp;нитку, сочетает прочность и&nbsp;изящество. Такие фотокниги&nbsp;— отражение стиля вне&nbsp;времени
+ и&nbsp;трендов.&nbsp;
+ </li>
+					<li>
+ Коллекция Heritage&nbsp;— хранительница семейного древа, фамильных архивов, семейных торжеств и&nbsp;свадебных
+ мероприятий. Обложка выполнена из&nbsp;натуральных тканей, паспарту подчеркивают статус издания. Персональное
+ тиснение и&nbsp;роскошная упаковка напоминают: ваши воспоминания&nbsp;— это сокровище. Идеальный вариант как&nbsp;получить
+ роскошное издание для&nbsp;небольшого количества фотографий.
+ </li>
+				</ul>
+			</div>
+			<div class="pp-info-column">
+				<h2>Как&nbsp;оформить фотокнигу</h2>
+				<p>
+ Создайте фотокнигу с&nbsp;помощью сервиса от&nbsp;бренда COUTURE BOOK&nbsp;— это легко, даже&nbsp;если&nbsp;вы впервые беретесь
+ за&nbsp;такой проект. Начните с&nbsp;регистрации на&nbsp;нашем сайте: создайте аккаунт, указажите email и&nbsp;пароль. Ваш личный
+ кабинет станет надежным помощником&nbsp;— в&nbsp;онлайн‑редакторе вы сможете сохранять черновики, отслеживать заказы
+ и&nbsp;возвращаться к&nbsp;проектам в&nbsp;любое время. Расставляйте снимки на&nbsp;страницах, меняйте параметры расположения фото
+ в&nbsp;шаблонах, экспериментируйте с&nbsp;макетом, дополняйте фотографии текстом, наполняйте воспоминания чувствами.
+ </p>
+				<p>
+ Выбирая фотографии, отдавайте предпочтение снимкам с&nbsp;яркими эмоциями и&nbsp;четкими деталями. Сочетайте крупные
+ планы с&nbsp;панорамными видами, избегая повторов&nbsp;— оставьте 2⁠–⁠3 кадра на&nbsp;одно событие, чтобы&nbsp;сохранить динамику.
+ Хотите придать снимкам выразительность? Используйте вариант конвертации в&nbsp;черно‑белый цвет&nbsp;— отсутствие цвета
+ помогает сосредоточиться на&nbsp;эмоциях и&nbsp;добавляет шарм классической фотографии. Мы рекомендуем использовать
+ снимки из&nbsp;профессиональных фотосессий: их четкость, игра света и&nbsp;композиция идеально раскроются на&nbsp;страницах
+ издания от&nbsp;COUTURE BOOK.
+ </p>
+				<p>
+ Если&nbsp;времени мало, а&nbsp;идеи в&nbsp;процессе верстки не&nbsp;складываются в&nbsp;единый рассказ, воспользуйтесь услугой под&nbsp;ключ
+ «Соберем за&nbsp;вас». Просто отправьте нам фотографии, напишите ваши пожелания&nbsp;— и&nbsp;сотрудники проекта COUTURE BOOK
+ создадут макет фотоистории. Вы сможете внести правки или&nbsp;одобрить готовый проект в&nbsp;один клик.
+ </p>
+				<p>
+ Для&nbsp;тех, кто предпочитает принимать решения «вживую», наш шоурум в&nbsp;Москве&nbsp;— это возможность увидеть продукцию,
+ оценить текстуры материалов, примерить стиль будущих фотокниги к&nbsp;своей истории, просмотреть варианты размера
+ книг. Здесь опытные консультанты помогут подобрать формат издания&nbsp;— будь то&nbsp;тематическая коллекция, подарочный
+ экземпляр или&nbsp;даже корпоративный альбом.
+ </p>
+				<h2>Фотокниги от&nbsp;COUTURE BOOK</h2>
+				<p>
+ Мы не&nbsp;просто следуем за&nbsp;трендами&nbsp;— мы формируем их. Художественный дизайн COUTURE BOOK проявляется в&nbsp;каждой
+ детали: от&nbsp;выбора текстуры бумаги до&nbsp;гармоничного сочетания цветовых палитр, от&nbsp;изысканного тиснения
+ на&nbsp;обложке до&nbsp;аккуратного расположения кадров в&nbsp;шаблонах фоторедактора.
+ </p>
+				<p>
+ Для&nbsp;печати используются передовые полиграфические технологии&nbsp;— современные машины HP INDIGO 7600, 7900
+ и&nbsp;12000. Наши мастера уделяют внимание каждой детали в&nbsp;процессе производства, гарантируя безупречное качество
+ и&nbsp;внешний вид издания.
+ </p>
+				<p>
+ Специалисты компании COUTURE BOOK бережно упаковывают печатные издания, чтобы&nbsp;фотокниги дошли до&nbsp;своих
+ владельцев в&nbsp;идеальном состоянии. По&nbsp;Москве организована курьерская доставка. Для&nbsp;регионов России
+ предусмотрена надежная отправка через&nbsp;проверенные транспортные компании. Стоимость доставки рассчитывается
+ индивидуально, исходя из&nbsp;тиража издания.
+ </p>
+				<p>
+ Благодаря&nbsp;гибкой системе продаж, вы можете заказать как&nbsp;отдельный экземпляр, так&nbsp;и&nbsp;крупный тираж. Цена каждой
+ фотокниги формируется из&nbsp;нескольких параметров: формат издания, переплет, тип обложки и&nbsp;количество страниц.
+ Оплатить заказ теперь можно частями с&nbsp;помощью сервиса «Долями». Мы сохраняем баланс между&nbsp;премиальным
+ качеством и&nbsp;приемлемой стоимостью. Создайте свою историю уже сегодня: выберите подходящий шаблон, загрузите
+ фотографии&nbsp;— мы бережно оформим ваши счастливые моменты в&nbsp;премиальное издание, где&nbsp;каждый разворот станет
+ отражением стиля.
+ </p>
+			</div>
+		</div>
+		<button type="button" class="pp-more" aria-expanded="false" aria-controls="pp-about">Читать далее</button>
+	</div>
+</div>
+<script>
+	(() => {
+		const button = document.querySelector('.pp-more');
+		if (!button) return;
+		button.addEventListener('click', () => {
+			const expanded = button.getAttribute('aria-expanded') === 'true';
+			button.setAttribute('aria-expanded', String(!expanded));
+			button.textContent = expanded ? 'Читать далее' : 'Скрыть';
+		});
+	})();
+
+	</script>

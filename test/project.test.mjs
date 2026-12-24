@@ -265,6 +265,29 @@ test('import contains two category slots, 13 Status products and four distinct w
   assert.equal(widget('script[data-b24-form^="inline/9/"]').length, 1);
 });
 
+for (const [key, path, form, field] of [
+  ['photobook', '/fotokniga-za-vas', 'inline/9/yfk7n7', 'Количество страниц'],
+  ['photocards', '/photocards', 'inline/55/z6slcj', 'Количество фотографий'],
+  ['cliche', '/individual-noe-ulishe', 'inline/15/8zs984', 'Надпись для клише']
+]) {
+  test(key + ' preview isolates Bitrix and provides offline fields',async()=>{
+    const page = await fetch(base + path);
+    const url = base + '/preview-forms/' + key;
+    assert.ok(page.headers.get('content-security-policy').includes('frame-src ' + url + ';'));
+    const main = load(await page.text());
+    assert.equal(main('.request-bitrix .cb-local-form').attr('data-preview-form'),key);
+    assert.equal(main('script[data-b24-form]').length,0);
+    const frame = await fetch(url + '?embedded');
+    const policy = frame.headers.get('content-security-policy');
+    assert.match(policy,/sandbox allow-scripts;/);
+    assert.match(policy,/connect-src 'none'; form-action 'none'/);
+    const $ = load(await frame.text());
+    assert.equal($('script[data-b24-form]').attr('data-b24-form'),form);
+    assert.ok($('.form-placeholder[inert]').text().includes(field));
+    assert.equal($('.request-info,nav').length,0);
+  });
+}
+
 test('color proof product uses the CMS calculator directly between editable areas',async()=>{
   const id='cvetoproba-couture-book';
   const $=load(await previewPage('products',id));

@@ -1,8 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {availableWidgets,widgetReference} from '../public/widget-library.js';
-import {json,widgetInsertion,widgetTitle,exportCode} from '../lib/project.mjs';
+import {json,widgetInsertion,widgetTitle,exportCode,updateWidgetReferences} from '../lib/project.mjs';
 import {load} from 'cheerio';
+
+test('setting, replacing and clearing a hash keeps all matching references linked',async()=>{
+  const [first,second]=(await json('data/widgets.json')).filter(w=>w.hash);
+  const widget={id:'local-test',title:'Тест',hash:null};
+  const local=widgetInsertion(widget);
+  const untouched=`<!--${local}--><script>const text='${local}'</script><div class="widget-container" data-local-widget="other">Тест</div>`;
+  const original=untouched+local+local;
+  const assigned=updateWidgetReferences(original,{...widget,hash:first.hash},null);
+  assert.equal(assigned,untouched+widgetInsertion({...widget,hash:first.hash}).repeat(2));
+  const changed={...widget,hash:second.hash,cmsLabel:'A & B'};
+  const replaced=updateWidgetReferences(assigned,changed,first.hash);
+  assert.equal(replaced,untouched+widgetInsertion(changed).repeat(2));
+  assert.equal(updateWidgetReferences(replaced,widget,second.hash),original);
+});
 
 test('widget library excludes self and all parents without hiding unrelated entries',()=>{
   const widgets=[

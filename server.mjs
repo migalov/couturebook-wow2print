@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { load } from 'cheerio';
 import {recommendationCatalog,recommendationSource,selectionHtml,tabbedSelection} from './lib/recommendations.mjs';
 import { liveReload, injectLiveReload } from './lib/live-reload.mjs';
 import { categoryCatalog } from './lib/category-catalog.mjs';
@@ -7,7 +8,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { transform } from 'esbuild';
-import { ROOT, json, list, getResource, saveResource, writeCategoryExport, createWidget, widgetInsertion, widgetTitle, renameWidget, exportCode, previewPage, rewriteAssets, widgetUses } from './lib/project.mjs';
+import { ROOT, previewForms, json, list, getResource, saveResource, writeCategoryExport, createWidget, widgetInsertion, widgetTitle, renameWidget, exportCode, previewPage, rewriteAssets, widgetUses } from './lib/project.mjs';
 import { extractWidgetSection } from './lib/widget-extraction.mjs';
 import { uiBlocks, uiBlock, uiKitPage, uiBlockPage } from './lib/ui-blocks.mjs';
 import { createPage, updatePageUrl } from './lib/page-creation.mjs';
@@ -31,9 +32,13 @@ async function body(req) {
   return JSON.parse(Buffer.concat(chunks).toString());
 }
 const previewCsp = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src http://127.0.0.1:${port}/api/live-reload http://localhost:${port}/api/live-reload; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'`;
-function categoryCsp(id,host) {
-  if (!id || !/^[a-z0-9-]+$/.test(id)) return previewCsp;
-  return previewCsp.replace('; frame-src', ` http://${host}/api/category-catalog/${id}; frame-src`);
+function pageCsp(id,host,html) {
+  const frames = [...previewForms.values()]
+    .filter(key => html.includes('data-preview-form="' + key + '"'))
+    .map(key => 'http://' + host + '/preview-forms/' + key);
+  const policy = frames.length ? previewCsp.replace("frame-src 'none'", 'frame-src ' + frames.join(' ')) : previewCsp;
+  if (!id || !/^[a-z0-9-]+$/.test(id)) return policy;
+  return policy.replace('; frame-src', ` http://${host}/api/category-catalog/${id}; frame-src`);
 }
 const previews = new Map();
 function uiOptions(url){
@@ -47,7 +52,7 @@ export const server = http.createServer(async (req,res) => {
     const host = req.headers.host;
     if (![ `127.0.0.1:${port}`, `localhost:${port}` ].includes(host)) return send(res,403,{error:'Localhost only'});
     const url = new URL(req.url,`http://${host}`);
-    const formPreview = url.pathname.match(/^\/preview-forms\/(photobook|photocards)$/);
+    const formPreview = url.pathname.match(/^\/preview-forms\/(photobook|photocards|cliche)$/);
     if (formPreview && req.method === 'GET') {
       const id = 'local-' + formPreview[1] + '-request';
       const { content } = await getResource('widgets', id);
@@ -64,7 +69,8 @@ export const server = http.createServer(async (req,res) => {
       const notice = `<nav style="padding:16px;text-align:center;background:#f1ece4">
         <a href="/preview-forms/photobook">Фотокнига</a> · <a href="/preview-forms/photocards">Фотокарточки</a>
         — предпросмотр Битрикс24. Отправка отключена. Используйте тестовые данные.
-      </nav><script>
+      </nav>`;
+      const guard = `<script>
         // The sandbox has an opaque origin. Keep Bitrix drafts in memory for this page only.
         for (const key of ['localStorage','sessionStorage']) {
           const items = new Map();
@@ -80,7 +86,27 @@ export const server = http.createServer(async (req,res) => {
       </script>`;
       res.setHeader('Referrer-Policy','no-referrer');
       res.setHeader('Content-Security-Policy', `sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdn-ru.bitrix24.ru/b35515002/crm/form/ https://myphotopages.bitrix24.ru/bitrix/js/crm/site/form/dist/ https://fineart-print.bitrix24.ru/bitrix/js/crm/site/form/dist/; style-src 'self' 'unsafe-inline' https://myphotopages.bitrix24.ru/bitrix/js/crm/site/form/dist/ https://fineart-print.bitrix24.ru/bitrix/js/crm/site/form/dist/; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'`);
-      return send(res,200,shell.replace('<!-- REQUEST PREVIEW -->',()=>notice+content.source),'text/html; charset=utf-8',{autoReload:false});
+      let body = notice + guard + content.source;
+      const key = formPreview[1];
+      if (key === 'cliche' || url.searchParams.has('embedded')) {
+        const $ = load(content.source,{},false);
+        const fallback = load(await fs.readFile(path.join(ROOT,'lib/form-preview.html'),'utf8'),{},false);
+        fallback('[data-forms]').each((_,el) => {
+          if (!fallback(el).attr('data-forms').split(' ').includes(key)) fallback(el).remove();
+        });
+        body = guard + $('style').toString() + `
+          <div class="cb-${key}-request" style="margin:0;padding:0">
+            <div class="request-bitrix">${$('.request-bitrix').html()}</div>
+            ${fallback.html()}
+            <small>Предпросмотр. Отправка отключена.</small>
+          </div>
+          <script>
+            new ResizeObserver(() => parent.postMessage({
+              type:'cb-form-height', height:document.body.offsetHeight
+            }, '*')).observe(document.body);
+          </script>`;
+      }
+      return send(res,200,shell.replace('<!-- REQUEST PREVIEW -->',()=>body),'text/html; charset=utf-8',{autoReload:false});
     }
     if(url.pathname==='/api/live-reload' && req.method==='GET') return send(res,200,{revision:reload.revision(),instance});
     if (!['GET','HEAD'].includes(req.method) && req.headers.origin !== `http://${host}`) return send(res,403,{error:'Invalid origin'});
@@ -136,7 +162,7 @@ export const server = http.createServer(async (req,res) => {
     if(draft && req.method === 'GET'){
       const cached=previews.get(draft[1]);
       if(!cached || Date.now()-cached.createdAt>30*60*1000)return send(res,404,{error:'Preview expired'});
-      res.setHeader('Content-Security-Policy',categoryCsp(cached.categoryId,host));
+      res.setHeader('Content-Security-Policy',pageCsp(cached.categoryId,host,cached.html));
       return send(res,200,cached.html,'text/html; charset=utf-8');
     }
     if (url.pathname === '/api/ui-blocks' && req.method === 'GET') return send(res,200,await uiBlocks());
@@ -202,13 +228,15 @@ export const server = http.createServer(async (req,res) => {
     }
     const page=(await json('data/pages.json')).find(p=>(p.url||'/'+p.id)===url.pathname);
     if(page){
-      res.setHeader('Content-Security-Policy',categoryCsp(page.type==='category'?page.id:null,host));
-      return send(res,200,await previewPage(page.type==='category'?'categories':'pages',page.id),'text/html; charset=utf-8');
+      const html = await previewPage(page.type==='category'?'categories':'pages',page.id);
+      res.setHeader('Content-Security-Policy',pageCsp(page.type==='category'?page.id:null,host,html));
+      return send(res,200,html,'text/html; charset=utf-8');
     }
     if (url.pathname.startsWith('/produkciya/') || url.pathname.startsWith('/widget/')) {
       const [kind,id] = url.pathname.startsWith('/widget/') ? ['widgets',url.pathname.split('/').pop()] : ['products',url.pathname.split('/').pop()];
-      res.setHeader('Content-Security-Policy',previewCsp);
-      return send(res,200,await previewPage(kind,id),'text/html; charset=utf-8');
+      const html = await previewPage(kind,id);
+      res.setHeader('Content-Security-Policy',pageCsp(null,host,html));
+      return send(res,200,html,'text/html; charset=utf-8');
     }
     const relative = url.pathname === '/' || url.pathname === '/admin' ? 'index.html' : decodeURIComponent(url.pathname).replace(/^\//,'');
     const publicRoot = path.join(ROOT,'public'), filename = path.resolve(publicRoot,relative);

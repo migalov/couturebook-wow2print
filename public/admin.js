@@ -1,5 +1,5 @@
 import {editFaq} from '/faq.js';
-import {blockBundle,reorderBlocks,enableStructureDrag} from '/block-order.js';
+import {blockBundle,faqNeighbor,reorderBlocks,enableStructureDrag} from '/block-order.js';
 import {widgetLibrary,widgetReference} from '/widget-library.js';
 import {recommendationEditor} from '/recommendations.js';
 import {validateCatalogSettings,catalogSettingsFromLayout,catalogSelector,catalogOrder,updateCatalogOrder,updateCatalogProducts} from '/catalog-settings.js';
@@ -650,13 +650,22 @@ function selectBlock(index,locate=true,node=null) {
   $('#block-background').value=currentBackground(block);
   $('#save-block-widget').hidden=linked;
   $('#edit-linked-widget').hidden=!linkedWidget(block);
+  const neighbor=faqNeighbor(block);
+  $('#swap-faq').hidden=linkedWidget(block)?.type!=='faq' || linkedWidget(neighbor)?.type!=='faq';
+  const faqTarget=faqPositions().find(({index})=>blocks[index].parentElement===block.parentElement ||
+    blocks[index].parentElement===block.parentElement.parentElement);
+  $('#insert-faq').hidden=!faqTarget;
+  if(faqTarget){
+    $('#insert-faq').textContent='Добавить '+faqTarget.label;
+    $('#insert-faq').onclick=()=>showWidgetLibrary(faqTarget.index);
+  }
   appearanceElements=linked?[]:[block,...(scope===block?[]:[scope]),...scope.querySelectorAll('*')].filter(e=>!e.closest('script,style,template,svg')&&!['LINK','META','BR','WBR','SOURCE'].includes(e.tagName));
   $('#appearance-target').innerHTML=appearanceElements.map((e,i)=>`<option value="${i}">${esc(i===0?'Сам блок / секция':`${e.tagName.toLowerCase()}${e.classList[0]?'.'+e.classList[0]:''} · ${e.textContent.trim().replace(/\s+/g,' ').slice(0,40)}`)}</option>`).join('');
   syncElementAppearance();
   if(previewReady&&locate){const id=previewId(blocks[index]);if(id)postPreview('locate',{id});}
 }
 function relatedRef(block){
-  return block?.matches('.cb-status-related') ? block.querySelector(':scope > .widget-container[data-local-widget]') : null;
+  return block?.matches('.cb-status-related') ? block.querySelector(':scope > .widget-container:is([data-local-widget],[data-hash])') : null;
 }
 function linkedWidget(block){
   const ref=relatedRef(block)||block;
@@ -1294,10 +1303,25 @@ for (const [selector, mimeType] of [['#download-collection-css','text/css'], ['#
 }
 $('#add-ui-block').addEventListener('click',()=>openUiLibrary().catch(reportError));
 let locateInserted=null;
+function faqPositions(){
+  const positions=[];
+  blocks.forEach((block,index)=>{
+    if(!block.matches('.cb-idea-faq > div') || block.childElementCount || block.textContent.trim() || block.matches('.widget-container'))return;
+    const row=block.parentElement;
+    if(row.children.length!==2)return;
+    const side=block===row.firstElementChild?'слева':'справа';
+    positions.push({index,label:'FAQ '+side});
+  });
+  return positions;
+}
 const openWidgetLibrary=widgetLibrary((widget,where,index)=>{
   const node=widgetReference(parsed,widget.id.startsWith('local-') ? {...widget,hash:null} : widget);
   let targetIndex;
-  if(where==='related'){
+  if(where==='faq'){
+    if(widget.type!=='faq' || !faqPositions().some(pos=>pos.index===index))return;
+    blocks[index].append(node);
+    targetIndex=index;
+  }else if(where==='related'){
     const block=blocks[index];
     const previous=relatedRef(block)||block?.querySelector(':scope > .cb-native-catalog');
     if(!previous || widget.type!=='cms-products') return;
@@ -1326,13 +1350,19 @@ const openWidgetLibrary=widgetLibrary((widget,where,index)=>{
   toast('Виджет вставлен. Сохраните изменения на странице.');
 });
 $('#add-ui-block').insertAdjacentHTML('afterend','<button class="admin-button admin-button--light" id="insert-widget">Вставить виджет</button>');
-$('#insert-widget').onclick=()=>{
+$('#edit-linked-widget').insertAdjacentHTML('beforebegin','<button class="admin-button admin-button--light" id="insert-faq" hidden></button><button class="admin-button admin-button--light" id="swap-faq" hidden>Поменять FAQ местами</button>');
+$('#swap-faq').onclick=()=>{
+  const to=blocks.indexOf(faqNeighbor(blocks[selectedBlock]));
+  if(to>=0) moveAreaBlock(selectedBlock,to,to<selectedBlock?'before':'after');
+};
+$('#insert-widget').onclick=()=>showWidgetLibrary();
+function showWidgetLibrary(faqIndex){
   const labels=[...$('#blocks').querySelectorAll('[data-block]')].map(button=>button.lastChild.textContent.trim());
   const relatedIndex=section==='categories' && slot==='bottom' ? blocks.findIndex(block=>
     block.matches('.cb-status-related') && block.querySelector(':scope > header.cb-collection-heading') &&
     (relatedRef(block)||block.querySelector(':scope > .cb-native-catalog'))) : -1;
-  openWidgetLibrary(project.widgets,section==='widgets'?resource.id:null,labels,selectedBlock,relatedIndex);
-};
+  openWidgetLibrary(project.widgets,section==='widgets'?resource.id:null,labels,selectedBlock,relatedIndex,faqPositions(),faqIndex);
+}
 $('#close-ui-library').addEventListener('click',()=>$('#ui-library').close());
 $('#ui-block-type').addEventListener('change',updateUiVariants);
 $('#ui-block-variant').addEventListener('change',()=>updateUiPreview(true,true).catch(reportError));

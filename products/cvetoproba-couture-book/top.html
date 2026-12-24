@@ -1,5 +1,5 @@
-<link rel="stylesheet" href="/css/cb-collections.css?v=f6a5f42193c6">
-<link rel="stylesheet" href="/css/cb-services.css?v=604c721731d8">
+<link rel="stylesheet" href="/css/cb-collections.css?v=c3cf6bb54f44">
+<link rel="stylesheet" href="/css/cb-services.css?v=0ca980b68e59">
 <div class="cb-proof-start sv-page cb-collection-page cb-status">
 	<div class="cb-idea-hero" id="cb-hero-main">
 		<picture class="ny-hero-media"><img src="/assets/services/proof.jpg" alt="Печать цветопробы" fetchpriority="high"></picture>
@@ -98,9 +98,10 @@
 	& .sv-cost .row { margin:0; flex-wrap:nowrap }
 	& .sv-cost .row > div:first-child { flex:0 0 auto; max-width:none; padding:0 }
 	& .sv-cost .product-add-cart-price { font:300 clamp(26px,2.2vw,36px)/1.2 Font2Light,serif!important; color:#231f20; white-space:nowrap; margin:0!important }
-	& .product-add-cart .cb-ui-buttons__button { margin:0!important; width:100%; background:#ab9371!important; opacity:1; font:14px/1.4 FontRegular,Inter,sans-serif!important }
+	& .product-add-cart .cb-ui-buttons__button { margin:0!important; width:100%; background:#ab9371!important; opacity:1; font:400 clamp(13px,.9vw,17px)/1.25 FontRegular,Arial,sans-serif!important; padding:16px 26px; letter-spacing:.025em; min-height:52px }
 	& .product-add-cart .cb-ui-buttons__button:enabled:hover { background:#8c7557!important }
 	& .product-add-cart .cb-ui-buttons__button:disabled { cursor:not-allowed }
+	@media(max-width:767px) { & .product-add-cart .cb-ui-buttons__button { min-height:56px } }
 	@media(max-width:1250px) {
 		& .sv-options { grid-template-columns:repeat(2,minmax(0,1fr)) }
 	}

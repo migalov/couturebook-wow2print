@@ -8,6 +8,21 @@ document.querySelectorAll('input[name="YUPE_TOKEN"]').forEach(input => input.rem
 document.querySelectorAll('.cookie-container,.b24-widget-button-wrapper').forEach(element => element.remove());
 document.documentElement.toggleAttribute('data-cbh-home',Boolean(document.getElementById('cb-hero-main')));
 
+document.querySelectorAll('.cb-local-form[data-preview-form]').forEach(placeholder => {
+  const frame = document.createElement('iframe');
+  const key = placeholder.dataset.previewForm;
+  frame.title = placeholder.closest('.request-section')?.querySelector('h2')?.textContent.trim() || 'Форма заявки';
+  frame.sandbox = 'allow-scripts';
+  frame.style.cssText = 'display:block;border:0;box-sizing:border-box;width:100%!important;min-width:100%!important;max-width:100%!important;height:680px;max-height:none!important';
+  window.addEventListener('message', ({source,data}) => {
+    if (source !== frame.contentWindow || data?.type !== 'cb-form-height') return;
+    if (Number.isInteger(data.height) && data.height > 0 && data.height < 5000)
+      frame.style.setProperty('height', data.height + 'px', 'important');
+  });
+  frame.src = '/preview-forms/' + encodeURIComponent(key) + '?embedded';
+  placeholder.replaceWith(frame);
+});
+
 // Local shells omit the remote AJAX handler. Use one real CMS response per selection.
 (() => {
   const marker = document.querySelector('[data-cb-native-catalog]');

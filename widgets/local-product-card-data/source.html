@@ -710,6 +710,39 @@
   .cb-card-override > * { display:block }
 </style>
 <script data-cb-card-products-runtime>
+/* shared-cards:start */
+(() => {
+  function enableCards() {
+    const path = location.pathname.replace(/\/$/, '');
+    const draft = ['localhost', '127.0.0.1'].includes(location.hostname) && /^\/preview\/[a-f0-9-]+$/.test(path);
+    const native = document.querySelector('[data-cb-native-catalog][data-cb-category-id]');
+    const books = document.querySelector('#cb-catalog-install');
+    const category = native?.dataset.cbCategoryId ||
+      (books && document.getElementById('cb-catalog-metadata') && (books.dataset.cbCategoryId || 'fotoknigi'));
+    const categories = [
+      'fotoknigi', 'for-photographers', 'photocards', 'status-collection', 'premium-collection',
+      'heritage-collection', 'kollekciya-light', 'kollekciya-klassika', 'kollekciya-minimalizm',
+      'arhiv', 'family', 'forher', 'kids', 'love', 'pregnancy', 'svadba', 'travel'
+    ];
+    const articles = [
+      ['/blog/fotoknigi-dlya-podarka-k-novomu-godu', '.widget-products-504'],
+      ['/blog/4-kanona-pozicionirovaniya-tisneniya-dlya-avtorskoy-fotoknigi', '.widget-products-473']
+    ];
+    const catalog = categories.includes(category) && (draft || path === '/' + category);
+    if (!catalog && !articles.some(([url, selector]) =>
+      (draft || path === url) && document.querySelector('.cb-blog-article') && document.querySelector(selector))) return;
+    if (document.querySelector('link[data-cb-product-cards]')) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.dataset.cbProductCards = '';
+    link.href = '/css/cb-product-cards.css?v=a3d3c5bb7b8a';
+    document.documentElement.classList.add('cb-product-cards');
+    document.head.append(link);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enableCards, {once:true});
+  else enableCards();
+})();
+/* shared-cards:end */
 /* production-dates:start */
 (() => {
   if (window.cbProductionDatesActive) return;

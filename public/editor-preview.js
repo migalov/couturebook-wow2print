@@ -446,13 +446,17 @@
   }
   document.addEventListener('click', event => {
     if (event.composedPath().includes(host)) return;
+    if (event.target.closest('.cb-club-form :is(input,label,button)')) return;
     event.stopImmediatePropagation();
     if(editing?.contains(event.target)||event.target===editing)return;
     event.preventDefault();
     const node = target(event); if (node) choose(node); else { finish(); selected = null; position(); }
   }, true);
   document.addEventListener('dblclick', event => { if (event.composedPath().includes(host)) return; const node=target(event); if(node){event.preventDefault();event.stopImmediatePropagation();choose(node);startText();} }, true);
-  document.addEventListener('submit', event => { event.preventDefault(); event.stopImmediatePropagation(); }, true);
+  document.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!event.target.matches('.cb-club-form[action="#"]')) event.stopImmediatePropagation();
+  }, true);
   document.addEventListener('input', event => { if (editing?.contains(event.target) || event.target === editing) textUpdate(); }, true);
   document.addEventListener('selectionchange', rememberSelection);
   document.addEventListener('keydown', event => {
