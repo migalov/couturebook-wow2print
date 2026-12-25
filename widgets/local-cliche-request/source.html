@@ -1,14 +1,12 @@
 <style>
-.cb-cliche-request.cb-cliche-request{--request-red:#806946;margin:80px auto}
+.cb-cliche-request.cb-cliche-request{--request-red:#806946;width:100%;margin:0 auto}
 .cb-cliche-request.cb-cliche-request .request-bitrix .b24-form-btn[type=submit],.cb-cliche-request.cb-cliche-request .request-bitrix .b24-form-btn[type=submit]:hover{background:#ab9371;border-color:#ab9371;text-decoration:none}
 .cb-cliche-request.cb-cliche-request .request-section .request-kicker:before,.cb-cliche-request.cb-cliche-request .request-section .request-kicker:after{content:"";display:block;flex:0 0 clamp(20px,2.5vw,48px);height:1px;background:currentColor;opacity:.65}
-@media(max-width:650px){
-  .cb-cliche-request.cb-cliche-request{margin:45px auto}
-}
+
 .cb-cliche-request{--request-paper: #f1f1f1;--request-white: #fff;--request-ink: #252321;--request-muted: #62605d;--request-red: #860808;--request-sans: FontRegular, Arial, sans-serif;--request-pad: clamp(16px, 1.25vw, 24px);color:var(--request-ink);font:400 16px/1.55 var(--request-sans);text-align:left}
 .cb-cliche-request,.cb-cliche-request *{box-sizing:border-box}
 .cb-cliche-request p,.cb-cliche-request h2,.cb-cliche-request ol{margin:0;padding:0}
-.cb-cliche-request .request-wrap{width:min(1360px,calc(100% - 2 * var(--request-pad)));margin-inline:auto;scroll-margin-top:var(--header-height, 100px)}
+.cb-cliche-request .request-wrap{width:100%;max-width:1620px;margin-inline:auto;scroll-margin-top:var(--header-height, 100px)}
 .cb-cliche-request h2.request-display{font:400 clamp(27px,1.7vw,34px)/1.13 Font2Regular,Georgia,serif!important;color:inherit;letter-spacing:-.018em;margin:0}
 .cb-cliche-request em{font-family:TT Livret Display;font-style:italic}
 .cb-cliche-request a{color:inherit;text-decoration:none}
@@ -23,7 +21,7 @@
 .cb-cliche-request .request-steps{margin-top:24px;list-style:none;counter-reset:request}
 .cb-cliche-request .request-steps li{display:flex;gap:22px;padding-block:7px;border-bottom:1px solid #dedbd8}
 .cb-cliche-request .request-steps li:before{counter-increment:request;content:counter(request,decimal-leading-zero);color:var(--request-red)}
-.cb-cliche-request .request-bitrix{width:100%;min-width:0;justify-self:stretch;container:request-bitrix / inline-size}
+.cb-cliche-request .request-bitrix{width:100%;min-width:0;justify-self:stretch;container:request-bitrix / inline-size;--request-area-height:104px}
 .cb-cliche-request .request-bitrix .b24-form-wrapper{--b24-font-family: var(--request-sans);--b24-text-color: var(--request-ink);--b24-primary-color: var(--request-red);--b24-primary-hover-color: var(--request-red);--b24-field-background-color: #eff0f0;--b24-field-border-color: transparent;--b24-field-focus-background-color: #f7f7f7;max-width:none;min-height:0;margin:0;border:0;border-radius:0;background:#fff;box-shadow:none}
 .cb-cliche-request .request-bitrix .b24-form-wrapper.b24-from-state-on{min-height:283px}
 .cb-cliche-request .request-bitrix:has(.b24-form-success[style*="display: block"]){display:flex;align-items:center;justify-content:center}
@@ -44,14 +42,18 @@
 .cb-cliche-request .request-bitrix .b24-form-field[data-request-field]{order:var(--request-field-order);grid-column:2}
 .cb-cliche-request .request-bitrix .b24-form-field:is([data-request-field=name],[data-request-field=phone],[data-request-field=email],[data-request-field=contact-method],[data-request-field=contact]){grid-column:1}
 .cb-cliche-request .request-bitrix [data-request-field=urgency]:not(:has([required],[aria-required=true])){display:none!important}
-.cb-cliche-request .request-bitrix .b24-form-control-file,.cb-cliche-request .request-bitrix .b24-form-field-agreement,.cb-cliche-request .request-bitrix .b24-form-field[data-request-field=comment],.cb-cliche-request .request-bitrix .b24-form-field:has(textarea){grid-column:1 / -1}
+.cb-cliche-request .request-bitrix .b24-form-field-string,.cb-cliche-request .request-bitrix .b24-form-control-file,.cb-cliche-request .request-bitrix .b24-form-field-agreement,.cb-cliche-request .request-bitrix .b24-form-field[data-request-field=comment],.cb-cliche-request .request-bitrix .b24-form-field:has(textarea){grid-column:1 / -1}
 .cb-cliche-request .request-bitrix .b24-form-control-string .b24-form-control-container,.cb-cliche-request .request-bitrix .b24-form-control-list .b24-form-control-container,.cb-cliche-request .request-bitrix .b24-form-control-text .b24-form-control-container{display:grid;grid-template-columns:minmax(0,1fr);margin:0}
 .cb-cliche-request .request-bitrix .b24-form-control-string .b24-form-control-label,.cb-cliche-request .request-bitrix .b24-form-control-list .b24-form-control-label,.cb-cliche-request .request-bitrix .b24-form-control-text .b24-form-control-label{position:static;grid-area:1 / 1;transform:none;padding:0;margin-bottom:7px;font:400 13px/1.4 var(--request-sans);color:#666;opacity:1;overflow:visible;white-space:normal}
 .cb-cliche-request .request-bitrix .b24-form-control-label .b24-form-control-required{color:inherit}
 .cb-cliche-request .request-bitrix .b24-form-control-string .b24-form-control,.cb-cliche-request .request-bitrix .b24-form-control-list .b24-form-control,.cb-cliche-request .request-bitrix .b24-form-control-text .b24-form-control{grid-area:2 / 1;width:100%;min-width:0;height:52px;margin:0;padding:12px 15px;border-radius:0;font:400 15px/1.4 var(--request-sans)}
 .cb-cliche-request .request-bitrix .b24-form-control-list .b24-form-control{padding-right:52px}
 .cb-cliche-request .request-bitrix .b24-form-control-list .b24-form-control-not-empty{padding-right:76px}
-.cb-cliche-request .request-bitrix .b24-form-control-text textarea.b24-form-control{height:auto;min-height:104px;resize:vertical}
+.cb-cliche-request .request-bitrix .b24-form-control-text textarea.b24-form-control{height:auto;min-height:var(--request-area-height);resize:vertical}
+.cb-cliche-request .request-bitrix .b24-form-control-file,.cb-cliche-request .request-bitrix .b24-form-control-file-button{border-radius:0}
+@container request-bitrix (width > 490px){
+  .cb-cliche-request .request-bitrix .b24-form-control-file{box-sizing:border-box;min-height:var(--request-area-height)}
+}
 .cb-cliche-request .request-bitrix .b24-form-control::placeholder{color:#646461;opacity:1}
 .cb-cliche-request .request-bitrix .b24-form-icon-after,.cb-cliche-request .request-bitrix .b24-form-icon-before,.cb-cliche-request .request-bitrix .b24-form-control-list .b24-form-control-container:after{position:relative;grid-area:2 / 1;top:auto;bottom:auto;align-self:center}
 .cb-cliche-request .request-bitrix .b24-form-icon-before{justify-self:start}
@@ -110,13 +112,13 @@
   .cb-cliche-request .request-section > .request-bitrix{grid-column:1/-1;width:100%;max-width:none}
   .cb-cliche-request .request-info .request-kicker{justify-content:center;text-align:center}
 }
-.cb-cliche-request.cb-cliche-request{max-width:1440px;padding:100px 40px;margin:auto}
+#cb-cliche-form{background:#f2f2f3;padding:clamp(24px,2.25vw,44px) 24px}
+.cb-cliche-request .request-section{padding-block:48px}
+.cb-cliche-request .request-bitrix .b24-form-header{display:none}
+.cb-cliche-request .request-bitrix .b24-form-btn,.cb-cliche-request .request-bitrix .b24-form-control-file-button{text-decoration:none!important}
 @media(max-width:767px){
-  .cb-cliche-request.cb-cliche-request{padding:56px 20px}
-}
-.cb-cliche-request.cb-cliche-request {width:100%;max-width:1620px;margin-inline:auto;padding-inline:24px;}
-@media(max-width:767px){
-  .cb-cliche-request.cb-cliche-request{padding-inline:16px}
+  #cb-cliche-form{padding:16px}
+  .cb-cliche-request .request-section{padding-block:32px}
 }
 </style>
 <div class="cb-cliche-request" id="cb-cliche-form">
@@ -139,7 +141,6 @@
 (function () {
   var root = document.currentScript?.closest('.request-bitrix') || document.querySelector('.cb-cliche-request .request-bitrix');
   if (!root) return;
-  // Bitrix marks the keyboard cursor separately from the saved choice.
   // Bitrix formats the digits and stores the value. Keep an empty optional field empty.
   var phoneSelector = 'input[type=tel][name=phone]';
   var russianPhone = /^7(?![89]40)(?:(?:[2-5]|9)\d{2}|8(?:0\d|1[0-8]|2[01]|3[13456]|4[0-8]|5[01567]|6[0-35679]|7[123789]|80))\d{7}$/;

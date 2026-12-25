@@ -1,13 +1,13 @@
 <link rel="stylesheet" href="/css/cb-collections.css?v=c3cf6bb54f44">
-<link rel="stylesheet" href="/css/cb-services.css?v=0ca980b68e59">
+<link rel="stylesheet" href="/css/cb-services.css?v=4112be260b2e">
 <div class="cb-proof-start sv-page cb-collection-page cb-status">
 	<div class="cb-idea-hero" id="cb-hero-main">
-		<picture class="ny-hero-media"><img src="/assets/services/proof.jpg" alt="Печать цветопробы" fetchpriority="high"></picture>
+		<picture class="ny-hero-media"><img src="https://static0.wow2print.com/storage/1619/content/image/11119746116b2e6ed2b167d5.13812364.webp" alt="Печать цветопробы" fetchpriority="high"></picture>
 		<section class="cb-ui-hero cb-ui-hero--gray cb-ui-text--black" data-cb-ui-block="hero">
 			<div class="cb-ui-hero__content">
 				<p class="cb-ui-hero__kicker cb-ui-text--bronze" data-cb-ui-kicker="" data-cb-original-max-width="[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]" data-cb-max-width="517px" style="width: 100% !important; max-width: min(100%, 517px) !important;">Услуга «Печать цветопробы»</p>
 				<h1 class="cb-ui-hero__title">Напечатать <em>цветопробу</em></h1>
-				<p class="cb-ui-hero__description">Пробный оттиск поможет проверить подготовку файла и&nbsp;цветопередачу до&nbsp;печати всей книги. Используем то же оборудование и&nbsp;ту же бумагу, что&nbsp;и&nbsp;для&nbsp;готового издания.</p>
+				<p class="cb-ui-hero__description">Цветопроба – отпечаток изображения на оригинальном печатном оборудовании. Цветопроба необходима для проверки качества подготовки файла и допечатных процессов. Мы предлагаем сделать вам цветопробу перед печатью издания на оригинальной бумаге</p>
 				<div class="cb-idea-benefits">
 					<div>
 						<h3>420 × 297 мм</h3>
@@ -18,7 +18,7 @@
 						<p>Матовая 216 г/м²<br>E-Photo Lustre<br>E-Photo Matt<br>Матовая, книги КШС</p>
 					</div>
 					<div>
-						<h3>1 400 ₽</h3>
+						<h3>1&nbsp;400&nbsp;₽</h3>
 						<p>За&nbsp;один лист на&nbsp;любой бумаге</p>
 					</div>
 				</div>
@@ -29,7 +29,7 @@
 	<header id="cb-proof-order" tabindex="-1" class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
 		<p class="cb-collection-kicker">Стоимость</p>
 		<h2>Цветопроба <i>на&nbsp;заказ</i></h2>
-		<p>Выберите количество листов и&nbsp;бумагу для&nbsp;печати. Цена за&nbsp;лист одинакова для&nbsp;всех видов бумаги.</p>
+		<p data-cb-original-max-width="[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]" data-cb-max-width="655px" style="width: 100% !important; max-width: min(100%, 655px) !important;">Вы можете напечатать цветопробу в 4 краски или в 1 краску (черно-белую).  Стоимость печати цветопробы фиксированная вне зависимости от типа бумаги 1400 ₽</p>
 	</header>
 </div>
 <style>
@@ -38,7 +38,6 @@
 .container.content-html-source:has(.cb-proof-start) > .mt-3 { margin-top:0!important }
 .main:has(.cb-proof-start) > :is(.container-breadcrumb,.breadcrumbs-block) { display:none }
 #cb-proof-order { scroll-margin-top:110px; margin-block:clamp(40px,5vw,80px) 32px }
-.cb-proof-photo { width:100% }
 .cb-proof-calc {
 	& .product-name-container, & .product-vendor-code, & .product-vendor-code + div,
 	& .product-add-cart > a[href$="/fotokniga-za-vas"],
@@ -46,9 +45,33 @@
 	& .production-time-calc-module:not(:has(select option:nth-child(2), .production-time-variants > :nth-child(2))) { display:none!important }
 	& .sv-panel { margin:0; align-items:stretch!important; gap:0 }
 	& .sv-panel > div { max-width:none; width:100% }
-	& .sv-panel > .sticky:has(.cb-proof-photo), & .content-html-source:has(.cb-proof-photo) { display:contents }
-	& .sticky:has(.cb-proof-photo) .calculation-gallery-container { display:none }
-	& .sv-panel .cb-proof-photo { position:static; grid-area:1/1/3/2; min-height:0; height:100%; width:100%; object-fit:cover; aspect-ratio:1 }
+	& .sv-panel > .sticky:has(.cb-proof-note), & .content-html-source:has(.cb-proof-note) { display:contents }
+	& .calculation-gallery-container {
+		grid-area:1/1/3/2; display:block; margin:0; width:100%; min-width:0; min-height:0;
+		position:relative; align-self:stretch; overflow:hidden;
+	}
+	& .calculation-gallery-container > .navigation-gallery,
+	& .main-gallery > :is(.main-gallery-control,.expand-button) { display:none!important }
+	& .calculation-gallery-container > :has(> .main-gallery) {
+		position:absolute; inset:0; width:100%; max-width:none; margin:0; padding:0;
+	}
+	& .main-gallery, & .main-gallery :is(.main-gallery-inner,.slick-list,.slick-track,.main-gallery-item,.slider-modal-item) {
+		height:100%!important; min-height:0; padding:0; margin:0;
+	}
+	& .main-gallery .main-gallery-item img { position:static; width:100%; height:100%!important; object-fit:cover }
+	& .main-gallery-inner:not(.slick-initialized) {
+		display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+		& > .main-gallery-item { display:block!important; flex:0 0 100%; min-width:0; max-width:100%; scroll-snap-align:start }
+	}
+	& .cb-gallery-slider > button { top:50%; z-index:2; box-shadow:0 2px 6px #0002 }
+	& .cb-gallery-slider .cb-gallery-controls {
+		position:absolute; bottom:10px; left:50%; transform:translateX(-50%); z-index:2;
+		display:flex; justify-content:center; width:auto; margin:0;
+	}
+	& .cb-gallery-pages { display:flex; background:#fffe; border-radius:20px; padding:0 4px }
+	& .cb-gallery-pages button { flex:none; width:22px; height:28px }
+	& .cb-gallery-pages button::before { content:""; width:10px; height:10px; border-radius:50%; background:#d9d6d3; opacity:1 }
+	& .cb-gallery-pages button[aria-current]::before { width:10px; background:var(--gallery-bronze) }
 	& .sv-controls {
 		grid-area:1/2;
 		padding:clamp(28px,3vw,48px) 20px 24px clamp(28px,3.5vw,56px);
@@ -76,23 +99,40 @@
 		color:#666!important;
 		font:14px/1.5 FontRegular,Inter,sans-serif;
 	}
-	& .sv-specs .sv-field { width:100%; padding:12px 24px; text-align:left; opacity:1 }
+	& .sv-specs { --proof-field-inset:20px }
+	& .sv-specs .sv-field { width:100%; padding:12px var(--proof-field-inset)!important; text-indent:0; text-align:left; opacity:1 }
 	& .calculation-module-attribute-stepping .field__set_change { position:relative }
 	& .calculation-module-attribute-stepping .field__set_change::after {
-		content:"шт."; position:absolute; left:42px; top:50%; transform:translateY(-50%);
+		content:"шт."; position:absolute; left:calc(var(--proof-field-inset) + 14px); top:50%; transform:translateY(-50%);
 		font:14px FontRegular,Inter,sans-serif; color:#666; pointer-events:none;
 	}
 	& .calculation-stepping-icon:not(.disabled):hover { background:#eee7dd!important }
-	& .sv-options { margin:0; display:grid; grid-template-columns:1.08fr 1fr .95fr 1.28fr; gap:clamp(8px,1vw,18px) }
-	& .sv-options .radio-calc-block { width:auto; padding:0; margin:0; min-width:0 }
+	& .sv-options { margin:0; display:flex; flex-wrap:wrap; gap:6px }
+	& .sv-options .radio-calc-block { flex:0 1 auto; width:auto; padding:0; margin:0; min-width:0 }
 	& .sv-options .custom-label {
-		width:100%; height:100%; min-height:42px; display:flex; align-items:center; justify-content:center;
-		padding:8px 4px; background:white!important; border:1px solid #ddd!important;
-		border-radius:0; box-shadow:none!important; color:#231f20!important;
+		display:flex; align-items:center; justify-content:center; min-height:38px; padding:9px 14px;
+		background:white!important; border:1px solid #d5d5d5!important; border-radius:0;
+		box-shadow:none!important; color:#231f20!important;
 	}
-	& .custom-label .label-icon { font:clamp(13px,1vw,15px)/1.35 FontRegular,Inter,sans-serif; text-wrap:balance; color:inherit }
-	& .sv-options .custom-label:is(:has(input:checked),:hover) { border-color:#555!important }
-	& .sv-options .custom-label:focus-within { outline:2px solid #796444; outline-offset:2px }
+	& .sv-options .label-icon { font:400 13px/1.4 Inter,FontRegular,sans-serif; color:inherit!important }
+	& .sv-options .custom-label:hover { border-color:var(--color-bronze-dark,#98825f)!important }
+	& .sv-options .custom-label:has(input:checked) {
+		background:var(--color-bronze,#ab9371)!important; border-color:var(--color-bronze,#ab9371)!important; color:white!important;
+	}
+	& .sv-options .custom-label:has(input:focus-visible) { outline:2px solid #6d5537; outline-offset:-3px }
+	& .select-material-module .calc-popover {
+		box-sizing:border-box; width:300px; padding:9px 12px;
+		background:#fff; border:1px solid #e9e7e5; border-radius:0; box-shadow:0 6px 24px #0002;
+		color:#231f20!important; font:400 13px/1.5 FontRegular,Inter,sans-serif;
+	}
+	& .select-material-module .calc-popover p {
+		margin:0; padding:0; color:inherit; font:inherit; white-space:pre-line; overflow-wrap:anywhere;
+	}
+	@media(max-width:1024px) {
+		& .select-material-module .calc-popover { margin:10px 0 0; width:100% }
+	}
+	& .product-add-cart-price .w2p-icon-currency-rub2.currency-icon-type-2 { font:inherit!important; vertical-align:baseline }
+	& .product-add-cart-price .w2p-icon-currency-rub2.currency-icon-type-2::before { content:"₽"; font:inherit!important }
 	& .sv-cost { background:transparent; border-radius:0; padding:20px 0 0; margin:clamp(20px,3vw,52px) 0 0 }
 	& .sv-cost .product-add-info-title { font:18px/1.4 FontRegular,Inter,sans-serif!important; color:#777; margin:0 }
 	& .sv-cost .row { margin:0; flex-wrap:nowrap }
@@ -102,11 +142,8 @@
 	& .product-add-cart .cb-ui-buttons__button:enabled:hover { background:#8c7557!important }
 	& .product-add-cart .cb-ui-buttons__button:disabled { cursor:not-allowed }
 	@media(max-width:767px) { & .product-add-cart .cb-ui-buttons__button { min-height:56px } }
-	@media(max-width:1250px) {
-		& .sv-options { grid-template-columns:repeat(2,minmax(0,1fr)) }
-	}
 	@media(max-width:1024px) {
-		& .sv-panel .cb-proof-photo { grid-area:1/1; height:auto; aspect-ratio:1.2 }
+		& .calculation-gallery-container { grid-area:1/1; aspect-ratio:1 }
 		& .sv-controls { grid-area:2/1; padding:24px 0 }
 		& .cb-proof-note { grid-area:3/1; margin:0; padding:16px 0 }
 	}
@@ -114,6 +151,53 @@
 </style>
 <script>
 (() => {
+	function initGallery(panel) {
+		const gallery = panel.querySelector('.main-gallery');
+		const track = gallery?.querySelector('.main-gallery-inner');
+		if (!track) return;
+		const slides = track.querySelectorAll('.main-gallery-item:not(.slick-cloned)');
+		if (slides.length < 2) return;
+		gallery.classList.add('cb-gallery-slider', 'has-overflow');
+		gallery.setAttribute('role', 'region');
+		gallery.setAttribute('aria-label', 'Фотографии цветопробы');
+		gallery.insertAdjacentHTML('beforeend', `
+			<button type="button" class="cb-gallery-prev" aria-label="Предыдущее фото"></button>
+			<button type="button" class="cb-gallery-next" aria-label="Следующее фото"></button>
+			<div class="cb-gallery-controls"><div class="cb-gallery-pages"></div></div>`);
+		const pages = gallery.querySelector('.cb-gallery-pages');
+		let current = 0;
+		function update(index) {
+			current = index;
+			pages.querySelector('[aria-current]')?.removeAttribute('aria-current');
+			pages.children[index]?.setAttribute('aria-current', 'true');
+		}
+		function move(index) {
+			const target = (index + slides.length) % slides.length;
+			if (track.slick) track.slick.slickGoTo(target, matchMedia('(prefers-reduced-motion: reduce)').matches);
+			else track.scrollTo({left:target * track.clientWidth, behavior:'instant'});
+		}
+		slides.forEach((_, i) => {
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.setAttribute('aria-label', 'Фото ' + (i + 1) + ' из ' + slides.length);
+			button.onclick = () => move(i);
+			pages.append(button);
+		});
+		gallery.querySelector('.cb-gallery-prev').onclick = () => move(current - 1);
+		gallery.querySelector('.cb-gallery-next').onclick = () => move(current + 1);
+		gallery.addEventListener('keydown', event => {
+			if (!event.target.closest('button') || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+			event.preventDefault();
+			move(current + (event.key === 'ArrowLeft' ? -1 : 1));
+		});
+		// Slick manages swipes and zoom on the site. Preview uses the same slides with scroll snap.
+		window.jQuery?.(track).on('init reInit afterChange', (_, slick) => update(slick.currentSlide));
+		track.addEventListener('scroll', () => {
+			if (!track.slick && track.clientWidth) update(Math.round(track.scrollLeft / track.clientWidth));
+		}, {passive:true});
+		new ResizeObserver(() => track.slick?.setPosition()).observe(gallery);
+		update(track.slick?.currentSlide ?? 0);
+	}
 	function init() {
 		const calc = document.querySelector('.card-calculation-container[data-product-id="93"]');
 		if (!calc || calc.classList.contains('cb-proof-calc')) return;
@@ -123,8 +207,16 @@
 		calc.classList.add('sv-page', 'cb-status', 'cb-proof-calc');
 		panel.parentElement.classList.add('sv-wrap');
 		panel.classList.add('sv-panel');
+		initGallery(panel);
 		const controls = form.parentElement;
 		controls.classList.add('sv-controls');
+		document.querySelector('.cb-proof-start a[href="#cb-proof-order"]')?.addEventListener('click', event => {
+			// Keep the calculator anchor while wow2print is loading or unavailable in preview.
+			const order = controls.querySelector('.btn-create-layout:enabled');
+			if (!order || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+			event.preventDefault();
+			order.click();
+		});
 		function decorate() {
 			const add = (selector, ...names) => controls.querySelectorAll(selector).forEach(el => el.classList.add(...names));
 			const label = (selector, text) => {
@@ -141,9 +233,14 @@
 			label('.product-size-calc-module .label-name', 'Формат');
 			label('.select-material-module .label-name', 'Бумага для цветопробы');
 			label('.product-add-info-title', 'Печать цветопробы');
+			const priceSelector = '.product-add-cart-price .price';
+			const price = controls.querySelector(priceSelector)?.textContent.replace(/\s/g, '');
+			if (/^\d+(?:[.,]\d{1,2})?$/.test(price)) {
+				label(priceSelector, Math.round(Number(price.replace(',', '.'))).toLocaleString('ru-RU'));
+			}
 			const button = controls.querySelector('.btn-create-layout');
 			if (button && [button.dataset.createEditor, button.dataset.text].includes(button.textContent.trim())) {
-				label('.btn-create-layout', 'Собрать цветопробу');
+				label('.btn-create-layout', 'Заказать цветопробу');
 			}
 		}
 		decorate();

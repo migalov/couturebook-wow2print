@@ -8,6 +8,30 @@ document.querySelectorAll('input[name="YUPE_TOKEN"]').forEach(input => input.rem
 document.querySelectorAll('.cookie-container,.b24-widget-button-wrapper').forEach(element => element.remove());
 document.documentElement.toggleAttribute('data-cbh-home',Boolean(document.getElementById('cb-hero-main')));
 
+// The product snapshot contains the paper descriptions but omits the CMS popover script.
+if (document.querySelector('.cb-proof-start')) {
+  const options = document.querySelector('.card-calculation-container[data-product-id="93"] .select-material-module .radio-modules-container');
+  if (options) {
+    const tip = document.createElement('div');
+    tip.className = 'popover calc-popover';
+    const copy = document.createElement('p');
+    tip.append(copy);
+    function showPaper(event) {
+      const label = event.target.closest('label[data-desc]');
+      const description = label?.dataset.desc.trim();
+      if (!description) return tip.remove();
+      copy.textContent = description;
+      tip.style.top = (label.getBoundingClientRect().top - options.parentElement.getBoundingClientRect().top) + 'px';
+      options.after(tip);
+    }
+    options.addEventListener('mouseover', showPaper);
+    options.addEventListener('focusin', showPaper);
+    options.addEventListener('click', showPaper);
+    options.addEventListener('mouseleave', () => tip.remove());
+    options.addEventListener('focusout', () => tip.remove());
+  }
+}
+
 document.querySelectorAll('.cb-local-form[data-preview-form]').forEach(placeholder => {
   const frame = document.createElement('iframe');
   const key = placeholder.dataset.previewForm;

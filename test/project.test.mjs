@@ -296,8 +296,17 @@ test('color proof product uses the CMS calculator directly between editable area
   assert.equal(calculator.find('form.calculation-module').length,1);
   assert.equal(calculator.find('input[data-module="18577"][data-object="1"]').length,4);
   assert.equal(calculator.find('button.btn-create-layout').length,1);
+  const gallery=calculator.find('.calculation-gallery-container');
+  assert.ok(gallery.find('.main-gallery-item img').length>1);
+  assert.equal(gallery.next('.content-html-source').find('.cb-proof-note').length,1);
+  assert.equal(calculator.find('.content-html-source img').length,0);
   assert.equal($('.content-html-source :is(form, .btn-create-layout, input[name="paper"])').length,0);
   assert.equal(calculator.nextAll('.content-html-source').find('.cb-proof-end').length,1);
+  const faq=$('.cb-proof-end .cb-faq').first();
+  assert.equal(faq.find('header h2').text(),'Другие вопросы');
+  assert.equal(faq.find('header p').length,0);
+  assert.ok(faq.find('details').length>0);
+  assert.equal($('.cb-proof-start a').text(),'Заказать цветопробу');
 });
 
 test('preview keeps catalog, resolves assets locally and disables remote integrations',async()=>{

@@ -6,6 +6,10 @@
   .form-placeholder :is(input,textarea,select){display:block;margin-top:6px;min-width:0;width:100%;padding:14px;border:0;background:#eff0f0;font:inherit}
   .form-placeholder .full{grid-column:1/-1}
   .form-placeholder button{justify-self:start;background:#ab9371;color:white;padding:16px 26px;min-height:52px;font:inherit;letter-spacing:.025em;border:0;text-transform:uppercase}
+  .cb-cliche-request .form-placeholder input[type=file]{border-radius:0}
+  @media(min-width:491px){
+    .cb-cliche-request .form-placeholder :is(input[type=file],textarea){height:104px}
+  }
   @media(max-width:490px){
     .form-placeholder{grid-template-columns:1fr}
     .form-placeholder button{width:100%;min-height:56px}
@@ -16,7 +20,7 @@
   <label>Телефон<span data-forms="photobook cliche"> *</span><input disabled placeholder="+7"></label>
   <label>E-mail<span data-forms="photobook cliche"> *</span><input disabled></label>
   <label data-forms="cliche">Номер вашего заказа *<input disabled></label>
-  <label data-forms="cliche">Надпись для клише<input disabled></label>
+  <label data-forms="cliche" class="full">Надпись для клише<input disabled></label>
   <label data-forms="cliche">Примерный размер надписи для клише<input disabled></label>
   <label data-forms="cliche" class="full">Загрузите файл<input type="file" disabled></label>
   <label data-forms="cliche">Срочность<select disabled><option>Выберите</option></select></label>

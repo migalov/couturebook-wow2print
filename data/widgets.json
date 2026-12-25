@@ -476,5 +476,14 @@
     "hash": null,
     "noDefaultStyle": false,
     "createdAt": "2026-12-24T13:22:13.655Z"
+  },
+  {
+    "id": "local-9a59c35e-e84e-4a83-b1e2-d94ba217ba64",
+    "title": "FAQ — Портфолио",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-25T15:29:34.199Z",
+    "type": "faq"
   }
 ]

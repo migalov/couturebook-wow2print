@@ -1,91 +1,159 @@
 <style>
-
-  #questionnaire.cb-section-v2--gray{background-color:var(--color-gray-4)}#questionnaire.cb-steps-form-bitrix{display:grid;gap:2rem;padding:2rem 0}#questionnaire.cb-steps-form-bitrix .cb-steps-section-v2__list{display:flex;flex-direction:column}#questionnaire.cb-steps-form-bitrix .cb-steps-section-v2__list li{background-color:#fff}#questionnaire .cb-steps-form-bitrix__container{display:grid}@media(min-width:768px){#questionnaire .cb-steps-form-bitrix__container{grid-template-columns:1rem 4fr 1fr 5fr 1rem}}@media(min-width:992px){#questionnaire .cb-steps-form-bitrix__container{grid-template-columns:1fr 4fr 1fr 5fr 1fr}}#questionnaire .cb-hero-caption{position:relative;display:inline-block;font-size:clamp(.625rem,.537rem + .3756vw,.875rem);letter-spacing:.19em;text-transform:uppercase;text-align:center;color:var(--color-brown)}#questionnaire .cb-hero-caption:before,#questionnaire .cb-hero-caption:after{content:"";position:absolute;top:50%;transform:translateY(-50%);display:block;width:3rem;height:1px;background-color:var(--color-brown)}#questionnaire .cb-hero-caption:before{left:-5em}#questionnaire .cb-hero-caption:after{right:-5em}#questionnaire .cb-head-section{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem;max-width:var(--max-width);margin:0 auto}#questionnaire .cb-head-section :is(h1,h2){margin:1.1em 0 1em}#questionnaire .cb-head-section p{color:var(--color-gray-5)}#questionnaire .cb-head-section>a:first-child{transform:translateY(calc(-1 * var(--header-height)))}#questionnaire .cb-steps-section-v2__list{display:flex;flex-direction:column;align-items:stretch;gap:var(--global-gap);padding:0}#questionnaire .cb-steps-section-v2__list li{display:flex;flex-direction:column;background-color:var(--color-gray-4);gap:.5rem;padding:2rem 1.5rem;flex:1}#questionnaire .cb-steps-section-v2__list li span{font-size:6rem;font-family:Font2Regular,sans-serif;line-height:.8;color:var(--color-brown);font-family:var(--font-unique);font-weight:300}#questionnaire .cb-steps-section-v2__list li>h3{font-family:FontRegular,sans-serif!important;font-size:1.25rem}@media(min-width:768px){#questionnaire .cb-steps-section-v2__list{flex-direction:row;text-align:left}}#questionnaire .cb-steps-section-v2__list .cb-steps-section-v2__description:has(+.cb-steps-section-v2__short){margin:0 0 .5em}#questionnaire .cb-steps-section-v2__list .cb-steps-section-v2__short{margin-top:auto;color:var(--color-brown);padding:2em 0 0;border-top:1px solid var(--color-brown)}#questionnaire h1,#questionnaire h2,#questionnaire h3,#questionnaire h4,#questionnaire h5,#questionnaire h6{font-family:Font2Regular,sans-serif!important;line-height:1.2}#questionnaire h2{font-size:clamp(1.75rem,1.466rem + 1.212vw,2.2rem)}#questionnaire h3{font-size:clamp(1.9rem,1.957rem - .242vw,1.75rem)}#questionnaire{scroll-margin-top:var(--header-height);font:16px/1.375 FontRegular,sans-serif;color:var(--color-black);--preheader-menu: 43px;--head-logo-user: 85px;--header-height: 176px;--color-white: #fff;--color-black: #231F20;--color-brown: #ab9371;--color-gray-3: #d7d9d9;--color-gray-4: #F2F3F3;--color-gray-5: #848381;--global-gap: clamp(1rem, .8494rem + .6426vw, 1.5rem)}
-
+	#questionnaire.club { background: #f2f3f3; color: #231f20; font: 16px/1.5 FontRegular, Arial, sans-serif; padding: 64px 24px; }
+	#questionnaire.club *, #questionnaire.club { box-sizing: border-box; }
+	#questionnaire.club :is(h2,h3,p,ol,li,fieldset,form) { margin: 0; padding: 0; border: 0; }
+	#questionnaire.club [hidden] { display: none !important; }
+	#questionnaire .club-head { text-align: center; max-width: 600px; margin: 0 auto 30px; }
+	#questionnaire .club-kicker { display: flex; align-items: center; justify-content: center; gap: 24px; color: #98825f; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
+	#questionnaire .club-kicker::before, #questionnaire .club-kicker::after { content: ""; height: 1px; background: #cebea9; width: 48px; }
+	#questionnaire.club h2, #questionnaire.club h3 { font: 400 clamp(28px, 2.5vw, 36px)/1.2 Font2Light, Georgia, serif !important; text-align: center; }
+	#questionnaire.club h2 { margin: 36px 0 18px; color: #231f20; }
+	#questionnaire.club h3 { color: #ab9371; margin-bottom: 44px; }
+	#questionnaire .club-layout { display: grid; grid-template-columns: minmax(0, 52fr) minmax(0, 66fr); gap: min(8vw, 160px); max-width: 1344px; margin: auto; }
+	#questionnaire.club ol { display: grid; gap: 24px; list-style: none; }
+	#questionnaire.club li { list-style: none; background: white; padding: 24px; }
+	#questionnaire.club li span { display: block; font: 400 72px/1 Font2Light, Georgia, serif; color: #cebea9; margin-bottom: 16px; }
+	#questionnaire.club li strong { font: 400 20px/1.25 FontRegular, sans-serif; }
+	#questionnaire.club li p, #questionnaire .club-head p, #questionnaire .club-result p { font: 16px/1.55 FontRegular, sans-serif; color: #686663; margin-top: 12px; }
+	#questionnaire .cb-club-form { min-width: 0; }
+	#questionnaire.club fieldset { min-width: 0; }
+	#questionnaire.club a { color: inherit; text-decoration: underline; font-family: FontSemiBold, sans-serif; }
+	#questionnaire .club-note { display: flex; gap: 10px; align-items: center; font: 14px/1.45 FontMedium, sans-serif; padding: 12px 0; margin-bottom: 12px; }
+	#questionnaire .club-note::before { content: "ⓘ"; font: 20px/1 Arial, sans-serif; }
+	#questionnaire .club-field { display: block; margin: 0 0 10px; font: 14px/1.4 FontSemiBold, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+	#questionnaire .club-field input { display: block; width: 100%; height: 54px; margin: 10px 0 0; padding: 0 16px; border: 1px solid transparent; border-radius: 0; background: white; color: #231f20; font: 18px/1.4 FontRegular, sans-serif; text-transform: none; letter-spacing: normal; }
+	#questionnaire input:focus-visible, #questionnaire button:focus-visible { outline: 2px solid #876d4c; outline-offset: 2px; }
+	#questionnaire .club-help { display: block; min-height: 28px; padding-top: 7px; color: #686663; font: 13px/1.4 FontRegular, sans-serif; letter-spacing: normal; text-transform: none; }
+	#questionnaire [aria-invalid=true] ~ .club-help { color: #b31616; }
+	#questionnaire .club-check { display: grid; grid-template-columns: 30px 1fr; gap: 0 14px; align-items: start; color: #686663; font: 18px/1.3 FontRegular, sans-serif; margin: 24px 0; }
+	#questionnaire .club-check input { width: 30px; height: 30px; accent-color: #98825f; margin: 2px 0; cursor: pointer; }
+	#questionnaire .club-check .club-help { grid-column: 2; min-height: 0; }
+	#questionnaire .club-check .club-help:empty { display: none; }
+	#questionnaire .club-consent { font-size: 13px; }
+	#questionnaire.club button { width: 100%; margin-top: 20px; padding: 19px 12px; background: #ab9371; border: 0; border-radius: 0; font: 18px/1.35 FontRegular, sans-serif; text-transform: uppercase; letter-spacing: .04em; color: white; cursor: pointer; }
+	#questionnaire.club button:hover { background: #927855; }
+	#questionnaire .club-result { text-align: center; max-width: 410px; margin: auto; padding: 28px 8px; outline: none; }
+	#questionnaire .club-result strong { display: block; font: 20px/1.4 FontRegular, sans-serif; }
+	#questionnaire .club-result svg { display: block; margin: 32px auto; width: 60px; height: 60px; stroke: #848381; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+	#questionnaire .club-loader { display: block; margin: 48px auto; width: 8px; height: 8px; color: #ab9371; background: currentColor; box-shadow: -13px 0, 13px 0; }
+	@media (prefers-reduced-motion: no-preference) {
+		#questionnaire .club-loader { animation: club-wait .8s alternate infinite; }
+		@keyframes club-wait { to { opacity: .25; } }
+	}
+	@media (min-width: 861px) {
+		#questionnaire .cb-club-form:has(fieldset[hidden]) { display: grid; min-height: 1000px; align-content: center; }
+	}
+	@media (max-width: 1100px) {
+		#questionnaire .club-layout { gap: 32px; }
+	}
+	@media (max-width: 860px) {
+		#questionnaire.club { padding: 44px 16px; }
+		#questionnaire .club-layout { grid-template-columns: minmax(0,1fr); max-width: 660px; }
+		#questionnaire.club h3 { margin-bottom: 22px; }
+		#questionnaire.club ol { gap: 16px; }
+		#questionnaire.club li { padding: 20px; }
+		#questionnaire.club li span { font-size: 52px; }
+		#questionnaire .club-check { font-size: 16px; grid-template-columns: 24px 1fr; gap: 0 10px; }
+		#questionnaire .club-check input { width: 24px; height: 24px; }
+		#questionnaire .club-consent { font-size: 13px; }
+		#questionnaire .club-result { min-height: 340px; padding-top: 64px; }
+	}
 </style>
-<section class="cb-section-v2 cb-steps-form-bitrix cb-section-v2--gray" id="questionnaire">
-	<div class="cb-head-section" style="--max-width: 100%">
-		<a name="questionnaire"></a>
-		<span class="cb-hero-caption">Начните сегодня</span>
-		<h2>Вступите в&nbsp;COUTURE CLUB</h2>
-		<p>
- Заполните форму, чтобы&nbsp;стать участником программы привилегии для&nbsp;фотографов COUTURE CLUB.
- </p>
-	</div>
-	<div class="cb-steps-form-bitrix__container container">
-		<div></div>
+<section class="club" id="questionnaire">
+	<header class="club-head">
+		<span class="club-kicker">Начните сегодня</span>
+		<h2>Вступите в&nbsp;COUTURE&nbsp;CLUB</h2>
+		<p>Заполните форму, чтобы&nbsp;стать участником программы привилегий для&nbsp;фотографов COUTURE&nbsp;CLUB.</p>
+	</header>
+	<div class="club-layout">
 		<div>
 			<h3>Три шага, чтобы&nbsp;начать</h3>
-			<ol class="cb-steps-section-v2__list mt-6">
+			<ol>
 				<li>
-					<span>01</span>
-					<h3>Зарегистрируйтесь в&nbsp;личном кабинете</h3>
-					<p class="cb-steps-section-v2__description">
- После&nbsp;регистрации на&nbsp;сайте вы автоматически становитесь
- участником программы и&nbsp;начинаете накапливать кешбэк с&nbsp;первого
- заказа.
- </p>
+					<span aria-hidden="true">01</span>
+					<strong>Зарегистрируйтесь в&nbsp;личном кабинете</strong>
+					<p>После&nbsp;регистрации на&nbsp;сайте вы автоматически становитесь участником программы и&nbsp;начинаете накапливать кешбэк с&nbsp;первого заказа.</p>
 				</li>
 				<li>
-					<span>02</span>
-					<h3>Оставьте заявку на&nbsp;статус профессионала</h3>
-					<p class="cb-steps-section-v2__description">
- Заполните форму — нам важно убедиться, что&nbsp;вы практикующий
- фотограф. Это открывает доступ к&nbsp;дополнительным привилегиям
- программы.
- </p>
+					<span aria-hidden="true">02</span>
+					<strong>Оставьте заявку на&nbsp;статус профессионала</strong>
+					<p>Заполните форму&nbsp;— нам важно убедиться, что&nbsp;вы практикующий фотограф. Это открывает доступ к&nbsp;дополнительным привилегиям программы.</p>
 				</li>
 				<li>
-					<span>03</span>
-					<h3>Получите подтверждение и&nbsp;промокоды</h3>
-					<p class="cb-steps-section-v2__description">
- Менеджер проверит данные в&nbsp;течение 48 часов и&nbsp;пришлет письмо
- на&nbsp;почту с&nbsp;актуальными промокодами на&nbsp;все привилегии
- профессионала.
- </p>
+					<span aria-hidden="true">03</span>
+					<strong>Получите подтверждение и&nbsp;промокоды</strong>
+					<p>Менеджер проверит данные в&nbsp;течение 48&nbsp;часов и&nbsp;пришлет письмо на&nbsp;почту с&nbsp;актуальными промокодами на&nbsp;все привилегии профессионала.</p>
 				</li>
 			</ol>
 		</div>
-		<div></div>
-		<div>
-			<style>
-.cb-club-form {padding:15px 20px; font:16px/1.4 FontRegular,Arial,sans-serif; color:#000; background:#f2f3f3; min-width:0}
-.cb-club-form fieldset {border:0; margin:0; padding:0; min-width:0}
-.cb-club-form label {display:block; position:relative; font:inherit; margin:0 0 15px}
-.cb-club-form .club-field input {box-sizing:border-box; width:100%; height:52px; border:1px solid #0000000c; border-radius:4px; padding:18px 12px 4px; color:#000; background:white; font:inherit}
-.cb-club-form .club-field input:focus {outline:1px solid #ac9472}
-.cb-club-form .club-field input:user-invalid {border-color:#860808}
-.cb-club-form .club-website span {font-size:clamp(12px,3.2vw,16px)}
-.club-field span {position:absolute; left:12px; top:15px; color:#626262; pointer-events:none; transition:.15s}
-.club-field input:is(:focus,:not(:placeholder-shown)) + span {top:4px; font-size:12px}
-.cb-club-form input[type=checkbox] {width:17px; height:17px; margin:0 6px 0 0; vertical-align:middle; accent-color:#ac9472}
-.cb-club-form small {display:block; font-size:13px; margin-top:4px}
-.cb-club-form .club-note {text-align:center; margin-bottom:22px}
-.cb-club-form .club-consent {font-size:13px; margin:12px 0}
-.cb-club-form button {width:100%; padding:15px; border:0; background:#ac9472; color:white; border-radius:4px; font:600 16px/1.4 FontRegular,sans-serif; cursor:pointer}
-.cb-club-form button:disabled {opacity:.7; cursor:wait}
-.cb-club-form [role=status]:not(:empty) {padding:16px; text-align:center; color:#860808}
-.cb-club-form fieldset[hidden] {display:none}
-.cb-club-form fieldset[hidden] + [role=status] {background:#ab9371; color:#fff; padding:48px 16px}
-</style>
-			<form class="cb-club-form" method="post" action="https://api.unisender.com/en/api/triggerBlock/01a2a2ca-81e5-7745-ac6e-6ade2b6bc068">
-				<fieldset>
-					<div class="club-note">⚠️ Перед&nbsp;заполнением убедитесь, что&nbsp;вы уже зарегистрированы на&nbsp;нашем сайте</div>
-					<label class="club-field"><input required="" name="fisrtName" autocomplete="given-name" pattern=".*\S.*" placeholder=" "><span>Имя *</span></label>
-					<label class="club-field"><input required="" name="lastName" autocomplete="family-name" pattern=".*\S.*" placeholder=" "><span>Фамилия *</span></label>
-					<label class="club-field"><input required="" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder=" "><span>Телефон *</span></label>
-					<label class="club-field"><input required="" name="email" type="email" autocomplete="email" placeholder=" "><span>E-mail *</span><small>E-mail на&nbsp;который зарегистрированы на&nbsp;сайте&nbsp;</small></label>
-					<label class="club-field club-website"><input required name="website" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder=" "><span>Ссылка на&nbsp;профессиональный ресурс *</span><small>Страница в&nbsp;социальной сети или&nbsp;сайт</small></label>
-					<label><input required="" type="checkbox">Я подтверждаю ознакомление с&nbsp;условиями предоставления скидок по&nbsp;программе лояльности. *</label>
-					<label><input name="ambassador" type="checkbox">Меня интересует сотрудничество с&nbsp;Couture Book в&nbsp;статусе амбассадора.</label>
-					<small>⚠️&nbsp;Все поля обязательны для&nbsp;заполнения</small>
-					<label class="club-consent"><input required="" type="checkbox" checked="">Нажимая кнопку «Отправить заявку», я даю свое согласие на&nbsp;обработку моих персональных данных, в&nbsp;соответствии с&nbsp;Федеральным законом от&nbsp;27.07.2006 года №152-ФЗ «О персональных данных», на&nbsp;условиях и&nbsp;для целей, определенных в&nbsp;Согласии на&nbsp;обработку персональных данных</label>
-					<button type="submit" disabled>Отправить заявку</button>
-				</fieldset>
-				<div role="status" aria-live="polite"></div>
-			</form>
-		</div>
-		<div></div>
+		<form class="cb-club-form" method="post" action="https://api.unisender.com/en/api/triggerBlock/01a2a2ca-81e5-7745-ac6e-6ade2b6bc068">
+			<fieldset>
+				<div class="club-note"><span>Перед&nbsp;заполнением убедитесь, что&nbsp;вы уже <a href="/registration" target="_blank" rel="noopener">зарегистрированы на&nbsp;нашем сайте</a></span></div>
+				<label class="club-field">
+					<span>Имя</span>
+					<input required name="fisrtName" autocomplete="given-name" placeholder="Иван" aria-describedby="club-fisrtName">
+					<small class="club-help" id="club-fisrtName" aria-live="polite"></small>
+				</label>
+				<label class="club-field">
+					<span>Фамилия</span>
+					<input required name="lastName" autocomplete="family-name" placeholder="Иванов" aria-describedby="club-lastName">
+					<small class="club-help" id="club-lastName" aria-live="polite"></small>
+				</label>
+				<label class="club-field">
+					<span>Email</span>
+					<input required name="email" type="email" autocomplete="email" placeholder="ivanov@example.com" aria-describedby="club-email">
+					<small class="club-help" id="club-email" aria-live="polite">Email, на&nbsp;который вы зарегистрированы на&nbsp;сайте</small>
+				</label>
+				<label class="club-field">
+					<span>Телефон</span>
+					<input required name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" aria-describedby="club-phone">
+					<small class="club-help" id="club-phone" aria-live="polite"></small>
+				</label>
+				<label class="club-field">
+					<span>Ссылка на&nbsp;портфолио / соцсети</span>
+					<input required name="website" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="https://instagram.com/yourname" aria-describedby="club-website">
+					<small class="club-help" id="club-website" aria-live="polite">Страница в&nbsp;социальной сети или&nbsp;сайт</small>
+				</label>
+				<label class="club-check">
+					<input name="ambassador" type="checkbox">
+					<span>Меня интересует сотрудничество с&nbsp;Couture Book в&nbsp;статусе <a href="/ambassador-cbk" target="_blank" rel="noopener">амбассадора</a>.</span>
+				</label>
+				<label class="club-check">
+					<input required type="checkbox" aria-describedby="club-terms">
+					<span>Я подтверждаю ознакомление с&nbsp;условиями предоставления скидок по&nbsp;программе лояльности.</span>
+					<small class="club-help" id="club-terms" aria-live="polite"></small>
+				</label>
+				<label class="club-check club-consent">
+					<input required type="checkbox" aria-describedby="club-consent">
+					<span>Нажимая кнопку «Отправить заявку», я даю свое согласие на&nbsp;обработку моих персональных данных в&nbsp;соответствии с&nbsp;Федеральным законом от&nbsp;27.07.2006 года №&nbsp;152‑ФЗ «О&nbsp;персональных данных», на&nbsp;условиях и&nbsp;для&nbsp;целей, определенных в&nbsp;<a href="/about_project/personal-data-consent" target="_blank" rel="noopener">Согласии на&nbsp;обработку персональных данных</a>.</span>
+					<small class="club-help" id="club-consent" aria-live="polite"></small>
+				</label>
+				<div class="club-note">Все поля обязательны, кроме&nbsp;заявки на&nbsp;амбассадорство</div>
+				<button type="submit" disabled>Отправить заявку</button>
+				<p role="status"></p>
+			</fieldset>
+			<div class="club-result" data-state="pending" tabindex="-1" hidden>
+				<strong>Загружаем вашу анкету</strong>
+				<span class="club-loader" aria-hidden="true"></span>
+			</div>
+			<div class="club-result" data-state="success" tabindex="-1" hidden>
+				<strong>Ваша заявка успешно отправлена.</strong>
+				<svg viewBox="0 0 64 64" aria-hidden="true">
+					<rect x="19" y="21" width="26" height="19" rx="3"/>
+					<path d="M20 23l12 9 12-9M16 17C2 4-1 16 9 21c-8 0-5 8 2 9-6 2-3 9 5 9M48 17C62 4 65 16 55 21c8 0 5 8-2 9 6 2 3 9-5 9M24 49v9m8-12v8m8-5v9"/>
+				</svg>
+				<p>Мы проверим данные и&nbsp;в&nbsp;течение 48&nbsp;часов пришлем письмо с&nbsp;актуальными промокодами на&nbsp;все привилегии профессионала.</p>
+			</div>
+			<div class="club-result" data-state="failed" tabindex="-1" hidden>
+				<strong>Ой! Что‑то пошло не&nbsp;так.</strong>
+				<svg viewBox="0 0 64 64" aria-hidden="true">
+					<path d="M52 27V9H5v35h22M6 10l22 18L51 10M6 43l15-14M36 28l4 4"/>
+					<path d="M44 34q3-5 6 0l11 20q2 5-4 5H36q-5 0-3-5zM47 41v7m0 5v1"/>
+				</svg>
+				<p>Проверьте подключение к&nbsp;интернету и&nbsp;попробуйте еще раз.</p>
+				<button type="button">Вернуться к&nbsp;анкете</button>
+			</div>
+		</form>
 	</div>
 </section>
 <script data-cb-widget-js>
@@ -93,7 +161,7 @@
 	function initForm(form) {
 		if (form.dataset.clubReady) return;
 		const fields = form.querySelector('fieldset');
-		const button = form.querySelector('button');
+		const button = fields.querySelector('button');
 		const status = form.querySelector('[role=status]');
 		const { fisrtName, lastName, email, phone, website, ambassador } = form.elements;
 
@@ -119,36 +187,59 @@
 			}
 		}
 
-		function validate(input) {
+		const inputs = [...fields.querySelectorAll('input[required]')];
+		const results = [...form.querySelectorAll('.club-result')];
+		const hints = new Map(inputs.map(input => [input, input.parentElement.querySelector('small').textContent]));
+
+		function message(input) {
 			const value = input.value.trim();
-			let message = '';
+			if (input.type === 'checkbox') return input.checked ? '' : 'Необходимо ваше подтверждение.';
+			if (!value) return 'Заполните это поле.';
+			if ((input === fisrtName || input === lastName) && !/^\p{L}[\p{L}\p{M}]*(?:[ '’‑-]\p{L}[\p{L}\p{M}]*)*$/u.test(value)) {
+				return 'Здесь могут быть только буквы.';
+			}
 			if (input === email && (input.validity.typeMismatch || !/^[^@\s.]+(?:\.[^@\s.]+)*@(?:[^.@\s]+\.)+[a-z]{2,63}$/i.test(value))) {
-				message = 'Введите адрес почты, например name@example.com.';
+				return 'Проверьте email. Укажите адрес, на который вы зарегистрированы на сайте.';
 			}
-			if (input === phone && !validPhone(value)) message = 'Введите номер полностью, например +7 (999) 123-45-67.';
-			if (input === website && !websiteUrl(value)) message = 'Введите ссылку на сайт или профиль, например example.com/portfolio.';
-			input.setCustomValidity(message);
+			if (input === phone && !validPhone(value)) return 'Проверьте номер телефона.';
+			if (input === website && !websiteUrl(value)) return 'Введите ссылку на сайт или профиль, например example.com/portfolio.';
+			return '';
 		}
-		for (const input of [email, phone, website]) {
-			const error = document.createElement('small');
-			error.setAttribute('aria-live', 'polite');
-			error.style.color = '#860808';
-			error.style.display = 'none';
-			input.closest('label').append(error);
-			function showError() {
-				validate(input);
-				error.textContent = input.validationMessage;
-				error.style.display = error.textContent ? 'block' : 'none';
-				input.setAttribute('aria-invalid', String(!input.validity.valid));
-			}
-			input.addEventListener('input', showError);
-			input.addEventListener('invalid', showError);
+
+		function validate(input) {
+			const error = message(input);
+			input.setCustomValidity(error);
+			input.setAttribute('aria-invalid', String(Boolean(error)));
+			input.parentElement.querySelector('small').textContent = error || hints.get(input);
+			return !error;
 		}
+
+		function show(state) {
+			fields.hidden = fields.disabled = Boolean(state);
+			for (const panel of results) panel.hidden = panel.dataset.state !== state;
+			const target = state ? results.find(panel => !panel.hidden) : button;
+			target.focus({ preventScroll: true });
+			target.scrollIntoView({ block: 'center', behavior: 'instant' });
+		}
+
+		form.noValidate = true;
+		for (const input of inputs) {
+			input.addEventListener('blur', () => validate(input));
+			input.addEventListener('input', () => {
+				status.textContent = '';
+				if (input.hasAttribute('aria-invalid')) validate(input);
+			});
+		}
+		form.querySelector('[data-state="failed"] button').addEventListener('click', () => show(''));
 		form.addEventListener('submit', async event => {
 			event.preventDefault();
 			if (fields.disabled) return;
-			[email, phone, website].forEach(validate);
-			if (!form.reportValidity()) return;
+			const invalid = inputs.filter(input => !validate(input));
+			if (invalid.length) {
+				invalid[0].focus({ preventScroll: true });
+				invalid[0].scrollIntoView({ block: 'center' });
+				return;
+			}
 			if (form.getAttribute('action') === '#') {
 				status.textContent = 'Предпросмотр. Заявка не отправлена.';
 				return;
@@ -161,9 +252,7 @@
 				website: websiteUrl(website.value.trim()),
 				ambassador: ambassador.checked
 			};
-			fields.disabled = true;
-			button.textContent = 'Отправляем заявку…';
-			status.textContent = '';
+			show('pending');
 			const controller = new AbortController();
 			const timeout = setTimeout(() => controller.abort(), 20000);
 			try {
@@ -179,12 +268,9 @@
 				const result = body && body !== 'OK' ? JSON.parse(body) : {};
 				if (!result || result.error || result.error_code || result.errors?.length ||
 					result.success === false || ['error', 'failed', 'fail'].includes(result.status)) throw Error();
-				fields.hidden = true;
-				status.textContent = 'Спасибо! Заявка отправлена.';
+				show('success');
 			} catch {
-				fields.disabled = false;
-				button.textContent = 'Отправить еще раз';
-				status.textContent = 'Не удалось подтвердить отправку. Проверьте данные или заполните форму еще раз.';
+				show('failed');
 			} finally {
 				clearTimeout(timeout);
 			}

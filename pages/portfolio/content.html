@@ -84,9 +84,11 @@
 	}
 	.pp-hero > img, .pp-split > img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
 	.pp-lead { display: grid; gap: 2rem; padding: 3.5rem; min-width: 0; text-align: center; }
-	.pp-lead .pp-head { width: 100%; }
-	.pp-lead h1 { margin-bottom: 0; }
+	.pp-lead .pp-head { width: 100%; max-width: none; }
+	.pp-lead h1 { margin-bottom: 0; font-size: var(--display); text-wrap: balance; }
 	.pp-lead p { color: inherit; padding: 0; }
+	.pp-lead :is(.pp-actions, .pp-metrics) { width: 100%; max-width: 610px; margin-inline: auto; }
+	.pp-metrics p { grid-column: 1 / -1; }
 	.pp-actions, .pp-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 	.pp-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; font-size: .95rem; line-height: 1.5; }
 	.pp-metrics b { display: block; font: 400 var(--display)/1.1 Font2Regular, sans-serif; color: var(--gold); margin-bottom: 8px; }
@@ -108,13 +110,10 @@
 	.pp-five { grid-template-columns: repeat(5,minmax(0,1fr)); }
 	.pp .pp-cards { list-style: none; counter-reset: step; margin: 3rem 0 1rem; }
 	.pp-cards li { display: flex; flex-direction: column; gap: .5rem; padding: 2rem 1.5rem; background: var(--mist); min-width: 0; overflow-wrap: anywhere; }
-	.pp-count li::before {
-		counter-increment: step;
-		content: counter(step, decimal-leading-zero);
-		display: block;
-		color: var(--gold);
-		font: 400 6rem/.8 Font2Light;
-	}
+	#how-work-program { padding-block: 0; --step-paper: var(--cb-ui-light, #f2f2f3); }
+	#how-work-program .cb-ui-steps__number { color: var(--cb-ui-bronze, #ab9371); }
+	#portfolio-benefits .pp-head { max-width: 860px; }
+	#portfolio-benefits h2 { margin: .5em 0 0; text-wrap: balance; }
 	.pp-cards img { width: 60px; height: 60px; }
 	.pp-four img[width] { width: 40px; height: 40px; }
 
@@ -163,19 +162,9 @@
 
 
 
-	.pp-faq .pp-head { margin-bottom: 2rem; }
-	.pp-faq details { padding: 1em 0; }
-	.pp-faq details:not(:last-child) { border-bottom: 1px solid var(--ink); }
-	.pp-faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-size: 1.125rem; line-height: 1.2; }
-	.pp-faq summary::-webkit-details-marker { display: none; }
-	.pp-faq summary::after, .pp-more::after { content: ''; width: 7px; height: 7px; flex: none; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
-	.pp-faq details[open] summary::after, .pp-more[aria-expanded="true"]::after { transform: rotate(225deg); }
-	.pp-faq p { padding-top: .5625rem; line-height: 1.6; }
-	@supports (interpolate-size: allow-keywords) {
-		.pp-faq details { interpolate-size: allow-keywords; }
-		.pp-faq details::details-content { height: 0; overflow: hidden; transition: height .5s, content-visibility .5s allow-discrete; }
-		.pp-faq details[open]::details-content { height: auto; }
-	}
+	#faq.cb-idea-faq { margin-block: 0; }
+	.pp-more::after { content: ''; width: 7px; height: 7px; flex: none; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+	.pp-more[aria-expanded="true"]::after { transform: rotate(225deg); }
 	.pp-info { display: grid; grid-template-rows: 1fr auto; transition: grid-template-rows 1s; }
 	.pp-info-wrap { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-column, var(--gap)); overflow: hidden; min-height: 6rem; color: #0008; }
 	.pp-info:has(.pp-more[aria-expanded="false"]) { grid-template-rows: 0fr auto; }
@@ -191,6 +180,7 @@
 		.pp th, .pp td { padding-inline: .5rem; }
 	}
 	@media (max-width: 991.98px) {
+		.pp-lead { padding-inline: 1rem; }
 		.pp-actions { grid-template-columns: 1fr; }
 
 		.pp th, .pp td { padding-inline: .25rem; }
@@ -221,6 +211,7 @@
 		.pp-hero { display: block; height: auto; }
 		.pp-hero > img { height: auto; aspect-ratio: .9; }
 		.pp-lead { grid-template-columns: minmax(0,1fr); }
+		.pp-lead .pp-cap { max-width: calc(100% - 7em); }
 		.pp-lead h1 { margin-top: .225em; }
 		.pp-cap::before, .pp-cap::after { width: 2rem; }
 		.pp-cap::before { left: -3.4em; }
@@ -247,6 +238,117 @@
 	@media (max-width: 366px) {
 		.pp-lead { padding-block: 2.8125rem; }
 	}
+	.pp-story { min-width: 0; }
+	.pp-story .pp-head { max-width: 860px; padding-inline: 16px; }
+	.pp-story .cb-collection-gallery { display: flex; gap: 30px; overflow-x: auto; scroll-snap-type: x mandatory; }
+	.pp-story figure { position: relative; flex: 0 0 80%; aspect-ratio: 500/670; margin: 0; scroll-snap-align: start; container-type: inline-size; }
+	.pp-story figure img { width: 100%; height: 100%; object-fit: cover; }
+	.pp-story figcaption { position: absolute; inset: auto 0 0; padding: 18% 6% 6%; color: white; text-align: center; font: 400 clamp(15px, 4.7cqw, 24px)/1.2 FontRegular, sans-serif; text-wrap: balance; text-shadow: 0 1px 5px #0009; background: linear-gradient(transparent, #0009); }
+	.pp-story figure:nth-child(odd) figcaption { inset: 0 0 auto; padding-block: 18% 12%; background: linear-gradient(#0005, #0004 65%, transparent); }
+	.pp-story figure:first-child figcaption { top: 13%; left: 30%; padding-inline: 3%; background: radial-gradient(ellipse, #0006, transparent 72%); }
+	@media (min-width: 768px) {
+		.pp-story .cb-collection-gallery { padding-inline: max(24px, (100% - 1620px)/2); scroll-padding-inline: max(24px, (100% - 1620px)/2); }
+	}
+	@media (max-width: 767px) {
+		.pp-story .cb-collection-gallery { padding-inline: 16px; gap: 16px; }
+	}
+	.pp-story .cb-gallery-slider {position:relative;--gallery-bronze:#ab9371}
+	.pp-story .cb-gallery-slider.has-overflow .cb-collection-gallery {padding-bottom:16px}
+	@media(max-width:767px){
+	  .pp-story .cb-gallery-slider .cb-collection-gallery {scroll-padding-left:16px;scrollbar-width:none}
+	  .pp-story .cb-gallery-slider .cb-collection-gallery::-webkit-scrollbar {display:none}
+	}
+	@media(min-width:768px){
+	  .pp-story .cb-gallery-slider .cb-collection-gallery {gap:30px;scrollbar-width:thin;scrollbar-color:var(--gallery-bronze) #f1f1f1}
+	  .pp-story .cb-gallery-slider .cb-collection-gallery>figure {flex-basis:calc((100% - 30px)/2);min-width:0}
+	  .pp-story .cb-gallery-controls {display:none}
+	  .pp-story .cb-gallery-slider>button {top:calc(50% - 9px)}
+	  @supports selector(::-webkit-scrollbar){
+	    .pp-story .cb-gallery-slider .cb-collection-gallery {scrollbar-width:auto;scrollbar-color:auto}
+	    .pp-story .cb-gallery-slider .cb-collection-gallery::-webkit-scrollbar {height:2px}
+	    .pp-story .cb-gallery-slider .cb-collection-gallery::-webkit-scrollbar-track {background:#f1f1f1;border-radius:999px}
+	    .pp-story .cb-gallery-slider .cb-collection-gallery::-webkit-scrollbar-thumb {background:var(--gallery-bronze);border-radius:999px;border:0;min-width:44px}
+	    .pp-story .cb-gallery-slider .cb-collection-gallery::-webkit-scrollbar-thumb:hover {background:#98825f}
+	  }
+	}
+	@media(min-width:992px){
+	  .pp-story .cb-gallery-slider .cb-collection-gallery>figure {flex-basis:calc((100% - 60px)/3)}
+	}
+	@media(min-width:1280px){
+	  .pp-story .cb-gallery-slider .cb-collection-gallery>figure {flex-basis:calc((100% - 90px)/3.45)}
+	}
+	.pp-story .cb-gallery-slider button {display:grid;place-items:center;background:transparent;border:0;padding:0;cursor:pointer;box-shadow:none}
+	.pp-story .cb-gallery-slider:not(.has-overflow)>button,
+	.pp-story .cb-gallery-slider:not(.has-overflow)>.cb-gallery-controls {display:none}
+	.pp-story .cb-gallery-slider>button {position:absolute;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#98825f;border:1px solid currentColor}
+	@media(hover:hover){
+	  .pp-story .cb-gallery-slider>button:hover {background:var(--gallery-bronze);border-color:var(--gallery-bronze);color:#fff}
+	}
+	.pp-story .cb-gallery-slider>button:active {background:#98825f;border-color:#98825f;color:#fff}
+	.pp-story .cb-gallery-slider button:focus:not(:focus-visible) {outline:none}
+	.pp-story .cb-gallery-slider button:focus-visible {outline:2px solid #98825f;outline-offset:-2px}
+	.pp-story .cb-gallery-prev {left:14px}
+	.pp-story .cb-gallery-next {right:14px}
+	.pp-story .cb-gallery-slider>button::before {content:"";width:10px;height:10px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-2px) rotate(45deg)}
+	.pp-story .cb-gallery-slider>.cb-gallery-prev::before {transform:translateX(2px) rotate(-135deg)}
+	@media(max-width:767px){
+	  .pp-story .cb-gallery-slider>button {top:calc(50% - 30px)}
+	  .pp-story .cb-gallery-controls {display:flex;justify-content:center}
+	  .pp-story .cb-gallery-pages {display:flex;min-width:0}
+	  .pp-story .cb-gallery-pages button {height:44px;flex:0 1 14px;width:14px;min-width:0}
+	  .pp-story .cb-gallery-pages button[aria-current] {flex-basis:28px;width:28px}
+	  .pp-story .cb-gallery-pages button::before {content:"";width:6px;height:5px;background:#d9d6d3;opacity:1}
+	  .pp-story .cb-gallery-pages button[aria-current]::before {width:20px;background:var(--gallery-bronze)}
+	  .pp-story .cb-gallery-pages button:active::before {background:var(--gallery-bronze)}
+	}
+	#all-photobooks .pp-head { max-width: 860px; padding-inline: 16px; }
+	#all-photobooks h2 { text-wrap: balance; margin-bottom: 1.3em; }
+	#all-photobooks .hm-collection-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 60px) clamp(16px, 1.875vw, 36px); }
+	#all-photobooks .hm-collection { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: auto; text-decoration: none; }
+	#all-photobooks .hm-collection > img { width: 100%; height: auto; aspect-ratio: auto; }
+	#all-photobooks .hm-collection > div { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; color: white; padding: clamp(10px, 1.45vw, 28px); background: linear-gradient(transparent 55%, #000b); font: 400 clamp(13px, 1vw, 18px)/1.35 FontRegular, sans-serif; }
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		#all-photobooks .hm-collection > img { transition: filter .2s; }
+		#all-photobooks .hm-collection:hover > img { filter: brightness(.96); }
+	}
+	@media (max-width: 1100px) {
+		#all-photobooks .hm-collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+	}
+	.pp-reviews { width: min(100%, 1724px); margin-inline: auto; padding-inline: 52px; }
+	.pp-reviews .pp-head { max-width: none; }
+	.pp-reviews h2 { text-wrap: balance; }
+	.pp-review-slider { position: relative; --review-gap: 24px; }
+	.pp-review-track { display: flex; align-items: flex-start; gap: var(--review-gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+	.pp-review-track::-webkit-scrollbar { display: none; }
+	.pp-review-track article { flex: 0 0 calc((100% - 3 * var(--review-gap)) / 4); min-width: 0; scroll-snap-align: start; }
+	.pp-review-slider:has(article:last-child:nth-child(3)) { max-width: 1209px; margin: auto; }
+	.pp-review-track:where(:has(> article:last-child:nth-child(3))) article { flex-basis: calc((100% - 2 * var(--review-gap)) / 3); }
+	.pp-review-track img { width: 100%; height: auto; aspect-ratio: 387 / 487; object-fit: cover; }
+	.pp .pp-review-track h3 { font: 400 24px/1.2 Font2Light !important; margin: 20px 0 6px; }
+	.pp-review-track small { display: block; font-size: 13px; margin-bottom: 14px; }
+	.pp-review-copy { font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+	.pp-review-copy p + p { margin-top: .75em; }
+	.pp-review-copy.is-short { max-height: 7.5em; overflow: hidden; mask-image: linear-gradient(black 70%, transparent); }
+	.pp-review-toggle { display: block; padding: 10px 0; border: 0; background: transparent; color: #806743; font: 15px/1.5 FontMedium, sans-serif; cursor: pointer; }
+	.pp-review-toggle[hidden] { display: none; }
+	.pp-review-toggle:hover { text-decoration: underline; text-underline-offset: 4px; }
+	.pp-review-arrow { position: absolute; top: var(--portrait-center); transform: translateY(-50%); display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid #b9a78e; border-radius: 50%; background: white; color: #806743; cursor: pointer; }
+	.pp-review-arrow::before { content: ""; width: 10px; height: 10px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: translateX(-2px) rotate(45deg); }
+	.pp-review-prev { right: calc(100% + 8px); }
+	.pp-review-prev::before { transform: translateX(2px) rotate(-135deg); }
+	.pp-review-next { left: calc(100% + 8px); }
+	.pp-review-arrow:hover { background: var(--gold); color: white; }
+	.pp-review-slider button:focus-visible { outline: 2px solid #806743; outline-offset: -2px; }
+	@media (max-width: 1024px) {
+		.pp-review-slider { --review-gap: 16px; }
+		.pp .pp-review-slider .pp-review-track article { flex-basis: calc((100% - var(--review-gap)) / 2); }
+	}
+	@media (max-width: 680px) {
+		.pp-reviews { padding-inline: 28px; }
+		.pp .pp-review-slider .pp-review-track article { flex-basis: 100%; }
+		.pp-review-prev { right: calc(100% - 16px); }
+		.pp-review-next { left: calc(100% - 16px); }
+	}
 </style>
 <div class="pp">
 	<section class="pp-hero">
@@ -254,14 +356,15 @@
 		<div class="pp-lead">
 			<div class="pp-head">
 				<span class="pp-cap">Для&nbsp;профессиональных фотографов</span>
-				<h1>Зарабатывайте больше<br>с&nbsp;каждой <em>съемкой</em></h1>
-				<p>Подтвердите статус фотографа<br>и&nbsp;получите дополнительные привилегии</p>
+				<h1><em>Удваивайте чек</em> съемки благодаря&nbsp;фотокниге</h1>
+				<p>−35% на&nbsp;портфолио для&nbsp;встреч с&nbsp;клиентами</p>
 			</div>
 			<div class="pp-actions">
-				<a class="pp-btn pp-gold" href="#questionnaire">Получить все привилегии</a>
-				<a class="pp-btn pp-white" href="#how-work-program">Как&nbsp;работает программа</a>
+				<a class="pp-btn pp-gold" href="#questionnaire">Получить привилегии</a>
+				<a class="pp-btn pp-white" href="#discount">Заказать портфолио</a>
 			</div>
 			<div class="pp-metrics">
+				<p>Привилегии для&nbsp;членов COUTURE&nbsp;CLUB</p>
 				<span><b>до&nbsp;25%</b>кешбэк с&nbsp;заказов</span>
 				<span><b>−35%</b>на&nbsp;Portfolio Book</span>
 				<span><b>4&nbsp;раза</b>цветопроба бесплатно</span>
@@ -280,42 +383,111 @@
 			<a class="pp-btn pp-gold" href="#questionnaire">Оставить заявку</a>
 		</div>
 	</div>
-	<nav class="pp-gray">
+	<nav class="pp-gray" aria-label="Разделы портфолио">
 		<div class="pp-head">
 			<span class="pp-cap">Экономим ваше время</span>
 			<h2>Если&nbsp;<em>коротко</em></h2>
 		</div>
 		<div class="pp-links">
-			<a href="#how-work-program">Как&nbsp;работает программа</a>
-			<a href="#accumulation-program">Накопительная программа</a>
-			<a href="#privilege">Привилегии</a>
-			<a href="#why-photobook-works">Почему фотокнига работает</a>
+			<a href="#why-photobook-works">Почему это важно</a>
+			<a href="#portfolio-benefits">Плюсы печатного портфолио</a>
 			<a href="#discount">−35% на&nbsp;портфолио</a>
-			<a href="#rules">Правила программы</a>
+			<a href="#privilege">Привилегии для&nbsp;профи</a>
+			<a href="#all-photobooks">Все фотокниги</a>
+			<a href="#book-design">Соберем фотокнигу за&nbsp;вас</a>
 			<a href="#questionnaire">Заполнить анкету</a>
+			<a href="#photographer-reviews">Отзывы</a>
 			<a href="#faq">FAQ</a>
 		</div>
 	</nav>
-	<section class="pp-wrap" id="how-work-program">
+	<section class="pp-story" id="why-photobook-works">
 		<div class="pp-head">
-			<span class="pp-cap">Три шага</span>
-			<h2>Как&nbsp;работает <em>программа</em></h2>
-			<p>Начните копить бонусы уже с&nbsp;первого заказа&nbsp;— без&nbsp;доплат и&nbsp;скрытых условий</p>
+			<span class="pp-cap">Почему это важно</span>
+			<h2>Портфолио&nbsp;— это ваш статус,<br>доверие клиентов и&nbsp;повторные продажи</h2>
 		</div>
-		<ol class="pp-grid pp-cards pp-count">
+		<div class="cb-collection-gallery" data-cb-ui-block="story-gallery" data-cb-ui-variant="status">
+			<figure>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/6999060176b2e2ad16e4d04.75556055.webp" alt="Фотограф с&nbsp;открытой фотокнигой" loading="lazy">
+				<figcaption>Рассказать о&nbsp;ценности фотокниги на&nbsp;словах невозможно</figcaption>
+			</figure>
+			<figure>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/435238666b2e2ad18fa0b7.85834249.webp" alt="Мама с&nbsp;малышом рассматривает фотокнигу" loading="lazy">
+				<figcaption>Фотокнига фиксирует главные вехи семейной истории&nbsp;— от&nbsp;свадеб и&nbsp;первых дней жизни малыша до&nbsp;торжественных обедов</figcaption>
+			</figure>
+			<figure>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/20580278126b2e2ad1ab6998.08729998.webp" alt="Фотокнига с&nbsp;черно‑белым портретом на&nbsp;кресле" loading="lazy">
+				<figcaption>Премиальная книга сохраняет эти события в&nbsp;осязаемой форме, превращая серию кадров в&nbsp;личную историю</figcaption>
+			</figure>
+			<figure>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/5025015026b2e2ad23310b5.22435979.webp" alt="Разворот свадебной фотокниги" loading="lazy">
+				<figcaption>Именно физическое портфолио убирает сомнения и&nbsp;делает выбор пакета услуг с&nbsp;фотокнигой очевидным для&nbsp;клиента</figcaption>
+			</figure>
+		</div>
+	</section>
+	<section class="pp-wrap" id="portfolio-benefits">
+		<div class="pp-head">
+			<span class="pp-cap">Фотокнига работает на&nbsp;вас</span>
+			<h2>3&nbsp;причины отправить <em>портфолио в&nbsp;печать</em></h2>
+			<a class="pp-btn" href="#discount">Заказать портфолио</a>
+		</div>
+		<ol class="pp-grid pp-cards">
 			<li>
-				<h3>Подтвердите статус фотографа</h3>
-				<p>Заполните форму на&nbsp;подтверждение статуса. Наш менеджер свяжется с&nbsp;вами в&nbsp;течение 48&nbsp;часов.</p>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/8499546566a070da7407012.81600288.svg" width="56" height="56" alt="" loading="lazy">
+				<h3>Рост чека в&nbsp;1,5&#8288;–&#8288;2&nbsp;раза</h3>
+				<p>Фотокнига в&nbsp;пакете услуг усиливает ценность предложения, снимает вопрос «почему так дорого» и&nbsp;помогает выделиться среди&nbsp;конкурентов</p>
 			</li>
 			<li>
-				<h3>Печатайте фотокниги</h3>
-				<p>Каждый оплаченный заказ пополняет баланс бонусов. От&nbsp;5% до&nbsp;25% в&nbsp;зависимости от&nbsp;вашего уровня.</p>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/17498873996a070da70575a9.33896003.svg" width="56" height="56" alt="" loading="lazy">
+				<h3>Новые клиенты без&nbsp;лишней рекламы</h3>
+				<p>Фотокнига на&nbsp;кофейном столике клиента&nbsp;— лучшее сарафанное радио. Ее листают, показывают друзьям, а&nbsp;к&nbsp;вам приходят новые клиенты</p>
 			</li>
 			<li>
-				<h3>Используйте бонусы</h3>
-				<p>Списывайте накопленные бонусы в&nbsp;счет оплаты следующих заказов&nbsp;— до&nbsp;40% стоимости. 1&nbsp;бонус&nbsp;=&nbsp;1&nbsp;₽.</p>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/21085116516a070da6c6fa95.37932841.svg" width="56" height="56" alt="" loading="lazy">
+				<h3>Решение на&nbsp;кончиках пальцев</h3>
+				<p>Клиент ощущает вес физического портфолио, фактуру материалов и&nbsp;плотность бумаги. В&nbsp;этот момент сомнения исчезают, и&nbsp;пакет с&nbsp;книгой продает себя сам</p>
 			</li>
 		</ol>
+	</section>
+	<section class="pp-wrap" id="discount">
+		<div class="pp-head">
+			<span class="pp-cap">Портфолио со&nbsp;скидкой</span>
+			<h2>Закажите портфолио со&nbsp;скидкой<br>−35%</h2>
+			<p>Оставьте заявку, чтобы&nbsp;заказать портфолийное издание со&nbsp;скидкой 35% и&nbsp;обновлять его с&nbsp;той же скидкой каждый год</p>
+			<a class="pp-btn" href="#questionnaire">Получить портфолио со&nbsp;скидкой</a>
+		</div>
+		<div class="pp-grid pp-shop pp-four">
+			<a href="https://couturebook.ru/produkciya/portfolio-fbt">
+				<span class="pp-photo">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/40803272169a002826bec92.44993809.jpg" alt="" loading="lazy">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/94126038269a00284cfeb46.10934530.jpg" alt="" loading="lazy">
+				</span>
+				<strong>от&nbsp;9&nbsp;200&nbsp;₽</strong>
+				<span>Портфолио с&nbsp;тиснением</span>
+			</a>
+			<a href="https://couturebook.ru/produkciya/portfolio-kshs">
+				<span class="pp-photo">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/1000758147699ef1d34225d4.76375218.jpg" alt="" loading="lazy">
+				</span>
+				<strong>от&nbsp;7&nbsp;200&nbsp;₽</strong>
+				<span>Портфолио с&nbsp;фотообложкой</span>
+			</a>
+			<a href="https://couturebook.ru/produkciya/portfolio-3kshs">
+				<span class="pp-photo">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/2095805764699ed98223a245.02583295.jpg" alt="" loading="lazy">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/614878999699ed983b29c68.05192770.jpg" alt="" loading="lazy">
+				</span>
+				<strong>от&nbsp;3&nbsp;800&nbsp;₽</strong>
+				<span>Артбук Портфолио</span>
+			</a>
+			<a href="https://couturebook.ru/produkciya/fotokartochki-portfolio">
+				<span class="pp-photo">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/942378880699eefc8d579b2.91675984.webp" alt="" loading="lazy">
+					<img src="https://static0.wow2print.com/storage/1619/store/product/673024471699eefcf509973.65060178.webp" alt="" loading="lazy">
+				</span>
+				<strong>от&nbsp;6&nbsp;190&nbsp;₽</strong>
+				<span>Комплект фотокарточек</span>
+			</a>
+		</div>
 	</section>
 	<section class="pp-wrap" id="privilege">
 		<div class="pp-head">
@@ -342,6 +514,115 @@
 			</div>
 		</div>
 	</section>
+	<section class="hm-section hm-collections cb-ui-story-gallery" id="all-photobooks" data-cb-ui-block="story-gallery" data-cb-ui-variant="home-04">
+		<div class="pp-head">
+			<span class="pp-cap">Больше возможностей</span>
+			<h2>Для&nbsp;вас и&nbsp;каждого вашего клиента</h2>
+		</div>
+		<div class="hm-collection-grid cb-ui-story-gallery__hm-collection-grid cb-landing-grid">
+			<a class="hm-collection cb-ui-story-gallery__hm-collection" href="https://couturebook.ru/photocards">
+				<img class="cb-ui-story-gallery__img" src="https://static0.wow2print.com/storage/1619/content/image/4326842676b2e380788d1f4.37439869.webp" width="859" height="1074" alt="" loading="lazy" decoding="async">
+				<div class="cb-ui-story-gallery__div">Комплект фотокарточек</div>
+			</a>
+			<a class="hm-collection cb-ui-story-gallery__hm-collection" href="https://couturebook.ru/produkciya/cbk-sliver">
+				<img class="cb-ui-story-gallery__img" src="https://static0.wow2print.com/storage/1619/content/image/16061777956b2e3806d52432.64460310.webp" width="694" height="868" alt="" loading="lazy" decoding="async">
+				<div class="cb-ui-story-gallery__div">Подарочная упаковка</div>
+			</a>
+			<a class="hm-collection cb-ui-story-gallery__hm-collection" href="https://couturebook.ru/produkciya/cvetoproba-couture-book">
+				<img class="cb-ui-story-gallery__img" src="https://static0.wow2print.com/storage/1619/content/image/7388945176b2e38070d9a46.70401922.webp" width="637" height="796" alt="" loading="lazy" decoding="async">
+				<div class="cb-ui-story-gallery__div">Цветопроба</div>
+			</a>
+			<a class="hm-collection cb-ui-story-gallery__hm-collection" href="https://couturebook.ru/fotoknigi">
+				<img class="cb-ui-story-gallery__img" src="https://static0.wow2print.com/storage/1619/content/image/15050757786b2e38074cb4b7.15135290.webp" width="2277" height="2847" alt="" loading="lazy" decoding="async">
+				<div class="cb-ui-story-gallery__div">Все фотокниги</div>
+			</a>
+			<a class="hm-collection cb-ui-story-gallery__hm-collection" href="https://couturebook.ru/photobook-flexbind">
+				<img class="cb-ui-story-gallery__img" src="https://static0.wow2print.com/storage/1619/content/image/18735362046b2e3806a8b6f6.26316368.webp" width="3020" height="4027" alt="" loading="lazy" decoding="async">
+				<div class="cb-ui-story-gallery__div">Фотокниги Flexbind</div>
+			</a>
+			<a class="hm-collection cb-ui-story-gallery__hm-collection" href="https://couturebook.ru/unpas_photobook">
+				<img class="cb-ui-story-gallery__img" src="https://static0.wow2print.com/storage/1619/content/image/16186648226b2e3806697588.25842302.webp" width="2264" height="3018" alt="" loading="lazy" decoding="async">
+				<div class="cb-ui-story-gallery__div">Фотокниги с&nbsp;фотохимией</div>
+			</a>
+			<a class="hm-collection cb-ui-story-gallery__hm-collection" href="https://couturebook.ru/produkciya/katalog-kshs">
+				<img class="cb-ui-story-gallery__img" src="https://static0.wow2print.com/storage/1619/content/image/12084401056b2e3805e5f715.00964954.webp" width="2268" height="3024" alt="" loading="lazy" decoding="async">
+				<div class="cb-ui-story-gallery__div">Фотокниги в&nbsp;мягком переплете</div>
+			</a>
+			<a class="hm-collection cb-ui-story-gallery__hm-collection" href="https://couturebook.ru/fotoknigi-kshs">
+				<img class="cb-ui-story-gallery__img" src="https://static0.wow2print.com/storage/1619/content/image/3022970156b2e38062d36c2.19745476.webp" width="2059" height="2745" alt="" loading="lazy" decoding="async">
+				<div class="cb-ui-story-gallery__div">Фотокниги в&nbsp;шитом переплете</div>
+			</a>
+		</div>
+	</section>
+	<section id="how-work-program" class="cb-ui-steps cb-ui-steps--cards" data-cb-ui-block="steps" data-cb-ui-variant="three" style="--cb-ui-step-columns:3">
+		<header class="cb-ui-steps__heading">
+			<p class="cb-ui-steps__kicker" data-cb-ui-kicker="">Три шага</p>
+			<h2 class="cb-ui-steps__title"><em>Создайте</em> в&nbsp;редакторе COUTURE&nbsp;BOOK</h2>
+		</header>
+		<ol class="cb-ui-steps__list">
+			<li class="cb-ui-steps__item">
+				<span class="cb-ui-steps__number" aria-hidden="true">01</span>
+				<h3 class="cb-ui-steps__item-title">Выберите фотопродукт из&nbsp;каталога</h3>
+				<p class="cb-ui-steps__item-text">Зарегистрируйтесь на&nbsp;сайте и&nbsp;перейдите в&nbsp;онлайн‑редактор</p>
+			</li>
+			<li class="cb-ui-steps__item">
+				<span class="cb-ui-steps__number" aria-hidden="true">02</span>
+				<h3 class="cb-ui-steps__item-title">Загрузите фотографии и&nbsp;создайте макет</h3>
+				<p class="cb-ui-steps__item-text">Встроенный ИИ‑помощник поможет расставить фотографии на&nbsp;страницах книги</p>
+			</li>
+			<li class="cb-ui-steps__item">
+				<span class="cb-ui-steps__number" aria-hidden="true">03</span>
+				<h3 class="cb-ui-steps__item-title">Доставим лично в&nbsp;руки или&nbsp;до&nbsp;пункта выдачи</h3>
+				<p class="cb-ui-steps__item-text">При&nbsp;заказе от&nbsp;6&nbsp;000&nbsp;₽ доставка до&nbsp;пункта выдачи в&nbsp;Москве и&nbsp;Санкт‑Петербурге бесплатна</p>
+			</li>
+		</ol>
+	</section>
+	<div id="book-design">
+		<div class="widget-container" data-hash="84d04b5f9e41e7727ae19b5d15513e97">Услуга "Соберем за вас"</div>
+	</div>
+	<div class="widget-container" data-hash="dbc3ded4efb950b9ad8e0aed837a9a53">Начните сегодня — COUTURE CLUB</div>
+	<section class="pp-reviews" id="photographer-reviews" aria-labelledby="pp-review-title" aria-roledescription="карусель">
+		<div class="pp-head">
+			<h2 id="pp-review-title">Отзывы <em>фотографов</em> COUTURE&nbsp;BOOK</h2>
+		</div>
+		<div class="pp-review-slider">
+			<button class="pp-review-arrow pp-review-prev" type="button" aria-label="Предыдущий отзыв"></button>
+			<div class="pp-review-track">
+				<article>
+					<img src="/assets/portfolio-reviews/tanya-volkova.webp" width="774" height="974" alt="" loading="lazy">
+					<h3>Таня Волкова</h3>
+					<small>@tanya_volkova</small>
+					<div class="pp-review-copy" id="review-tanya-volkova">
+						<p>Мои клиенты любят печатать книги, потому что&nbsp;фотокнига&nbsp;— это «история». Семейный альбом на&nbsp;полке&nbsp;— повод собраться вместе и&nbsp;листать его за&nbsp;чаем. Книга становится центром семейных вечеров и&nbsp;разговоров: «А&nbsp;помнишь, как...». Видеть фотографии на&nbsp;хорошей бумаге&nbsp;— другие ощущения, чем&nbsp;свайп по&nbsp;экрану телефона. А&nbsp;в&nbsp;наше время, когда&nbsp;облака закрываются, аккаунты блокируются, а&nbsp;жесткие диски ломаются, книга остается навсегда!</p>
+					</div>
+					<button type="button" class="pp-review-toggle" aria-controls="review-tanya-volkova" aria-expanded="false" hidden>Узнать больше</button>
+				</article>
+				<article>
+					<img src="/assets/portfolio-reviews/valery-belova.webp" width="774" height="974" alt="" loading="lazy">
+					<h3>Валерия Белова</h3>
+					<small>@valery.light</small>
+					<div class="pp-review-copy" id="review-valery-belova">
+						<p>Я фотограф, и&nbsp;для&nbsp;меня важно, как&nbsp;снимки выглядят вживую, а&nbsp;не&nbsp;на&nbsp;экране. Заказывала фотокнигу для&nbsp;семейного архива и&nbsp;осталась в&nbsp;восторге: прекрасная цветопередача, приятная бумага, красочная обложка. Особенно приятно пересматривать альбом и&nbsp;вспоминать, какой малышкой была дочка. Обязательно вернусь с&nbsp;новыми заказами!</p>
+					</div>
+					<button type="button" class="pp-review-toggle" aria-controls="review-valery-belova" aria-expanded="false" hidden>Узнать больше</button>
+				</article>
+				<article>
+					<img src="/assets/portfolio-reviews/zhenya-semenova.webp" width="774" height="974" alt="" loading="lazy">
+					<h3>Женя Семенова</h3>
+					<small>@js_familyphoto</small>
+					<div class="pp-review-copy" id="review-zhenya-semenova">
+						<p>Обожаю Кутюр за&nbsp;книги flexbind: отличное качество печати, достойный внешний вид, разворот на&nbsp;180 и&nbsp;возможность разместить огромное количество фотографий. Подержите в&nbsp;руках такой альбом&nbsp;— ни&nbsp;на&nbsp;какую сборку на&nbsp;нитку уже не&nbsp;променяете. Незаменимый вариант, когда&nbsp;нужно собрать книгу из&nbsp;большой поездки, в&nbsp;подарок на&nbsp;юбилей и&nbsp;даже с&nbsp;одной съемки.</p>
+						<p>Моим рекордом была книга на&nbsp;800&nbsp;фотографий в&nbsp;формате 40&nbsp;на&nbsp;30 и&nbsp;около&nbsp;100&nbsp;разворотов. Это был подарок девушке на&nbsp;18&nbsp;лет со&nbsp;множеством памятных фотографий, начиная с&nbsp;самого ее рождения. Невероятная получилась роскошь.</p>
+					</div>
+					<button type="button" class="pp-review-toggle" aria-controls="review-zhenya-semenova" aria-expanded="false" hidden>Узнать больше</button>
+				</article>
+			</div>
+			<button class="pp-review-arrow pp-review-next" type="button" aria-label="Следующий отзыв"></button>
+		</div>
+	</section>
+	<div class="pp-wrap cb-idea-faq" id="faq">
+		<div class="widget-container" data-local-widget="local-9a59c35e-e84e-4a83-b1e2-d94ba217ba64">FAQ — Портфолио</div>
+	</div>
 	<section class="pp-wrap">
 		<div class="pp-head">
 			<span class="pp-cap">Разнообразие материалов</span>
@@ -408,31 +689,6 @@
 			</div>
 		</div>
 	</section>
-	<section class="pp-wrap" id="why-photobook-works">
-		<div class="pp-head">
-			<span class="pp-cap">Почему фотокнига работает</span>
-			<h2>Печатное издание&nbsp;— это статус,<br>доверие и&nbsp;повторные продажи</h2>
-			<p>Фотокнига в&nbsp;руках создает эмоции, которых не&nbsp;добиться, глядя в&nbsp;экран. Глубина цветов, фактура обложки, тактильность бумаги&nbsp;— все это передает атмосферу съемки и&nbsp;работает на&nbsp;вас.</p>
-			<a class="pp-btn" href="#questionnaire">Начать работу с&nbsp;нами</a>
-		</div>
-		<ol class="pp-grid pp-cards">
-			<li>
-				<img src="https://static0.wow2print.com/storage/1619/content/image/8499546566a070da7407012.81600288.svg" width="56" height="56" alt="" loading="lazy">
-				<h3>Повышает средний чек</h3>
-				<p>Фотографы, которые показывают фотокнигу при&nbsp;встрече, кратно увеличивают средний чек. Клиент видит физический результат, понимает ценность и&nbsp;чаще выбирает пакет с&nbsp;фотокнигой.</p>
-			</li>
-			<li>
-				<img src="https://static0.wow2print.com/storage/1619/content/image/17498873996a070da70575a9.33896003.svg" width="56" height="56" alt="" loading="lazy">
-				<h3>Рассказывает о&nbsp;вас без&nbsp;слов</h3>
-				<p>Пока&nbsp;клиент листает страницы, он уже понимает ваш стиль и&nbsp;подход к&nbsp;съемке&nbsp;— это сильнее любых объяснений. Книга работает как&nbsp;молчаливое, но&nbsp;убедительное портфолио.</p>
-			</li>
-			<li>
-				<img src="https://static0.wow2print.com/storage/1619/content/image/21085116516a070da6c6fa95.37932841.svg" width="56" height="56" alt="" loading="lazy">
-				<h3>Создает повторные продажи</h3>
-				<p>Клиент, который получил фотокнигу, возвращается снова. Превращайте разовые съемки в&nbsp;систему повторных заказов&nbsp;— на&nbsp;дни рождения, юбилеи, путешествия.</p>
-			</li>
-		</ol>
-	</section>
 	<section class="pp-levels" id="accumulation-program">
 		<div class="pp-head">
 			<span class="pp-cap">Накопительная программа</span>
@@ -483,47 +739,6 @@
 			</div>
 		</div>
 	</section>
-	<section class="pp-wrap" id="discount">
-		<div class="pp-head">
-			<span class="pp-cap">Портфолио со&nbsp;скидкой</span>
-			<h2>Закажите портфолио со&nbsp;скидкой<br>−35%</h2>
-			<p>Книга деликатно раскрывает ваш стиль&nbsp;— без&nbsp;лишних объяснений.</p>
-			<a class="pp-btn" href="#questionnaire">Получить портфолио со&nbsp;скидкой</a>
-		</div>
-		<div class="pp-grid pp-shop pp-four">
-			<a href="https://couturebook.ru/produkciya/portfolio-fbt">
-				<span class="pp-photo">
-					<img src="https://static0.wow2print.com/storage/1619/store/product/40803272169a002826bec92.44993809.jpg" alt="" loading="lazy">
-					<img src="https://static0.wow2print.com/storage/1619/store/product/94126038269a00284cfeb46.10934530.jpg" alt="" loading="lazy">
-				</span>
-				<strong>от&nbsp;9&nbsp;200&nbsp;₽</strong>
-				<span>Портфолио с&nbsp;тиснением</span>
-			</a>
-			<a href="https://couturebook.ru/produkciya/portfolio-kshs">
-				<span class="pp-photo">
-					<img src="https://static0.wow2print.com/storage/1619/store/product/1000758147699ef1d34225d4.76375218.jpg" alt="" loading="lazy">
-				</span>
-				<strong>от&nbsp;7&nbsp;200&nbsp;₽</strong>
-				<span>Портфолио с&nbsp;фотообложкой</span>
-			</a>
-			<a href="https://couturebook.ru/produkciya/portfolio-3kshs">
-				<span class="pp-photo">
-					<img src="https://static0.wow2print.com/storage/1619/store/product/2095805764699ed98223a245.02583295.jpg" alt="" loading="lazy">
-					<img src="https://static0.wow2print.com/storage/1619/store/product/614878999699ed983b29c68.05192770.jpg" alt="" loading="lazy">
-				</span>
-				<strong>от&nbsp;3&nbsp;800&nbsp;₽</strong>
-				<span>Артбук Портфолио</span>
-			</a>
-			<a href="https://couturebook.ru/produkciya/fotokartochki-portfolio">
-				<span class="pp-photo">
-					<img src="https://static0.wow2print.com/storage/1619/store/product/942378880699eefc8d579b2.91675984.webp" alt="" loading="lazy">
-					<img src="https://static0.wow2print.com/storage/1619/store/product/673024471699eefcf509973.65060178.webp" alt="" loading="lazy">
-				</span>
-				<strong>от&nbsp;6&nbsp;190&nbsp;₽</strong>
-				<span>Комплект фотокарточек</span>
-			</a>
-		</div>
-	</section>
 	<section class="pp-ambassador">
 		<div class="pp-head">
 			<span class="pp-cap">Следующий уровень</span>
@@ -532,7 +747,6 @@
 		</div>
 		<a class="pp-btn" href="https://couturebook.ru/ambassador-cbk">Узнать условия амбассадорства</a>
 	</section>
-	<div class="widget-container" data-hash="dbc3ded4efb950b9ad8e0aed837a9a53">Начните сегодня — COUTURE CLUB</div>
 	<section class="pp-wrap" id="rules">
 		<div class="pp-head">
 			<span class="pp-cap">Честно и&nbsp;прозрачно</span>
@@ -561,44 +775,6 @@
 				<p>Кешбэк начисляется через&nbsp;день после&nbsp;получения заказа. На&nbsp;заказы со&nbsp;скидкой кешбэк не&nbsp;начисляется. При&nbsp;возврате начисленные бонусы списываются.</p>
 			</li>
 		</ol>
-	</section>
-	<section class="pp-wrap pp-faq" id="faq">
-		<div class="pp-head">
-			<span class="pp-cap">Вопросы и&nbsp;ответы</span>
-			<h2>FAQ</h2>
-		</div>
-		<details>
-			<summary>Нужно ли платить за&nbsp;участие в&nbsp;программе?</summary>
-			<p>Нет, участие бесплатное. Программа действует с&nbsp;первого заказа после&nbsp;регистрации.</p>
-		</details>
-		<details>
-			<summary>Как&nbsp;начисляется кешбэк?</summary>
-			<p>Через&nbsp;день после&nbsp;получения заказа на&nbsp;ваш баланс поступает от&nbsp;5% до&nbsp;25% его стоимости. На&nbsp;заказы со&nbsp;скидкой кешбэк не&nbsp;начисляется.</p>
-		</details>
-		<details>
-			<summary>Как&nbsp;повышается мой уровень?</summary>
-			<p>Уровень меняется автоматически, когда&nbsp;сумма оплаченных заказов достигает следующего порога в&nbsp;<a href="#accumulation-program">таблице уровней</a>.</p>
-		</details>
-		<details>
-			<summary>Сгорают ли бонусы?</summary>
-			<p>Да, через&nbsp;12&nbsp;месяцев с&nbsp;первого начисления. За&nbsp;30&nbsp;дней до&nbsp;окончания срока мы напомним о&nbsp;балансе.</p>
-		</details>
-		<details>
-			<summary>Можно ли оплатить бонусами весь заказ?</summary>
-			<p>Бонусами можно оплатить до&nbsp;40% стоимости фотокниг и&nbsp;упаковки. Доставка оплачивается отдельно.</p>
-		</details>
-		<details>
-			<summary>Учитываются ли прошлые заказы?</summary>
-			<p>Да, учитываются оплаченные заказы с&nbsp;момента регистрации на&nbsp;Couture Book начиная с&nbsp;2020&nbsp;года.</p>
-		</details>
-		<details>
-			<summary>Что&nbsp;происходит с&nbsp;бонусами при&nbsp;возврате?</summary>
-			<p>Бонусы, начисленные за&nbsp;возвращенный заказ, списываются.</p>
-		</details>
-		<details>
-			<summary>Где&nbsp;увидеть баланс и&nbsp;уровень?</summary>
-			<p>Текущий уровень и&nbsp;баланс бонусов отображаются в&nbsp;личном кабинете.</p>
-		</details>
 	</section>
 	<div class="pp-info">
 		<div class="pp-info-wrap" id="pp-about">
@@ -756,6 +932,117 @@
 	</div>
 </div>
 <script>
+	(() => {
+		const slider = document.querySelector('.pp-review-slider');
+		if (!slider) return;
+		const track = slider.querySelector('.pp-review-track');
+		const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+		const cards = [...track.children];
+		function measure() {
+			slider.style.setProperty('--portrait-center', cards[0].querySelector('img').getBoundingClientRect().height / 2 + 'px');
+			for (const card of cards) {
+				const copy = card.querySelector('.pp-review-copy');
+				const toggle = card.querySelector('button');
+				const limit = parseFloat(getComputedStyle(copy).lineHeight) * 5;
+				toggle.hidden = copy.scrollHeight <= limit + 1;
+				copy.classList.toggle('is-short', !toggle.hidden && toggle.getAttribute('aria-expanded') === 'false');
+			}
+		}
+		for (const card of cards) {
+			const toggle = card.querySelector('button');
+			toggle.addEventListener('click', () => {
+				const open = toggle.getAttribute('aria-expanded') === 'false';
+				toggle.setAttribute('aria-expanded', String(open));
+				toggle.textContent = open ? 'Свернуть' : 'Узнать больше';
+				card.querySelector('.pp-review-copy').classList.toggle('is-short', !open);
+				if (!open && toggle.getBoundingClientRect().top < 0) card.querySelector('h3').scrollIntoView({ block: 'center' });
+			});
+		}
+		function move(direction) {
+			const end = track.scrollWidth - track.clientWidth;
+			if (end < 2) {
+				if (direction > 0) track.append(track.firstElementChild);
+				else track.prepend(track.lastElementChild);
+				if (!reduced.matches) track.animate([{opacity: .65}, {opacity: 1}], {duration: 220});
+				return;
+			}
+			const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+			const next = (Math.round(track.scrollLeft / step) + direction) * step;
+			track.scrollTo({ left: next < 0 ? end : next > end + 2 ? 0 : next, behavior: reduced.matches ? 'instant' : 'smooth' });
+		}
+		slider.querySelector('.pp-review-prev').onclick = () => move(-1);
+		slider.querySelector('.pp-review-next').onclick = () => move(1);
+		slider.addEventListener('keydown', event => {
+			if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+			event.preventDefault();
+			move(event.key === 'ArrowLeft' ? -1 : 1);
+		});
+		new ResizeObserver(measure).observe(track);
+		document.fonts.ready.then(measure);
+		measure();
+	})();
+
+	// Collection and idea galleries keep their original, editable figures.
+	(() => {
+	  for (const track of document.querySelectorAll('.pp-story .cb-collection-gallery[data-cb-ui-variant="status"]')) {
+	    if (track.closest('.cb-gallery-slider') || track.children.length < 2) continue;
+	    const root = document.createElement('section');
+	    root.className = 'cb-gallery-slider';
+	    root.setAttribute('aria-label', 'Галерея фотографий');
+	    root.setAttribute('aria-roledescription', 'карусель');
+	    root.innerHTML = `
+	      <button type="button" class="cb-gallery-prev" aria-label="Предыдущее фото"></button>
+	      <button type="button" class="cb-gallery-next" aria-label="Следующее фото"></button>
+	      <div class="cb-gallery-controls">
+	        <div class="cb-gallery-pages"></div>
+	      </div>`;
+	    track.before(root);
+	    root.prepend(track);
+	    const pages = root.querySelector('.cb-gallery-pages');
+	    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+	    let stops = [], current = 0;
+
+	    function move(index) {
+	      const target = (index + stops.length) % stops.length;
+	      track.scrollTo({left: stops[target], behavior: reduced.matches ? 'instant' : 'smooth'});
+	    }
+	    function update() {
+	      const x = track.scrollLeft;
+	      current = stops.reduce((best, pos, i) => Math.abs(pos - x) < Math.abs(stops[best] - x) ? i : best, 0);
+	      pages.querySelector('[aria-current]')?.removeAttribute('aria-current');
+	      pages.children[current]?.setAttribute('aria-current', 'true');
+	    }
+	    function measure() {
+	      const end = track.scrollWidth - track.clientWidth;
+	      const start = track.firstElementChild?.offsetLeft ?? 0;
+	      stops = [...new Set([...track.children].map(card => Math.min(end, card.offsetLeft - start)))];
+	      root.classList.toggle('has-overflow', stops.length > 1);
+	      if (pages.children.length !== stops.length) {
+	        pages.replaceChildren();
+	        stops.forEach((_, i) => {
+	          const button = document.createElement('button');
+	          button.type = 'button';
+	          button.setAttribute('aria-label', 'Страница ' + (i + 1) + ' из ' + stops.length);
+	          button.onclick = () => move(i);
+	          pages.append(button);
+	        });
+	      }
+	      update();
+	    }
+	    root.querySelector('.cb-gallery-prev').onclick = () => move(current - 1);
+	    root.querySelector('.cb-gallery-next').onclick = () => move(current + 1);
+	    root.onkeydown = event => {
+	      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+	      event.preventDefault();
+	      move(current + (event.key === 'ArrowLeft' ? -1 : 1));
+	    };
+	    track.addEventListener('scroll', update, {passive:true});
+	    new ResizeObserver(measure).observe(track);
+	    new MutationObserver(measure).observe(track, {childList:true});
+	    measure();
+	  }
+	})();
+
 	(() => {
 		const button = document.querySelector('.pp-more');
 		if (!button) return;
