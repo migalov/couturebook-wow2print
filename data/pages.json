@@ -494,5 +494,30 @@
     "shell": "pages/pro-photographer/shell.html",
     "remoteImages": true,
     "createdAt": "2026-12-23T14:36:45.134Z"
+  },
+  {
+    "id": "sertificat",
+    "title": "Сертификаты",
+    "type": "landing",
+    "display": "full",
+    "url": "/sertificat",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/sertificat/shell.html",
+    "remoteImages": true
+  },
+  {
+    "id": "about-project",
+    "title": "О бренде",
+    "type": "landing",
+    "display": "full",
+    "url": "/about_project",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/about-project/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-28T14:36:55.968Z"
   }
 ]

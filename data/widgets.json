@@ -485,5 +485,14 @@
     "noDefaultStyle": false,
     "createdAt": "2026-12-25T15:29:34.199Z",
     "type": "faq"
+  },
+  {
+    "id": "local-e9735cbd-5394-4da8-89f2-a35c6d81a161",
+    "title": "FAQ — Фотографам",
+    "cmsId": null,
+    "hash": null,
+    "noDefaultStyle": false,
+    "createdAt": "2026-12-28T13:47:49.839Z",
+    "type": "faq"
   }
 ]

@@ -16,3 +16,27 @@ if (document?.querySelector(".product-add-cart")) {
 document.querySelector(".product-add-cart").appendChild(buttonPhotobookForYou );
 }
 </script>
+<script data-cb-certificate-selection>
+(() => {
+  const choice = /^#certificate=(5000|10000|15000|20000|30000)-(560|561|562|563|none)$/.exec(location.hash)
+  if (!choice || !/^\/produkciya\/(el|phys)-sertificat-cbk(-ny)?\/?$/.test(location.pathname)) return
+
+  function applySelection() {
+    const form = document.querySelector('form.calculation-module')
+    if (!form) return
+    const radios = [...form.querySelectorAll('input.change-product-calc[type="radio"]:enabled')]
+    const amount = radios.find(input => input.dataset.text?.toLowerCase() === choice[1] + ' рублей')
+    const designs = radios.filter(input => input.name.endsWith('[property]'))
+    const design = designs.find(input => input.value === choice[2])
+    if (!amount || (choice[2] === 'none' ? designs.length : !design)) return
+
+    // Let wow2print recalculate once with both fields selected.
+    amount.checked = true
+    if (design) design.checked = true
+    amount.dispatchEvent(new Event('change', { bubbles: true }))
+    form.scrollIntoView({ block: 'center' })
+  }
+  if (document.readyState === 'complete') applySelection()
+  else window.addEventListener('load', applySelection, { once: true })
+})()
+</script>

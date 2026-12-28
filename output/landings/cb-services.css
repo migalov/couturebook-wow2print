@@ -28,9 +28,9 @@
 .sv-options :focus-visible+span{outline:2px solid #76562b}
 .sv-cliche{background:white;--rule:1px solid #ddd}
 .sv-config{min-width:0;--inset:clamp(20px,3.4vw,56px)}
-.sv-options[data-option=size]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.sv-options[data-option=size]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
 .sv-options[data-option=size] legend{position:absolute;clip-path:inset(100%);width:1px}
-.sv-options[data-option=size] label>span{height:100%;padding:12px 0;border:0;border-bottom:var(--rule);border-right:var(--rule)}
+.sv-options[data-option=size] label>span{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;height:var(--size-height,237px);padding:12px 0;border:0;border-bottom:var(--rule);border-right:var(--rule)}
 .sv-options[data-option=size] label:hover span{background:#f7f5f2}
 .sv-options[data-option=size] input:checked+span{background:linear-gradient(var(--color-bronze,var(--gold)) 0 3px,transparent 3px) #f1ece4}
 .sv-options[data-option=size] b{display:flex;align-items:center;justify-content:center;min-height:1.25em}
@@ -69,7 +69,13 @@
 .sv-cliche .sv-warning{margin:0 calc(var(--inset)/2);border-top:var(--rule);padding:20px calc(var(--inset)/2) 28px;font:var(--sv-copy)/1.5 FontRegular,Inter,sans-serif}
 .sv-options b,.sv-cost strong,.sv-request h2{display:block;font:300 var(--sv-title)/1.25 Font2Light,Georgia,serif;color:#231f20}
 .sv-options b{text-align:left}
-.sv-options[data-option=size] img{display:block;width:50%;max-width:110px;height:auto;aspect-ratio:3/4;object-fit:contain;margin:0 auto 12px}
+.sv-options[data-option=size] img{display:block;width:auto;max-width:100%;height:100%;min-height:0;aspect-ratio:3/4;object-fit:contain;margin:auto}
+/* Высота первого ряда коллекций #tabs с учетом переноса описаний. */
+@media(min-width:1200px) and (max-width:1323px){.sv-size-scroll{--size-height:calc(200.6px + 4.095vw)}}
+@media(min-width:1200px) and (max-width:1207px){.sv-size-scroll{--size-height:268px}}
+@media(min-width:1178px) and (max-width:1199px){.sv-size-scroll{--size-height:calc(146.1px + 4.095vw)}}
+@media(min-width:892px) and (max-width:1177px){.sv-size-scroll{--size-height:213px}}
+@media(min-width:768px) and (max-width:891px){.sv-size-scroll{--size-height:231px}}
 .sv-size-scroll .sv-options[data-option=size] :focus-visible+span{outline:2px dashed #76562b;outline-offset:-6px}
 .sv-sample,.sv-cost{display:flex;align-items:center;gap:20px}
 .sv-sample img{width:100px}
@@ -269,9 +275,9 @@
   .sv-page .sv-options:not([data-option=size]) span{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 6px;min-height:44px;height:100%;text-wrap:balance}
   .sv-cliche{gap:0}
   .sv-config .sv-swipe{padding:14px 16px 0}
-  .sv-size-scroll{overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+  .sv-size-scroll{--size-height:226px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
   .sv-size-scroll::-webkit-scrollbar{display:none}
-  .sv-page .sv-options[data-option=size]{grid-template-columns:repeat(4,min(44vw,188px));gap:0;width:max-content}
+  .sv-page .sv-options[data-option=size]{grid-template-columns:repeat(3,min(44vw,188px));gap:0;width:max-content}
   .sv-size-scroll label{scroll-snap-align:start}
   .sv-page .sv-options[data-option=size] span{padding:12px 0;font-size:14px}
   .sv-page .cb-szv #ceny .head.c,.sv-page .cb-szv #ceny .head.c :is(h2,.lead){text-align:center;text-wrap:balance}
@@ -303,7 +309,8 @@
   .sv-page .sv-position>div:first-child{position:sticky;top:var(--sample-top)}
   .sv-position #sv-foil{margin-top:24px}
 }
-.sv-page .sv-position [hidden]{display:none}
+.sv-position [data-description-output]{display:grid}
+.sv-position [data-description-output]>span{grid-area:1/1}
 .sv-page .sv-position .sv-controls{gap:18px}
 .sv-page .sv-options small{font:inherit}
 .sv-page .sv-selection{margin-top:16px}
@@ -335,10 +342,11 @@
   .sv-page .sv-switch{display:grid;grid-template-columns:1fr 1fr}
   .sv-switch button{font:14px FontRegular,sans-serif;color:#231f20;background:white;min-height:44px;border:0;border-bottom:1px solid #ddd}
   .sv-switch [aria-selected=true]{border-color:#ab9371;background:#f1ece4}
-  .sv-position .sv-options legend,
+  .sv-page .sv-position .sv-controls{display:grid;grid-template-columns:minmax(0,1fr)}
+  .sv-position .sv-options legend{display:none}
   .sv-position:has([aria-controls=sv-position][aria-selected=true]) #sv-foil,
-  .sv-position:has([aria-controls=sv-foil][aria-selected=true]) #sv-position{display:none}
-  .sv-page .sv-position .sv-options{display:flex;align-items:stretch}
+  .sv-position:has([aria-controls=sv-foil][aria-selected=true]) #sv-position{visibility:hidden}
+  .sv-page .sv-position .sv-options{display:flex;align-items:stretch;grid-area:2/1;align-self:start}
   .sv-page #ceny .sv-swipe{display:flex;justify-content:space-between;font:15px/1.5 FontRegular,sans-serif;margin-bottom:12px}
   .sv-swipe span{color:#777572;font-size:12px}
   .sv-page #ceny #tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:220px;gap:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;border:0}

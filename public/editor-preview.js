@@ -105,7 +105,9 @@
   italicButton.insertAdjacentHTML('beforebegin', `
     <button data-action="align" data-align="left">По левому краю</button>
     <button data-action="align" data-align="center">По центру</button>
-    <button data-action="align" data-align="right">По правому краю</button>`);
+    <button data-action="align" data-align="right">По правому краю</button>
+    <button data-action="bold" aria-pressed="false" aria-keyshortcuts="Control+b Meta+b"><b>Жирный</b></button>`);
+  const formatButtons = textTools.querySelectorAll('[data-action=bold],[data-action=italic]');
   const alignButtons = textTools.querySelectorAll('[data-align]');
   function alignmentTarget() {
     return editing.closest('h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption') ||
@@ -397,11 +399,13 @@
     const range = selection.rangeCount ? selection.getRangeAt(0) : null;
     if (!range || !editing.contains(range.startContainer) || !editing.contains(range.endContainer)) return;
     textRange = range.cloneRange();
-    italicButton.disabled = range.collapsed;
-    italicButton.setAttribute('aria-pressed',String(!range.collapsed && document.queryCommandState('italic')));
+    for (const button of formatButtons) {
+      button.disabled = range.collapsed;
+      button.setAttribute('aria-pressed', String(!range.collapsed && document.queryCommandState(button.dataset.action)));
+    }
   }
   function applyTextAction(action) {
-    if (!editing || !textRange || (action === 'italic' && textRange.collapsed)) return;
+    if (!editing || !textRange || (action !== 'nbsp' && textRange.collapsed)) return;
     const range = textRange.cloneRange();
     editing.focus({preventScroll:true});
     const selection = getSelection();
@@ -417,7 +421,7 @@
         selection.removeAllRanges();
         selection.addRange(range);
       }
-    } else document.execCommand('italic');
+    } else document.execCommand(action);
     textUpdate();
     rememberSelection();
   }
@@ -464,6 +468,10 @@
     if (!editing) return;
     if (event.key === 'Escape') { event.preventDefault(); finish(true); }
     if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); editing.blur(); finish(); }
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey &&
+        (event.code === 'KeyB' || event.key.toLowerCase() === 'b')) {
+      event.preventDefault(); applyTextAction('bold');
+    }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'i') { event.preventDefault(); applyTextAction('italic'); }
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') { event.preventDefault(); finish(); send('save'); }
   }, true);
@@ -485,7 +493,7 @@
       send('alignment', { id: node.getAttribute(attr), value });
       position();
     }
-    else if (action === 'italic' || action === 'nbsp') applyTextAction(action);
+    else if (action === 'bold' || action === 'italic' || action === 'nbsp') applyTextAction(action);
     else if (action === 'done') finish();
     else if (action === 'parent') { finish(); choose(selected?.parentElement?.closest(`[${attr}]`)); }
     else if (action) { finish(); send(action, { id: selected?.getAttribute(attr) }); }

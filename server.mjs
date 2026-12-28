@@ -36,7 +36,10 @@ function pageCsp(id,host,html) {
   const frames = [...previewForms.values()]
     .filter(key => html.includes('data-preview-form="' + key + '"'))
     .map(key => 'http://' + host + '/preview-forms/' + key);
-  const policy = frames.length ? previewCsp.replace("frame-src 'none'", 'frame-src ' + frames.join(' ')) : previewCsp;
+  let policy = frames.length ? previewCsp.replace("frame-src 'none'", 'frame-src ' + frames.join(' ')) : previewCsp;
+  if (html.includes('data-cb-certificate-price')) {
+    policy = policy.replace('; frame-src', ` http://${host}/productCalculation/; frame-src`);
+  }
   if (!id || !/^[a-z0-9-]+$/.test(id)) return policy;
   return policy.replace('; frame-src', ` http://${host}/api/category-catalog/${id}; frame-src`);
 }
@@ -110,6 +113,25 @@ export const server = http.createServer(async (req,res) => {
     }
     if(url.pathname==='/api/live-reload' && req.method==='GET') return send(res,200,{revision:reload.revision(),instance});
     if (!['GET','HEAD'].includes(req.method) && req.headers.origin !== `http://${host}`) return send(res,403,{error:'Invalid origin'});
+    // Mirror only the four certificate calculators for the local landing page.
+    if (req.method === 'POST' && /^\/productCalculation\/(45|219|253|254)$/.test(url.pathname)) {
+      let raw = '';
+      for await (const chunk of req) {
+        raw += chunk;
+        if (raw.length > 1024) return send(res,413,{error:'Request too large'});
+      }
+      const params = new URLSearchParams(raw);
+      if (params.get('circulationValue') !== '1' || [...params].some(([name,value]) =>
+        !/^(?:circulationValue|ProductCalculationModule\[\d+\]|ProductCalculationModuleParams\[\d+\]\[property\])$/.test(name) ||
+        !/^\d{1,6}$/.test(value))) return send(res,400,{error:'Invalid certificate options'});
+      const response = await fetch('https://couturebook.ru' + url.pathname, {
+        method:'POST', body:params, headers:{'X-Requested-With':'XMLHttpRequest'},
+        signal:AbortSignal.timeout(7000), redirect:'error'
+      });
+      if (!response.ok) return send(res,502,{error:'Calculation unavailable'});
+      const {prices} = await response.json();
+      return send(res,200,{prices});
+    }
     if (url.pathname === '/api/restart' && req.method === 'POST') {
       if (!canRestart) return send(res,409,{error:'Запустите проект через start.cmd.'});
       await fs.writeFile(restartSignal, JSON.stringify({instance}));

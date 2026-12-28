@@ -1,5 +1,5 @@
 <link rel="stylesheet" href="/css/cb-collections.css?v=c3cf6bb54f44">
-<link rel="stylesheet" href="/css/cb-services.css?v=4112be260b2e">
+<link rel="stylesheet" href="/css/cb-services.css?v=6d3e3ad4cec1">
 <div class="sv-page cb-collection-page cb-status">
 	<div class="cb-idea-hero" id="cb-hero-main">
 		<picture class="ny-hero-media"><img src="https://static0.wow2print.com/storage/1619/content/image/8785584976b2ba27e7386e2.82636721.webp" alt="Индивидуальное тиснение" fetchpriority="high"></picture>
@@ -34,17 +34,18 @@
 		</header>
 		<div class="sv-wrap">
 			<div class="sv-panel sv-cliche" id="price">
-				<div><img src="https://static0.wow2print.com/storage/1619/content/image/5806346876b2ba27eb90c95.26961313.webp" alt="Металлические клише для&nbsp;тиснения" loading="lazy"></div>
+				<div><img src="https://static0.wow2print.com/storage/1619/content/image/12415454216b324be3538113.90895153.webp" alt="Металлические клише для&nbsp;тиснения" loading="lazy"></div>
 				<div class="sv-config">
 					<div class="sv-swipe" aria-hidden="true">Выберите размер <span>свайп →</span></div>
-					<div class="sv-size-scroll"><fieldset class="sv-options" data-option="size"><legend>Размер клише</legend>
-						<label><input type="radio" name="size" value="0" data-cm="10"><span><img src="https://static0.wow2print.com/storage/1619/content/image/14599417366b2d0e7794ecf5.93789047.webp" alt="" loading="lazy"><b>S <small class="sv-size-name">Маленький</small></b></span></label>
-						<label><input type="radio" name="size" value="1" data-cm="15"><span><img src="https://static0.wow2print.com/storage/1619/content/image/20153071796b2d0e7770ea30.01347762.webp" alt="" loading="lazy"><b>M <small class="sv-size-name">Стандартный</small></b></span></label>
-						<label><input type="radio" name="size" value="2" data-cm="20"><span><img src="https://static0.wow2print.com/storage/1619/content/image/10076751666b2d0e774b0f73.15864590.webp" alt="" loading="lazy"><b>L <small class="sv-size-name">Большой</small></b></span></label>
-						<label><input type="radio" name="size" value="3" data-cm="25"><span><img src="https://static0.wow2print.com/storage/1619/content/image/20532050466b2d0e77baea31.06708232.webp" alt="" loading="lazy"><b>XL <small class="sv-size-name">Очень<br>большой</small></b></span></label>
-					</fieldset></div>
+					<div class="sv-size-scroll">
+						<fieldset class="sv-options" data-option="size"><legend>Размер клише</legend>
+							<label><input type="radio" name="size" value="0" data-cm="10"><span><img src="https://static0.wow2print.com/storage/1619/content/image/14599417366b2d0e7794ecf5.93789047.webp" alt="" loading="lazy"><b>S <small class="sv-size-name">Маленький</small></b></span></label>
+							<label><input type="radio" name="size" value="1" data-cm="15"><span><img src="https://static0.wow2print.com/storage/1619/content/image/20153071796b2d0e7770ea30.01347762.webp" alt="" loading="lazy"><b>M <small class="sv-size-name">Стандартный</small></b></span></label>
+							<label><input type="radio" name="size" value="2" data-cm="20"><span><img src="https://static0.wow2print.com/storage/1619/content/image/10076751666b2d0e774b0f73.15864590.webp" alt="" loading="lazy"><b>L <small class="sv-size-name">Большой</small></b></span></label>
+						</fieldset>
+					</div>
 					<div class="sv-controls">
-						<div class="sv-choice"><span class="sv-label">Размеры</span><span data-dimensions aria-live="polite">—</span></div>
+						<div class="sv-choice"><span class="sv-label">Размеры</span><span data-dimensions="" aria-live="polite">—</span></div>
 						<div class="sv-choice">
 							<span class="sv-label" id="sv-metal-label">Металл для&nbsp;клише</span>
 							<fieldset class="sv-options" data-option="metal" aria-labelledby="sv-metal-label"><label><input type="radio" name="metal" value="0"><span>Магний</span></label><label><input type="radio" name="metal" value="1"><span>Латунь</span></label></fieldset>
@@ -97,7 +98,7 @@
 				<label><input type="radio" name="sample" value="4" data-src="https://static0.wow2print.com/storage/1619/content/image/15209955696b2ba281038298.71648852.webp" data-description="Цветной пигмент дает плотный красный оттиск без&nbsp;металлического блеска."><span>Пигментная фольга</span></label>
 				<label><input type="radio" name="sample" value="7" data-src="https://static0.wow2print.com/storage/1619/content/image/16381279466b2ba2807fdc18.63416074.webp" data-description="Блинтовое тиснение — метод постпечатной отделки, при&nbsp;которой металлический штамп (клише) вдавливает рисунок или&nbsp;текст в&nbsp;материал, оставляя плоское углубление"><span>Блинтовое тиснение</span></label>
 			</fieldset>
-			<p data-description-output="" aria-live="polite" hidden=""></p>
+			<p data-description-output="" aria-live="polite"></p>
 		</div>
 	</div>
 	<div class="widget-container" data-local-widget="local-cliche-request">Заявка на&nbsp;изготовление индивидуального клише</div>
@@ -128,9 +129,16 @@
   const page = document.querySelector('.sv-page')
   if (!page) return
   const get = selector => page.querySelector(selector)
-  const prices = [[3290,5290,7290,9990], [6000,12000,18000,24000]]
+  const prices = [[3290,5290,7290], [6000,12000,18000]]
   const format = price => 'от ' + price.toLocaleString('ru-RU') + ' ₽'
   const tabs = [...page.querySelectorAll('.sv-switch button')]
+  const description = get('[data-description-output]')
+  const descriptions = [...page.querySelectorAll('[name=sample][data-description]')].map(input => {
+    const text = document.createElement('span')
+    text.textContent = input.dataset.description
+    description.append(text)
+    return { input, text }
+  })
   function update() {
     const size = get('[name=size]:checked'), metal = get('[name=metal]:checked')
     const cm = size?.dataset.cm
@@ -142,9 +150,9 @@
     const img = get('.sv-position img')
     img.src = sample.dataset.src
     img.alt = label
-    const description = get('[data-description-output]')
-    description.textContent = sample.dataset.description || ''
-    description.hidden = !description.textContent
+    descriptions.forEach(({ input, text }) => {
+      text.style.visibility = input.checked ? 'visible' : 'hidden'
+    })
     tabs.forEach(tab => tab.setAttribute('aria-selected', String(tab.getAttribute('aria-controls') === sample.closest('fieldset').id)))
   }
   page.querySelectorAll('.sv-options').forEach(group => group.addEventListener('change', update))

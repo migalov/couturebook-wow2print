@@ -1,0 +1,172 @@
+<style>
+	#questionnaire.club { --club-bronze: var(--cb-ui-bronze, #ab9371); --club-accent: #806946; background: #f2f3f3; color: #231f20; font: 16px/1.5 FontRegular, Arial, sans-serif; padding: 64px 24px; }
+	#questionnaire.club *, #questionnaire.club { box-sizing: border-box; }
+	#questionnaire.club :is(h2,h3,p,ol,li,fieldset,form) { margin: 0; padding: 0; border: 0; }
+	#questionnaire.club [hidden] { display: none !important; }
+	#questionnaire .club-head { text-align: center; max-width: 600px; margin: 0 auto 30px; }
+	#questionnaire .club-kicker { display: flex; align-items: center; justify-content: center; gap: 24px; color: #98825f; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; }
+	#questionnaire .club-kicker::before, #questionnaire .club-kicker::after { content: ""; height: 1px; background: #cebea9; width: 48px; }
+	#questionnaire.club h2, #questionnaire.club h3 { font: 400 clamp(28px, 2.5vw, 36px)/1.2 Font2Light, Georgia, serif !important; text-align: center; }
+	#questionnaire.club h2 { margin: 36px 0 18px; color: #231f20; }
+	#questionnaire.club h3 { color: var(--club-bronze); margin-bottom: 44px; }
+	#questionnaire .club-layout { display: grid; grid-template-columns: minmax(0, 52fr) minmax(0, 66fr); gap: min(8vw, 160px); max-width: 1344px; margin: auto; }
+	#questionnaire.club ol { display: grid; gap: 24px; list-style: none; }
+	#questionnaire.club li { list-style: none; background: white; padding: 24px; }
+	#questionnaire.club li span { display: block; font: 400 72px/1 Font2Light, Georgia, serif; color: var(--club-bronze); margin-bottom: 16px; }
+	#questionnaire.club li strong { font: 400 20px/1.25 FontRegular, sans-serif; }
+	#questionnaire.club li p, #questionnaire .club-head p, #questionnaire .club-result p { font: 16px/1.55 FontRegular, sans-serif; color: #686663; margin-top: 12px; }
+	#questionnaire .cb-club-form { min-width: 0; }
+	#questionnaire.club fieldset { min-width: 0; background: transparent; padding: clamp(20px, 2.5vw, 40px); }
+	#questionnaire.club a { color: inherit; text-decoration: underline; font: inherit; font-family: FontSemiBold, sans-serif; }
+	#questionnaire .club-note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; font: 14px/1.45 FontMedium, sans-serif; margin-top: 12px; }
+	#questionnaire .club-note::before { content: "ⓘ"; grid-row: 1 / 3; align-self: start; font: 20px/1 Arial, sans-serif; }
+	#questionnaire.club button[type="submit"] { text-decoration: none !important; }
+	#questionnaire .club-field { display: block; margin: 0 0 20px; font: 400 13px/1.4 FontRegular, Arial, sans-serif; color: #666; }
+	#questionnaire .club-field input { display: block; width: 100%; height: 52px; margin: 7px 0 0; padding: 12px 15px; border: 1px solid transparent; border-radius: 0; background: white; color: #252321; font: 400 15px/1.4 FontRegular, Arial, sans-serif; box-shadow: none; }
+	#questionnaire .club-field input:focus { outline: none; border-color: var(--club-accent); background: #f7f7f7; }
+	#questionnaire .club-field input[aria-invalid=true] { border-color: var(--club-accent); background: #faf5f6; }
+	#questionnaire .club-help { display: block; margin-top: 7px; color: #666; font: 400 12px/1.5 FontRegular, Arial, sans-serif; }
+	#questionnaire .club-help:empty { display: none; }
+	#questionnaire [aria-invalid=true] ~ .club-help { color: #B33849; }
+	#questionnaire .club-check { display: grid; grid-template-columns: 18px 1fr; gap: 0 11px; align-items: start; color: #666; font: 400 12px/1.45 FontRegular, Arial, sans-serif; margin: 24px 0; cursor: pointer; }
+	#questionnaire .club-check input { width: 18px; height: 18px; margin: 1px 0 0; appearance: none; border: 1px solid #888; border-radius: 2px; background: white; cursor: pointer; }
+	#questionnaire .club-check input:is(:hover,[aria-invalid=true]) { border-color: var(--club-accent); }
+	#questionnaire .club-check input:checked { background: var(--club-accent); border-color: var(--club-accent); }
+	#questionnaire .club-check input:checked::before { content: ""; display: block; width: 5px; height: 9px; margin: 2px auto; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+	#questionnaire .club-check .club-help { grid-column: 2; }
+	#questionnaire .club-check input:focus-visible, #questionnaire button:focus-visible { outline: 2px solid var(--club-accent); outline-offset: 1px; }
+	#questionnaire.club button { display: block; width: min(300px,100%); min-height: 52px; margin: 27px auto 0; padding: 16px 26px; background: var(--club-bronze); border: 0; border-radius: 0; box-shadow: none; font: 400 clamp(13px,.9vw,17px)/1.25 FontRegular, Arial, sans-serif; text-transform: uppercase; letter-spacing: .025em; color: white; cursor: pointer; }
+	@media (forced-colors: active) {
+		#questionnaire .club-check input { appearance: auto; }
+		#questionnaire .club-check input:checked::before { content: none; }
+	}
+	#questionnaire .club-result { text-align: center; max-width: 410px; margin: auto; padding: 28px 8px; outline: none; }
+	#questionnaire .club-result strong { display: block; font: 20px/1.4 FontRegular, sans-serif; }
+	#questionnaire .club-result svg { display: block; margin: 32px auto; width: 60px; height: 60px; stroke: #848381; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+	#questionnaire .club-loader { display: block; margin: 48px auto; width: 8px; height: 8px; color: #ab9371; background: currentColor; box-shadow: -13px 0, 13px 0; }
+	@media (prefers-reduced-motion: no-preference) {
+		#questionnaire .club-loader { animation: club-wait .8s alternate infinite; }
+		@keyframes club-wait { to { opacity: .25; } }
+	}
+	@media (min-width: 861px) {
+		#questionnaire .club-layout { row-gap: 0; align-items: start; }
+		#questionnaire .club-layout > div { display: contents; }
+		#questionnaire .club-layout ol { grid-column: 1; }
+		#questionnaire.club fieldset { padding-top: 0; }
+		#questionnaire .club-field:first-child { margin-top: calc(-1lh - 7px); }
+		#questionnaire .cb-club-form:has(fieldset[hidden]) { display: grid; min-height: 1000px; align-content: center; }
+	}
+	@media (max-width: 1100px) {
+		#questionnaire .club-layout { gap: 32px; }
+	}
+	@media (max-width: 860px) {
+		#questionnaire.club { padding: 44px 16px; }
+		#questionnaire .club-layout { grid-template-columns: minmax(0,1fr); max-width: 660px; }
+		#questionnaire.club h3 { margin-bottom: 22px; }
+		#questionnaire.club ol { gap: 16px; }
+		#questionnaire.club li { padding: 20px; }
+		#questionnaire.club li span { font-size: 52px; }
+		#questionnaire .club-field input { font-size: 16px; }
+		#questionnaire.club button { width: 100%; }
+		#questionnaire .club-result { min-height: 340px; padding-top: 64px; }
+	}
+</style>
+<section class="club" id="questionnaire">
+	<header class="club-head">
+		<span class="club-kicker">Начните сегодня</span>
+		<h2>Вступите в&nbsp;COUTURE&nbsp;CLUB</h2>
+		<p>Заполните форму, чтобы&nbsp;стать участником программы привилегий для&nbsp;фотографов COUTURE&nbsp;CLUB.</p>
+	</header>
+	<div class="club-layout">
+		<div>
+			<h3>Три шага, чтобы&nbsp;начать</h3>
+			<ol>
+				<li>
+					<span aria-hidden="true">01</span>
+					<strong>Зарегистрируйтесь в&nbsp;личном кабинете</strong>
+					<p>После&nbsp;регистрации на&nbsp;сайте вы автоматически становитесь участником программы и&nbsp;начинаете накапливать кешбэк с&nbsp;первого заказа.</p>
+				</li>
+				<li>
+					<span aria-hidden="true">02</span>
+					<strong>Оставьте заявку на&nbsp;статус профессионала</strong>
+					<p>Заполните форму&nbsp;— нам важно убедиться, что&nbsp;вы практикующий фотограф. Это открывает доступ к&nbsp;дополнительным привилегиям программы.</p>
+				</li>
+				<li>
+					<span aria-hidden="true">03</span>
+					<strong>Получите подтверждение и&nbsp;промокоды</strong>
+					<p>Менеджер проверит данные в&nbsp;течение 48&nbsp;часов и&nbsp;пришлет письмо на&nbsp;почту с&nbsp;актуальными промокодами на&nbsp;все привилегии профессионала.</p>
+				</li>
+			</ol>
+		</div>
+		<form class="cb-club-form" method="post" action="https://api.unisender.com/en/api/triggerBlock/01a2a2ca-81e5-7745-ac6e-6ade2b6bc068">
+			<fieldset>
+				<label class="club-field">
+					<span>Имя</span>
+					<input required="" name="fisrtName" autocomplete="given-name" placeholder="Иван" aria-describedby="club-fisrtName">
+					<small class="club-help" id="club-fisrtName" aria-live="polite"></small>
+				</label>
+				<label class="club-field">
+					<span>Фамилия</span>
+					<input required="" name="lastName" autocomplete="family-name" placeholder="Иванов" aria-describedby="club-lastName">
+					<small class="club-help" id="club-lastName" aria-live="polite"></small>
+				</label>
+				<label class="club-field">
+					<span>Email</span>
+					<input required="" name="email" type="email" autocomplete="email" placeholder="ivanov@example.com" aria-describedby="club-email">
+					<small class="club-help" id="club-email" aria-live="polite">Email, на&nbsp;который вы зарегистрированы на&nbsp;сайте</small>
+				</label>
+				<label class="club-field">
+					<span>Телефон</span>
+					<input required="" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" aria-describedby="club-phone">
+					<small class="club-help" id="club-phone" aria-live="polite"></small>
+				</label>
+				<label class="club-field">
+					<span>Ссылка на&nbsp;портфолио / соцсети</span>
+					<input required="" name="website" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="https://instagram.com/yourname" aria-describedby="club-website">
+					<small class="club-help" id="club-website" aria-live="polite">Страница в&nbsp;социальной сети или&nbsp;сайт</small>
+				</label>
+				<label class="club-check">
+					<input name="ambassador" type="checkbox">
+					<span>Меня интересует сотрудничество с&nbsp;Couture Book в&nbsp;статусе <a href="/ambassador-cbk" target="_blank" rel="noopener">амбассадора</a>.</span>
+				</label>
+				<label class="club-check">
+					<input required="" type="checkbox" aria-describedby="club-terms">
+					<span>Я подтверждаю ознакомление с&nbsp;условиями предоставления скидок по&nbsp;программе лояльности.</span>
+					<small class="club-help" id="club-terms" aria-live="polite"></small>
+				</label>
+				<label class="club-check club-consent">
+					<input required="" type="checkbox" aria-describedby="club-consent">
+					<span>Нажимая кнопку «Отправить заявку», я даю свое согласие на&nbsp;обработку моих персональных данных в&nbsp;соответствии с&nbsp;Федеральным законом от&nbsp;27.07.2006 года №&nbsp;152‑ФЗ «О&nbsp;персональных данных», на&nbsp;условиях и&nbsp;для&nbsp;целей, определенных в&nbsp;<a href="/about_project/personal-data-consent" target="_blank" rel="noopener">Согласии на&nbsp;обработку персональных данных</a>.</span>
+					<small class="club-help" id="club-consent" aria-live="polite"></small>
+				</label>
+				<div class="club-note">
+					<span>Все поля обязательны, кроме&nbsp;заявки на&nbsp;амбассадорство.</span>
+					<span>Перед&nbsp;заполнением убедитесь, что&nbsp;вы уже <a href="/registration" target="_blank" rel="noopener">зарегистрированы на&nbsp;нашем сайте</a>.</span>
+				</div>
+				<button type="submit" disabled="">Отправить заявку</button>
+				<p role="status"></p>
+			</fieldset>
+			<div class="club-result" data-state="pending" tabindex="-1" hidden="">
+				<strong>Загружаем вашу анкету</strong>
+				<span class="club-loader" aria-hidden="true"></span>
+			</div>
+			<div class="club-result" data-state="success" tabindex="-1" hidden="">
+				<strong>Ваша заявка успешно отправлена.</strong>
+				<svg viewBox="0 0 64 64" aria-hidden="true">
+				<rect x="19" y="21" width="26" height="19" rx="3"></rect>
+				<path d="M20 23l12 9 12-9M16 17C2 4-1 16 9 21c-8 0-5 8 2 9-6 2-3 9 5 9M48 17C62 4 65 16 55 21c8 0 5 8-2 9 6 2 3 9-5 9M24 49v9m8-12v8m8-5v9"></path>
+			</svg>
+				<p>Мы проверим данные и&nbsp;в&nbsp;течение 48&nbsp;часов пришлем письмо с&nbsp;актуальными промокодами на&nbsp;все привилегии профессионала.</p>
+			</div>
+			<div class="club-result" data-state="failed" tabindex="-1" hidden="">
+				<strong>Ой! Что‑то пошло не&nbsp;так.</strong>
+				<svg viewBox="0 0 64 64" aria-hidden="true">
+				<path d="M52 27V9H5v35h22M6 10l22 18L51 10M6 43l15-14M36 28l4 4"></path>
+				<path d="M44 34q3-5 6 0l11 20q2 5-4 5H36q-5 0-3-5zM47 41v7m0 5v1"></path>
+			</svg>
+				<p>Проверьте подключение к&nbsp;интернету и&nbsp;попробуйте еще раз.</p>
+				<button type="button">Вернуться к&nbsp;анкете</button>
+			</div>
+		</form>
+	</div>
+</section>
