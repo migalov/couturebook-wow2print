@@ -11,6 +11,8 @@
 .cb-cert .sv-options label:hover span {border-color:var(--color-bronze-dark,#98825f)}
 .cb-cert .sv-options label :checked+span {border-color:var(--color-bronze,#ab9371);background:var(--color-bronze,#ab9371);color:white}
 .cb-cert .sv-options :focus-visible+span {outline:2px solid #6d5537;outline-offset:-3px}
+.cb-cert .sv-controls .delivery-note {margin:0;color:#727272;font:14px/1.5 FontRegular,Inter,sans-serif}
+.cb-cert .delivery-note b {font-family:FontBold,Inter,sans-serif}
 .cb-cert .sv-cost {margin:clamp(20px,3vw,52px) 0 0;padding-top:20px;color:#777;font:18px/1.4 FontRegular,Inter,sans-serif}
 @media(min-width:1025px){
  .cb-cert .sv-controls .sv-cost {margin-top:auto}
@@ -42,7 +44,7 @@
 				<h1 class="cb-ui-hero__title">Подарочный сертификат</h1>
 				<p class="cb-ui-hero__description">Для&nbsp;любого повода: Новый год, день рождения, свадебное торжество, годовщина или&nbsp;просто «хочу подарить что-то оригинальное».</p>
 				<p class="cb-ui-hero__description">Сюрприз в&nbsp;последний момент: можно отправить на&nbsp;e-mail или&nbsp;вручить лично в&nbsp;конверте из&nbsp;дизайнерской бумаги. У&nbsp;получателя будет время, чтобы&nbsp;выбрать фотокнигу и&nbsp;собрать историю.</p>
-				<p class="cb-ui-hero__description">Эстетика COUTURE BOOK: дизайн, стиль, продуманная упаковка</p>
+				<p class="cb-ui-hero__description" data-cb-original-max-width="[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]" data-cb-max-width="588px" style="width: 100% !important; max-width: min(100%, 588px) !important;"><b>Обратите внимание:</b> Электронные и физические сертификаты, купленные в&nbsp;период с&nbsp;31&nbsp;декабря по&nbsp;10&nbsp;января, мы отправим после 11&nbsp;января</p>
 				<div class="cb-ui-hero__actions"><a href="#certificates" class="cb-ui-buttons__button cb-ui-buttons__button--bronze">Подробнее</a></div>
 			</div>
 		</section>
@@ -101,6 +103,7 @@
 					<label><input type="radio" name="amount" value="15000"><span>15&nbsp;000&nbsp;₽</span></label>
 					<label><input type="radio" name="amount" value="20000"><span>20&nbsp;000&nbsp;₽</span></label>
 					<label><input type="radio" name="amount" value="30000"><span>30&nbsp;000&nbsp;₽</span></label></fieldset>
+				<p class="delivery-note"><b>Обратите внимание</b>: Электронные и&nbsp;физические сертификаты, купленные в&nbsp;период с&nbsp;31&nbsp;декабря по&nbsp;10&nbsp;января, мы&nbsp;отправим после&nbsp;11&nbsp;января</p>
 				<div class="sv-cost" data-cb-certificate-price="">К&nbsp;оплате<strong aria-live="polite">—</strong></div>
 				<button type="button" class="cb-ui-buttons__button cb-ui-buttons__button--bronze" disabled="">Добавить в&nbsp;корзину</button>
 				<p role="status" data-cart-status=""></p>

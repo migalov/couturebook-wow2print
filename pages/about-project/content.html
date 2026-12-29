@@ -1,27 +1,32 @@
-<link rel="stylesheet" href="/css/cb-collections.css?v=f6a5f42193c6">
+<link rel="stylesheet" href="/css/cb-collections.min.css?v=4a66bc2a854f">
 <div class="cb-brand">
 	<style>
-.cb-brand{color:#231f20;font:16px/1.5 FontRegular,Arial,sans-serif;overflow-wrap:anywhere}
+.cb-brand{--brand-section-gap:64px;--brand-grid-gap:40px;color:#231f20;font:16px/1.5 FontRegular,Arial,sans-serif;overflow-wrap:anywhere}
 .cb-brand .cb-ui-split.cb-ui-bg--bronze-fill{background:var(--cb-ui-bronze,#ab9371)}
 .cb-brand .brand-invite.cb-ui-split[data-cb-ui-variant]{height:auto;grid-template-rows:auto}
 .cb-brand .brand-invite .ny-hero-media{aspect-ratio:820/531}
 .cb-brand .brand-invite .ny-hero-copy{padding-block:48px}
 .cb-brand .brand-invite .ny-hero-copy h2{color:inherit;font:300 clamp(26px,2.4vw,36px)/1.2 Font2Light,Georgia,serif}
-.cb-brand .cb-ui-heading{padding-block:clamp(40px,4vw,76px) clamp(32px,3vw,56px)}
+.cb-brand .cb-ui-heading{padding-block:var(--brand-section-gap)}
+.cb-brand .cb-ui-heading:has(+ .cb-ui-heading){padding-bottom:0}
+.cb-brand .cb-ui-heading:has(+ .brand-awards,+ .hm-collection-grid){padding-bottom:var(--brand-grid-gap)}
+.cb-brand .cb-ui-heading:has(+ .cb-idea-benefits){padding-bottom:48px}
 .cb-brand .cb-ui-heading .cb-ui-heading__description{max-width:1000px;color:#55514f;margin-top:32px}
 .cb-brand .cb-ui-heading a,.cb-brand .brand-contact a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .cb-brand .cb-idea-benefits{display:grid;max-width:1620px;width:calc(100% - 48px);margin:auto}
-.cb-brand .cb-idea-benefits{grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,80px);border-top:1px solid;padding:28px 0 64px}
+.cb-brand .cb-idea-benefits{grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,80px);border-top:1px solid;padding:28px 0 var(--brand-section-gap)}
 .cb-brand .cb-idea-benefits h3{margin:0 0 28px;font:300 clamp(26px,2.5vw,36px)/1.2 Font2Light,Georgia,serif}
 .cb-brand .cb-idea-benefits em,.cb-brand .brand-invite em{font-family:var(--font-unique,Font2Light);font-style:italic}
 .cb-brand .cb-idea-benefits p{margin:0}
 @media(max-width:767px){
+ .cb-brand{--brand-section-gap:48px;--brand-grid-gap:24px}
+ .cb-brand .cb-ui-heading:has(+ .cb-idea-benefits){padding-bottom:32px}
  .cb-brand #cb-hero-main .ny-hero-media img{object-position:center top}
  .cb-brand .cb-idea-benefits{width:calc(100% - 32px);grid-template-columns:1fr;gap:32px}
  .cb-brand .cb-idea-benefits h3{margin-bottom:16px}
  .cb-brand .brand-invite.cb-ui-split[data-cb-ui-variant]{grid-template-rows:auto auto}
  .cb-brand .brand-invite .ny-hero-media{height:auto}
- .cb-brand .brand-invite .ny-hero-copy{padding:40px 16px}
+ .cb-brand .brand-invite.cb-ui-split[data-cb-ui-variant] .ny-hero-copy{padding:40px 16px}
 }
 .container:has(> .content-html-source > .cb-brand){width:100%;max-width:none;padding-inline:0}
 .cb-brand .brand-invite.cb-ui-split[data-cb-ui-variant] .ny-hero-media{height:auto;aspect-ratio:820/531;align-self:stretch}
@@ -31,40 +36,35 @@
  .cb-brand .brand-invite.cb-ui-split[data-cb-ui-variant] .ny-hero-media img{position:absolute;height:100%}
  .cb-brand .brand-invite.cb-ui-split[data-cb-ui-variant] .ny-hero-media{min-height:32.38vw}
 }
-.cb-brand .cb-status .cb-collection-gallery figcaption{font:16px/1.35 FontRegular,Arial,sans-serif;padding:64px 24px 24px}
+.cb-brand .cb-status .cb-collection-gallery figcaption > strong:first-child {display:block;font:500 clamp(18px,1.5vw,20px)/1.25 FontMedium,Inter,Arial,sans-serif;margin-bottom:6px}
 .cb-brand .brand-awards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;max-width:1620px;margin:auto;width:calc(100% - 48px)}
 .cb-brand .brand-awards img{width:100%;aspect-ratio:387/498;object-fit:cover}
-.cb-brand .brand-awards h3{margin:28px 0;font:15px/1.45 FontMedium,Arial,sans-serif}
-.cb-brand .brand-awards p,.cb-brand .brand-awards a{font:15px/1.45 FontRegular,Arial,sans-serif;color:inherit;margin:0 0 20px}
-.cb-brand .brand-awards p+p{border-top:1px solid #aaa;padding-top:16px}
-.cb-brand .brand-awards a{display:inline-block;text-decoration:underline;text-underline-offset:4px}
+.cb-brand .brand-awards h3{margin:28px 0;font:500 15px/1.45 FontMedium,Inter,Arial,sans-serif!important}
+.cb-brand .brand-awards p,.cb-brand .brand-awards summary{font:15px/1.45 FontRegular,Arial,sans-serif;color:inherit;margin:0 0 20px}
+.cb-brand .brand-awards summary{display:block;width:fit-content;margin-bottom:0;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:4px}
+.cb-brand .brand-awards details[open]{display:flex;flex-direction:column}
+.cb-brand .brand-awards details[open] summary{order:1}
+.cb-brand .brand-awards summary::-webkit-details-marker{display:none}
+.cb-brand .brand-awards details[open] .brand-more,.cb-brand .brand-awards details:not([open]) .brand-less{display:none}
 .cb-brand .hm-collections.cb-ui-story-gallery{padding:0;margin:0 auto;width:100%;max-width:none}
-.cb-brand .cb-request{max-width:1620px;margin:clamp(36px,6.8vw,130px) auto 0}
-.cb-brand .cb-request .request-section{background:#fff}
-.cb-brand .cb-request .request-bitrix .b24-form-content form>div>.b24-form-field:nth-child(n+3){grid-column:1/-1}
-.cb-brand .cb-request .request-bitrix .b24-form-content form>div:has(>.b24-form-field){reading-flow:grid-rows}
-.cb-brand .cb-request .request-bitrix textarea::placeholder{color:#555}
-.cb-brand .brand-sample,.cb-brand .request-bitrix>.cb-local-form{display:none}
-.cb-brand .cb-local-form+.brand-sample{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;font:13px/1.45 FontRegular,Arial,sans-serif}
-.cb-brand .brand-sample>*:nth-child(n+3){grid-column:1/-1}
-.cb-brand .brand-sample :is(input:not([type=checkbox]),textarea){display:block;width:100%;border:0;background:#f1f1f1;padding:16px;margin-top:8px;font:inherit;color:inherit}
-.cb-brand .brand-sample button{justify-self:start;background:#ab9371;color:white;padding:18px 48px;text-transform:uppercase;border:none}
+.cb-brand .cb-request{max-width:1620px;margin:0 auto}
+.cb-brand .cb-request .request-section.request-wrap{background:#fff;padding-block:var(--brand-section-gap) 0}
 @media(max-width:1100px){.cb-brand .brand-awards{grid-template-columns:1fr 1fr}}
 @media(max-width:767px){
- .cb-brand .brand-awards,.cb-brand .cb-local-form+.brand-sample{grid-template-columns:1fr}
+ .cb-brand .brand-awards{grid-template-columns:1fr}
  .cb-brand .brand-awards{width:calc(100% - 32px)}
- .cb-brand .brand-sample button{width:100%}
 }
 .cb-brand .cb-request.cb-ui-request[data-cb-ui-variant]{background:#fff;padding:0;--request-red:#ab9371}
 .cb-brand .cb-request .request-wrap{width:100%;max-width:1620px}
 .cb-brand .cb-request .request-info a{text-decoration:underline}
 .cb-brand .cb-request .request-info p+p{margin-top:20px}
-.cb-brand .hm-collections.cb-ui-story-gallery .cb-ui-heading .cb-ui-heading__title{text-align:center;margin-inline:auto}
+.cb-brand .hm-collections.cb-ui-story-gallery .cb-ui-heading .cb-ui-heading__title{text-align:center;margin:38px auto 0}
+@media(max-width:767px){.cb-brand .hm-collections.cb-ui-story-gallery .cb-ui-heading .cb-ui-heading__title{margin-top:24px}}
 
 </style>
 	<div class="cb-collection-page cb-collection-cms cb-status">
 		<section class="cb-collection-hero cb-ui-split cb-ui-split--viewport cb-ui-split--collection" id="cb-hero-main" data-cb-ui-block="split" data-cb-ui-variant="status" style="background:#ab9371">
-			<picture class="ny-hero-media"><img src="/assets/about-project/brand.webp" alt="Команда COUTURE BOOK с&nbsp;фотокнигами" width="863" height="1148" fetchpriority="high" class="cb-ui-split__img" loading="eager"></picture>
+			<picture class="ny-hero-media"><img src="https://static0.wow2print.com/storage/1619/content/image/6739921916b33819c1a3270.31276028.jpg" alt="Команда COUTURE BOOK с&nbsp;фотокнигами" width="1920" height="1696" fetchpriority="high" class="cb-ui-split__img" loading="eager"></picture>
 			<div class="cb-collection-hero-copy ny-hero-copy" tabindex="0" role="region" aria-labelledby="brand-title">
 				<p class="cb-collection-kicker cb-ui-split__description" data-cb-ui-kicker="">Бренд</p>
 				<h1 id="brand-title" class="cb-ui-split__title">COUTURE BOOK</h1>
@@ -74,7 +74,7 @@
 	</div>
 	<header class="cb-ui-heading" data-cb-ui-block="heading">
 		<p class="cb-ui-heading__kicker" data-cb-ui-kicker="">Кто мы</p>
-		<h2 class="cb-ui-heading__title">Команда <i>х</i> Креатив <i>х</i> Мастерство</h2>
+		<h2 class="cb-ui-heading__title">Команда <em>х</em> Креатив <em>х</em> Мастерство</h2>
 		<p class="cb-ui-heading__description">Мы – команда COUTURE BOOK. Нас объединяет креативное видение и&nbsp;страсть к&nbsp;своему делу. Каждый день мы&nbsp;придумываем концепты и&nbsp;изготавливаем фотокниги: визуальные архивы, семейные фолианты, портфолио с&nbsp;характером. Серьезны в&nbsp;процессе, открыты в&nbsp;общении. Всегда – за&nbsp;творчество и&nbsp;чашку кофе вместе. Здесь каждый, от&nbsp;руководителя до&nbsp;менеджера, вносит свой вклад в&nbsp;создание атмосферы, в&nbsp;которой рождаются уникальные арт-проекты. Сотрудники и&nbsp;клиенты сервиса — это неординарные личности и&nbsp;таланты, источник бесконечной неиссякаемой энергии, которая запускает и&nbsp;питает этот креативный механизм</p>
 	</header>
 	<div class="cb-idea-benefits">
@@ -94,44 +94,44 @@
 	<div class="cb-status">
 		<div class="cb-collection-gallery" data-cb-ui-block="story-gallery" data-cb-ui-variant="status">
 			<figure>
-				<img src="/assets/about-project/team-01.webp" alt="Дмитрий" loading="lazy">
-				<figcaption>Дмитрий<br>Принимающий решения</figcaption>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/12869199096b3380d311f499.23830438.webp" alt="Дмитрий" loading="lazy">
+				<figcaption><strong>Дмитрий</strong>Принимающий решения</figcaption>
 			</figure>
 			<figure>
-				<img src="/assets/about-project/team-02.webp" alt="Наталья" loading="lazy">
-				<figcaption>Наталья<br>Арт-директор и&nbsp;дизайнер</figcaption>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/14580110936b3380d3309e79.70981409.webp" alt="Наталья" loading="lazy">
+				<figcaption><strong>Наталья</strong>Арт-директор и&nbsp;дизайнер</figcaption>
 			</figure>
 			<figure>
-				<img src="/assets/about-project/team-03.webp" alt="Никита" loading="lazy">
-				<figcaption>Никита<br>Руководитель проекта</figcaption>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/4470295846b3380d360cb39.64442641.webp" alt="Никита" loading="lazy">
+				<figcaption><strong>Никита</strong>Руководитель проекта</figcaption>
 			</figure>
 			<figure>
-				<img src="/assets/about-project/team-04.webp" alt="Юлия" loading="lazy">
-				<figcaption>Юлия<br>SMM-менеджер</figcaption>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/4017706506b3380d37a6ac0.64550180.webp" alt="Юлия" loading="lazy">
+				<figcaption><strong>Юлия</strong>SMM-менеджер</figcaption>
 			</figure>
 			<figure>
-				<img src="/assets/about-project/team-05.webp" alt="Николай" loading="lazy">
-				<figcaption>Николай<br>IT-специалист</figcaption>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/21017429736b3380d3a541e8.19439230.webp" alt="Николай" loading="lazy">
+				<figcaption><strong>Николай</strong>IT-специалист</figcaption>
 			</figure>
 			<figure>
-				<img src="/assets/about-project/team-06.webp" alt="Михаил" loading="lazy">
-				<figcaption>Михаил<br>Frontend</figcaption>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/3889652526b3380d3c25cc1.94923866.webp" alt="Михаил" loading="lazy">
+				<figcaption><strong>Михаил</strong>Frontend</figcaption>
 			</figure>
 			<figure>
-				<img src="/assets/about-project/team-07.webp" alt="Ольга" loading="lazy">
-				<figcaption>Ольга<br>Технический дизайнер</figcaption>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/19444956096b3380d3f0d4e5.93139311.webp" alt="Ольга" loading="lazy">
+				<figcaption><strong>Ольга</strong>Технический дизайнер</figcaption>
 			</figure>
 			<figure>
-				<img src="/assets/about-project/team-08.webp" alt="Анастасия" loading="lazy">
-				<figcaption>Анастасия<br>Графический дизайнер</figcaption>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/12343230716b3380d41ee5e5.16123922.webp" alt="Анастасия" loading="lazy">
+				<figcaption><strong>Анастасия</strong>Графический дизайнер</figcaption>
 			</figure>
 			<figure>
-				<img src="/assets/about-project/team-09.webp" alt="Ирина" loading="lazy">
-				<figcaption>Ирина<br>Менеджер поддержки</figcaption>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/18554820366b3380d4613542.72961290.webp" alt="Ирина" loading="lazy">
+				<figcaption><strong>Ирина</strong>Менеджер поддержки</figcaption>
 			</figure>
 			<figure>
-				<img src="/assets/about-project/team-10.webp" alt="Анна" loading="lazy">
-				<figcaption>Анна<br>Менеджер поддержки</figcaption>
+				<img src="https://static0.wow2print.com/storage/1619/content/image/73594086b3380d4a117e3.81514785.webp" alt="Анна" loading="lazy">
+				<figcaption><strong>Анна</strong>Менеджер поддержки</figcaption>
 			</figure>
 		</div>
 	</div>
@@ -139,7 +139,7 @@
 	<header class="cb-ui-heading" data-cb-ui-block="heading">
 		<p class="cb-ui-heading__kicker" data-cb-ui-kicker="">История</p>
 		<h2 class="cb-ui-heading__title">История <em>бренда</em> COUTURE BOOK</h2>
-		<p class="cb-ui-heading__description">С&nbsp;2015 года мы создаем премиальные издания, в&nbsp;которых ваши истории и&nbsp;воспоминания обретают форму книги. Мы работаем, чтобы&nbsp;вы могли бережно хранить и&nbsp;заново проживать яркие и&nbsp;значимые события вашей жизни. В&nbsp;одном пространстве мы соединили искусство фотографии, дизайн, традиции книгопечатания и&nbsp;современные полиграфические технологии. Каждая фотокнига уникальна, создается вручную. Творите вместе с&nbsp;нами.<br><br>В&nbsp;основу философии проекта была заложена идея о&nbsp;том, что&nbsp;фотокниги от&nbsp;COUTURE BOOK — это воплощение стиля, статуса и&nbsp;индивидуальности — того, что&nbsp;так&nbsp;ценят клиенты премиум-сегмента. При&nbsp;всей эстетике и&nbsp;изяществе фотокнига остается возможностью сохранить яркие эмоции и&nbsp;воспоминания о&nbsp;событиях, путешествиях и&nbsp;торжествах.<br><br>Тандем Натальи и&nbsp;Дмитрия, в&nbsp;котором объединились любовь к&nbsp;искусству и&nbsp;четкая организация бизнес-процессов, превратил виртуальную идею в&nbsp;успешный бренд, ателье по&nbsp;изготовлению фотокниг Премиум и&nbsp;Люкс сегмента и&nbsp;арт-пространство для&nbsp;творческих личностей</p>
+		<p class="cb-ui-heading__description">С&nbsp;2015 года мы создаем премиальные издания, в&nbsp;которых ваши истории и&nbsp;воспоминания обретают форму книги. Мы работаем, чтобы&nbsp;вы могли бережно хранить и&nbsp;заново проживать яркие и&nbsp;значимые события вашей жизни. В&nbsp;одном пространстве мы соединили искусство фотографии, дизайн, традиции книгопечатания и&nbsp;современные полиграфические технологии. Каждая фотокнига уникальна, создается вручную. Творите вместе с&nbsp;нами.<br><br>В&nbsp;основу философии проекта была заложена идея о&nbsp;том, что&nbsp;фотокниги от&nbsp;COUTURE BOOK — это воплощение стиля, статуса и&nbsp;индивидуальности — того, что&nbsp;так&nbsp;ценят клиенты премиум-сегмента. При&nbsp;всей эстетике и&nbsp;изяществе фотокнига остается возможностью сохранить яркие эмоции и&nbsp;воспоминания о&nbsp;событиях, путешествиях и&nbsp;торжествах.<br><br>Тандем Натальи и&nbsp;Дмитрия, в&nbsp;котором объединились любовь к&nbsp;искусству и&nbsp;четкая организация бизнес-процессов, превратил виртуальную идею в&nbsp;успешный бренд, ателье по&nbsp;изготовлению фотокниг Премиум и&nbsp;Люкс сегмента и&nbsp;арт-пространство для&nbsp;творческих личностей.<br><br>Подробнее можно ознакомиться в <a href="/about_project/achievements">статье</a></p>
 	</header>
 	<header class="cb-ui-heading" data-cb-ui-block="heading">
 		<p class="cb-ui-heading__kicker" data-cb-ui-kicker="">Наши победы</p>
@@ -147,42 +147,50 @@
 	</header>
 	<div class="brand-awards">
 		<article>
-			<img src="/assets/about-project/award-1.webp" alt="Фотокнига «XIII AMBROTYPES. IMMORTALIS IMPRINT»" loading="lazy">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/6882354596b33810c4bacf0.04486445.webp" alt="Фотокнига «XIII AMBROTYPES. IMMORTALIS IMPRINT»" loading="lazy">
 			<h3>Фотокнига «XIII AMBROTYPES. IMMORTALIS IMPRINT»</h3>
 			<p>Победитель в&nbsp;международном конкурсе Inkspiration Awards 4 EMEA Edition 2018. Powered by DSCOOP в&nbsp;номинации Photo Book / Photo Application.</p>
-			<p>Этот специальный совместный проект создан с&nbsp;работами русского фотографа Сергея Романова, который работает в&nbsp;технике амбротипии от&nbsp;др.-греч. — «бессмертный», и&nbsp;— «отпечаток». Отличие техники амбротипии от&nbsp;оригинального коллодионного процесса заключается в&nbsp;получении позитивного изображения непосредственно из&nbsp;стеклянного негатива, который рассматривается на&nbsp;темном фоне. Задача состояла в&nbsp;том, чтобы&nbsp;с&nbsp;помощью цифровой печати HP INDIGO и&nbsp;правильно подобранных дизайнерских материалов воспроизвести эффект амбротипа, т.е. отпечатка на&nbsp;стекле.</p>
-			<a href="/about_project/achievements" aria-label="Узнать больше о&nbsp;фотокниге «XIII AMBROTYPES. IMMORTALIS IMPRINT»">Узнать больше</a>
+			<details>
+				<summary><span class="brand-more">Узнать больше</span><span class="brand-less">Скрыть</span></summary>
+				<p>Этот специальный совместный проект создан с&nbsp;работами русского фотографа Сергея Романова, который работает в&nbsp;технике амбротипии от&nbsp;др.-греч. — «бессмертный», и&nbsp;— «отпечаток». Отличие техники амбротипии от&nbsp;оригинального коллодионного процесса заключается в&nbsp;получении позитивного изображения непосредственно из&nbsp;стеклянного негатива, который рассматривается на&nbsp;темном фоне. Задача состояла в&nbsp;том, чтобы&nbsp;с&nbsp;помощью цифровой печати HP INDIGO и&nbsp;правильно подобранных дизайнерских материалов воспроизвести эффект амбротипа, т.е. отпечатка на&nbsp;стекле.</p>
+			</details>
 		</article>
 		<article>
-			<img src="/assets/about-project/award-2.webp" alt="Фотокнига «Три Сестры»" loading="lazy">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/4706926206b33810c0fb1d1.66731440.webp" alt="Фотокнига «Три Сестры»" loading="lazy">
 			<h3>Фотокнига «Три Сестры»</h3>
 			<p>Победитель в&nbsp;международном конкурсе Inkspiration Awards 3 EMEA Edition 2017. Powered by DSCOOP.</p>
-			<p>Издание «Три сестры», созданное сервисом COUTURE BOOK в&nbsp;стиле Ар Деко совместно с&nbsp;фотографом Натальей Дуплинской. В&nbsp;основе фотокниги – фотосъемка трех родных сестер автора в&nbsp;чеховской стилистике. Уникальность проекта проистекает из&nbsp;глубокой личной связи между&nbsp;сестрами в&nbsp;сочетании с&nbsp;изысканной эстетикой конца XIX века, воплощенное в&nbsp;элегантном оформлении. В&nbsp;комплекте с&nbsp;изданием – подарочная упаковка</p>
-			<a href="/about_project/achievements#3-sisters-1" aria-label="Узнать больше о&nbsp;фотокниге «Три Сестры»">Узнать больше</a>
+			<details>
+				<summary><span class="brand-more">Узнать больше</span><span class="brand-less">Скрыть</span></summary>
+				<p>Издание «Три сестры», созданное сервисом COUTURE BOOK в&nbsp;стиле Ар Деко совместно с&nbsp;фотографом Натальей Дуплинской. В&nbsp;основе фотокниги – фотосъемка трех родных сестер автора в&nbsp;чеховской стилистике. Уникальность проекта проистекает из&nbsp;глубокой личной связи между&nbsp;сестрами в&nbsp;сочетании с&nbsp;изысканной эстетикой конца XIX века, воплощенное в&nbsp;элегантном оформлении. В&nbsp;комплекте с&nbsp;изданием – подарочная упаковка</p>
+			</details>
 		</article>
 		<article>
-			<img src="/assets/about-project/award-3.webp" alt="Фотокнига «Quarantine Diary 2020»" loading="lazy">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/10841786176b33810c2ce142.96335733.webp" alt="Фотокнига «Quarantine Diary 2020»" loading="lazy">
 			<h3>Фотокнига «Quarantine Diary 2020»</h3>
 			<p>Лауреат конкурса Fedrigoni Top Award Russia 2020.</p>
-			<p>Проект «Quarantine Diary 2020» создан совместно с&nbsp;дизайнером и&nbsp;фотографом Ольгой Федоровой. Это не&nbsp;просто дневник карантина, а&nbsp;уникальное художественное издание COUTURE BOOK.</p>
-			<a href="/about_project/achievements#quarantine-diary" aria-label="Узнать больше о&nbsp;фотокниге «Quarantine Diary 2020»">Узнать больше</a>
+			<details>
+				<summary><span class="brand-more">Узнать больше</span><span class="brand-less">Скрыть</span></summary>
+				<p>Проект «Quarantine Diary 2020» создан совместно с&nbsp;дизайнером и&nbsp;фотографом Ольгой Федоровой. Это не&nbsp;просто дневник карантина, а&nbsp;уникальное художественное издание COUTURE BOOK.</p>
+			</details>
 		</article>
 		<article>
-			<img src="/assets/about-project/award-4.webp" alt="Фотокнига «Анечка»" loading="lazy">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/1945029666b33810bdf0330.05170203.webp" alt="Фотокнига «Анечка»" loading="lazy">
 			<h3>Фотокнига «Анечка»</h3>
 			<p>Победитель на&nbsp;Фотофорум-2016 в&nbsp;номинации фотокнига для&nbsp;художественного рынка.</p>
-			<p>Фотокнига «Анечка» – это коллекция «Детская» с&nbsp;твердыми страницами с&nbsp;паспарту для&nbsp;оформления детской фотосъемки. В&nbsp;коллекции используются нестандартные паспарту овальной и&nbsp;круглой формы. Выбор фактуры и&nbsp;расцветки используемых переплетных материалов разнообразен так&nbsp;же, как&nbsp;детское творчество. Вам на&nbsp;выбор 20 видов дизайнерской бумаги для&nbsp;печати изображений. Отличительная особенность – замкнутый контур паспарту, прямоугольной, квадратной и&nbsp;круглой формы. Авторская фотосъемка и&nbsp;обработка изображений Анна Крауклис.</p>
-			<a href="/about_project/achievements" aria-label="Все достижения бренда">Все достижения</a>
+			<details>
+				<summary><span class="brand-more">Узнать больше</span><span class="brand-less">Скрыть</span></summary>
+				<p>Фотокнига «Анечка» – это коллекция «Детская» с&nbsp;твердыми страницами с&nbsp;паспарту для&nbsp;оформления детской фотосъемки. В&nbsp;коллекции используются нестандартные паспарту овальной и&nbsp;круглой формы. Выбор фактуры и&nbsp;расцветки используемых переплетных материалов разнообразен так&nbsp;же, как&nbsp;детское творчество. Вам на&nbsp;выбор 20 видов дизайнерской бумаги для&nbsp;печати изображений. Отличительная особенность – замкнутый контур паспарту, прямоугольной, квадратной и&nbsp;круглой формы. Авторская фотосъемка и&nbsp;обработка изображений Анна Крауклис.</p>
+			</details>
 		</article>
 	</div>
 	<header class="cb-ui-heading" data-cb-ui-block="heading">
 		<p class="cb-ui-heading__kicker" data-cb-ui-kicker="">Личное издание</p>
 		<h2 class="cb-ui-heading__title">Фотокнига — <em>личное произведение</em> искусства</h2>
-		<p class="cb-ui-heading__description">В&nbsp;каждом из&nbsp;нас живет творец. COUTURE BOOK помогает ему проявиться. Вы выбираете фото, стиль, настроение. Мы — печатаем, изготавливаем, доставляем. Вы автор своего издания</p>
+		<p class="cb-ui-heading__description" data-cb-original-max-width="[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]" data-cb-max-width="924px" style="width: 100% !important; max-width: min(100%, 924px) !important;">В&nbsp;каждом из&nbsp;нас живет творец. COUTURE BOOK помогает ему проявиться. Вы выбираете фото, стиль, настроение. Мы — печатаем, изготавливаем, доставляем. Вы автор своего издания</p>
 	</header>
 	<section class="ny-hero cb-ui-split cb-ui-split--viewport brand-invite cb-ui-bg--bronze-fill" aria-labelledby="brand-ambassador" data-cb-ui-block="split" data-cb-ui-variant="happy-new-year-01">
 		<picture class="ny-hero-media cb-ui-split__ny-hero-media">
-			<img src="/assets/about-project/ambassador.webp" alt="Просмотр фотокниги в&nbsp;шоуруме" width="820" height="531" fetchpriority="auto" class="cb-ui-split__img" loading="lazy">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/12618222236b33862ab3f735.57136056.webp" alt="Просмотр фотокниги в&nbsp;шоуруме" width="1559" height="1009" fetchpriority="auto" class="cb-ui-split__img" loading="lazy">
 		</picture>
 		<div class="ny-hero-copy cb-ui-split__ny-hero-copy">
 			<div class="cb-ui-split__div">
@@ -221,27 +229,27 @@
 					gap: clamp(28px, 6vw, 116px);
 					padding: clamp(26px, 3.35vw, 64px);
 				}
-		
+
 				.cb-request .request-section .request-kicker {
 					justify-content: start;
 					text-align: left;
 				}
-		
+
 				.cb-request .request-section .request-kicker::before,
 				.cb-request .request-section .request-kicker::after {
 					display: none;
 				}
-		
+
 				.cb-request .request-section .request-display {
 					font-size: clamp(27px, 1.7vw, 34px) !important;
 					text-wrap: initial;
 				}
-		
+
 				.cb-request .request-info > p:not(.request-kicker) {
 					color: var(--request-muted);
 					margin-top: 24px;
 				}
-		
+
 				.cb-request .request-info a,
 				.cb-request .request-privacy a {
 					text-decoration: underline;
@@ -249,470 +257,54 @@
 					overflow-wrap: anywhere;
 					font-size: inherit;
 				}
-		
-				.cb-request .request-steps {
-					margin-top: 24px;
-					list-style: none;
-					counter-reset: request;
+
+				.brand-form { margin:0; min-width:0; container:ambassador / inline-size; --request-red:#806946; }
+				.brand-form fieldset { border:0; padding:0; margin:0; min-width:0; }
+				.brand-form [hidden] { display:none!important; }
+				.brand-form fieldset:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 24px; align-items:start; }
+				.brand-form fieldset > :nth-child(n+5) { grid-column:1/-1; }
+				.brand-form label { display:grid; min-width:0; gap:7px; margin:0; color:#666; font:400 13px/1.4 var(--request-sans); }
+				.brand-form .brand-field :is(input,textarea) {
+					width:100%; min-width:0; height:52px; margin:0; padding:12px 15px; border:1px solid transparent;
+					border-radius:0; background:#eff0f0; color:var(--request-ink); font:400 15px/1.4 var(--request-sans);
 				}
-		
-				.cb-request .request-steps li {
-					display: flex;
-					gap: 22px;
-					padding-block: 7px;
-					border-bottom: 1px solid #dedbd8;
+				.brand-form .brand-field textarea { height:auto; min-height:104px; resize:vertical; }
+				.brand-form .brand-field ::placeholder { color:#646461; opacity:1; }
+				.brand-form .brand-field > span::after { content:" *"; }
+				.brand-form small { font:400 12px/1.4 var(--request-sans); }
+				.brand-form small:empty,.brand-form [role=status]:empty { display:none; }
+				.cb-brand .cb-request .brand-form .brand-field :is(input,textarea):focus { outline:none; border-color:var(--request-red); background:#f7f7f7; box-shadow:none; }
+				.cb-brand .cb-request .brand-form .brand-field :is(input,textarea)[aria-invalid=true] { border-color:var(--request-red); background:#faf5f6; box-shadow:none; }
+				.brand-form .brand-field :not([aria-invalid=true]) + small { margin-top:-2px; }
+				.brand-form [aria-invalid=true] ~ small { color:var(--request-red); line-height:1.5; }
+				.brand-form .brand-consent { grid-template-columns:auto 1fr; gap:7px 11px; margin-top:4px; font:400 12px/1.45 var(--request-sans); }
+				.brand-form .brand-consent small { grid-column:2; }
+				.brand-form .brand-consent input[type=checkbox]{flex:0 0 18px;width:18px;height:18px;margin:1px 0 0;accent-color:var(--request-red);appearance:none;border:1px solid #888;border-radius:2px;background:#fff center / 14px 14px no-repeat}
+				.brand-form .brand-consent input[type=checkbox]:checked{border-color:var(--request-red);background-color:var(--request-red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7l3 3 5-6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+				@media(forced-colors:active) {
+					.brand-form .brand-consent input[type=checkbox] { appearance:auto; }
 				}
-		
-				.cb-request .request-steps li::before {
-					counter-increment: request;
-					content: counter(request, decimal-leading-zero);
-					color: var(--request-red);
+				.cb-request .brand-form .brand-consent a { color:inherit; font:inherit; text-decoration:none; }
+				.cb-request .brand-form .brand-consent a:hover { text-decoration:underline; }
+				.brand-form button {
+					width:min(300px,100cqw); min-height:52px; margin-top:7px; padding:16px 26px; border:0; border-radius:0; box-shadow:none;
+					background:#ab9371; color:#fff; font:400 clamp(13px,.9vw,17px)/1.25 var(--request-sans);
+					letter-spacing:.025em; text-transform:uppercase; text-decoration:none; cursor:pointer;
 				}
-		
-				.cb-request .request-bitrix {
-					min-width: 0;
-					container: request-bitrix / inline-size;
+				.cb-brand .cb-request .brand-form button[type]:focus-visible { outline:2px solid var(--request-red); outline-offset:1px; }
+				.brand-form .brand-result { text-align:center; padding:48px 0; align-self:center; }
+				.brand-form .brand-result strong { display:block; font:300 30px/1.2 Font2Light,Georgia,serif; }
+				.brand-form .brand-result p { margin:16px 0; }
+				@container ambassador (max-width:490px) {
+					.brand-form fieldset:not([hidden]) { grid-template-columns:minmax(0,1fr); gap:16px; }
+					.brand-form .brand-consent { margin-top:8px; }
+					.brand-form .brand-field :is(input,textarea) { font-size:16px; }
+					.brand-form button { width:100%; margin-top:11px; }
 				}
-		
-				.cb-request .request-bitrix .b24-form-wrapper {
-					--b24-font-family: var(--request-sans);
-					--b24-text-color: var(--request-ink);
-					--b24-primary-color: var(--request-red);
-					--b24-primary-hover-color: var(--request-red);
-					--b24-field-background-color: #eff0f0;
-					--b24-field-border-color: transparent;
-					--b24-field-focus-background-color: #f7f7f7;
-					max-width: none;
-					min-height: 0;
-					margin: 0;
-					border: 0;
-					border-radius: 0;
-					background: #fff;
-					box-shadow: none;
+				@media(max-width:767px) {
+					.brand-form button { min-height:56px; }
 				}
-		
-				.cb-request .request-bitrix .b24-form-wrapper.b24-from-state-on {
-					min-height: 283px;
-				}
-		
-				.cb-request .request-bitrix:has(.b24-form-success[style*="display: block"]) {
-					display: flex;
-					align-items: center;
-					justify-content: center;
-				}
-		
-				.cb-request .request-bitrix:has(.b24-form-success[style*="display: block"]) .b24-form-sign {
-					display: none;
-				}
-		
-				.cb-request .request-bitrix .b24-form-wrapper {
-					width: 100%;
-				}
-		
-				.cb-request .request-bitrix > .b24-form {
-					width: 100%;
-					min-width: 0;
-					flex: 0 0 100%;
-				}
-		
-				.cb-request .request-bitrix .b24-form-success {
-					position: relative;
-					inset: auto;
-					width: 100%;
-					height: auto;
-					min-height: 283px;
-					padding: 0;
-					border: 0;
-					border-radius: 0;
-					box-shadow: none;
-					background: #d7d9d9;
-					color: #000;
-				}
-		
-				.cb-request .request-bitrix .b24-form-success .b24-form-state-inner {
-					position: static;
-					transform: none;
-					display: flex;
-					align-items: center;
-					justify-content: center;
-					width: 100%;
-					max-width: none;
-					min-height: 283px;
-					padding: 32px 8px;
-				}
-		
-				.cb-request .request-bitrix .b24-form-success .b24-form-state-text {
-					margin: 0;
-					padding: 0;
-					opacity: 1;
-					color: #000;
-					font: 300 clamp(26px, 5.6vw, 36px)/1.22 "TT Livret Display", Georgia, serif;
-					letter-spacing: 0;
-					text-align: center;
-					text-transform: none;
-				}
-		
-				.cb-request .request-bitrix .b24-form-success .b24-form-state-text p {
-					margin: 0;
-					padding: 0;
-					font: inherit;
-					color: inherit;
-				}
-		
-				.cb-request .request-bitrix .b24-form-success .b24-form-state-text em {
-					font-family: inherit;
-					font-weight: 300;
-					font-style: italic;
-					color: inherit;
-				}
-		
-				.cb-request .request-bitrix .b24-form-success-icon,
-				.cb-request .request-bitrix .b24-form-success .b24-form-inner-box {
-					display: none;
-				}
-		
-				.cb-request .request-bitrix .b24-form-header-padding {
-					display: none;
-				}
-		
-				.cb-request .request-bitrix .b24-form-content {
-					padding: 0;
-				}
-		
-				.cb-request .request-bitrix .b24-form-sign {
-					margin: 16px 0 0;
-					padding: 0;
-					justify-content: flex-start;
-				}
-		
-				.cb-request .request-bitrix .b24-form-sign-abuse {
-					display: block;
-					margin: 0;
-					padding: 0;
-					text-align: left;
-				}
-		
-				.cb-request .request-bitrix .b24-form-content form > div:has(> .b24-form-field):not([data-testid="crm-agreements-root"]) {
-					display: grid;
-					grid-template-columns: repeat(2, minmax(0, 1fr));
-					align-items: start;
-					gap: 20px 24px;
-					grid-auto-flow: row dense;
-					reading-flow: grid-columns;
-				}
-		
-				.cb-request .request-bitrix .b24-form-field {
-					min-width: 0;
-					margin-bottom: 0;
-				}
-		
-				.cb-request .request-bitrix .b24-form-field[data-request-field] {
-					order: var(--request-field-order);
-					grid-column: 2;
-				}
-		
-				.cb-request
-					.request-bitrix
-					.b24-form-field:is(
-						[data-request-field="name"],
-						[data-request-field="phone"],
-						[data-request-field="email"],
-						[data-request-field="contact-method"],
-						[data-request-field="contact"]
-					) {
-					grid-column: 1;
-				}
-		
-				.cb-request .request-bitrix [data-request-field="urgency"]:not(:has([required], [aria-required="true"])) {
-					display: none !important;
-				}
-		
-				.cb-request .request-bitrix :is(.b24-form-control-file, .b24-form-field-agreement),
-				.cb-request .request-bitrix .b24-form-field[data-request-field="comment"] {
-					grid-column: 1 / -1;
-				}
-		
-				.cb-request
-					.request-bitrix
-					:is(.b24-form-control-string, .b24-form-control-list, .b24-form-control-text)
-					.b24-form-control-container {
-					display: grid;
-					grid-template-columns: minmax(0, 1fr);
-					margin: 0;
-				}
-		
-				.cb-request
-					.request-bitrix
-					:is(.b24-form-control-string, .b24-form-control-list, .b24-form-control-text)
-					.b24-form-control-label {
-					position: static;
-					grid-area: 1 / 1;
-					transform: none;
-					padding: 0;
-					margin-bottom: 7px;
-					font: 400 13px/1.4 var(--request-sans);
-					color: #666;
-					opacity: 1;
-					overflow: visible;
-					white-space: normal;
-				}
-		
-				.cb-request .request-bitrix .b24-form-control-label .b24-form-control-required {
-					color: inherit;
-				}
-		
-				.cb-request .request-bitrix :is(.b24-form-control-string, .b24-form-control-list, .b24-form-control-text) .b24-form-control {
-					grid-area: 2 / 1;
-					width: 100%;
-					min-width: 0;
-					height: 52px;
-					margin: 0;
-					padding: 12px 15px;
-					border-radius: 0;
-					font: 400 15px/1.4 var(--request-sans);
-				}
-		
-				.cb-request .request-bitrix .b24-form-control-list .b24-form-control {
-					padding-right: 52px;
-				}
-		
-				.cb-request .request-bitrix .b24-form-control-list .b24-form-control-not-empty {
-					padding-right: 76px;
-				}
-		
-				.cb-request .request-bitrix .b24-form-control-text textarea.b24-form-control {
-					height: auto;
-					min-height: 104px;
-					resize: vertical;
-				}
-		
-				.cb-request .request-bitrix .b24-form-control::placeholder {
-					color: #646461;
-					opacity: 1;
-				}
-		
-				.cb-request .request-bitrix :is(.b24-form-icon-after, .b24-form-icon-before),
-				.cb-request .request-bitrix .b24-form-control-list .b24-form-control-container::after {
-					position: relative;
-					grid-area: 2 / 1;
-					top: auto;
-					bottom: auto;
-					align-self: center;
-				}
-		
-				.cb-request .request-bitrix .b24-form-icon-before {
-					justify-self: start;
-				}
-		
-				.cb-request .request-bitrix .b24-form-icon-after {
-					justify-self: end;
-				}
-		
-				.cb-request .request-bitrix .b24-form-control-list .b24-form-icon-remove {
-					right: 30px;
-				}
-		
-				.cb-request .request-bitrix .b24-form-control-list .b24-form-control-container::after {
-					right: 16px;
-					width: 0;
-					height: 0;
-					justify-self: end;
-					opacity: 1;
-					transform: none;
-					pointer-events: none;
-					border: 3px solid transparent;
-					border-top: 5px solid #666;
-					border-bottom: 0;
-				}
-		
-				.cb-request .request-bitrix .b24-form-control-container:has(> .b24-form-icon-before) > .b24-form-control {
-					padding-left: 38px;
-				}
-		
-				.cb-request
-					.request-bitrix
-					.b24-form-control-container:not([role="combobox"]):has(> .b24-form-icon-after)
-					> .b24-form-control {
-					padding-right: 40px;
-				}
-		
-				.cb-request .request-bitrix :is(.b24-form-control:focus-visible, .b24-form-btn:focus-visible),
-				.cb-request .request-bitrix [role="combobox"]:focus-visible > .b24-form-control {
-					outline: 2px solid var(--request-red);
-					outline-offset: 1px;
-				}
-		
-				.cb-request .request-bitrix .b24-form-control-comment {
-					margin-top: 5px;
-					font-size: 12px;
-					color: #666;
-				}
-		
-				.cb-request .request-bitrix [data-request-book-hint] {
-					display: block;
-					grid-column: 1 / -1;
-					margin: 16px 0;
-					font-size: 12px;
-					line-height: 1.4;
-					color: #666;
-				}
-				
-				.cb-request .request-bitrix [data-request-book-hint] > div + div {
-					margin-top: 4px;
-				}
-				.cb-request .request-bitrix .b24-form-control-comment[data-request-inline-hint] {
-					position: absolute;
-					width: 1px;
-					height: 1px;
-					padding: 0;
-					margin: -1px;
-					overflow: hidden;
-					clip-path: inset(50%);
-				}
-		
-				.cb-request .request-bitrix .b24-form-control-alert .b24-form-control {
-					border: 1px solid var(--request-red);
-					background: #faf4f6;
-					box-shadow: none;
-				}
-		
-				.cb-request .request-bitrix .b24-form-control-alert .b24-form-control:focus {
-					border-color: var(--request-red);
-					background: #faf4f6;
-				}
-		
-				.cb-request .request-bitrix .b24-form-control-alert .b24-form-control,
-				.cb-request .request-bitrix .b24-form-control-alert .b24-form-control:focus {
-					border: 1px solid var(--request-red);
-					background: #faf5f6;
-					box-shadow: none;
-				}
-		
-				.cb-request .request-bitrix .b24-form-control-alert-message {
-					position: relative;
-					inset: auto;
-					grid-column: 1;
-					grid-row: 3;
-					width: auto;
-					max-width: 100%;
-					margin: 7px 0 0;
-					padding: 0;
-					border: 0;
-					border-radius: 0;
-					background: transparent;
-					box-shadow: none;
-					color: var(--request-red);
-					font: 400 12px/1.5 var(--request-sans);
-					text-align: left;
-					white-space: normal;
-					overflow-wrap: anywhere;
-				}
-		
-				.cb-request .request-bitrix .b24-form-control-alert-message::before,
-				.cb-request .request-bitrix .b24-form-control-alert-message::after {
-					display: none;
-				}
-		
-				.cb-request .request-bitrix .b24-form-control-alert {
-					margin-bottom: 0 !important;
-				}
-		
-				.cb-request .request-bitrix .b24-form-field-agreement {
-					margin-top: 24px;
-				}
-		
-				.cb-request .request-bitrix .b24-form-field-agreement label {
-					display: flex;
-					align-items: start;
-					gap: 11px;
-				}
-		
-				.cb-request .request-bitrix .b24-form-field-agreement input[type="checkbox"] {
-					flex: 0 0 18px;
-					width: 18px;
-					height: 18px;
-					margin: 1px 0 0;
-					accent-color: var(--request-red);
-					appearance: none;
-					border: 1px solid #888;
-					border-radius: 2px;
-					background: #fff center / 14px 14px no-repeat;
-				}
-		
-				.cb-request .request-bitrix .b24-form-field-agreement input[type="checkbox"]:checked {
-					border-color: var(--request-red);
-					background-color: var(--request-red);
-					background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7l3 3 5-6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-				}
-		
-				@media (forced-colors: active) {
-					.cb-request .request-bitrix .b24-form-field-agreement input[type="checkbox"] {
-						appearance: auto;
-					}
-				}
-		
-				.cb-request
-					.request-bitrix
-					.b24-form-field-agreement
-					:is(.b24-form-control-desc, .b24-form-field-agreement-link, .b24-form-control-required) {
-					font: 400 12px/1.45 var(--request-sans);
-					color: #666;
-				}
-		
-				.cb-request .request-bitrix .b24-form-field-agreement .b24-form-field-agreement-link:hover {
-					text-decoration: underline;
-				}
-		
-				.cb-request .request-bitrix .b24-form-content .b24-form-btn-container {
-					margin: 27px 0 0;
-				}
-		
-				.cb-request .request-bitrix .b24-form-content .b24-form-btn-block {
-					flex: 0 1 auto;
-					max-width: 100%;
-					padding: 0;
-				}
-		
-				.cb-request .request-bitrix .b24-form-btn[type="submit"] {
-					width: min(300px, 100cqw);
-					min-height: 64px;
-					border-radius: 0;
-					box-shadow: none;
-					font: 400 17px/1.35 var(--request-sans);
-					letter-spacing: 0.025em;
-					text-transform: uppercase;
-				}
-		
-				@container request-bitrix (max-width: 490px) {
-					.cb-request .request-bitrix .b24-form-content form > div:has(> .b24-form-field):not([data-testid="crm-agreements-root"]) {
-						grid-template-columns: minmax(0, 1fr);
-						gap: 16px;
-						grid-auto-flow: row;
-						reading-flow: grid-rows;
-					}
-		
-					.cb-request .request-bitrix .b24-form-field[data-request-field] {
-						grid-column: 1 / -1;
-					}
-		
-					.cb-request .request-bitrix .b24-form-content .b24-form-btn-block {
-						flex: 1;
-					}
-		
-					.cb-request .request-bitrix .b24-form-btn[type="submit"] {
-						width: 100%;
-						min-height: 56px;
-					}
-		
-					.cb-request
-						.request-bitrix
-						:is(.b24-form-control-string, .b24-form-control-list, .b24-form-control-text)
-						.b24-form-control {
-						font-size: 16px;
-					}
-				}
-		
-		
+
 				@media (max-width: 1100px) {
 					.cb-request .request-section { grid-template-columns: 31% 1fr; gap: 28px; }
 				}
@@ -730,15 +322,237 @@
 				<p>Оставьте контакты и&nbsp;пару слов о&nbsp;себе — прикрепите ссылки на&nbsp;активные соцсети и&nbsp;портфолио. Мы посмотрим заявку и&nbsp;вернемся с&nbsp;предложением о&nbsp;сотрудничестве</p>
 				<p>Анкета только для&nbsp;тех, кто хочет стать амбассадором. По&nbsp;вопросам выбора коллекции и&nbsp;оформления заказов пишите на&nbsp;<a href="mailto:support@couturebook.ru">support@couturebook.ru</a> или&nbsp;звоните <a href="tel:+74952150418">+7&nbsp;495&nbsp;215‑04‑18</a></p>
 			</div>
-			<div class="request-bitrix cb-ui-request__request-bitrix">
-				<script data-b24-form="inline/17/4r7fqx" data-skip-moving="true">(function(w,d,u){var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);})(window,document,'https://cdn-ru.bitrix24.ru/b35515002/crm/form/loader_17.js');</script>
-				<div class="brand-sample" aria-label="Локальный предпросмотр без&nbsp;отправки">
-					<label>Имя *<input disabled=""></label><label>Телефон *<input disabled="" value="+7"></label>
-					<label>E-mail *<input disabled=""></label><label>Комментарий *<textarea disabled="" rows="4">Укажите информацию о&nbsp;себе и&nbsp;ваших группах</textarea></label>
-					<label><input type="checkbox" disabled=""> Нажимая кнопку «Отправить заявку», я даю согласие на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;Федеральным законом от&nbsp;27.07.2006 №152 ФЗ «О&nbsp;персональных данных» на&nbsp;условиях Согласия на&nbsp;обработку персональных данных</label>
-					<button type="button" disabled="" title="Отправка недоступна в&nbsp;локальном предпросмотре">Отправить заявку</button>
+			<form class="brand-form" aria-labelledby="zayavka-title" method="post" action="https://api.unisender.com/en/api/triggerBlock/01a2bd52-c54c-7ecd-9680-f0ab0d2ebc2c">
+				<fieldset>
+					<label class="brand-field">
+						<span>Имя</span>
+						<input required="" name="fisrtName" autocomplete="given-name" aria-describedby="brand-fisrtName">
+						<small class="brand-help" id="brand-fisrtName" aria-live="polite"></small>
+					</label>
+					<label class="brand-field">
+						<span>Фамилия</span>
+						<input required="" name="lastName" autocomplete="family-name" aria-describedby="brand-lastName">
+						<small class="brand-help" id="brand-lastName" aria-live="polite"></small>
+					</label>
+					<label class="brand-field">
+						<span>Email</span>
+						<input required="" name="email" type="email" autocomplete="email" aria-describedby="brand-email">
+						<small class="brand-help" id="brand-email" aria-live="polite"></small>
+					</label>
+					<label class="brand-field">
+						<span>Телефон</span>
+						<input required="" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" aria-describedby="brand-phone">
+						<small class="brand-help" id="brand-phone" aria-live="polite"></small>
+					</label>
+					<label class="brand-field">
+						<span>Ссылка на&nbsp;портфолио / соцсети</span>
+						<input required="" name="website" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="https://instagram.com/yourname" aria-describedby="brand-website">
+						<small class="brand-help" id="brand-website" aria-live="polite">Страница в&nbsp;социальной сети или&nbsp;сайт</small>
+					</label>
+					<label class="brand-field">
+						<span>Комментарий</span>
+						<textarea required="" name="comment" rows="3" placeholder="Расскажите о&nbsp;себе и&nbsp;ваших проектах" aria-describedby="brand-comment"></textarea>
+						<small class="brand-help" id="brand-comment" aria-live="polite"></small>
+					</label>
+					<label class="brand-consent">
+						<input required="" type="checkbox" aria-describedby="brand-consent">
+						<span>Нажимая кнопку «Отправить заявку», я даю свое согласие на&nbsp;обработку моих персональных данных в&nbsp;соответствии с&nbsp;Федеральным законом от&nbsp;27.07.2006 года №&nbsp;152‑ФЗ «О&nbsp;персональных данных», на&nbsp;условиях и&nbsp;для&nbsp;целей, определенных в&nbsp;<a href="/about_project/personal-data-consent" target="_blank" rel="noopener">Согласии на&nbsp;обработку персональных данных</a>.</span>
+						<small class="brand-help" id="brand-consent" aria-live="polite"></small>
+					</label>
+					<button type="submit" disabled="">Отправить заявку</button>
+					<p role="status"></p>
+				</fieldset>
+				<div class="brand-result" data-state="pending" tabindex="-1" hidden="">
+					<strong>Загружаем вашу анкету</strong>
 				</div>
-			</div>
+				<div class="brand-result" data-state="success" tabindex="-1" hidden="">
+					<strong>Ваша заявка успешно отправлена.</strong>
+					<p>Мы рассмотрим вашу заявку и&nbsp;свяжемся с&nbsp;вами.</p>
+				</div>
+				<div class="brand-result" data-state="failed" tabindex="-1" hidden="">
+					<strong>Ой! Что‑то пошло не&nbsp;так.</strong>
+					<p>Проверьте подключение к&nbsp;интернету и&nbsp;попробуйте еще раз.</p>
+					<button type="button">Вернуться к&nbsp;анкете</button>
+				</div>
+			</form>
+			<script>
+				(() => {
+					function initForm(form) {
+						if (form.dataset.brandReady) return;
+						const fields = form.querySelector('fieldset');
+						const button = fields.querySelector('button');
+						const status = form.querySelector('[role=status]');
+						const { fisrtName, lastName, email, phone, website, comment } = form.elements;
+
+						function formatPhone() {
+							const raw = phone.value;
+							const clean = raw.replace(/[^\d+]/g, '');
+							// Международные номера с другим кодом страны вводятся без российской маски.
+							if (clean.startsWith('+') && !clean.startsWith('+7')) {
+								if (raw !== clean) phone.value = clean;
+								return;
+							}
+							const digits = raw.replace(/\D/g, '');
+							const prefix = clean.startsWith('+7') || (/^[78]/.test(digits) && digits.length !== 10);
+							const local = digits.slice(prefix ? 1 : 0);
+							if (local.length > 10 || clean.includes('+', 1)) return;
+							const before = raw.slice(0, phone.selectionStart).replace(/\D/g, '').length;
+							let value = digits ? '+7' : '';
+							if (local) value += ' (' + local.slice(0, 3);
+							if (local.length >= 3) value += ')';
+							if (local.length > 3) value += ' ' + local.slice(3, 6);
+							if (local.length > 6) value += '-' + local.slice(6, 8);
+							if (local.length > 8) value += '-' + local.slice(8);
+							if (value === raw) return;
+							const atEnd = phone.selectionStart === raw.length;
+							phone.value = value;
+							if (!atEnd) {
+								const count = Math.max(1, before + (prefix ? 0 : 1));
+								const pos = [...value.matchAll(/\d/g)][count - 1]?.index;
+								if (pos != null) phone.setSelectionRange(pos + 1, pos + 1);
+							}
+						}
+
+						phone.addEventListener('beforeinput', event => {
+							if (!phone.value.startsWith('+7') || phone.selectionStart !== phone.selectionEnd) return;
+							const pos = phone.selectionStart;
+							// При удалении рядом с разделителем захватываем и соседнюю цифру.
+							if (event.inputType === 'deleteContentBackward') {
+								const start = phone.value.slice(0, pos).search(/\d\D*$/);
+								if (start >= 0) phone.setSelectionRange(start === 1 ? 0 : start, pos);
+							} else if (event.inputType === 'deleteContentForward') {
+								const offset = phone.value.slice(pos).search(/\d/);
+								if (offset >= 0) phone.setSelectionRange(pos, pos + offset + 1);
+							} else if (event.inputType === 'insertText' && phone.value.length === 18) {
+								event.preventDefault();
+							}
+						});
+						phone.addEventListener('input', formatPhone);
+						formatPhone();
+
+						function validPhone(value) {
+							if (!/^\+?(?:\d+[ -]?)?(?:\(\d{1,5}\)[ -]?)?\d+(?:[ -]\d+)*$/.test(value)) return false;
+							const digits = value.replace(/\D/g, '');
+							if (value.startsWith('+7')) return digits.length === 11;
+							if (value.startsWith('+')) return /^[1-9]\d{7,14}$/.test(digits);
+							return /^(?:[78])?[1-9]\d{9}$/.test(digits);
+						}
+
+						function websiteUrl(value) {
+							if (!value || /[\s\\]/.test(value) || /^(?:\/|https?:(?!\/\/[^/]))/i.test(value)) return '';
+							const address = /^https?:\/\//i.test(value) ? value : 'https://' + value;
+							try {
+								const url = new URL(address);
+								if (url.username || url.password || !/^[a-z]{2,63}$|^xn--[a-z0-9-]+$/i.test(url.hostname.split('.').pop())) return '';
+								const labels = url.hostname.split('.');
+								if (labels.length < 2 || labels.some(part => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(part))) return '';
+								return address;
+							} catch {
+								return '';
+							}
+						}
+
+						const inputs = [...fields.querySelectorAll('input[required], textarea[required]')];
+						const results = [...form.querySelectorAll('.brand-result')];
+						const hints = new Map(inputs.map(input => [input, input.parentElement.querySelector('small').textContent]));
+
+						function message(input) {
+							const value = input.value.trim();
+							if (input.type === 'checkbox') return input.checked ? '' : 'Необходимо ваше подтверждение.';
+							if (!value) return 'Заполните это поле.';
+							if ((input === fisrtName || input === lastName) && !/^\p{L}[\p{L}\p{M}]*(?:[ '’‑-]\p{L}[\p{L}\p{M}]*)*$/u.test(value)) {
+								return 'Здесь могут быть только буквы.';
+							}
+							if (input === email && (input.validity.typeMismatch || !/^[^@\s.]+(?:\.[^@\s.]+)*@(?:[^.@\s]+\.)+[a-z]{2,63}$/i.test(value))) {
+								return 'Проверьте адрес электронной почты.';
+							}
+							if (input === phone && !validPhone(value)) return 'Проверьте номер телефона.';
+							if (input === website && !websiteUrl(value)) return 'Введите ссылку на сайт или профиль, например example.com/portfolio.';
+							return '';
+						}
+
+						function validate(input) {
+							const error = message(input);
+							input.setCustomValidity(error);
+							input.setAttribute('aria-invalid', String(Boolean(error)));
+							input.parentElement.querySelector('small').textContent = error || hints.get(input);
+							return !error;
+						}
+
+						function show(state) {
+							fields.hidden = fields.disabled = Boolean(state);
+							for (const panel of results) panel.hidden = panel.dataset.state !== state;
+							const target = state ? results.find(panel => !panel.hidden) : button;
+							target.focus({ preventScroll: true });
+							target.scrollIntoView({ block: 'center', behavior: 'instant' });
+						}
+
+						form.noValidate = true;
+						for (const input of inputs) {
+							input.addEventListener('blur', () => validate(input));
+							input.addEventListener('input', () => {
+								status.textContent = '';
+								if (input.hasAttribute('aria-invalid')) validate(input);
+							});
+						}
+						form.querySelector('[data-state="failed"] button').addEventListener('click', () => show(''));
+						form.addEventListener('submit', async event => {
+							event.preventDefault();
+							if (fields.disabled) return;
+							const invalid = inputs.filter(input => !validate(input));
+							if (invalid.length) {
+								invalid[0].focus({ preventScroll: true });
+								invalid[0].scrollIntoView({ block: 'center' });
+								return;
+							}
+							if (form.getAttribute('action') === '#') {
+								status.textContent = 'Предпросмотр. Заявка не отправлена.';
+								return;
+							}
+							const payload = {
+								fisrtName: fisrtName.value.trim(),
+								lastName: lastName.value.trim(),
+								email: email.value.trim(),
+								phone: phone.value.trim(),
+								website: websiteUrl(website.value.trim()),
+								comment: comment.value.trim()
+							};
+							show('pending');
+							const controller = new AbortController();
+							const timeout = setTimeout(() => controller.abort(), 20000);
+							try {
+								const response = await fetch(form.action, {
+									method: 'POST',
+									headers: { 'Content-Type': 'application/json' },
+									body: JSON.stringify(payload),
+									signal: controller.signal,
+									redirect: 'error'
+								});
+								if (!response.ok) throw Error();
+								const body = (await response.text()).trim();
+								const result = body && body !== 'OK' ? JSON.parse(body) : {};
+								if (!result || result.error || result.error_code || result.errors?.length ||
+									result.success === false || ['error', 'failed', 'fail'].includes(result.status)) throw Error();
+								show('success');
+							} catch {
+								show('failed');
+							} finally {
+								clearTimeout(timeout);
+							}
+						});
+						form.dataset.brandReady = 'true';
+						button.disabled = false;
+					}
+					function init() {
+						document.querySelectorAll('form.brand-form').forEach(initForm);
+					}
+					if (document.readyState === 'loading') {
+						document.addEventListener('DOMContentLoaded', init, { once: true });
+					} else {
+						init();
+					}
+				})();
+			</script>
 		</section>
 	</div>
 	<section class="hm-section hm-collections cb-ui-story-gallery" data-cb-ui-block="story-gallery" data-cb-ui-variant="home-04">
@@ -809,24 +623,27 @@
 	<header class="cb-ui-heading" data-cb-ui-block="heading">
 		<p class="cb-ui-heading__kicker" data-cb-ui-kicker="">Наш шоурум</p>
 		<h2 class="cb-ui-heading__title"><em>Сохраните</em> историю в&nbsp;премиальной фотокниге</h2>
-		<p class="cb-ui-heading__description" data-cb-original-max-width="[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]" data-cb-max-width="978px" style="width: 100% !important; max-width: min(100%, 978px) !important;">Посмотреть коллекции и&nbsp;выбрать фотокнигу можно по&nbsp;<a href="/fotoknigi">ссылке</a>. А&nbsp;если&nbsp;вы в&nbsp;Москве, вы можете приехать к&nbsp;нам в&nbsp;шоурум — ул. Зорге, 15к1. Или&nbsp;проконсультироваться с&nbsp;менеджером по&nbsp;почте <a href="mailto:support@couturebook.ru">support@couturebook.ru</a></p>
+		<p class="cb-ui-heading__description" data-cb-original-max-width="[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]" data-cb-max-width="1114px" style="width: 100% !important; max-width: min(100%, 1114px) !important;">Посмотреть коллекции и&nbsp;выбрать фотокнигу можно по&nbsp;<a href="/fotoknigi">ссылке</a>. А&nbsp;если&nbsp;вы в&nbsp;Москве, вы можете приехать к&nbsp;нам в&nbsp;шоурум — ул. Зорге, 15к1. Или&nbsp;проконсультироваться с&nbsp;менеджером по&nbsp;почте <a href="mailto:support@couturebook.ru">support@couturebook.ru</a></p>
 	</header>
 	<div class="cb-collection-page cb-collection-cms cb-status">
 		<div class="cb-ui-editorial cb-ui-seo" data-cb-ui-block="editorial">
 			<div class="cb-ui-seo__copy">
 				<div class="cb-ui-seo__column">
 					<h2>Что&nbsp;такое проект COUTURE BOOK?</h2>
-					<p>Проект COUTURE BOOK — это сервис по&nbsp;изготовлению фотокниг для&nbsp;профессионалов и&nbsp;ценителей визуальной эстетики.</p>
-					<p>Ежедневно профессиональные дизайнеры, фотографы, архитекторы, государственные и&nbsp;частные компании, а&nbsp;также&nbsp;любители создают в&nbsp;проекте COUTURE BOOK авторские, корпоративные и&nbsp;личные фотокниги и&nbsp;фотоальбомы.</p>
-					<p>Для&nbsp;проекта взяли лучшее, что&nbsp;есть сегодня в&nbsp;мире полиграфии: новаторские идеи, передовые технологии, экологичные и&nbsp;тактильные европейские материалы, собственное производство и&nbsp;оборудование нового поколения. В&nbsp;том числе HP INDIGO 7600 Digital Press с&nbsp;печатью hd качества c уменьшенной растровой точкой и&nbsp;увеличенной резкостью. При&nbsp;создании серийных коллекций фотокниг с&nbsp;паспарту и&nbsp;без, фотокарточек и&nbsp;вариантов подарочных коробок мы использовали принцип «колорблокинг».</p>
+					<p>Проект COUTURE BOOK – это сервис по&nbsp;изготовлению фотокниг для&nbsp;профессионалов и&nbsp;ценителей визуальной эстетики.</p>
+					<p>Ежедневно профессиональные дизайнеры, фотографы, архитекторы, государственные и&nbsp;частные компании, а&nbsp;также&nbsp;любители создают в&nbsp;проекте couture book авторские, корпоративные и&nbsp;личные фотокниги и&nbsp;фотоальбомы.</p>
+					<p>Для&nbsp;проекта взяли лучшее, что&nbsp;есть сегодня в&nbsp;мире полиграфии: новаторские идеи, передовые технологии, экологичные и&nbsp;тактильные европейские материалы, собственное производство и&nbsp;оборудование нового поколения. В&nbsp;том числе HP INDIGO 7600 Digital Press с&nbsp;печатью hd качества с&nbsp;уменьшенной растровой точкой и&nbsp;увеличенной резкостью. При&nbsp;создании серийных коллекций фотокниг с&nbsp;паспарту и&nbsp;без, фотокарточек и&nbsp;вариантов подарочных коробок мы использовали принцип «колорблокинг».</p>
 					<p>Для&nbsp;фотокниг сконструировали варианты подарочной упаковки, каждая из&nbsp;которых не&nbsp;только надолго сохранит издания, но&nbsp;сама по&nbsp;себе станет украшением интерьера. Наши руководители, дизайнеры, менеджеры работают в&nbsp;полиграфии уже 20 лет, из&nbsp;них 10 лет – в&nbsp;области создания фотокниг. Создавайте элитные фотокниги и&nbsp;художественные альбомы для&nbsp;бизнеса и&nbsp;семьи в&nbsp;сервисе COUTURE BOOK!</p>
 				</div>
 				<div class="cb-ui-seo__column">
-					<h2>Проект COUTURE BOOK — это мы и&nbsp;наши клиенты</h2>
+					<h2>Проект COUTURE BOOK – Это мы и&nbsp;наши клиенты</h2>
 					<p>Зная потребности наших клиентов, располагая производственной базой и&nbsp;уникальными для&nbsp;российского рынка полиграфическими материалами, мы разработали удобный и&nbsp;эффективный сервис для&nbsp;профессиональных фотографов, дизайнеров и&nbsp;архитекторов.</p>
-					<p>Ежедневно профессиональные дизайнеры, фотографы, архитекторы, государственные и&nbsp;частные компании, а&nbsp;также&nbsp;любители создают в&nbsp;проекте COUTURE BOOK авторские, корпоративные и&nbsp;личные фотокниги и&nbsp;фотоальбомы.</p>
-					<p>Мы работаем c FSC и&nbsp;recycle материалами и&nbsp;бумагами европейских компаний-производителей G.F.Smith, Mondi и&nbsp;тп, а&nbsp;также&nbsp;с&nbsp;передовыми поставщиками материалов в&nbsp;России – компаниями Европапир, Анталис, Берег, Дубль В, Александр Браун.</p>
+					<p>Ежедневно профессиональные дизайнеры, фотографы, архитекторы, государственные и&nbsp;частные компании, а&nbsp;также&nbsp;любители создают в&nbsp;проекте couture book авторские, корпоративные и&nbsp;личные фотокниги и&nbsp;фотоальбомы.</p>
+					<p>Мы работаем с&nbsp;FSC и&nbsp;recycle материалами и&nbsp;бумагами европейских компаний-производителей G.F.Smith, Mondi и&nbsp;тп, а&nbsp;также&nbsp;с&nbsp;передовыми поставщиками материалов в&nbsp;России – компаниями Европапир, Анталис, Берег, Дубль В, Александр Браун.</p>
 					<p>В&nbsp;рамках проекта COUTURE BOOK для&nbsp;удобства наших клиентов мы подготовили тематические коллекции фотокниг и&nbsp;готовые стили для&nbsp;создания макетов. Мы предлагаем 7 вариантов декора фотопродуктов и&nbsp;100 видов материалов для&nbsp;оформления на&nbsp;выбор. Поэтому, каждый раз создавая изделие в&nbsp;COUTURE BOOK, вы получаете неповторимый персональный фотопродукт.</p>
+					<h2>Проект COUTURE BOOK – Это мы и&nbsp;наши клиенты</h2>
+					<p>Зная потребности наших клиентов, располагая производственной базой и&nbsp;уникальными для&nbsp;российского рынка полиграфическими материалами, мы разработали удобный и&nbsp;эффективный сервис для&nbsp;профессиональных фотографов, дизайнеров и&nbsp;архитекторов.</p>
+					<p>Ежедневно профессиональные дизайнеры, фотографы, архитекторы, государственные и&nbsp;частные компании, а&nbsp;также&nbsp;любители создают в&nbsp;проекте couture book авторские, корпоративные и&nbsp;личные фотокниги и&nbsp;фотоальбомы.</p>
 				</div>
 			</div>
 			<details class="cb-ui-seo__toggle"><summary class="cb-ui-seo__summary"><span class="cb-ui-seo__more">Читать далее</span><span class="cb-ui-seo__less">Скрыть</span></summary></details>

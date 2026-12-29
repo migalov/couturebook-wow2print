@@ -644,6 +644,7 @@ function selectBlock(index,locate=true,node=null) {
   $('#text-target').innerHTML = textNodes.map((e,i)=>`<option value="${i}">${esc(e.parentElement.tagName.toLowerCase()+' · '+e.textContent.trim().slice(0,45))}</option>`).join('');
   $('#block-text').value = textNodes[0]?.textContent.trim() || '';
   $('#block-text').disabled = !textNodes.length; $('#apply-text').disabled = !textNodes.length;
+  $('#text-link').disabled = !textNodes.length;
   const block=blocks[index],linked=block.matches('.widget-container[data-local-widget],.widget-container[data-hash]');
   selectListAnchor(linked ? null : scope, node);
   $('#block-background-label').hidden=linked;
@@ -1090,6 +1091,57 @@ function updatePreviewAppearance(data){
   postPreview('patch',{id:previewId(role.element),classes:role.element.className,blockId:previewId(role.block),scope:role.block.dataset.cbStyleScope,css:[...parsed.querySelectorAll('style[data-cb-editor-style]')].map(e=>e.textContent).join('\n')});
   previewSelection(previewId(role.element));
 }
+function validTextLink(href){
+  return !!href && !/[\s\\\x00-\x1f\x7f]/.test(href) &&
+    /^(?:https?:\/\/[^/]|\/(?!\/)|#|mailto:.|tel:.)/i.test(href) && URL.canParse(href,location.href);
+}
+function setTextLinkTarget(link,newTab){
+  if(newTab){
+    link.target='_blank';
+    link.relList.remove('opener');
+    link.relList.add('noopener');
+  }else{
+    link.removeAttribute('target');
+    link.relList.remove('noopener');
+    if(!link.rel)link.removeAttribute('rel');
+  }
+}
+function editTextLink(current,newTab,apply){
+  const dialog=document.createElement('dialog');
+  dialog.className='admin-create-dialog';
+  dialog.innerHTML=`<form>
+    <h2>Ссылка</h2>
+    <label class="admin-label">Адрес ссылки<input required autofocus placeholder="https://… или /…"></label>
+    <label class="admin-label">Открывать ссылку
+      <select><option value="current">В текущей вкладке</option><option value="new">В новой вкладке</option></select>
+    </label>
+    <div class="admin-block-actions">
+      <button type="button" class="admin-button admin-button--light">Отмена</button>
+      <button type="button" class="admin-button admin-button--light" data-remove>Убрать ссылку</button>
+      <button type="submit" class="admin-button">Применить</button>
+    </div></form>`;
+  document.body.append(dialog);
+  const input=dialog.querySelector('input'), remove=dialog.querySelector('[data-remove]');
+  input.value=current ?? '';
+  const target=dialog.querySelector('select');
+  target.value=newTab?'new':'current';
+  input.oninput=()=>input.setCustomValidity('');
+  dialog.querySelector('button').onclick=()=>dialog.close();
+  remove.hidden=current==null;
+  remove.onclick=()=>dialog.close('remove');
+  dialog.querySelector('form').onsubmit=event=>{
+    event.preventDefault();
+    if(validTextLink(input.value.trim()))return dialog.close('apply');
+    input.setCustomValidity('Укажите адрес https://… или http://…, путь /…, якорь #…, mailto: или tel:');
+    input.reportValidity();
+  };
+  dialog.onclose=()=>{
+    dialog.remove();
+    apply(dialog.returnValue==='apply'?input.value.trim():dialog.returnValue==='remove'?null:undefined,target.value==='new');
+  };
+  dialog.showModal();
+  input.select();
+}
 function receiveText(data){
   const node=previewNodes.get(data.id);
   if(!node||!parsed.contains(node)||typeof data.html!=='string'||data.html.length>100000||node.closest('.widget-container[data-local-widget],.widget-container[data-hash]'))return;
@@ -1099,14 +1151,19 @@ function receiveText(data){
   const usedLinks=new Set();
   for(const child of [...fragment.body.querySelectorAll('*')]){
     if(child.tagName==='A'){
-      const original=links.find(link=>link.getAttribute('data-cb-preview-node')===child.getAttribute('data-cb-preview-node') && child.hasAttribute('data-cb-preview-node'))
-        || links.find(link=>link.getAttribute('href')===child.getAttribute('href'));
-      if(!original){child.replaceWith(...child.childNodes);continue;}
+      const href=child.getAttribute('href');
+      const target=child.target.toLowerCase();
+      const original=links.find(link=>link.getAttribute('data-cb-preview-node')===child.getAttribute('data-cb-preview-node') && child.hasAttribute('data-cb-preview-node'));
+      if(node.closest('a,button') || (!original && !validTextLink(href))){child.replaceWith(...child.childNodes);continue;}
       for(const attr of [...child.attributes])child.removeAttribute(attr.name);
-      for(const attr of original.attributes){
+      for(const attr of original?.attributes || []){
         if(!usedLinks.has(original)||!['id','data-cb-preview-node'].includes(attr.name))child.setAttribute(attr.name,attr.value);
       }
-      usedLinks.add(original);
+      if(validTextLink(href)){
+        child.setAttribute('href',href);
+        if(!original || target!==original.target.toLowerCase())setTextLinkTarget(child,target==='_blank');
+      }
+      if(original)usedLinks.add(original);
       continue;
     }
     if(!['BR','EM','STRONG','B','I','SPAN','SMALL','U','S','SUB','SUP'].includes(child.tagName)){child.replaceWith(...child.childNodes);continue;}
@@ -1154,6 +1211,9 @@ window.addEventListener('message',event=>{
     if(['add-paragraph','copy-element','remove-element'].includes(data.type) && data.id===previewSelected)
       changeElement(data.type,previewNodes.get(data.id));
     if(data.type==='text')receiveText(data);
+    if(data.type==='edit-link')editTextLink(data.href,data.newTab,(href,newTab)=>{
+      if(data.session===previewSession)postPreview('link-result',{href,newTab});
+    });
     if(data.type==='alignment' && ['left','center','right'].includes(data.value)){
       const node=previewNodes.get(data.id);
       if(node && parsed.contains(node) && node.matches('h1,h2,h3,h4,h5,h6,p,span,a,li,em,strong,b,i,small,figcaption,blockquote,button,label') &&
@@ -1394,7 +1454,43 @@ $('#apply-mobile-text').addEventListener('click',()=>{
 $('#insert-ui-block').addEventListener('click',()=>insertUiBlock().catch(reportError));
 $('#text-target').addEventListener('change',()=>{const node=textNodes[Number($('#text-target').value)];$('#block-text').value=node?.textContent.trim()||'';const parent=node?.parentElement,role=parent?elementRole(parent):null,index=appearanceElements.indexOf(role?.element||parent);if(index>=0)$('#appearance-target').value=String(index);syncElementAppearance();});
 ['color','style','fill'].forEach(name=>$('#element-'+name).addEventListener('change',changeElementAppearance));
-$('#apply-text').addEventListener('click',()=>{const node = textNodes[Number($('#text-target').value)];if (node) {const previous=node.textContent;node.textContent = (previous.match(/^\s*/)?.[0] || '') + $('#block-text').value + (previous.match(/\s*$/)?.[0] || '');serializeBlocks();}});
+$('#apply-text').insertAdjacentHTML('beforebegin','<button type="button" class="admin-button admin-button--light" id="text-link">Ссылка</button>');
+function updateTextNode(node){
+  const previous=node.textContent, prefix=previous.match(/^\s*/)[0];
+  node.textContent=prefix+$('#block-text').value+previous.match(/\s*$/)[0];
+  return prefix.length;
+}
+$('#apply-text').addEventListener('click',()=>{
+  const node=textNodes[Number($('#text-target').value)];
+  if(node){updateTextNode(node);serializeBlocks();}
+});
+$('#text-link').onclick=()=>{
+  const node=textNodes[Number($('#text-target').value)], field=$('#block-text');
+  if(!node || !parsed.contains(node))return;
+  const parent=node.parentElement, link=parent.closest('a');
+  if(parent.closest('button,.widget-container[data-local-widget],.widget-container[data-hash]'))return toast('Выберите обычный текст вне кнопки или связанного виджета.');
+  const start=field.selectionStart, end=field.selectionEnd;
+  if(!link && !field.value.slice(start,end).trim())return toast('Выделите текст для ссылки.');
+  editTextLink(link?.getAttribute('href'),link?.target.toLowerCase()==='_blank',(href,newTab)=>{
+    if(href===undefined || !parsed.contains(node))return;
+    const offset=updateTextNode(node);
+    if(link){
+      if(href){
+        link.setAttribute('href',href);
+        setTextLinkTarget(link,newTab);
+      }
+      else link.replaceWith(...link.childNodes);
+    }else{
+      const range=parsed.createRange(), anchor=parsed.createElement('a');
+      anchor.setAttribute('href',href);
+      setTextLinkTarget(anchor,newTab);
+      range.setStart(node,offset+start);
+      range.setEnd(node,offset+end);
+      range.surroundContents(anchor);
+    }
+    serializeBlocks();
+  });
+};
 $('#move-up').addEventListener('click',()=>moveBlock(-1));
 $('#move-down').addEventListener('click',()=>moveBlock(1));
 $('#duplicate-block').addEventListener('click',()=>{const block=blocks[selectedBlock];if(!block)return;const bundle=blockBundle(block),reference=bundle[bundle.length-1].nextSibling,oldScope=block.dataset.cbStyleScope,newScope='s-'+crypto.randomUUID();bundle.forEach(node=>{const clone=node.cloneNode(true);if(clone.nodeType===Node.ELEMENT_NODE){clone.removeAttribute('id');clone.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));if(oldScope){if(clone.dataset.cbStyleScope===oldScope)clone.dataset.cbStyleScope=newScope;if(clone.dataset.cbEditorStyle===oldScope){clone.dataset.cbEditorStyle=newScope;clone.textContent=clone.textContent.split(oldScope).join(newScope);}}}block.parentNode.insertBefore(clone,reference);});serializeBlocks(selectedBlock+1);});

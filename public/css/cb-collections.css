@@ -1388,6 +1388,14 @@ body:has(#cb-collection-catalog-settings) .bg-content-site .cb-native-catalog__g
   #cb-photocards-archive-widget .category-block .cb-production-date { font-size:12px }
 }
 
+/* Mobile wow2print renders the archive as a Slick carousel. */
+#cb-photocards-archive-widget .slick-list { overflow: hidden; position: relative; }
+#cb-photocards-archive-widget .slick-track { display: flex; }
+#cb-photocards-archive-widget .slick-track > .slick-slide { flex: 1 1 0 !important; min-width: 0; }
+@media (min-width: 651px) and (max-width: 1000px) {
+  .cb-collection-page[data-collection="photocards"] .cb-collection-service { grid-template-columns: minmax(0, 1fr); }
+}
+
 .container.content-html-source:has(.cb-idea-hero) {max-width:none;width:100%;padding:0}
 body:has(.cb-idea-hero) .container-breadcrumb {display:none!important}
 body:has(.cb-idea-hero) .cb-status.cb-collection-page {--cb-service-bg:#d7d9d9;--cb-service-ink:#231f20}

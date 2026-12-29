@@ -151,6 +151,15 @@
 	.pp-shop strong { display: block; font: 500 1.25rem/1.375 FontMedium, sans-serif; margin: 1em 0 .3em; }
 
 	#faq.cb-idea-faq { margin-block: 0; align-items: start; }
+	.pp #faq .cb-faq header h2 {
+		font-size: 26px;
+		font-weight: 300;
+		line-height: 1.25;
+		font-family: var(--cb-ui-font-display, Font2Light, "TT Livret Display", Georgia, serif) !important;
+	}
+	@media (min-width: 768px) { .pp #faq .cb-faq header h2 { font-size: 28px; } }
+	@media (min-width: 1025px) { .pp #faq .cb-faq header h2 { font-size: 32px; } }
+	@media (min-width: 1440px) { .pp #faq .cb-faq header h2 { font-size: 36px; } }
 	.pp-more::after { content: ''; width: 7px; height: 7px; flex: none; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
 	.pp-more[aria-expanded="true"]::after { transform: rotate(225deg); }
 	.pp-info { display: grid; grid-template-rows: 1fr auto; transition: grid-template-rows 1s; }

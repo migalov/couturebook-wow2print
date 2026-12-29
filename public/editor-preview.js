@@ -101,7 +101,9 @@
   }
   addEventListener('blur', () => endResize());
   const textTools = tools.querySelector('.text-tools'), italicButton = textTools.querySelector('[data-action=italic]');
-  italicButton.insertAdjacentHTML('afterend', '<button data-action="nbsp">Неразрывный пробел</button>');
+  italicButton.insertAdjacentHTML('afterend', '<button data-action="link" title="Ссылка (Ctrl+K)" aria-keyshortcuts="Control+k Meta+k">Ссылка</button><button data-action="nbsp">Неразрывный пробел</button>');
+  const linkButton = textTools.querySelector('[data-action=link]');
+  let pendingLink;
   italicButton.insertAdjacentHTML('beforebegin', `
     <button data-action="align" data-align="left">По левому краю</button>
     <button data-action="align" data-align="center">По центру</button>
@@ -382,27 +384,80 @@
       const container = node.parentElement.closest('.cb-ui-copy--main,.cb-ui-copy--mobile,h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption,a,button,label');
       if (editable(container)) node = visibleCopy(container);
     }
+    const inlineLink = node.matches('a') && editable(node.parentElement) ? node : null;
+    if (inlineLink) node = inlineLink.parentElement;
     if (!editable(node) || editing === node) return;
     finish(); editing = node; lastHtml = original = editing.innerHTML;
     showAlignment(alignmentTarget());
     tools.setAttribute('data-editing',''); textTools.hidden = false;
     editing.setAttribute('contenteditable', 'true'); editing.focus();
-    const range = document.createRange(); range.selectNodeContents(editing);
+    const range = document.createRange(); range.selectNodeContents(inlineLink || editing);
     const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
     rememberSelection();
     position();
     send('editing', { active: true });
   }
   function rememberSelection() {
-    if (!editing) return;
+    if (!editing || pendingLink) return;
     const selection = getSelection();
     const range = selection.rangeCount ? selection.getRangeAt(0) : null;
     if (!range || !editing.contains(range.startContainer) || !editing.contains(range.endContainer)) return;
     textRange = range.cloneRange();
+    const link = currentLink(range);
+    linkButton.disabled = !!editing.closest('a,button') || (!link && !range.toString().trim());
+    linkButton.setAttribute('aria-pressed', String(!!link));
     for (const button of formatButtons) {
       button.disabled = range.collapsed;
       button.setAttribute('aria-pressed', String(!range.collapsed && document.queryCommandState(button.dataset.action)));
     }
+  }
+  function currentLink(range) {
+    const node = range.commonAncestorContainer;
+    return (node.nodeType === 1 ? node : node.parentElement).closest('a[href]');
+  }
+  function requestLink() {
+    rememberSelection();
+    if (!textRange || pendingLink || linkButton.disabled) return;
+    const link = currentLink(textRange);
+    pendingLink = {range:textRange.cloneRange(), link};
+    send('edit-link', {href:link?.getAttribute('href'),newTab:link?.target.toLowerCase()==='_blank'});
+  }
+  function applyLink(href,newTab) {
+    if (!editing || !pendingLink) return;
+    const {range,link} = pendingLink;
+    pendingLink = null;
+    editing.focus({preventScroll:true});
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    if (href === undefined) return;
+    const setTarget = anchor => {
+      if (newTab) anchor.target = '_blank';
+      else anchor.removeAttribute('target');
+    };
+    if (link) {
+      if (href) {
+        link.setAttribute('href', href);
+        setTarget(link);
+      }
+      else {
+        if (selected === link) {
+          selected = editing;
+          send('select', {id:editing.getAttribute(attr)});
+        }
+        link.replaceWith(...link.childNodes);
+      }
+    } else if (href) {
+      // Formatting across the selection can produce several anchors.
+      const existing = new Set(editing.querySelectorAll('a'));
+      document.execCommand('createLink', false, href);
+      for (const anchor of editing.querySelectorAll('a')) {
+        if (!existing.has(anchor) || selection.containsNode(anchor,true)) setTarget(anchor);
+      }
+    }
+    textUpdate();
+    rememberSelection();
+    position();
   }
   function applyTextAction(action) {
     if (!editing || !textRange || (action !== 'nbsp' && textRange.collapsed)) return;
@@ -444,7 +499,7 @@
     if (cancel) editing.innerHTML = original;
     textUpdate();
     unwrapSpaces(editing);
-    editing.removeAttribute('contenteditable'); editing = textRange = null;
+    editing.removeAttribute('contenteditable'); editing = textRange = pendingLink = null;
     tools.removeAttribute('data-editing'); textTools.hidden = true;
     send('editing', { active: false }); position();
   }
@@ -452,7 +507,10 @@
     if (event.composedPath().includes(host)) return;
     if (event.target.closest('.cb-club-form :is(input,label,button)')) return;
     event.stopImmediatePropagation();
-    if(editing?.contains(event.target)||event.target===editing)return;
+    if(editing?.contains(event.target)||event.target===editing){
+      if(event.target.closest('a'))event.preventDefault();
+      return;
+    }
     event.preventDefault();
     const node = target(event); if (node) choose(node); else { finish(); selected = null; position(); }
   }, true);
@@ -466,6 +524,7 @@
   document.addEventListener('keydown', event => {
     if (drag && event.key === 'Escape') { event.preventDefault(); endResize(); return; }
     if (!editing) return;
+    if ((event.ctrlKey || event.metaKey) && event.code === 'KeyK') { event.preventDefault(); requestLink(); return; }
     if (event.key === 'Escape') { event.preventDefault(); finish(true); }
     if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); editing.blur(); finish(); }
     if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey &&
@@ -479,13 +538,14 @@
     if (!editing) return;
     event.preventDefault(); document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
   }, true);
-  document.addEventListener('focusout', event => { if(event.target===editing && event.relatedTarget!==host)finish(); }, true);
+  document.addEventListener('focusout', event => { if(!pendingLink && event.target===editing && event.relatedTarget!==host)finish(); }, true);
   tools.addEventListener('pointerdown', event => {
     if (event.target.closest('button')) { rememberSelection(); event.preventDefault(); }
   });
   tools.addEventListener('click', event => {
     const action = event.target.closest('button')?.dataset.action;
     if (action === 'text') startText();
+    else if (action === 'link') requestLink();
     else if (action === 'align' && editing) {
       const node = alignmentTarget(), value = event.target.closest('button').dataset.align;
       node.style.setProperty('text-align', value, 'important');
@@ -508,6 +568,7 @@
     const data = event.data;
     if (data.type === 'init') { session = data.session; initialized = true; blockIds=new Set(data.blockIds || []); catalogDrag.configure(data.catalogReorder); host.style.setProperty('--cb-tool-zoom',String(1/(data.scale||1))); if(data.scroll)scrollTo(data.scroll.x,data.scroll.y); send('ready'); return; }
     if (!initialized || data.session !== session) return;
+    if (data.type === 'link-result') { applyLink(data.href,data.newTab); return; }
     if(data.type==='catalog-reorder-result'){catalogDrag.apply(data);return;}
     if(data.type==='catalog-items'){
       const area=document.querySelector('.cb-idea-list')||document.querySelector('.bg-content-site');

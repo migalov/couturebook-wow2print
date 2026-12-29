@@ -265,7 +265,22 @@ text-transform: uppercase;
 }
 </script>
 <script data-cbh-initial>document.documentElement.toggleAttribute('data-cbh-home', location.pathname === '/' || Boolean(document.getElementById('cb-hero-main')));</script>
-<link href="/css/cbh.min.css?v=16" rel="stylesheet" type="text/css" />
+<link href="/css/cbh.min.css?v=19" rel="stylesheet" type="text/css" />
+<style>
+.cbh-preheader-banner {
+	min-width: 0;
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+.cbh-preheader-banner :is(.site-widget-instance, .container-widget, .widget-container) {
+	display: contents;
+}
+.cbh-preheader-banner .cbh-preheader-news {
+	margin: 0;
+	font: inherit;
+	color: inherit;
+}
+</style>
 <header class="cbh" data-cbh>
 	<div class="cbh-preheader">
 		<div class="cbh-preheader-left">
@@ -290,7 +305,9 @@ text-transform: uppercase;
 				<span>10:00⁠–⁠19:00 ПН⁠–⁠ПТ</span>
 			</p>
 		</div>
-		<p class="cbh-preheader-news"><a href="/newyeardeadline">Новогодние дедлайны</a></p>
+		<div class="cbh-preheader-banner">
+			<div class="widget-container" data-hash="1cacda6afde471ec6b3ea64d38f1a518">Баннер с уведомлением!</div>
+		</div>
 		<nav class="cbh-preheader-links" aria-label="Служебная навигация">
 			<details class="cbh-presection">
 				<summary><a href="/about_project">О бренде</a></summary>
@@ -736,7 +753,7 @@ text-transform: uppercase;
 	</div>
 </div>
 <button class="cbh-backdrop" aria-label="Закрыть меню" hidden></button>
-<script defer src="/js/cbh.min.js?v=8"></script>
+<script defer src="/js/cbh.min.js?v=20"></script>
 <template class="cb-button-pfy">
       <a href="/fotokniga-za-vas" class="btn btn-primary btn-full mt-2">Соберите за меня</a>
 </template>
