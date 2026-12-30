@@ -519,5 +519,46 @@
     "shell": "pages/about-project/shell.html",
     "remoteImages": true,
     "createdAt": "2026-12-28T14:36:55.968Z"
+  },
+  {
+    "id": "kollekcii",
+    "title": "Все коллекции",
+    "type": "landing",
+    "display": "full",
+    "url": "/kollekcii",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/kollekcii/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-30T11:25:10.407Z",
+    "source": "https://couturebook.ru/kollekcii",
+    "image": "https://static0.wow2print.com/storage/1619/content/image/1627539519698b0b7359d563.41139157.webp"
+  },
+  {
+    "id": "ambassador-cbk",
+    "title": "Амбассадорство",
+    "type": "landing",
+    "display": "full",
+    "url": "/ambassador-cbk",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/ambassador-cbk/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-30T13:47:22.877Z"
+  },
+  {
+    "id": "special-offers",
+    "title": "Спецпредложения",
+    "type": "landing",
+    "display": "full",
+    "url": "/special-offers",
+    "slots": [
+      "content"
+    ],
+    "shell": "pages/special-offers/shell.html",
+    "remoteImages": true,
+    "createdAt": "2026-12-30T14:13:28.106Z"
   }
 ]

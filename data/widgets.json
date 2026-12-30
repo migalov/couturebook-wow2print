@@ -502,5 +502,25 @@
     "hash": "1cacda6afde471ec6b3ea64d38f1a518",
     "noDefaultStyle": false,
     "createdAt": "2026-12-29T11:25:23.784Z"
+  },
+  {
+    "id": "local-related-kollekcii",
+    "title": "Для комплекта и подарка - Все коллекции",
+    "cmsId": "531",
+    "type": "cms-products",
+    "noDefaultStyle": true,
+    "createdAt": "2026-12-30T11:26:46.488Z",
+    "hash": "2c5c30837076f9652a7ffcfa949ce991",
+    "cmsLabel": "Для комплекта и подарка - Все коллекции"
+  },
+  {
+    "id": "local-special-offers",
+    "title": "Сохраните важное в фотокниге",
+    "cmsId": null,
+    "hash": "311b1e9dac85f9194a0e0ecbe69568ee",
+    "cmsLabel": "Сохраните важное в фотокниге",
+    "type": "cms-products",
+    "noDefaultStyle": true,
+    "createdAt": "2026-12-30T14:13:28.095Z"
   }
 ]

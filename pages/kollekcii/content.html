@@ -1,0 +1,593 @@
+<link rel="stylesheet" href="/css/cb-collections.min.css?v=c3cf6bb54f44">
+<style>
+/* Both grids retain the original product links, price, attributes and images. */
+.cb-overview .cb-selection .widget-products { --catalog-ink:#231f20; --catalog-muted:#848381; --color-bronze-dark:#98825f }
+.cb-overview .cb-selection .widget-products .category-block { display:flex; flex-direction:column; justify-content:flex-start!important; position:relative; width:auto!important; min-width:0; margin:0!important; padding:0!important; border:0; background:transparent; box-shadow:none }
+.cb-overview .cb-selection .widget-products .widget-products__item-image { display:block!important; position:relative }
+.cb-overview .cb-selection .widget-products .card-image { width:100%; aspect-ratio:1; position:relative; margin:0 0 14px!important; overflow:hidden; background:#f2f2f3 }
+.cb-overview .cb-selection .widget-products .card-image img { position:absolute; inset:0; display:block; width:100%!important; height:100%!important; min-height:0; object-fit:cover; transition:opacity .25s }
+.cb-overview .cb-selection .widget-products .card-image img+img { opacity:0 }
+@media(hover:hover) { .cb-overview .cb-selection .widget-products .category-block:hover .card-image img+img { opacity:1 } }
+.cb-overview .cb-selection .widget-products .product-tags { position:absolute; top:16px; left:16px; z-index:1; display:flex; margin:0; padding:0; list-style:none; pointer-events:none }
+.cb-overview .cb-selection .widget-products .product-tag { padding:0; background:transparent!important; border:0!important; color:#98825f!important; font:400 10px/1.5 Inter,Arial,sans-serif!important; letter-spacing:.13em; text-transform:uppercase }
+.cb-overview .cb-selection .widget-products .category-block .cb-native-catalog__original-title,
+.cb-overview .cb-selection .widget-products .category-block h3:has(.cb-native-catalog__original-title),
+.cb-overview .cb-selection .widget-products .category-block:has(.cb-native-catalog__presentation) .product-signature { display:none!important }
+.cb-overview .cb-selection .widget-products .cb-book-collection { display:block; margin:0 0 6px; color:#98825f; font:400 11px/1.5 Inter,Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; overflow-wrap:anywhere }
+.cb-overview .cb-selection .widget-products :is(.cb-book-name,.category-title:not(.cb-native-catalog__original-title)) { display:block; margin:0; color:#231f20!important; font:300 clamp(22px,1.95vw,26px)/1.13 Font2Light,"TT Livret Display",Georgia,serif!important; text-decoration:none; overflow-wrap:anywhere }
+.cb-overview .cb-selection .widget-products .cb-book-name:hover { color:#8b714e!important }
+.cb-overview .cb-selection .widget-products .category-block :is(.cb-book-description,.additional-description) { display:block!important; order:0; margin:6px 0 0!important; color:#848381!important; font:400 13px/1.45 Inter,Arial,sans-serif!important }
+.cb-overview .cb-selection .widget-products .additional-description-wrapper { display:flex; flex-direction:column; justify-content:flex-start; flex:1 }
+.cb-overview .cb-selection .widget-products .category-block .product-min-price-container { display:block; order:1; margin:auto 0 0!important; padding-top:12px; color:#231f20!important }
+.cb-overview .cb-selection .widget-products .category-block .product-min-price-container > :is(div,.quantity),.cb-overview .cb-selection .widget-products .widget-products__button-wrapper { display:none!important }
+.cb-overview .cb-selection .widget-products .category-block .product-min-price-container .text-3 { color:#231f20!important; font:400 16px/1.5 Font2Light,"TT Livret Display",Georgia,serif!important }
+.cb-overview .cb-selection .widget-products .product-min-price-container .w2p-icon-currency-rub2.currency-icon-type-2 {
+  font:inherit!important;
+  vertical-align:baseline;
+}
+.cb-overview .cb-selection .widget-products .product-min-price-container .w2p-icon-currency-rub2.currency-icon-type-2::before {
+  content:"₽";
+  font:inherit!important;
+}
+.cb-overview .cb-selection .widget-products { padding:0!important; margin:0!important; text-align:left }
+.cb-overview .cb-selection .widget-products .widget-products-title { margin:0 0 32px; color:#231f20; font:300 clamp(32px,4vw,56px)/1.08 Font2Light,"TT Livret Display",Georgia,serif }
+.cb-overview .cb-selection .widget-products .widget-products-title em { font-style:italic }
+.cb-overview .cb-selection .widget-products :is(.widget-products__items,.slider-inner) { display:grid!important; grid-template-columns:repeat(4,minmax(0,1fr))!important; gap:40px 24px!important; margin:0!important; padding:0!important }
+.cb-overview .cb-selection .widget-products .slider-inner::before,.cb-overview .cb-selection .widget-products .slider-inner::after { content:none!important }
+.cb-overview .cb-selection .widget-products :is(.control,script,style,.slick-cloned),.cb-overview .cb-selection .widget-products .category-block:has(.cb-widget-copy) :is(h3,.cb-card-override,.cb-native-catalog__presentation,.product-signature) { display:none!important }
+.cb-overview .cb-selection .widget-products .category-block { max-width:none; text-align:left }
+.cb-overview .cb-selection .widget-products .category-block>div:first-child { display:flex; flex-direction:column; flex:1; min-width:0 }
+.cb-overview .cb-selection .widget-products h3 { margin:0 }
+.cb-overview .cb-selection .widget-products .card-image { border-radius:0!important }
+.cb-overview .cb-selection .widget-products .product-min-price-container { padding-top:24px!important }
+.cb-overview .cb-selection .widget-products .cb-book-name { overflow-wrap:break-word }
+.cb-overview .cb-selection .widget-products a:focus-visible { outline:2px solid #98825f; outline-offset:4px }
+@media(max-width:767px) {
+  .cb-overview .cb-selection .widget-products :is(.widget-products__items,.slider-inner) { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:32px 16px!important }
+  .cb-overview .cb-selection .widget-products .widget-products-title { margin-bottom:24px }
+  .cb-overview .cb-selection .widget-products .cb-book-name { font-size:20px!important }
+  .cb-overview .cb-selection .widget-products .cb-book-collection { font-size:9px!important; letter-spacing:.08em }
+  .cb-overview .cb-selection .widget-products .category-block .cb-book-description { font-size:12px!important }
+}
+@media(prefers-reduced-motion:reduce) { .cb-overview .cb-selection .widget-products .card-image img { transition:none } }
+
+.cb-overview.cb-status.cb-collection-page {--cb-hero-bg:#ececea;--cb-hero-copy:#231f20}
+.cb-overview .cb-overview-facts p {font:14px/1.6 FontRegular,Inter,sans-serif;margin:0 auto;max-width:54ch}
+.cb-overview .cb-range,.cb-overview .cb-gifts {max-width:1668px;margin:auto;padding:0 24px}
+.cb-overview .cb-range .cb-collection-heading {max-width:1060px;padding:64px 0 40px}
+.cb-overview .cb-range .cb-collection-heading p:last-child {max-width:1000px;color:#231f20}
+.cb-showcase {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cb-showcase--reverse .cb-cover {order:1}
+.cb-overview .cb-showcase .cb-selection .widget-products .widget-products__items {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.cb-overview a.cb-cover {display:flex;flex-direction:column;justify-content:end;align-items:start;isolation:isolate;position:relative;background:#514b43;color:white!important;text-decoration:none;padding:32px;overflow:hidden}
+.cb-cover img,.cb-cover::after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.cb-cover::after {content:"";background:linear-gradient(#0003,transparent 23%,transparent 65%,#0009)}
+.cb-cover span::after {content:'';width:32px;height:1px;background:currentColor}
+.cb-cover span {display:flex;align-items:center;gap:8px;margin-bottom:auto;text-transform:uppercase;letter-spacing:.14em;font:13px FontRegular,sans-serif}
+.cb-cover strong {font:clamp(24px,2vw,38px)/1.2 Font2Light,Georgia,serif}
+.cb-cover small {font:15px/1.5 FontRegular,sans-serif}
+.cb-overview .cb-gifts {padding-bottom:64px}
+.cb-overview .cb-range:has(.cb-showcase--reverse) {padding-bottom:64px}
+.cb-overview .cb-selection .widget-products .category-block .cb-production-date {display:block}
+@media(max-width:767px){
+ .cb-overview .cb-range,.cb-overview .cb-gifts {padding-inline:16px}
+ .cb-overview .cb-range .cb-collection-heading {padding:40px 0 24px}
+ .cb-showcase {grid-template-columns:100%;gap:20px}
+ .cb-overview a.cb-cover {order:0;aspect-ratio:4/5;padding:20px;width:100%;box-sizing:border-box}
+ .cb-overview .cb-overview-facts p {font-size:13px}
+}
+
+.main .container:has(> .content-html-source > .cb-overview) {width:100%;max-width:none;padding-inline:0}
+.cb-overview #cb-hero-main .ny-hero-copy {background:var(--cb-hero-bg);justify-content:safe center;gap:20px}
+.cb-overview #cb-hero-main .ny-hero-copy > * {margin-block:0;flex-shrink:0}
+.cb-overview #cb-hero-main .ny-hero-copy > .cb-collection-kicker {color:#98825f}
+.cb-overview #cb-hero-main .ny-hero-copy > .cb-ui-split__description:not(.cb-collection-kicker) {color:#231f20}
+.cb-overview .cb-gifts .container-widget {max-width:none;width:100%;padding:0;margin:0!important}
+.cb-overview .cb-gifts .cb-collection-heading {padding-bottom:0}
+.cb-overview .cb-gifts.cb-selection .widget-products .widget-products-title {text-align:center;font:400 28px/1.2 Font2Light,Georgia,serif}
+.cb-overview .cb-photobook-request.cb-photobook-request {box-sizing:border-box;width:100%;max-width:none;margin:0;padding:64px 24px;background:#f2f2f2}
+.cb-overview .cb-photobook-request .request-section.request-wrap {box-sizing:border-box;width:100%;max-width:1620px;margin:auto;background:#fff}
+@media(max-width:767px){
+ .cb-overview #cb-hero-main .ny-hero-copy {gap:10px}
+ .cb-overview .cb-photobook-request.cb-photobook-request {padding:40px 16px}
+ .cb-overview .cb-gifts.cb-selection .widget-products .widget-products-title {font-size:26px}
+ .cb-overview .cb-gifts,.cb-overview .cb-range:has(.cb-showcase--reverse) {padding-bottom:40px}
+}
+
+</style>
+<div class="widget-container" data-hash="07df6e7af1f1f60ee5041f8ef141fc0f">Общий справочник карточек товаров</div>
+<div class="cb-collection-page cb-status cb-overview">
+	<section class="cb-collection-hero cb-ui-split cb-ui-split--viewport cb-ui-split--collection" id="cb-hero-main" data-cb-ui-block="split" data-cb-ui-variant="status">
+		<picture class="ny-hero-media">
+			<source media="(max-width:767px)" srcset="https://static0.wow2print.com/storage/1619/content/image/1809488261698b0b73901da1.46263660.webp">
+			<img src="https://static0.wow2print.com/storage/1619/content/image/1627539519698b0b7359d563.41139157.webp" alt="Фотокниги COUTURE BOOK" fetchpriority="high">
+		</picture>
+		<div class="cb-collection-hero-copy ny-hero-copy" tabindex="0" role="region" aria-label="О&nbsp;коллекциях">
+			<p class="cb-collection-kicker cb-ui-split__description">Все коллекции</p>
+			<h1 class="cb-ui-split__title"><em>Лучшее</em><br>от&nbsp;COUTURE BOOK</h1>
+			<p class="cb-ui-split__description" data-cb-original-max-width="[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]" data-cb-max-width="598px" style="width: 100% !important; max-width: min(100%, 598px) !important;">Это концепции фотокниг от&nbsp;наших дизайнеров. Мы соединили переплет, формат, материалы, оформление и&nbsp;декор, чтобы&nbsp;все смотрелось гармонично и&nbsp;современно. Коллекции помогают легко сделать выбор и&nbsp;сразу получить красивый результат. Просто добавьте свои фотографии — остальное уже продумано за&nbsp;вас.<br></p>
+			<p class="cb-ui-split__description" data-cb-original-max-width="[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]" data-cb-max-width="598px" style="width: 100% !important; max-width: min(100%, 598px) !important;">6&nbsp;коллекций: от&nbsp;легких журналов до&nbsp;больших фолиантов для&nbsp;семейного наследия<br>Дизайнерские стили фотокниг для&nbsp;любых событий и&nbsp;фотографий<br>Каждое издание в&nbsp;своей упаковке — сразу готово к&nbsp;подарку</p>
+			<div class="cb-overview-facts">
+			</div>
+		</div>
+	</section>
+	<div id="cb-collection-catalog">
+		<section class="cb-range" id="status-collection">
+			<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+				<p class="cb-collection-kicker">Коллекция Статус | Status</p>
+				<h2>Когда фотографиям есть что <em>рассказать</em></h2>
+				<p>Фотографии становятся особенно ценными, когда&nbsp;складываются в&nbsp;цельную историю — о&nbsp;семье, путешествии, важном событии или&nbsp;личном этапе. Бренд COUTURE BOOK создал коллекцию Статус | Status для&nbsp;тех, кто выбирает премиальный формат фотокниги и&nbsp;современную эстетику печатного издания.</p>
+			</header>
+			<div class="cb-showcase">
+				<a class="cb-cover" href="/status-collection">
+					<img loading="lazy" src="https://static0.wow2print.com/storage/1619/content/image/17805741236b12c8c647ae72.35721605.webp" alt="">
+					<span>Подробнее</span>
+					<strong>Коллекция Статус | Status</strong>
+					<small>Фотокниги в&nbsp;твердой обложке</small>
+				</a>
+				<div class="cb-selection">
+					<div class="widget-products">
+						<div class="widget-products__items">
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/status-tisnenie-6">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Status «Счастье» в твердой обложке с тиснением" title="Фотокнига Status «Счастье» в твердой обложке с тиснением" src="https://static0.wow2print.com/storage/1619/store/product/5388631176afeb9a584bda2.53822985.jpg" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/status-tisnenie-6" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Status «Счастье» в&nbsp;твердой обложке с&nbsp;тиснением</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">7 900.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 20 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/status-tisnenie-1">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Status Wedding в твердой обложке с тиснением" title="Фотокнига Status Wedding в твердой обложке с тиснением" src="https://static0.wow2print.com/storage/1619/store/product/1781571276afeb9b8309400.05614301.jpg" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/status-tisnenie-1" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Status Wedding в&nbsp;твердой обложке с&nbsp;тиснением</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">7 900.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 20 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/status-combi-03">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Almond / «Миндаль» в твердой составной обложке с большим фото" title="Фотокнига Almond / «Миндаль» в твердой составной обложке с большим фото" src="https://static0.wow2print.com/storage/1619/store/product/8830742826b055cd920e107.63636881.jpg" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/status-combi-03" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Almond / «Миндаль» в&nbsp;твердой составной обложке с&nbsp;большим фото</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">7 400.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 20 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/status-combi-02">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Status Azure / «Лазурный в твердой составной обложке с большим фото" title="Фотокнига Status Azure / «Лазурный в твердой составной обложке с большим фото" src="https://static0.wow2print.com/storage/1619/store/product/18662199826b055cefdbd942.74119446.jpg" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/status-combi-02" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Status Azure / «Лазурный в&nbsp;твердой составной обложке с&nbsp;большим фото</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">7 400.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 20 января</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<section class="cb-range" id="kollekciya-klassika">
+			<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+				<p class="cb-collection-kicker">Коллекция Классика | Classic</p>
+				<h2>Фотокниги в&nbsp;эстетике <em>семейной</em> библиотеки</h2>
+				<p>Коллекция «Классика» — современные фотокниги в&nbsp;эстетике семейной библиотеки. Классический переплет, сшитый на&nbsp;нитку, тканевая обложка и&nbsp;тиснение отсылают к&nbsp;тем самым художественным изданиям и&nbsp;маминым фотоальбомам, которые бережно хранили и&nbsp;передавали из&nbsp;рук в&nbsp;руки. Только теперь — в&nbsp;новом прочтении. Плотные матовые страницы, фактурные материалы и&nbsp;каждый элемент, от&nbsp;форзаца до&nbsp;тиснения, иллюстраций и&nbsp;шаблонов с&nbsp;текстами, созданы для&nbsp;историй о&nbsp;любви, семье, детстве и&nbsp;путешествиях. Именно они со&nbsp;временем становятся частью семейного архива.</p>
+			</header>
+			<div class="cb-showcase cb-showcase--reverse">
+				<a class="cb-cover" href="/kollekciya-klassika">
+					<img loading="lazy" src="https://static0.wow2print.com/storage/1619/content/image/18055736866a145d8eafa959.73339635.jpg" alt="">
+					<span>Подробнее</span>
+					<strong>Коллекция Классика | Classic</strong>
+					<small>Фотокниги в&nbsp;твердой обложке</small>
+				</a>
+				<div class="cb-selection">
+					<div class="widget-products">
+						<div class="widget-products__items">
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/cbk-classic-emb5">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига «Детская» &lt;br /&gt;в твердой тканевой обложке с тиснением по центру" title="Фотокнига «Детская» &lt;br /&gt;в твердой тканевой обложке с тиснением по центру" src="https://static0.wow2print.com/storage/1619/store/product/16819677706b2521ce42b834.69491282.webp" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/cbk-classic-emb5" class="d-inline-block category-title text-3 text-gray-900">Фотокнига «Детская»<br>в&nbsp;твердой тканевой обложке с&nbsp;тиснением по&nbsp;центру</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">6 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 19 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/cbk-classic-tree">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Древо &lt;br /&gt;в твердой тканевой обложке и сливере с вашим фото" title="Фотокнига Древо &lt;br /&gt;в твердой тканевой обложке и сливере с вашим фото" src="https://static0.wow2print.com/storage/1619/store/product/9677958366b251cc0463f55.93917503.webp" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/cbk-classic-tree" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Древо<br>в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">10 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 21 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/cbk-classic-365">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига 365 в твердой тканевой обложке и сливере с вашим фото" title="Фотокнига 365 в твердой тканевой обложке и сливере с вашим фото" src="https://static0.wow2print.com/storage/1619/store/product/2755528656b251c1ea397c8.47076611.webp" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/cbk-classic-365" class="d-inline-block category-title text-3 text-gray-900">Фотокнига 365 в&nbsp;твердой тканевой обложке и&nbsp;сливере с&nbsp;вашим фото</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">10 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 21 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/cbk-classic-emb9s">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига «Оттенки путешествий» &lt;br /&gt;с суперобложкой" title="Фотокнига «Оттенки путешествий» &lt;br /&gt;с суперобложкой" src="https://static0.wow2print.com/storage/1619/store/product/149267646369fc77ac0505b3.61603261.jpg" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/cbk-classic-emb9s" class="d-inline-block category-title text-3 text-gray-900">Фотокнига «Оттенки путешествий»<br>с&nbsp;суперобложкой</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">8 490.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 19 января</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<div class="widget-container" data-hash="68e9782848e688af97c78f6437b3e653">Создавайте с нами - Три шага до готовой фотокниги</div>
+		<section class="cb-range" id="premium-collection">
+			<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+				<p class="cb-collection-kicker">Коллекция Премиум | Premium</p>
+				<h2>Новая эстетика и&nbsp;<em>технология</em> переплета</h2>
+				<p>Новая эстетика, новые ощущения, новая технология и&nbsp;чувственная роскошь. Твердый переплет из&nbsp;ткани, полное раскрытие разворота на&nbsp;180°, дизайнерская бумага для&nbsp;форзаца, подобранная тон-в-тон к&nbsp;обложке и&nbsp;тиснение металлизированной фольгой, создают единый образ премиальной коллекции. Персональное тиснение, фото на&nbsp;обложке, финальный штрих – упаковка «Шубер» (нем. *Schuber* – «футляр») – превращают издание в&nbsp;настоящее событие. Фотокнига коллекции Premium подходит для&nbsp;личных, семейных и&nbsp;свадебных историй, визуальных дневников и&nbsp;особенных воспоминаний.</p>
+			</header>
+			<div class="cb-showcase">
+				<a class="cb-cover" href="/premium-collection">
+					<img loading="lazy" src="https://static0.wow2print.com/storage/1619/content/image/34116900268073f1cf2ac56.51934750.webp" alt="">
+					<span>Подробнее</span>
+					<strong>Коллекция Премиум | Premium</strong>
+					<small>Фотокниги в&nbsp;твердой обложке</small>
+				</a>
+				<div class="cb-selection">
+					<div class="widget-products">
+						<div class="widget-products__items">
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/premium-love-in">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Love in... &lt;br /&gt;в&nbsp;твердой небесной тканевой обложке" title="Фотокнига Love in... &lt;br /&gt;в&nbsp;твердой небесной тканевой обложке" src="https://static0.wow2print.com/storage/1619/store/product/23064235169ce483cc853e8.14747189.jpg" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/premium-love-in" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Love in...<br>в&nbsp;твердой небесной тканевой обложке</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">7 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 16 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/premium-simple-stories">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Simple Stories &lt;br /&gt;в&nbsp;твердой бежевой тканевой обложке" title="Фотокнига Simple Stories &lt;br /&gt;в&nbsp;твердой бежевой тканевой обложке" src="https://static0.wow2print.com/storage/1619/store/product/148634109369ce487861e3d8.89313486.jpg" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/premium-simple-stories" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Simple Stories<br>в&nbsp;твердой бежевой тканевой обложке</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">7 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 16 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/premium-our-wedding-white">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Our Wedding White &lt;br /&gt;в&nbsp;твердой жемчужной обложке" title="Фотокнига Our Wedding White &lt;br /&gt;в&nbsp;твердой жемчужной обложке" src="https://static0.wow2print.com/storage/1619/store/product/2717721569ce488b964b56.55151829.jpg" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/premium-our-wedding-white" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Our Wedding White<br>в&nbsp;твердой жемчужной обложке</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">8 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 18 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/premium-our-wedding-silver">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Our Wedding Silver &lt;br /&gt;в&nbsp;твердой жемчужной обложке" title="Фотокнига Our Wedding Silver &lt;br /&gt;в&nbsp;твердой жемчужной обложке" src="https://static0.wow2print.com/storage/1619/store/product/17348057969ce4864869142.25477413.jpg" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/premium-our-wedding-silver" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Our Wedding Silver<br>в&nbsp;твердой жемчужной обложке</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">8 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 18 января</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<section class="cb-range" id="kollekciya-light">
+			<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+				<p class="cb-collection-kicker">Коллекция Легкая | Light</p>
+				<h2>Журналы в&nbsp;духе <em>европейской</em> эстетики</h2>
+				<p>Легкая и&nbsp;выразительная, как&nbsp;сама жизнь. Фотожурналы в&nbsp;духе европейской эстетики, созданные для&nbsp;повседневных и&nbsp;особенных историй. Тактильные и&nbsp;минималистичные — они органично сочетают моду, воспоминания и&nbsp;стиль. Выберите свой формат под&nbsp;настроение: сдержанный Lifestyle для&nbsp;ценных моментов и&nbsp;семейных съемок, эффектный и&nbsp;роскошный Gloss для&nbsp;портретов, свадебных фотосессий и&nbsp;travel-историй, или&nbsp;компактный Zinbook — для&nbsp;ярких моментов и&nbsp;теплых подарков. Соберите свою коллекцию воспоминаний, к&nbsp;которым хочется возвращаться снова и&nbsp;снова.</p>
+			</header>
+			<div class="cb-showcase cb-showcase--reverse">
+				<a class="cb-cover" href="/kollekciya-light">
+					<img loading="lazy" src="https://static0.wow2print.com/storage/1619/content/image/2645939568073f1c7f5b99.39610191.webp" alt="">
+					<span>Подробнее</span>
+					<strong>Коллекция Легкая | Light</strong>
+					<small>Фотокниги в&nbsp;мягкой обложке</small>
+				</a>
+				<div class="cb-selection">
+					<div class="widget-products">
+						<div class="widget-products__items">
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/kshs-travel">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Travel Magazine &lt;br /&gt;в&nbsp;мягкой фотообложке" title="Фотокнига Travel Magazine &lt;br /&gt;в&nbsp;мягкой фотообложке" src="https://static0.wow2print.com/storage/1619/store/product/19784321769ce47b79c98e4.30238253.jpg" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/kshs-travel" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Travel Magazine<br>в&nbsp;мягкой фотообложке</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">2 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 14 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/kshs-lf">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Zinbook Life in Focus &lt;br /&gt;в&nbsp;мягкой фотообложке" title="Фотокнига Zinbook Life in Focus &lt;br /&gt;в&nbsp;мягкой фотообложке" src="https://static0.wow2print.com/storage/1619/store/product/129903343969f88a8e3669e6.27227271.jpg" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/kshs-lf" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Zinbook Life in Focus<br>в&nbsp;мягкой фотообложке</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">1 690.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 14 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/kshs-woman">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Gloss Woman &lt;br /&gt;в&nbsp;мягкой фотообложке" title="Фотокнига Gloss Woman &lt;br /&gt;в&nbsp;мягкой фотообложке" src="https://static0.wow2print.com/storage/1619/store/product/203844212469ce478a705f53.59682780.jpg" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/kshs-woman" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Gloss Woman<br>в&nbsp;мягкой фотообложке</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">2 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 14 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/kshs-lifestyle-tp">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Lifestyle Taupe &lt;br /&gt;в мягкой обложке" title="Фотокнига Lifestyle Taupe &lt;br /&gt;в мягкой обложке" src="https://static0.wow2print.com/storage/1619/store/product/121163709469f88a632646b8.68054208.jpg" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/kshs-lifestyle-tp" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Lifestyle Taupe<br>в&nbsp;мягкой обложке</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">3 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 14 января</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<div class="widget-container" data-hash="84d04b5f9e41e7727ae19b5d15513e97">Услуга "Соберем за вас"</div>
+		<section class="cb-range" id="heritage-collection">
+			<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+				<p class="cb-collection-kicker">Коллекция Наследие | Heritage</p>
+				<h2>Кадры, обрамленные <em>паспарту</em>, как&nbsp;в&nbsp;галерее</h2>
+				<p>Фотография как&nbsp;личное искусство или&nbsp;классика фотокниг в&nbsp;современной эстетике. Каждый кадр обрамлен паспарту — словно в&nbsp;галерее, где фото получает глубину, акцент и&nbsp;смысл. Люксовые переплетные материалы и&nbsp;натуральные ткани, дизайнерские бумаги и&nbsp;ручной твердый переплет создают ощущение времени и&nbsp;подлинной ценности. Идеальна для&nbsp;небольших семейных архивов, свадебных историй, съемок с&nbsp;родителями и&nbsp;детьми и&nbsp;самых ценных кадров — всего, что хочется сохранить вдумчиво и&nbsp;навсегда. Финальный аккорд – персональное тиснение и&nbsp;роскошная упаковка – знак внимания к&nbsp;деталям и&nbsp;моментам, которые остаются с&nbsp;нами на&nbsp;всю жизнь. Фотокнига из&nbsp;коллекции Heritage – как&nbsp;домашняя реликвия или&nbsp;фолиант.</p>
+			</header>
+			<div class="cb-showcase">
+				<a class="cb-cover" href="/heritage-collection">
+					<img loading="lazy" src="https://static0.wow2print.com/storage/1619/content/image/258946437693be42774efe8.64701961.webp" alt="">
+					<span>Подробнее</span>
+					<strong>Коллекция Наследие | Heritage</strong>
+					<small>Фотокниги в&nbsp;твердой обложке</small>
+				</a>
+				<div class="cb-selection">
+					<div class="widget-products">
+						<div class="widget-products__items">
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/heritage-2">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Mocha Mousse &lt;br /&gt;в&nbsp;твердой обложке с&nbsp;паспарту" title="Фотокнига Mocha Mousse &lt;br /&gt;в&nbsp;твердой обложке с&nbsp;паспарту" src="https://static0.wow2print.com/storage/1619/store/product/12177981326b20f930065500.25405431.webp" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/heritage-2" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Mocha Mousse<br>в&nbsp;твердой обложке с&nbsp;паспарту</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">24 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 20 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/heritage-3">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Graphite &lt;br /&gt;в&nbsp;твердой обложке с&nbsp;паспарту" title="Фотокнига Graphite &lt;br /&gt;в&nbsp;твердой обложке с&nbsp;паспарту" src="https://static0.wow2print.com/storage/1619/store/product/16307224036b20f89e602d98.65970358.webp" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/heritage-3" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Graphite<br>в&nbsp;твердой обложке с&nbsp;паспарту</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">24 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 20 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/heritage-4">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Nature Warm &lt;br /&gt;в&nbsp;твердой льняной обложке с&nbsp;паспарту" title="Фотокнига Nature Warm &lt;br /&gt;в&nbsp;твердой льняной обложке с&nbsp;паспарту" src="https://static0.wow2print.com/storage/1619/store/product/18257757076b251e3b581040.27654333.webp" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/heritage-4" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Nature Warm<br>в&nbsp;твердой льняной обложке с&nbsp;паспарту</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">29 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 21 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/heritage-5">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига Nature Grey &lt;br /&gt;в&nbsp;твердой льняной обложке с&nbsp;паспарту" title="Фотокнига Nature Grey &lt;br /&gt;в&nbsp;твердой льняной обложке с&nbsp;паспарту" src="https://static0.wow2print.com/storage/1619/store/product/5194933906b251d8f361361.05644259.webp" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/heritage-5" class="d-inline-block category-title text-3 text-gray-900">Фотокнига Nature Grey<br>в&nbsp;твердой льняной обложке с&nbsp;паспарту</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">29 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 20 января</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<section class="cb-range" id="kollekciya-minimalizm">
+			<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+				<p class="cb-collection-kicker">Коллекция Минимализм | Minimalism</p>
+				<h2>Стиль, который говорит <em>без&nbsp;лишних</em> слов</h2>
+				<p>Меньше деталей, больше эмоций. Чистые линии, выверенные кадры и&nbsp;дизайнерские акценты превращают личные фотографии в&nbsp;лаконичную фотоисторию. Подходит для&nbsp;семейных и&nbsp;свадебных съемок, love story, путешествий и&nbsp;портфолио — в&nbsp;ней легко сохранить фокус на&nbsp;главном: чувствах, взглядах, моментах. Выберите выразительное фото или&nbsp;коллаж, добавьте подпись — и&nbsp;создайте хронику, в&nbsp;которой форма подчеркивает содержание, а&nbsp;стиль говорит без&nbsp;лишних слов. Фотокнига в&nbsp;стиле минимализм — история, в&nbsp;которой слышно самое важное.</p>
+			</header>
+			<div class="cb-showcase cb-showcase--reverse">
+				<a class="cb-cover" href="/kollekciya-minimalizm">
+					<img loading="lazy" src="https://static0.wow2print.com/storage/1619/content/image/105270233680740c9b33f38.83418947.webp" alt="">
+					<span>Подробнее</span>
+					<strong>Коллекция Минимализм | Minimalism</strong>
+					<small>Фотокниги в&nbsp;твердой обложке</small>
+				</a>
+				<div class="cb-selection">
+					<div class="widget-products">
+						<div class="widget-products__items">
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/cbk-mini-2">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига «Без границ» &lt;br /&gt;в&nbsp;твердой фотообложке" title="Фотокнига «Без границ» &lt;br /&gt;в&nbsp;твердой фотообложке" src="https://static0.wow2print.com/storage/1619/store/product/17089687226b251c72eec5a1.81393534.webp" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/cbk-mini-2" class="d-inline-block category-title text-3 text-gray-900">Фотокнига «Без границ»<br>в&nbsp;твердой фотообложке</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">4 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 18 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/cbk-mini-8">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига «Ничего лишнего» &lt;br /&gt;в&nbsp;твердой фотообложке с тиснением" title="Фотокнига «Ничего лишнего» &lt;br /&gt;в&nbsp;твердой фотообложке с тиснением" src="https://static0.wow2print.com/storage/1619/store/product/16017616716b251e4bd8d797.50972292.webp" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/cbk-mini-8" class="d-inline-block category-title text-3 text-gray-900">Фотокнига «Ничего лишнего»<br>в&nbsp;твердой фотообложке с&nbsp;тиснением</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">6 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 19 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/cbk-mini-3">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига «Меньше – лучше» &lt;br /&gt;в&nbsp;твердой фотообложке" title="Фотокнига «Меньше – лучше» &lt;br /&gt;в&nbsp;твердой фотообложке" src="https://static0.wow2print.com/storage/1619/store/product/14354022306b251d67b674e9.07485233.webp" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/cbk-mini-3" class="d-inline-block category-title text-3 text-gray-900">Фотокнига «Меньше – лучше»<br>в&nbsp;твердой фотообложке</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">4 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 18 января</div>
+									</div>
+								</div>
+							</div>
+							<div class="widget-products__item category-block d-flex flex-column justify-content-between">
+								<div>
+									<div class="widget-products__item-image"><a href="/produkciya/cbk-mini-6">
+											<div class="position-relative h-auto card-image mb-2"><img class="slider__product_block-image preview-image w-100 h-100" alt="Фотокнига «Здесь-и-сейчас» &lt;br /&gt;в&nbsp;твердой фотообложке" title="Фотокнига «Здесь-и-сейчас» &lt;br /&gt;в&nbsp;твердой фотообложке" src="https://static0.wow2print.com/storage/1619/store/product/8054669986b251f13369050.99133554.webp" loading="lazy"></div>
+										</a></div>
+									<h3><a href="/produkciya/cbk-mini-6" class="d-inline-block category-title text-3 text-gray-900">Фотокнига «Здесь-и-сейчас»<br>в&nbsp;твердой фотообложке</a></h3>
+									<div class="product-min-price-container mb-2 text-gray-700">
+										<span class="text-3">от</span> <span class="price text-3">4 990.00<span class="w2p-icon-currency-rub2 currency-icon-type-2 d-inline"></span></span><span class="quantity"></span>
+										<div>Изготовим: 19 января</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+	<div class="widget-container" data-hash="7fb29bf24399db269ebd19c748182792">Заявка на дизайн фотокниги</div>
+	<section class="cb-gifts cb-selection">
+		<header class="cb-collection-heading" data-cb-ui-block="heading" data-cb-ui-variant="status">
+			<p class="cb-collection-kicker">Ваш список желаний</p>
+		</header>
+		<div class="widget-container" data-hash="2c5c30837076f9652a7ffcfa949ce991">Для комплекта и подарка - Все коллекции</div>
+	</section>
+	<div class="widget-container" data-hash="f1e2a4f83bb83d8567ad00bc2b7d6acc">Тренды и смена гаджетов</div>
+	<div class="widget-container" data-hash="45dab27caaf890a50aff3628dda1a911">Сообщество и рассылка [1]</div>
+</div>
+<script>
+(() => {
+  const selector = '.cb-overview .cb-selection .widget-products';
+  const money = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 0});
+  function render(widget) {
+    const slider = widget.querySelector('.slider-inner.slick-initialized');
+    if (slider && window.jQuery?.fn.slick) window.jQuery(slider).slick('unslick');
+
+    const products = window.cbCardProducts || JSON.parse(document.getElementById('cb-card-products')?.textContent || '{}');
+    for (const card of widget.querySelectorAll('.widget-products__item')) {
+      const title = card.querySelector('.category-title');
+      const link = card.querySelector('a.category-title[href], .widget-products__item-image a[href]');
+      const item = link && products[link.pathname.replace(/\/$/, '')];
+      if (title && item && (item.shortTitle || item.collectionLabel || item.description)) {
+        const copy = document.createElement('div');
+        copy.className = 'cb-widget-copy';
+        function append(tag, className, value) {
+          const element = document.createElement(tag);
+          element.className = className;
+          element.textContent = value.replace(/[ \t]+/g, ' ').replace(/(^|\s)(и|в|во|к|с|со|на|для|по|от|до|без|из|не|или|под|за) (?=\S)/giu, '$1$2\u00a0');
+          copy.append(element);
+          return element;
+        }
+        if (item.collectionLabel) append('span', 'cb-book-collection', item.collectionLabel);
+        append('a', 'cb-book-name', item.shortTitle || title.textContent.trim()).href = link.href;
+        if (item.description) append('p', 'cb-book-description', item.description);
+        const previous = card.querySelector('.cb-widget-copy');
+        if (previous) previous.replaceWith(copy);
+        else (title.closest('h3') || title).after(copy);
+      }
+      const price = card.querySelector('.price');
+      const amount = price && [...price.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.data));
+      if (!amount) continue;
+      const number = Number(amount.data.replace(/\s/g, '').replace(',', '.'));
+      if (Number.isFinite(number)) amount.data = money.format(number) + '\u00a0';
+    }
+  }
+  function boot() {
+    document.querySelectorAll(selector).forEach(widget => {
+      render(widget);
+      // CMS may initialize Slick after DOMContentLoaded.
+      const track = widget.querySelector('.slider-inner');
+      if (track) new MutationObserver(() => {
+        if (track.classList.contains('slick-initialized')) render(widget);
+      }).observe(track, {attributes: true, attributeFilter: ['class']});
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, {once:true});
+  else boot();
+})();
+
+</script>

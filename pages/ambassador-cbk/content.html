@@ -1,0 +1,603 @@
+<link rel="stylesheet" href="/css/cb-collections.min.css?v=4a66bc2a854f">
+<div class="cb-amb">
+	<style>
+.container:has(> .content-html-source > .cb-amb){width:100%;max-width:none;padding-inline:0}
+.cb-amb{--space:clamp(48px,4vw,80px);color:#231f20;font:16px/1.5 FontRegular,Arial,sans-serif;overflow-wrap:anywhere}
+.cb-amb .cb-ui-heading{padding-block:var(--space) clamp(32px,3vw,54px)}
+.cb-amb .cb-ui-heading .cb-ui-heading__description{max-width:980px;color:#55514f;margin-top:32px}
+.cb-amb .cb-ui-feature-grid--columns em{font-family:var(--font-unique,Font2Light);font-style:italic}
+.cb-amb .cb-ui-feature-grid--columns strong{font:inherit;font-family:FontMedium,Arial,sans-serif;color:#231f20}
+.cb-amb .cb-ui-steps.cb-ui-steps--cards.cb-ui-steps--light{padding-block:clamp(32px,3vw,56px);border-bottom:1px solid #ab9371}
+.cb-amb .cb-ui-steps.cb-ui-steps--cards .cb-ui-steps__list .cb-ui-steps__item{padding:24px}
+.cb-amb .cb-ui-service-table[data-cb-ui-variant]{--ny-green:#d7d9d9;padding:0}
+.cb-amb .cb-ui-service-table .ny-split{margin:0}
+.cb-amb .cb-ui-service-table .ny-collection{color:#231f20;padding:clamp(16px,2.5vw,48px)}
+.cb-amb .cb-ui-service-table .ny-collection :is(th,td){text-align:left;vertical-align:top;white-space:normal;padding:14px clamp(8px,1vw,20px)}
+.cb-amb .cb-ui-service-table .ny-collection th:first-child{width:33%}
+.cb-amb .cb-ui-service-table .ny-collection tr:last-child td{border:0}
+.cb-amb .ny-features.cb-ui-feature-grid{padding:0 0 var(--space);background:white}
+.cb-amb .ny-features.cb-ui-feature-grid .ny-feature-grid{width:calc(100% - 48px);max-width:1620px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,40px)}
+.cb-amb .ny-features article{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4;padding:clamp(16px,1.4vw,28px);background:#333}
+.cb-amb .ny-features article img,.cb-amb .ny-features article:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cb-amb .ny-features article:before{content:"";z-index:-1;background:linear-gradient(transparent 40%,#000b)}
+.cb-amb .ny-features article :is(h3,p){margin:0;color:white;font:clamp(14px,1vw,16px)/1.4 FontRegular,Arial,sans-serif}
+.cb-amb .ny-features article h3{font-family:FontMedium,Arial,sans-serif}
+.cb-amb .cb-request.cb-ui-request[data-cb-ui-variant]{background:#f2f2f3;padding:var(--space) 0;--request-red:#ab9371}
+.cb-amb .cb-request .request-wrap{width:calc(100% - 48px);scroll-margin-top:180px}
+.cb-amb .request-info ol{padding:0;margin:32px 0 0;text-align:left;counter-reset:stage}
+.cb-amb .request-info li{display:flex;padding:7px 0;gap:24px;counter-increment:stage}
+.cb-amb .request-info li+li{border-top:1px solid #ccc}
+.cb-amb .request-info li:before{content:counter(stage,decimal-leading-zero);white-space:nowrap;flex:0 0 2ch;color:#98825f}
+.cb-amb .ny-faq.cb-ui-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px;width:calc(100% - 48px);max-width:1620px;padding:0 0 var(--space);margin:auto}
+.cb-amb .ny-faq .ny-faq-answer{max-width:none;color:inherit}
+.cb-amb .amb-toggle:before{content:"+";color:#ab9371;font-size:22px}
+.cb-amb details[open] .amb-toggle:before{content:"−"}
+@media(min-width:768px){
+ body:has(.cb-amb) .cbh.is-home :is(.cbh-logo,.cbh-actions) svg{filter:none}
+ body:has(.cb-amb) .cbh.is-home :is(.cbh-item-row,.cbh-item-row > a,.cbh-actions,.cbh-burger){color:#231f20}
+ .cb-amb #cb-hero-main > picture:after{content:"";position:absolute;inset:0 0 auto;height:clamp(120px,20vh,245px);background:linear-gradient(#fffa,#fff9 54%,transparent);pointer-events:none}
+
+ .cb-amb .cb-ui-feature-grid.cb-ui-feature-grid--columns{grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw}
+}
+@media(min-width:768px) and (max-width:1050px){
+ .cb-amb .ny-features article{min-height:390px;width:100%;min-width:0;aspect-ratio:auto}
+ .cb-amb .ny-features article:before{background:linear-gradient(transparent 20%,#000c)}
+}
+@media(max-width:767px){
+ .cb-amb .cb-ui-heading__description br{display:none}
+ .cb-amb .ny-features.cb-ui-feature-grid .ny-feature-grid,.cb-amb .ny-faq.cb-ui-faq{width:calc(100% - 32px);grid-template-columns:1fr}
+ .cb-amb .ny-faq.cb-ui-faq{gap:0}
+ .cb-amb .ny-faq .ny-faq-list+.ny-faq-list{border:0}
+ .cb-amb .cb-request .request-wrap{width:calc(100% - 32px);scroll-margin-top:88px}
+}
+.cb-amb #cb-hero-main .ny-hero-copy .cb-ui-buttons{margin:clamp(20px,4vh,48px) auto 0;padding:0;background:transparent}
+.cb-amb #cb-hero-main .ny-hero-copy .cb-ui-split__description{color:#231f20!important}
+.cb-amb #cb-hero-main .ny-hero-copy .cb-collection-kicker{color:#806946!important}
+.cb-amb #cb-hero-main .ny-hero-copy .cb-collection-kicker:before,.cb-amb #cb-hero-main .ny-hero-copy .cb-collection-kicker:after{background:currentColor}
+.cb-amb #cb-hero-main .ny-hero-copy .cb-ui-split__title{margin-block:clamp(20px,4vh,52px)}
+.cb-amb .cb-request.cb-ui-request .request-section.request-wrap{max-width:1620px}
+
+.cb-amb .cb-ui-service-table[data-cb-ui-variant] .ny-collection table{table-layout:fixed;color:#231f20}
+.cb-amb .cb-ui-service-table[data-cb-ui-variant] .ny-collection table td:last-child{white-space:normal}
+.cb-amb .cb-ui-service-table[data-cb-ui-variant] .ny-collection table thead{background:#fff}
+@media(max-width:767px){
+ .cb-amb #cb-hero-main .ny-hero-copy .cb-ui-split__title{margin-block:18px}
+ .cb-amb #cb-hero-main .ny-hero-copy .cb-ui-buttons{margin-top:20px}
+ .cb-amb #cb-hero-main .ny-hero-media img{object-position:center 25%}
+ .cb-amb .cb-ui-service-table[data-cb-ui-variant] .ny-collection table th:first-child{width:39%}
+}
+
+</style>
+	<div class="cb-collection-page cb-collection-cms cb-status">
+		<section class="cb-collection-hero cb-ui-split cb-ui-split--viewport cb-ui-split--collection cb-ui-bg--gray" id="cb-hero-main" data-cb-ui-block="split" data-cb-ui-variant="status">
+			<picture class="ny-hero-media"><img src="/assets/ambassador-cbk/hero.webp" alt="Фирменный пакет COUTURE BOOK" width="1921" height="1696" fetchpriority="high" class="cb-ui-split__img"></picture>
+			<div class="cb-collection-hero-copy ny-hero-copy" tabindex="0" role="region" aria-labelledby="amb-title">
+				<p class="cb-collection-kicker cb-ui-split__description" data-cb-ui-kicker="">Сотрудничество</p>
+				<h1 id="amb-title" class="cb-ui-split__title">Станьте <em>амбассадором</em><br>COUTURE BOOK</h1>
+				<p class="cb-ui-split__description">Вместе мы формируем культуру эстетики и вдохновения.<br>Станьте лицом, голосом и стилем бренда</p>
+				<div class="cb-ui-buttons" data-cb-ui-block="buttons"><a class="cb-ui-buttons__button cb-ui-buttons__button--bronze" href="#zayavka">Подать заявку</a></div>
+			</div>
+		</section>
+	</div>
+	<header class="cb-ui-heading" data-cb-ui-block="heading">
+		<p class="cb-ui-heading__kicker" data-cb-ui-kicker="">Как это работает</p>
+		<h2 class="cb-ui-heading__title">Кто такой <em>амбассадор</em> COUTURE BOOK</h2>
+		<p class="cb-ui-heading__description">Человек, который разделяет наши ценности и с удовольствием делится личным опытом. <br>Он вдохновляет свою аудиторию на создание красивых фотокниг <br>и помогает бренду быть ближе и узнаваемее — нативно и без прямой рекламы</p>
+	</header>
+	<div class="cb-ui-feature-grid cb-ui-feature-grid--columns" data-cb-ui-block="feature-grid" data-cb-ui-variant="columns">
+		<article class="cb-ui-feature-grid__column">
+			<h3 class="cb-ui-feature-grid__item-title">Активная <em>аудитория</em></h3>
+			<p class="cb-ui-feature-grid__description"><strong>У вас активная, вовлеченная аудитория</strong><br>От 5 000 живых подписчиков в любой соцсети (Inst* / VK / TG). А также искреннее доверие и интерес аудитории к вашему контенту.</p>
+		</article>
+		<article class="cb-ui-feature-grid__column">
+			<h3 class="cb-ui-feature-grid__item-title">Делитесь <em>творчеством</em></h3>
+			<p class="cb-ui-feature-grid__description"><strong>Вы делитесь своим творчеством</strong><br>Вы — фотограф, видеограф, стилист, дизайнер, блогер, преподаватель, путешественник или чувствуете, что нам по пути. Если вы вдохновляете людей своим контентом — давайте делать это вместе!</p>
+		</article>
+		<article class="cb-ui-feature-grid__column">
+			<h3 class="cb-ui-feature-grid__item-title">Важные <em>ценности</em></h3>
+			<p class="cb-ui-feature-grid__description"><strong>Вы цените эстетику и качество</strong><br>Вы видите ценность в создании премиальных фотокниг и готовы интегрировать их в свое творчество. Для вас это не продукт, а способ выразить себя и вдохновить других</p>
+		</article>
+	</div>
+	<header class="cb-ui-heading" data-cb-ui-block="heading">
+		<p class="cb-ui-heading__kicker" data-cb-ui-kicker="">Привилегии</p>
+		<h2 class="cb-ui-heading__title">Выгодно для <em>вас</em></h2>
+	</header>
+	<section class="cb-ui-steps cb-ui-steps--cards cb-ui-steps--light" data-cb-ui-block="steps" data-cb-ui-variant="three" style="--cb-ui-step-columns:3">
+		<ol class="cb-ui-steps__list">
+			<li class="cb-ui-steps__item">
+				<span class="cb-ui-steps__number" aria-hidden="true">01</span>
+				<h3 class="cb-ui-steps__item-title">25% на все продукты бренда</h3>
+				<p class="cb-ui-steps__item-text">Для создания личной библиотеки фотокниг и портфолио на весь период партнерства</p>
+			</li>
+			<li class="cb-ui-steps__item">
+				<span class="cb-ui-steps__number" aria-hidden="true">02</span>
+				<h3 class="cb-ui-steps__item-title">Тестирование новинок</h3>
+				<p class="cb-ui-steps__item-text">Ранний доступ к новым коллекциям, обложкам, бумагам и сервисам</p>
+			</li>
+			<li class="cb-ui-steps__item">
+				<span class="cb-ui-steps__number" aria-hidden="true">03</span>
+				<h3 class="cb-ui-steps__item-title">20% для вашей аудитории</h3>
+				<p class="cb-ui-steps__item-text">Привилегии для личных и профессиональных изданий на весь период сотрудничества</p>
+			</li>
+			<li class="cb-ui-steps__item">
+				<span class="cb-ui-steps__number" aria-hidden="true">04</span>
+				<h3 class="cb-ui-steps__item-title">Публикации на наших платформах</h3>
+				<p class="cb-ui-steps__item-text">Разовый промокод для ваших подписчиков или учеников</p>
+			</li>
+			<li class="cb-ui-steps__item">
+				<span class="cb-ui-steps__number" aria-hidden="true">05</span>
+				<h3 class="cb-ui-steps__item-title">Промо с вашими работами</h3>
+				<p class="cb-ui-steps__item-text">Участие в создании промоматериалов — ваши работы в центре внимания</p>
+			</li>
+			<li class="cb-ui-steps__item">
+				<span class="cb-ui-steps__number" aria-hidden="true">06</span>
+				<h3 class="cb-ui-steps__item-title">Участие в конкурсах</h3>
+				<p class="cb-ui-steps__item-text">Приглашения к коллаборациям, спецпроектам и творческим инициативам</p>
+			</li>
+		</ol>
+	</section>
+	<header class="cb-ui-heading" data-cb-ui-block="heading">
+		<p class="cb-ui-heading__kicker" data-cb-ui-kicker="">Мы гарантируем</p>
+		<h2 class="cb-ui-heading__title"><em>Преимущества</em> амбассадора</h2>
+	</header>
+	<section class="ny-section ny-service cb-ui-service-table" data-cb-ui-block="service-table" data-cb-ui-variant="happy-new-year-08">
+		<div class="ny-split cb-ui-service-table__ny-split">
+			<picture class="ny-split-media cb-ui-service-table__ny-split-media"><img src="/assets/ambassador-cbk/book.webp" loading="lazy" alt="Девушка листает фотокнигу COUTURE BOOK" class="cb-ui-service-table__img" width="820" height="531"></picture>
+			<div class="ny-collection cb-ui-service-table__ny-collection">
+				<table class="cb-ui-service-table__table">
+					<thead>
+						<tr>
+							<th scope="col">Преимущества</th>
+							<th scope="col">Детали</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Публикации в соц. сетях</td>
+							<td>Один пост в 2 месяца с вашими продуктами COUTURE BOOK — органично, красиво и по любви</td>
+						</tr>
+						<tr>
+							<td>Разрешение на печать фотоматериалов</td>
+							<td>Будем рады вашим профессиональным или личным кадрам (20–100 шт.) для оформления образцов и материалов, с указанием авторства</td>
+						</tr>
+						<tr>
+							<td>Разрешение на использование фото</td>
+							<td>Ваши фотографии смогут принять участие в жизни бренда в соцсетях, на сайте или в рекламе</td>
+						</tr>
+						<tr>
+							<td>Участие в медиаподдержке</td>
+							<td>Рассчитываем на вашу инфоподдержку и партнерство в соцсетях, в конкурсах и коллаборациях</td>
+						</tr>
+						<tr>
+							<td>Тестирование новинок</td>
+							<td>Делитесь с нами впечатлениями, рекомендациями и предложениями по улучшению коллекций COUTURE BOOK</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+	<header class="cb-ui-heading" data-cb-ui-block="heading">
+		<p class="cb-ui-heading__kicker" data-cb-ui-kicker="">Что еще важно</p>
+		<h2 class="cb-ui-heading__title"><em>Преимущества</em> +</h2>
+		<p class="cb-ui-heading__description">Программа для амбассадоров COUTURE BOOK — это партнерство, построенное на взаимном вдохновении. <br>Нам важно видеть наши коллекции вашими глазами, а вам — быть частью жизни бренда, <br>который относится к кадру так же бережно и по любви, как вы</p>
+	</header>
+	<section class="ny-features cb-ui-feature-grid" data-cb-ui-block="feature-grid" data-cb-ui-variant="happy-new-year-02">
+		<div class="ny-feature-grid cb-ui-feature-grid__ny-feature-grid">
+			<article class="cb-ui-feature-grid__article">
+				<img class="cb-ui-feature-grid__img" src="/assets/ambassador-cbk/style.webp" alt="Фотокниги рядом с вазой" loading="lazy">
+				<h3 class="cb-ui-feature-grid__item-title">Стиль</h3>
+				<p class="cb-ui-feature-grid__description">В разработке новых коллекций фотокниг мы следуем за креативными трендами в моде, искусстве, полиграфии</p>
+			</article>
+			<article class="cb-ui-feature-grid__article">
+				<img class="cb-ui-feature-grid__img" src="/assets/ambassador-cbk/quality.webp" alt="Образцы материалов и бумаг" loading="lazy">
+				<h3 class="cb-ui-feature-grid__item-title">Премиальность</h3>
+				<p class="cb-ui-feature-grid__description">Материалы и бумаги, технологии, контроль на каждом этапе — в COUTURE BOOK все продумано для изготовления фотокниг премиального качества</p>
+			</article>
+			<article class="cb-ui-feature-grid__article">
+				<img class="cb-ui-feature-grid__img" src="/assets/ambassador-cbk/color.webp" alt="Портрет и шкалы цветопробы" loading="lazy">
+				<h3 class="cb-ui-feature-grid__item-title">Цветопередача</h3>
+				<p class="cb-ui-feature-grid__description">Профессиональный подход к калибровке оборудования и цветопередаче при печати на дизайнерских бумагах</p>
+			</article>
+		</div>
+	</section>
+	<div class="cb-request cb-ui-request" data-cb-ui-block="request" data-cb-ui-variant="fotokniga-za-vas-09">
+		<style>
+				.cb-request {
+					--request-paper: #f1f1f1;
+					--request-white: #fff;
+					--request-ink: #252321;
+					--request-muted: #62605d;
+					--request-red: #860808;
+					--request-sans: FontRegular, Arial, sans-serif;
+					--request-pad: clamp(16px, 1.25vw, 24px);
+					color: var(--request-ink);
+					font: 400 16px/1.55 var(--request-sans);
+					text-align: left;
+				}
+				.cb-request, .cb-request * { box-sizing: border-box; }
+				.cb-request :where(p, h2, ol) { margin: 0; padding: 0; }
+				.cb-request .request-wrap { width: min(1360px, calc(100% - 2 * var(--request-pad))); margin-inline: auto; scroll-margin-top: var(--header-height, 100px); }
+				.cb-request h2.request-display { font: 400 clamp(27px, 1.7vw, 34px)/1.13 Font2Regular, Georgia, serif !important; color: inherit; letter-spacing: -0.018em; margin: 0; }
+				.cb-request em { font-family: "TT Livret Display"; font-style: italic; }
+				.cb-request a { color: inherit; text-decoration: none; }
+				.cb-request :is(a, button, input, textarea, [tabindex]):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+				.cb-request .request-kicker { display: flex; align-items: center; gap: clamp(12px, 1.8vw, 36px); margin: 0 0 clamp(20px, 1.55vw, 30px); color: var(--request-red); font: 500 clamp(10px, 0.73vw, 14px)/1.45 var(--request-sans); text-transform: uppercase; letter-spacing: .17em; }
+				.cb-request .request-section {
+					background: #fff;
+					display: grid;
+					grid-template-columns: 35% 1fr;
+					gap: clamp(28px, 6vw, 116px);
+					padding: clamp(26px, 3.35vw, 64px);
+				}
+
+				.cb-request .request-section .request-kicker {
+					justify-content: start;
+					text-align: left;
+				}
+
+				.cb-request .request-section .request-kicker::before,
+				.cb-request .request-section .request-kicker::after {
+					display: none;
+				}
+
+				.cb-request .request-section .request-display {
+					font-size: clamp(27px, 1.7vw, 34px) !important;
+					text-wrap: initial;
+				}
+
+				.cb-request .request-info > p:not(.request-kicker) {
+					color: var(--request-muted);
+					margin-top: 24px;
+				}
+
+				.cb-request .request-info a,
+				.cb-request .request-privacy a {
+					text-decoration: underline;
+					text-underline-offset: 0.15em;
+					overflow-wrap: anywhere;
+					font-size: inherit;
+				}
+
+				.brand-form { margin:0; min-width:0; container:ambassador / inline-size; --request-red:#806946; }
+				.brand-form fieldset { border:0; padding:0; margin:0; min-width:0; }
+				.brand-form [hidden] { display:none!important; }
+				.brand-form fieldset:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 24px; align-items:start; }
+				.brand-form fieldset > :nth-child(n+5) { grid-column:1/-1; }
+				.brand-form label { display:grid; min-width:0; gap:7px; margin:0; color:#666; font:400 13px/1.4 var(--request-sans); }
+				.brand-form .brand-field :is(input,textarea) {
+					width:100%; min-width:0; height:52px; margin:0; padding:12px 15px; border:1px solid transparent;
+					border-radius:0; background:#eff0f0; color:var(--request-ink); font:400 15px/1.4 var(--request-sans);
+				}
+				.brand-form .brand-field textarea { height:auto; min-height:104px; resize:vertical; }
+				.brand-form .brand-field ::placeholder { color:#646461; opacity:1; }
+				.brand-form .brand-field > span::after { content:" *"; }
+				.brand-form small { font:400 12px/1.4 var(--request-sans); }
+				.brand-form small:empty,.brand-form [role=status]:empty { display:none; }
+				.cb-brand .cb-request .brand-form .brand-field :is(input,textarea):focus { outline:none; border-color:var(--request-red); background:#f7f7f7; box-shadow:none; }
+				.cb-brand .cb-request .brand-form .brand-field :is(input,textarea)[aria-invalid=true] { border-color:var(--request-red); background:#faf5f6; box-shadow:none; }
+				.brand-form .brand-field :not([aria-invalid=true]) + small { margin-top:-2px; }
+				.brand-form [aria-invalid=true] ~ small { color:var(--request-red); line-height:1.5; }
+				.brand-form .brand-consent { grid-template-columns:auto 1fr; gap:7px 11px; margin-top:4px; font:400 12px/1.45 var(--request-sans); }
+				.brand-form .brand-consent small { grid-column:2; }
+				.brand-form .brand-consent input[type=checkbox]{flex:0 0 18px;width:18px;height:18px;margin:1px 0 0;accent-color:var(--request-red);appearance:none;border:1px solid #888;border-radius:2px;background:#fff center / 14px 14px no-repeat}
+				.brand-form .brand-consent input[type=checkbox]:checked{border-color:var(--request-red);background-color:var(--request-red);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7l3 3 5-6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+				@media(forced-colors:active) {
+					.brand-form .brand-consent input[type=checkbox] { appearance:auto; }
+				}
+				.cb-request .brand-form .brand-consent a { color:inherit; font:inherit; text-decoration:none; }
+				.cb-request .brand-form .brand-consent a:hover { text-decoration:underline; }
+				.brand-form button {
+					width:min(300px,100cqw); min-height:52px; margin-top:7px; padding:16px 26px; border:0; border-radius:0; box-shadow:none;
+					background:#ab9371; color:#fff; font:400 clamp(13px,.9vw,17px)/1.25 var(--request-sans);
+					letter-spacing:.025em; text-transform:uppercase; text-decoration:none; cursor:pointer;
+				}
+				.cb-brand .cb-request .brand-form button[type]:focus-visible { outline:2px solid var(--request-red); outline-offset:1px; }
+				.brand-form .brand-result { text-align:center; padding:48px 0; align-self:center; }
+				.brand-form .brand-result strong { display:block; font:300 30px/1.2 Font2Light,Georgia,serif; }
+				.brand-form .brand-result p { margin:16px 0; }
+				@container ambassador (max-width:490px) {
+					.brand-form fieldset:not([hidden]) { grid-template-columns:minmax(0,1fr); gap:16px; }
+					.brand-form .brand-consent { margin-top:8px; }
+					.brand-form .brand-field :is(input,textarea) { font-size:16px; }
+					.brand-form button { width:100%; margin-top:11px; }
+				}
+				@media(max-width:767px) {
+					.brand-form button { min-height:56px; }
+				}
+
+				@media (max-width: 1100px) {
+					.cb-request .request-section { grid-template-columns: 31% 1fr; gap: 28px; }
+				}
+				@media (max-width: 767px) {
+					.cb-request .request-desktop { display: none; }
+					.cb-request .request-section { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 26px clamp(15px, 5.4vw, 24px); }
+					.cb-request .request-info { text-align: center; }
+					.cb-request .request-info .request-kicker { justify-content: center; text-align: center; }
+				}
+			</style>
+		<section class="request-section request-wrap cb-ui-request__request-section" id="zayavka" aria-labelledby="zayavka-title">
+			<div class="request-info cb-ui-request__request-info">
+				<p class="request-kicker cb-ui-request__request-kicker cb-ui-request__kicker cb-ui-request__description" data-cb-ui-kicker="">Заявка</p>
+				<h2 id="zayavka-title" class="request-display cb-ui-request__request-display cb-ui-request__title">Станьте <em>амбассадором</em><br>COUTURE BOOK</h2>
+				<p>Заполните анкету — менеджер свяжется с вами, уточнит детали.</p>
+				<ol>
+					<li>Вы заполняете заявку</li>
+					<li>Заключаем с вами договор о сотрудничестве</li>
+					<li>Начинаем совместное сотрудничество</li>
+				</ol>
+			</div>
+			<form class="brand-form" aria-labelledby="zayavka-title" method="post" action="https://api.unisender.com/en/api/triggerBlock/01a2bd52-c54c-7ecd-9680-f0ab0d2ebc2c">
+				<fieldset>
+					<label class="brand-field">
+						<span>Имя</span>
+						<input required="" name="fisrtName" autocomplete="given-name" aria-describedby="brand-fisrtName">
+						<small class="brand-help" id="brand-fisrtName" aria-live="polite"></small>
+					</label>
+					<label class="brand-field">
+						<span>Фамилия</span>
+						<input required="" name="lastName" autocomplete="family-name" aria-describedby="brand-lastName">
+						<small class="brand-help" id="brand-lastName" aria-live="polite"></small>
+					</label>
+					<label class="brand-field">
+						<span>Email</span>
+						<input required="" name="email" type="email" autocomplete="email" aria-describedby="brand-email">
+						<small class="brand-help" id="brand-email" aria-live="polite"></small>
+					</label>
+					<label class="brand-field">
+						<span>Телефон</span>
+						<input required="" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" aria-describedby="brand-phone">
+						<small class="brand-help" id="brand-phone" aria-live="polite"></small>
+					</label>
+					<label class="brand-field">
+						<span>Ссылка на&nbsp;портфолио / соцсети</span>
+						<input required="" name="website" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="https://instagram.com/yourname" aria-describedby="brand-website">
+						<small class="brand-help" id="brand-website" aria-live="polite">Страница в&nbsp;социальной сети или&nbsp;сайт</small>
+					</label>
+					<label class="brand-field">
+						<span>Комментарий</span>
+						<textarea required="" name="comment" rows="3" placeholder="Расскажите о&nbsp;себе и&nbsp;ваших проектах" aria-describedby="brand-comment"></textarea>
+						<small class="brand-help" id="brand-comment" aria-live="polite"></small>
+					</label>
+					<label class="brand-consent">
+						<input required="" type="checkbox" aria-describedby="brand-consent">
+						<span>Нажимая кнопку «Отправить заявку», я даю свое согласие на&nbsp;обработку моих персональных данных в&nbsp;соответствии с&nbsp;Федеральным законом от&nbsp;27.07.2006 года №&nbsp;152‑ФЗ «О&nbsp;персональных данных», на&nbsp;условиях и&nbsp;для&nbsp;целей, определенных в&nbsp;<a href="/about_project/personal-data-consent" target="_blank" rel="noopener">Согласии на&nbsp;обработку персональных данных</a>.</span>
+						<small class="brand-help" id="brand-consent" aria-live="polite"></small>
+					</label>
+					<button type="submit" disabled="">Отправить заявку</button>
+					<p role="status"></p>
+				</fieldset>
+				<div class="brand-result" data-state="pending" tabindex="-1" hidden="">
+					<strong>Загружаем вашу анкету</strong>
+				</div>
+				<div class="brand-result" data-state="success" tabindex="-1" hidden="">
+					<strong>Ваша заявка успешно отправлена.</strong>
+					<p>Мы рассмотрим вашу заявку и&nbsp;свяжемся с&nbsp;вами.</p>
+				</div>
+				<div class="brand-result" data-state="failed" tabindex="-1" hidden="">
+					<strong>Ой! Что‑то пошло не&nbsp;так.</strong>
+					<p>Проверьте подключение к&nbsp;интернету и&nbsp;попробуйте еще раз.</p>
+					<button type="button">Вернуться к&nbsp;анкете</button>
+				</div>
+			</form>
+			<script>
+				(() => {
+					function initForm(form) {
+						if (form.dataset.brandReady) return;
+						const fields = form.querySelector('fieldset');
+						const button = fields.querySelector('button');
+						const status = form.querySelector('[role=status]');
+						const { fisrtName, lastName, email, phone, website, comment } = form.elements;
+
+						function formatPhone() {
+							const raw = phone.value;
+							const clean = raw.replace(/[^\d+]/g, '');
+							// Международные номера с другим кодом страны вводятся без российской маски.
+							if (clean.startsWith('+') && !clean.startsWith('+7')) {
+								if (raw !== clean) phone.value = clean;
+								return;
+							}
+							const digits = raw.replace(/\D/g, '');
+							const prefix = clean.startsWith('+7') || (/^[78]/.test(digits) && digits.length !== 10);
+							const local = digits.slice(prefix ? 1 : 0);
+							if (local.length > 10 || clean.includes('+', 1)) return;
+							const before = raw.slice(0, phone.selectionStart).replace(/\D/g, '').length;
+							let value = digits ? '+7' : '';
+							if (local) value += ' (' + local.slice(0, 3);
+							if (local.length >= 3) value += ')';
+							if (local.length > 3) value += ' ' + local.slice(3, 6);
+							if (local.length > 6) value += '-' + local.slice(6, 8);
+							if (local.length > 8) value += '-' + local.slice(8);
+							if (value === raw) return;
+							const atEnd = phone.selectionStart === raw.length;
+							phone.value = value;
+							if (!atEnd) {
+								const count = Math.max(1, before + (prefix ? 0 : 1));
+								const pos = [...value.matchAll(/\d/g)][count - 1]?.index;
+								if (pos != null) phone.setSelectionRange(pos + 1, pos + 1);
+							}
+						}
+
+						phone.addEventListener('beforeinput', event => {
+							if (!phone.value.startsWith('+7') || phone.selectionStart !== phone.selectionEnd) return;
+							const pos = phone.selectionStart;
+							// При удалении рядом с разделителем захватываем и соседнюю цифру.
+							if (event.inputType === 'deleteContentBackward') {
+								const start = phone.value.slice(0, pos).search(/\d\D*$/);
+								if (start >= 0) phone.setSelectionRange(start === 1 ? 0 : start, pos);
+							} else if (event.inputType === 'deleteContentForward') {
+								const offset = phone.value.slice(pos).search(/\d/);
+								if (offset >= 0) phone.setSelectionRange(pos, pos + offset + 1);
+							} else if (event.inputType === 'insertText' && phone.value.length === 18) {
+								event.preventDefault();
+							}
+						});
+						phone.addEventListener('input', formatPhone);
+						formatPhone();
+
+						function validPhone(value) {
+							if (!/^\+?(?:\d+[ -]?)?(?:\(\d{1,5}\)[ -]?)?\d+(?:[ -]\d+)*$/.test(value)) return false;
+							const digits = value.replace(/\D/g, '');
+							if (value.startsWith('+7')) return digits.length === 11;
+							if (value.startsWith('+')) return /^[1-9]\d{7,14}$/.test(digits);
+							return /^(?:[78])?[1-9]\d{9}$/.test(digits);
+						}
+
+						function websiteUrl(value) {
+							if (!value || /[\s\\]/.test(value) || /^(?:\/|https?:(?!\/\/[^/]))/i.test(value)) return '';
+							const address = /^https?:\/\//i.test(value) ? value : 'https://' + value;
+							try {
+								const url = new URL(address);
+								if (url.username || url.password || !/^[a-z]{2,63}$|^xn--[a-z0-9-]+$/i.test(url.hostname.split('.').pop())) return '';
+								const labels = url.hostname.split('.');
+								if (labels.length < 2 || labels.some(part => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(part))) return '';
+								return address;
+							} catch {
+								return '';
+							}
+						}
+
+						const inputs = [...fields.querySelectorAll('input[required], textarea[required]')];
+						const results = [...form.querySelectorAll('.brand-result')];
+						const hints = new Map(inputs.map(input => [input, input.parentElement.querySelector('small').textContent]));
+
+						function message(input) {
+							const value = input.value.trim();
+							if (input.type === 'checkbox') return input.checked ? '' : 'Необходимо ваше подтверждение.';
+							if (!value) return 'Заполните это поле.';
+							if ((input === fisrtName || input === lastName) && !/^\p{L}[\p{L}\p{M}]*(?:[ '’‑-]\p{L}[\p{L}\p{M}]*)*$/u.test(value)) {
+								return 'Здесь могут быть только буквы.';
+							}
+							if (input === email && (input.validity.typeMismatch || !/^[^@\s.]+(?:\.[^@\s.]+)*@(?:[^.@\s]+\.)+[a-z]{2,63}$/i.test(value))) {
+								return 'Проверьте адрес электронной почты.';
+							}
+							if (input === phone && !validPhone(value)) return 'Проверьте номер телефона.';
+							if (input === website && !websiteUrl(value)) return 'Введите ссылку на сайт или профиль, например example.com/portfolio.';
+							return '';
+						}
+
+						function validate(input) {
+							const error = message(input);
+							input.setCustomValidity(error);
+							input.setAttribute('aria-invalid', String(Boolean(error)));
+							input.parentElement.querySelector('small').textContent = error || hints.get(input);
+							return !error;
+						}
+
+						function show(state) {
+							fields.hidden = fields.disabled = Boolean(state);
+							for (const panel of results) panel.hidden = panel.dataset.state !== state;
+							const target = state ? results.find(panel => !panel.hidden) : button;
+							target.focus({ preventScroll: true });
+							target.scrollIntoView({ block: 'center', behavior: 'instant' });
+						}
+
+						form.noValidate = true;
+						for (const input of inputs) {
+							input.addEventListener('blur', () => validate(input));
+							input.addEventListener('input', () => {
+								status.textContent = '';
+								if (input.hasAttribute('aria-invalid')) validate(input);
+							});
+						}
+						form.querySelector('[data-state="failed"] button').addEventListener('click', () => show(''));
+						form.addEventListener('submit', async event => {
+							event.preventDefault();
+							if (fields.disabled) return;
+							const invalid = inputs.filter(input => !validate(input));
+							if (invalid.length) {
+								invalid[0].focus({ preventScroll: true });
+								invalid[0].scrollIntoView({ block: 'center' });
+								return;
+							}
+							if (form.getAttribute('action') === '#') {
+								status.textContent = 'Предпросмотр. Заявка не отправлена.';
+								return;
+							}
+							const payload = {
+								fisrtName: fisrtName.value.trim(),
+								lastName: lastName.value.trim(),
+								email: email.value.trim(),
+								phone: phone.value.trim(),
+								website: websiteUrl(website.value.trim()),
+								comment: comment.value.trim()
+							};
+							show('pending');
+							const controller = new AbortController();
+							const timeout = setTimeout(() => controller.abort(), 20000);
+							try {
+								const response = await fetch(form.action, {
+									method: 'POST',
+									headers: { 'Content-Type': 'application/json' },
+									body: JSON.stringify(payload),
+									signal: controller.signal,
+									redirect: 'error'
+								});
+								if (!response.ok) throw Error();
+								const body = (await response.text()).trim();
+								const result = body && body !== 'OK' ? JSON.parse(body) : {};
+								if (!result || result.error || result.error_code || result.errors?.length ||
+									result.success === false || ['error', 'failed', 'fail'].includes(result.status)) throw Error();
+								show('success');
+							} catch {
+								show('failed');
+							} finally {
+								clearTimeout(timeout);
+							}
+						});
+						form.dataset.brandReady = 'true';
+						button.disabled = false;
+					}
+					function init() {
+						document.querySelectorAll('form.brand-form').forEach(initForm);
+					}
+					if (document.readyState === 'loading') {
+						document.addEventListener('DOMContentLoaded', init, { once: true });
+					} else {
+						init();
+					}
+				})();
+			</script>
+		</section>
+	</div>
+	<header class="cb-ui-heading" data-cb-ui-block="heading">
+		<p class="cb-ui-heading__kicker" data-cb-ui-kicker="">Вопросы — ответы</p>
+		<h2 class="cb-ui-heading__title">Ответы на частые вопросы</h2>
+	</header>
+	<section class="ny-faq cb-ui-faq" data-cb-ui-block="faq" data-cb-ui-variant="happy-new-year-14">
+		<div class="ny-faq-list cb-ui-faq__ny-faq-list">
+			<details class="cb-ui-faq__details" open>
+				<summary class="cb-ui-faq__summary"><span class="cb-ui-faq__span">Кто может стать амбассадором COUTURE BOOK?</span><span class="amb-toggle" aria-hidden="true"></span></summary>
+				<div class="ny-faq-answer cb-ui-faq__ny-faq-answer">
+					<p class="cb-ui-faq__p cb-ui-faq__description">Фотографы, видеографы, дизайнеры, блогеры, преподаватели и другие творцы, разделяющие эстетику бренда и вдохновляющие свою аудиторию.</p>
+				</div>
+			</details>
+			<details class="cb-ui-faq__details" open>
+				<summary class="cb-ui-faq__summary"><span class="cb-ui-faq__span">Обязательны ли конкретные цифры по подписчикам?</span><span class="amb-toggle" aria-hidden="true"></span></summary>
+				<div class="ny-faq-answer cb-ui-faq__ny-faq-answer">
+					<p class="cb-ui-faq__p cb-ui-faq__description">Нам интересно сотрудничать с вами и вашей живой аудиторией. Цифры — ориентир (от 5000 подписчиков во всех соцсетях), главное для нас — доверие к вам и ваше искреннее вовлечение.</p>
+				</div>
+			</details>
+			<details class="cb-ui-faq__details" open>
+				<summary class="cb-ui-faq__summary"><span class="cb-ui-faq__span">Что входит в обязанности амбассадора?</span><span class="amb-toggle" aria-hidden="true"></span></summary>
+				<div class="ny-faq-answer cb-ui-faq__ny-faq-answer">
+					<p class="cb-ui-faq__p cb-ui-faq__description">Один органичный пост в месяц, разрешение на использование ваших фото в материалах бренда и участие в творческой поддержке.</p>
+				</div>
+			</details>
+		</div>
+		<div class="ny-faq-list cb-ui-faq__ny-faq-list">
+			<details class="cb-ui-faq__details" open>
+				<summary class="cb-ui-faq__summary"><span class="cb-ui-faq__span">Какие бонусы получает амбассадор?</span><span class="amb-toggle" aria-hidden="true"></span></summary>
+				<div class="ny-faq-answer cb-ui-faq__ny-faq-answer">
+					<p class="cb-ui-faq__p cb-ui-faq__description">Скидка 25% на продукцию для себя, 20% промокод для подписчиков, участие в съемках, тестирование новинок, рост личного бренда.</p>
+				</div>
+			</details>
+			<details class="cb-ui-faq__details" open>
+				<summary class="cb-ui-faq__summary"><span class="cb-ui-faq__span">Как подать заявку и сколько это занимает времени?</span><span class="amb-toggle" aria-hidden="true"></span></summary>
+				<div class="ny-faq-answer cb-ui-faq__ny-faq-answer">
+					<p class="cb-ui-faq__p cb-ui-faq__description">Заполните короткую форму на сайте. Мы быстро рассмотрим ее и свяжемся с вами после одобрения. С вами мы подписываем договор на период сотрудничества (от 3 месяцев до 1 года), далее все условия участия вступают в силу.</p>
+				</div>
+			</details>
+		</div>
+	</section>
+</div>
